@@ -78,3 +78,7 @@ En **Retos → Mosaico**, encaja piezas en un tablero de 6 × 6. Mantén pulsado
 Se puede deshacer la última jugada si no cerró líneas ni cambió la bandeja. Cuando ya no cabe ninguna pieza, un ejercicio permite cambiar la bandeja por tres gemas sueltas una vez por partida. Reiniciar conserva el récord y el progreso de las cinco líneas.
 
 El motor y la interfaz están en `fuente/mosaico.js` y `fuente/mosaico.css`. Ejecuta `node fuente/tests/mosaico.cjs` para comprobar los límites, los cruces y 500 partidas simuladas.
+
+## 3.0 · Tres paisajes
+
+La paleta de la barra superior o **Más → Cambiar aspecto** permite elegir entre Caverna, Cartografía y Observatorio. Se puede abrir directamente cada versión añadiendo `?estilo=cobre`, `?estilo=mapa` o `?estilo=cielo`. Todos los estilos comparten partida. Para adaptar la dirección artística, edita `fuente/caverna.css`, `fuente/estilos.css`, `fuente/estilos.js`, `fuente/ornamentos.svg` y `fuente/gemas.py`. Las seis ilustraciones WebP de fondo se incrustan durante el build para que funcionen sin red.

@@ -6,7 +6,7 @@ subprocess.run(['python3',M+'build.py'],check=True,stdout=subprocess.DEVNULL)
 s=open(M+'index.html').read(); f=open(M+'android/fonts.css').read()
 s=re.sub(r'<link rel="preconnect"[^>]*>\s*','',s)
 s=re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com[^>]*>','<style>'+f+'</style>',s)
-head=('<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#2a0f55">\n'
+head=('<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#081d23">\n'
  '<link rel="icon" href="icon-192.png">\n<link rel="apple-touch-icon" href="icon-192.png">\n'
  '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">\n'
  '<script>window.MINA_WEB="'+VN+'";'
@@ -17,7 +17,7 @@ head=('<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-colo
  '</script>\n')
 s=s.replace('</title>','</title>\n'+head,1)
 open(D+'index.html','w').write(s)
-open(D+'manifest.webmanifest','w').write('''{"name":"Mina Brillante","short_name":"Mina Brillante","lang":"es","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#2a0f55","theme_color":"#2a0f55","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}''')
+open(D+'manifest.webmanifest','w').write('''{"name":"Mina Brillante","short_name":"Mina Brillante","lang":"es","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#081d23","theme_color":"#081d23","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}''')
 open(D+'sw.js','w').write('''// Mina Brillante %s. Red primero: siempre la última versión; si no hay conexión, la copia guardada.
 const C='mina-%s';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'])))});

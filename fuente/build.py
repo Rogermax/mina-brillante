@@ -1,5 +1,6 @@
 # Junta src.html + motor + niveles en fuente/index.html. Uso: python3 fuente/build.py
-import json,re,os
+import json,re,os,base64
+from gemas import gemas
 d=os.path.dirname(os.path.abspath(__file__))+'/'
 s=open(d+'src.html').read()
 eng=open(d+'engine.js').read().split('// ENGINE END')[0]
@@ -38,7 +39,17 @@ for dd in (1,2,3):
 mv+='\nconst DEPTH='+json.dumps(dep,separators=(',',':'))+';'
 print('d0 gen',len(gl),'depths',{a:len(b) for a,b in dep.items()})
 
+def background(var, filename):
+    encoded=base64.b64encode(open(d+filename+'.webp','rb').read()).decode()
+    return f'--{var}:url(data:image/webp;base64,{encoded});'
+
+images=':root{'+''.join(background(var, file) for var,file in [
+    ('cave','caverna'),('wide','panorama'),('map','mapa'),('map-wide','mapa-ancho'),
+    ('sky','cielo'),('sky-wide','cielo-ancho')])+'}'
 parts = {
+    '<!--PIEDRAS-->': '\n'.join(gemas())+'\n'+open(d+'ornamentos.svg').read(),
+    '/*CAVERNA*/': images+open(d+'caverna.css').read()+open(d+'estilos.css').read(),
+    '/*ESTILOS*/': open(d+'estilos.js').read(),
     '/*ENGINE*/': eng,
     '/*LEVELS*/': lv,
     '/*MOVES*/': mv,
