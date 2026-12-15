@@ -47,7 +47,10 @@ images=':root{'+''.join(background(var, file) for var,file in [
     ('cave','caverna'),('wide','panorama'),('map','mapa'),('map-wide','mapa-ancho'),
     ('sky','cielo'),('sky-wide','cielo-ancho')])+'}'
 parts = {
-    '<!--PIEDRAS-->': '\n'.join(gemas())+'\n'+open(d+'ornamentos.svg').read(),
+    '<!--PIEDRAS-->': '\n'.join(gemas())+'\n'+open(d+'ornamentos.svg').read()+'\n'+open(d+'astros.svg').read(),
+    '/*SALAS*/': open(d+'salas.js').read().split('if(typeof module')[0],
+    '/*SALON*/': open(d+'salon.js').read(),
+    '/*SALON_CSS*/': open(d+'salon.css').read(),
     '/*CAVERNA*/': images+open(d+'caverna.css').read()+open(d+'estilos.css').read(),
     '/*CONSTELACIONES*/': open(d+'constelaciones.js').read(),
     '/*ATLAS_CSS*/': open(d+'constelaciones.css').read(),

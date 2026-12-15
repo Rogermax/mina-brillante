@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.MINA_WEB="3.0";try{var K="mina-brillante-v1";if(!localStorage.getItem(K)&&window.Android&&Android.legacySave){var v=Android.legacySave();if(v)localStorage.setItem(K,v)}}catch(e){}if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+<script>window.MINA_WEB="3.1";try{var K="mina-brillante-v1";if(!localStorage.getItem(K)&&window.Android&&Android.legacySave){var v=Android.legacySave();if(v)localStorage.setItem(K,v)}}catch(e){}if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
 
 <meta name="claude:search" content="Juego de puzles de gemas en una mina: se tocan grupos de gemas del mismo color para hacerlas estallar, crear dinamita, bombas y estrellas, romper rocas y bajar pepitas de oro en un número limitado de movimientos. Sin anuncios: las vidas, los movimientos extra y los potenciadores se ganan con ejercicios mentales cortos de memoria, velocidad, cálculo, lenguaje y atención. Estilo oscuro de mina con gemas brillantes, mapa de niveles, expediciones mentales y un taller para crear niveles calibrados. Parecido a los juegos de combinar tres o de explotar bloques.">
 <style>@font-face {
@@ -948,6 +948,70 @@ html[data-style=cielo]{
 .atName svg{color:var(--school)}
 .atNode .tick{filter:drop-shadow(0 1px 2px #00131d)}
 
+/* Juegos independientes */
+.roomIntro{clear:both;color:var(--mute);margin:8px 0 12px}
+.gallery{display:grid;gap:12px}
+.gallery button{padding:14px 12px 14px 18px;min-height:110px;text-align:left;display:flex;align-items:center;justify-content:space-between;line-height:1.2;color:#fff9eb;border:1px solid #bca577;border-radius:14px;background:linear-gradient(90deg,#06161dfc 3%,#041720d9 47%,#04141d4d 93%),var(--art) 80% 42% / cover;text-shadow:0 1px 5px #000;box-shadow:0 5px 12px #0003}
+.gallery button:active{filter:brightness(1.3)}
+.gallery [data-game-style=cobre]{--art:var(--wide)}
+.gallery [data-game-style=mapa]{--art:var(--map-wide)}
+.gallery [data-game-style=cielo]{--art:var(--sky-wide)}
+.gallery span{max-width:83%;font-size:.96rem}
+.gallery strong{display:block;font:normal 1.5rem/1.26 var(--book);color:#ffe7b0}
+.gallery i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#102029d9;border:1px solid #e8c588;font:32px/.9 var(--book);color:#ffeac5;padding-bottom:5px}
+.gallery small{display:block;padding-top:5px;color:#ffe4a9;font-weight:700}
+.sheet .eventHeading{font:normal 1.4rem var(--book);margin:24px 0 10px;color:var(--gold)}
+.ov:has(.salon){padding:clamp(7px,2.4vw,16px)}
+#sheet:has(.salon){padding:14px clamp(10px,3vw,20px) 8px;max-width:540px}
+.salonHead,.roomMeter,.roomBar{display:flex;justify-content:space-between;align-items:center;gap:6px;line-height:1.15}
+.salonHead h2{font-size:min(7vw,1.65rem);text-align:left;margin:1px 0 0}
+.salonHead small{font-weight:bold;font-size:.93rem;color:var(--gold)}
+.salonHead .x{min-height:46px;padding:0 12px;flex-shrink:0}
+.roomRule{line-height:1.18;margin:9px auto 10px}
+.roomMeter{color:var(--mute);font-size:.94rem;flex-wrap:wrap}
+.roomMeter b{color:var(--gold)}
+.roomFrame{margin:8px auto 10px;padding:9px;border-radius:16px;background:linear-gradient(150deg,#eacb87,#80542d 63%,#d1a96a);box-shadow:inset 0 0 0 2px #664627,inset 0 0 0 5px #ebc489,inset 0 0 0 7px #543717,0 6px 12px #0003;width:min(100%,max(286px,54svh))}
+#roomBoard{display:grid;width:100%;isolation:isolate;aspect-ratio:var(--cols)/var(--rows);grid-template-columns:repeat(var(--cols),1fr);background:#795732;border-radius:8px;line-height:0}
+#roomBoard button{background:none;padding:0;border:0;cursor:pointer;position:relative;display:grid;place-items:center}
+#roomBoard button:disabled{cursor:default;opacity:1}
+#roomBoard button:focus-visible{outline:4px solid #ff7953;outline-offset:-3px;z-index:5!important}
+#roomBoard svg{width:100%;height:100%;display:block}
+.canal:enabled:active{filter:brightness(1.12)}
+@media(prefers-reduced-motion:no-preference){.canal .current{animation:river 2.8s linear infinite}}
+@keyframes river{to{stroke-dashoffset:-54}}
+.astro .roomFrame{padding:12px 10px 18px;border:1px solid #c0a472;background:linear-gradient(135deg,#0f102acf,#0a1028b0),var(--sky) 50% 35%/cover;box-shadow:inset 0 0 0 3px #1c203d,inset 0 0 0 4px #807197,inset 0 0 18px 4px #0007,0 3px 10px #0003;width:min(100%,max(286px,48svh))}
+.astro #roomBoard{display:block;position:relative;background:transparent}
+#roomBoard .tessera{position:absolute;width:calc(100% / var(--cols));height:calc(100% / var(--rows));transform:translateY(calc(-4px * var(--h)));border-radius:16%}
+.tessera span{position:absolute;inset:2% 2.5% 4%;display:grid;place-items:center;padding:9%;color:var(--tone);fill:currentColor;border-radius:15%;border:2px solid #ebd5a5;background:radial-gradient(ellipse at 38% 30%,#433d72,#23204a 75%);box-shadow:inset 0 0 0 2px #1c193e,inset 0 0 0 3px #a28ea7,0 3px #7f5a41,0 5px #d0a771,0 8px 10px #03031acf}
+.tessera svg{filter:drop-shadow(0 2px 2px #0008)}
+.tessera:disabled span{filter:brightness(.48) saturate(.62)}
+.tessera:enabled span:after{content:'';position:absolute;top:3%;left:50%;width:11%;height:4%;border-radius:18px;background:#ffe8b6;transform:translateX(-50%)}
+.tessera[aria-pressed=true] span{background:#5b3729;box-shadow:inset 0 0 0 3px #ffbd52,0 0 0 2px #f4c666,0 0 14px #ffe5a0;transform:translateY(-3%)}
+.tessera.guided span{border-color:#72ffca;box-shadow:0 0 0 2px #7beeca,0 0 22px #55eec5}
+.roomMessage{color:var(--ink);font-size:.96rem;line-height:1.2;min-height:2.4em;text-align:center;display:grid;place-items:center}
+.roomBar>*{flex:1}
+.salon .roomBar .btn{font-size:1.02rem;min-height:50px;margin-top:8px;padding:8px 4px}
+.roomBar:last-child button{background:none;border:0;min-height:48px;color:var(--mute);font-size:.95rem;text-decoration:underline;text-underline-offset:3px}
+.roomWin{margin:-16px -18px 10px;padding:20px 4px;border-radius:16px 16px 0 0;text-align:center;background:linear-gradient(0deg,#0d1934f5,#0d193452),var(--sky-wide) center/cover}
+.roomWin.agua{background-image:linear-gradient(0deg,#183239fa,#1b374066),var(--map-wide)}
+.roomWin svg{width:90px;height:80px;color:#ffdead}
+#sheet .roomWin h2{color:#fff3dc;font-size:1.55rem}
+.roomStars{text-align:center;font-size:2rem;color:var(--gold);letter-spacing:.1em}
+.roomStars span{opacity:.68}
+@media(max-height:700px){
+ .roomRule{font-size:.95rem;margin:5px auto}
+ .roomMessage{font-size:.9rem}
+ .salon .roomBar .btn{margin-top:5px}
+ .roomBar:last-child button{min-height:44px}
+ #sheet:has(.salon){padding-top:8px;padding-bottom:2px}
+ .roomFrame{margin:6px auto}
+}
+@media(max-width:350px){.salonHead .x{padding:0 8px}.salonHead h2{font-size:1.2rem}.salonHead small{font-size:.85rem}.gallery button{padding-inline:10px}}
+.tessera.layer1 span,.tessera.layer2 span{border-color:#f6cb8d;background:radial-gradient(ellipse at 38% 30%,#504383,#282053 75%);box-shadow:inset 0 0 0 2px #1c193e,inset 0 0 0 3px #dca668,0 4px #654736,0 7px #c79759,0 13px 10px #020415e6}
+.tessera.layer2 span{border-color:#8ef1df;background:linear-gradient(140deg,#19565d,#242343)}
+.tessera.guided:enabled span{border-color:#72ffca;box-shadow:0 0 0 2px #7beeca,0 0 22px #55eec5}
+.tessera[aria-pressed=true]:enabled span{background:#5b3729;box-shadow:inset 0 0 0 3px #ffbd52,0 0 0 2px #f4c666,0 0 14px #ffe5a0;transform:translateY(-3%)}
+
 </style>
 </head>
 <body>
@@ -1221,6 +1285,54 @@ html[data-style=cielo]{
  <g stroke="currentColor" stroke-width="2" fill="none"><circle cx="50" cy="24" r="18"/><ellipse cx="50" cy="24" rx="38" ry="9" transform="rotate(-20 50 24)"/></g>
  <path d="M50 10l3 11 8 3-8 3-3 11-3-11-8-3 8-3ZM80 28l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="currentColor"/>
 </symbol>
+
+<!-- Emblemas del observatorio. Las siluetas también se distinguen en monocromo. -->
+<symbol id="astro0" viewBox="0 0 100 100">
+ <circle cx="50" cy="50" r="23"/><path d="M50 6V19M50 81V94M6 50H19M81 50H94M19 19l9 9m44 44 9 9M19 81l9-9m44-44 9-9" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+ <path d="M34 52a16 16 0 0 1 16-18" fill="none" stroke="#fff9" stroke-width="5"/>
+</symbol>
+<symbol id="astro1" viewBox="0 0 100 100">
+ <path d="M67 10a42 42 0 1 0 20 61A35 35 0 0 1 67 10Z"/>
+ <path d="M71 23l4 10 11 2-9 7 2 11-9-6-10 5 3-10-8-8 12-1Z"/>
+</symbol>
+<symbol id="astro2" viewBox="0 0 100 100">
+ <circle cx="50" cy="50" r="31"/><path d="M23 51C-14 80 13 83 54 62S106 19 70 29" fill="none" stroke="#151534" stroke-width="14"/><path d="M23 51C-14 80 13 83 54 62S106 19 70 29" fill="none" stroke="currentColor" stroke-width="7"/>
+</symbol>
+<symbol id="astro3" viewBox="0 0 100 100">
+ <path d="M50 5l12 29 32 4-24 21 7 32-27-17-28 17 7-32L5 38l32-4Z"/><path d="M50 23 43 41 25 43 49 51Z" fill="#fffa"/>
+</symbol>
+<symbol id="astro4" viewBox="0 0 100 100">
+ <path d="m6 69 83-62-29 40 33-14-36 37 23-3-41 22Z"/>
+ <circle cx="30" cy="67" r="24" stroke="#171435" stroke-width="6"/><path d="M17 66a14 14 0 0 1 14-13" stroke="#fffa" stroke-width="5" fill="none"/>
+</symbol>
+<symbol id="astro5" viewBox="0 0 100 100">
+ <path d="m6 27 75 29 8-27L15 10zm26 17-5 12 23 10 7-13zm13 19L25 91h11l14-20 15 20h12L55 60zm44-45-8 43 8 3 10-43Z"/>
+</symbol>
+<symbol id="astro6" viewBox="0 0 100 100">
+ <path d="m8 54 21-40h43l21 40-43 39Z" fill="none" stroke="currentColor" stroke-width="9"/>
+ <path d="M28 34h45L50 74Z"/>
+</symbol>
+<symbol id="astro7" viewBox="0 0 100 100">
+ <path d="m9 60 41-47 41 47-19-3 15 22-37-15-37 15 15-22Z"/><path d="M50 48v40" stroke="currentColor" stroke-width="9"/>
+</symbol>
+<symbol id="astro8" viewBox="0 0 100 100">
+ <path d="M49 8 14 60h27l-6 34L88 36H58L72 8Z"/>
+</symbol>
+<symbol id="astro9" viewBox="0 0 100 100">
+ <path d="M11 68a45 45 0 0 0 78 0ZM11 57 43 19v38Zm40 0V6l36 51Z"/>
+</symbol>
+<symbol id="astro10" viewBox="0 0 100 100">
+ <path d="M16 9h68v10h-6C76 36 67 42 58 50c10 6 18 15 20 31h6v10H16V81h6c2-17 10-25 20-31-9-8-18-14-20-31h-6ZM32 19c3 15 11 18 18 24 7-6 16-11 18-24Zm0 62h36c-3-12-11-18-18-23-8 6-16 12-18 23Z" fill-rule="evenodd"/>
+</symbol>
+<symbol id="astro11" viewBox="0 0 100 100">
+ <path d="M50 12C40 30 17 43 17 62a33 33 0 0 0 66 0c0-19-23-32-33-50Z"/><path d="M31 59q-2 17 16 22" fill="none" stroke="#fff9" stroke-width="7" stroke-linecap="round"/>
+</symbol>
+<linearGradient id="stone-face" x1="0" x2=".24" y1="0" y2="1">
+ <stop stop-color="#fff5c9"/><stop offset="1" stop-color="#d9b677"/>
+</linearGradient>
+<radialGradient id="aqua-source" cx=".35" cy=".2" r=".9">
+ <stop stop-color="#3fdad5"/><stop offset=".62" stop-color="#0b796f"/><stop offset="1" stop-color="#0a444e"/>
+</radialGradient>
 
  </defs>
 </svg>
@@ -2611,6 +2723,364 @@ function constellation(startId='raiz'){
  resize.observe(world);
 }
 
+// Dos puzles reproducibles. El número de nivel determina la misma partida inicial.
+const Rooms=(()=>{
+ function dice(seed){
+  let x=seed>>>0;
+  return n=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return Math.floor(x/4294967296*n)};
+ }
+ function shuffleWith(list,rand){
+  for(let i=list.length-1;i>0;i--){const j=rand(i+1);[list[i],list[j]]=[list[j],list[i]]}
+  return list;
+ }
+ // Norte, este, sur y oeste. Una conexión solo conduce si se corresponde
+ // con una abertura de la pieza contigua.
+ const dir=[1,2,4,8];
+ function turn(mask){return ((mask<<1)&15)|(mask>>3)}
+ function rotations(a,b){
+  for(let i=0;i<4;i++){if(a===b)return i;a=turn(a)}
+  return Infinity;
+ }
+ function neighbor(n,i,d){
+  if(d===0)return i>=n?i-n:-1;
+  if(d===1)return i%n<n-1?i+1:-1;
+  if(d===2)return i<n*(n-1)?i+n:-1;
+  return i%n?i-1:-1;
+ }
+ function flood(board){
+  const wet=new Set([board.spring]);
+  for(const i of wet){
+   for(let d=0;d<4;d++){
+    const j=neighbor(board.n,i,d);
+    if(j>=0&&(board.pipes[i]&dir[d])&&(board.pipes[j]&dir[(d+2)%4]))wet.add(j);
+   }
+  }
+  return wet;
+ }
+ function water(level){
+  const rand=dice(0xada6ce+level*599);
+  const n=level<=3?3:level<=10?4:level<=24?5:level%5===0?6:5;
+  const spring=level===1?0:rand(n*n);
+  // Árbol de expansión. Al haber exactamente N-1 uniones, un tablero completo
+  // y conectado no tiene fugas.
+  const goal=Array(n*n).fill(0),reached=new Set([spring]);
+  while(reached.size<goal.length){
+   const links=[];
+   for(const i of reached)for(let d=0;d<4;d++){
+    const j=neighbor(n,i,d);
+    if(j>=0&&!reached.has(j))links.push([i,d,j]);
+   }
+   const [i,d,j]=links[rand(links.length)];
+   goal[i]|=dir[d];goal[j]|=dir[(d+2)%4];reached.add(j);
+  }
+  const pipes=goal.slice(),locked=[spring];
+  const options=shuffleWith(goal.map((v,i)=>i).filter(i=>i!==spring&&goal[i]!==15),rand);
+  const changes=Math.min(options.length,level<4?level+1:Math.floor(n*n*Math.min(.8,.3+.02*level)));
+  for(let k=0;k<changes;k++){
+   const i=options[k];
+   let count=level<=2?3:1+rand(3);
+   while(count--)pipes[i]=turn(pipes[i]);
+   if(pipes[i]===goal[i])pipes[i]=turn(pipes[i]);
+  }
+  // Las dos primeras galerías enseñan el giro sin distraer con piezas que ya encajan.
+  if(level<=2)locked.push(...options.slice(changes));
+  const par=pipes.reduce((total,x,i)=>total+rotations(x,goal[i]),0);
+  return {level,n,spring,pipes,goal,locked,par,history:[],hints:0};
+ }
+ function rotate(b,i){
+  if(!Number.isInteger(i)||i<0||i>=b.pipes.length||b.locked.includes(i)||b.pipes[i]===15)return false;
+  b.pipes[i]=turn(b.pipes[i]);b.history.push(i);return true;
+ }
+ function undoWater(b){
+  if(!b.history.length)return false;
+  const i=b.history.pop();
+  b.pipes[i]=turn(turn(turn(b.pipes[i])));return true;
+ }
+ function helpWater(b){
+  const wet=flood(b);
+  const errors=b.pipes.map((p,i)=>p===b.goal[i]?-1:i).filter(i=>i>=0);
+  errors.sort((i,j)=>Number(wet.has(j))-Number(wet.has(i)));
+  if(!errors.length)return [];
+  const fixed=errors.slice(0,Math.min(3,Math.max(1,Math.floor(errors.length/2))));
+  b.hints++;b.used=(b.used||0)+b.history.length;b.history=[];
+  for(const i of fixed){b.pipes[i]=b.goal[i];b.locked.push(i)}
+  return fixed;
+ }
+ // Astrolabio. Una ficha se puede retirar si no está cubierta y tiene al menos
+ // un lado libre. Las posiciones se miden en medias fichas.
+ function layout(level){
+  const w=level<3?4:5,h=level<3?3:level<6?4:level<12?5:6;
+  const slots=[];
+  const layer=(cols,rows,z)=>{
+   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+    slots.push({x:w-cols+2*x,y:h-rows+2*y,z});
+   }
+  };
+  layer(w,h,0);
+  if(level===2)layer(2,1,1);
+  else if(level>=3&&level<6)layer(3,2,1);
+  else if(level>=6&&level<12)layer(3,3,1);
+  else if(level>=12){
+   layer(level%3===0?4:3,level%3===0?3:4,1);
+   if(level>=18)layer(2,level%2===0?2:1,2);
+  }
+  return {w,h,slots};
+ }
+ function topology(slots){
+  return slots.map(s=>{
+   let right=-1,left=-1;const above=[];
+   slots.forEach((v,j)=>{
+    if(v.z>s.z&&Math.abs(v.x-s.x)<2&&Math.abs(v.y-s.y)<2)above.push(j);
+    if(v.z===s.z&&s.y===v.y){
+     if(v.x===s.x+2)right=j;
+     if(v.x===s.x-2)left=j;
+    }
+   });
+   return {right,left,above};
+  });
+ }
+ function available(top,pieces,i){
+  if(!(pieces[i]>=0))return false;
+  const {right,left,above}=top[i];
+  return (!(pieces[left]>=0)||!(pieces[right]>=0))&&!above.some(j=>pieces[j]>=0);
+ }
+ function opens(b){
+  const top=topology(b.slots);
+  return b.pieces.flatMap((_,i)=>available(top,b.pieces,i)?[i]:[]);
+ }
+ function pairs(b){
+  const free=opens(b),result=[];
+  for(let i=0;i<free.length;i++)for(let j=i+1;j<free.length;j++)
+   if(b.pieces[free[i]]===b.pieces[free[j]])result.push([free[i],free[j]]);
+  return result;
+ }
+ // Se asignan los símbolos siguiendo un orden de retirada válido. Así siempre
+ // existe al menos una solución, también después de pedir ayuda.
+ function deal(b,rand){
+  const top=topology(b.slots),tiles=b.pieces.slice();
+  const order=[],skipped=new Set();
+  function visit(){
+   const key=tiles.map(t=>t<0?'0':'1').join('');
+   if(skipped.has(key))return false;
+   if(!key.includes('1'))return true;
+   const free=shuffleWith(tiles.flatMap((_,i)=>available(top,tiles,i)?[i]:[]),rand);
+   free.sort((i,j)=>b.slots[j].z-b.slots[i].z);
+   for(let i=0;i<free.length;i++)for(let j=i+1;j<free.length;j++){
+    const l=free[i],r=free[j],x=tiles[l],y=tiles[r];
+    tiles[l]=tiles[r]=-1;order.push([l,r]);
+    if(visit())return true;
+    order.pop();tiles[l]=x;tiles[r]=y;
+   }
+   skipped.add(key);return false;
+  }
+  if(!visit())return null;
+  const count=Math.min(12,b.level<3?6:8+Math.floor(b.level/4));
+  const glyphs=shuffleWith(Array.from({length:12},(_,i)=>i),rand);
+  const deck=shuffleWith(order.map((_,i)=>glyphs[i%count]),rand);
+  order.forEach(([i,j],k)=>b.pieces[i]=b.pieces[j]=deck[k]);
+  return order;
+ }
+ function stars(level){
+  const geom=layout(level);
+  const b={level,...geom,pieces:Array(geom.slots.length).fill(0),history:[],undos:0,hints:0};
+  if(!deal(b,dice(847689+level*1543)))throw Error('Distribución de fichas imposible');
+  return b;
+ }
+ function match(b,i,j){
+  if(i===j||!Number.isInteger(i)||!Number.isInteger(j)||b.pieces[i]!==b.pieces[j])return false;
+  const free=opens(b);
+  if(!free.includes(i)||!free.includes(j))return false;
+  b.history.push([i,j,b.pieces[i]]);
+  b.pieces[i]=b.pieces[j]=-1;
+  b.guide=null;
+  return true;
+ }
+ function undoStars(b){
+  if(!b.history.length)return false;
+  const [i,j,v]=b.history.pop();
+  b.pieces[i]=b.pieces[j]=v;b.undos++;b.guide=null;
+  return true;
+ }
+ function helpStars(b){
+  const rand=dice(93837+b.level*717+b.hints*167);b.hints++;
+  let path=deal(b,rand);
+  if(!path){
+   // Cuando ni siquiera hay dos posiciones libres, compacta las fichas restantes.
+   const remaining=b.pieces.filter(v=>v>=0).length;
+   b.pieces=b.slots.map((_,i)=>i<remaining?0:-1);
+   path=deal(b,rand);
+  }
+  b.history=[];b.guide=path[0];return path;
+ }
+ function rating(id,b){
+  if(id==='agua'){
+   const moves=(b.used||0)+b.history.length;
+   return b.hints?1:moves<=b.par?3:moves<=b.par+Math.ceil(b.par/2)?2:1;
+  }
+  return b.hints?1:b.undos?2:3;
+ }
+ return {water,rotate,undoWater,flood,helpWater,turn,rotations,stars,opens,pairs,match,undoStars,helpStars,rating};
+})();
+
+// Salón de juegos. Cada partida tiene su propio tablero y su avance se guarda por turno.
+const ROOM_INFO={
+ agua:{name:'Acueductos',newBoard:Rooms.water,undo:Rooms.undoWater,icon:'rose',prize:'una reparación'},
+ astro:{name:'Astrolabio',newBoard:Rooms.stars,undo:Rooms.undoStars,icon:'orbit',prize:'una nueva distribución con una pista'}
+};
+const ASTROS=[
+ ['Sol','#ffd05c'],['Luna','#b6ddff'],['Saturno','#f5ae81'],['Estrella','#ffef9f'],
+ ['Cometa','#ffa8a4'],['Telescopio','#89f4d0'],['Cristal','#74ddff'],['Abeto','#a9e480'],
+ ['Rayo','#ffc567'],['Navío','#afa6ff'],['Reloj','#f2a4e5'],['Gota','#70e7ef']
+];
+function gamesGallery(){
+ const games=[
+  ['evMo','cobre','Mosaico','Encaja piezas y completa líneas.',S.mosaic?.score?fmt(S.mosaic.score)+' puntos':''],
+  ['evWater','mapa','Acueductos','Orienta los canales para llevar el agua.',roomProgress('agua')],
+  ['evSky','cielo','Astrolabio','Retira parejas y descubre las capas.',roomProgress('astro')]
+ ];
+ return `<p class="roomIntro">Sin gastar vidas y a tu ritmo.</p><div class="gallery">${games.map(([id,style,title,desc,state])=>
+  `<button id="${id}" data-game-style="${style}"><span><strong>${title}</strong>${desc}${state?`<small>${state}</small>`:''}</span><i aria-hidden="true">›</i></button>`).join('')}</div>
+  <h3 class="eventHeading">Retos de la mina</h3>`;
+}
+function roomProgress(id){
+ const r=S.rooms?.[id];
+ return r?`Nivel ${r.level} · ${r.stars} ★`:'';
+}
+function waterFace(pipe,wet,spring,movable,teaching){
+ const path=['M50 50V-1','M50 50H101','M50 50V101','M50 50H-1'].filter((_,d)=>pipe&(1<<d)).join('');
+ const end=(pipe&(pipe-1))===0;
+ return `<svg viewBox="0 0 100 100" aria-hidden="true">
+  <rect x="1" y="1" width="98" height="98" rx="8" fill="url(#stone-face)"/>
+  <rect x="5" y="5" width="90" height="90" rx="5" stroke="${movable?'#854c20':'#bb965c'}" fill="none" stroke-width="${movable?3:1.5}"/>
+  <g stroke-linecap="round" fill="none">
+   <path d="${path}" stroke="#856233" stroke-width="38"/>
+   <path d="${path}" stroke="#fbe8ab" stroke-width="33"/>
+   <path d="${path}" stroke="#4f391e" stroke-width="28"/>
+   <path d="${path}" stroke="${wet?'#047c89':'#a48e6c'}" stroke-width="23"/>
+   ${wet?`<path d="${path}" stroke="#85faf5" stroke-width="8"/><path class="current" d="${path}" stroke="#edfffe" stroke-width="4" stroke-dasharray="6 21"/>`:''}
+  </g>
+  ${spring?`<circle cx="50" cy="50" r="32" fill="url(#aqua-source)" stroke="#ffedaa" stroke-width="4"/><use href="#astro11" x="24" y="23" width="52" height="52" fill="#eafffe"/>`:
+     end?`<circle cx="50" cy="50" r="13" fill="${wet?'#91fdf2':'#866b4d'}" stroke="#fff1ba" stroke-width="3"/>`:''}
+  ${movable&&!teaching?'':movable?'<g transform="translate(82 18)"><circle r="14" fill="#813822"/><path d="M7 0a7 7 0 1 1-3-6M5-10l1 6-7 1" stroke="#fff1ca" stroke-width="2.7" fill="none"/></g>':
+   '<g fill="#947140"><circle cx="11" cy="11" r="3"/><circle cx="89" cy="89" r="3"/></g>'}
+ </svg>`;
+}
+function drawWater(b,wet){
+ return b.pipes.map((p,i)=>{
+  const spring=i===b.spring,movable=p!==15&&!b.locked.includes(i);
+  const exits=['arriba','derecha','abajo','izquierda'].filter((_,d)=>p&(1<<d)).join(', ');
+  return `<button class="canal" data-pos="${i}" ${movable?'':'disabled'}
+   aria-label="${spring?'Manantial':wet.has(i)?'Con agua':'Seco'} · ${exits}${movable?' · Girar':' · Fijo'}">${waterFace(p,wet.has(i),spring,movable,b.level<=2)}</button>`;
+ }).join('');
+}
+function drawSky(b,selected){
+ const free=Rooms.opens(b);
+ return b.pieces.map((v,i)=>{
+  if(v<0)return '';
+  const {x,y,z}=b.slots[i],[name,color]=ASTROS[v],open=free.includes(i);
+  return `<button class="tessera layer${z} ${b.guide?.includes(i)?'guided':''}" data-pos="${i}" aria-pressed="${i===selected}" ${open?'':'disabled'}
+   style="left:${50*x/b.w}%;top:${50*y/b.h}%;z-index:${z+1};--tone:${color};--h:${z}"
+   aria-label="${name}, fila ${y/2+1}, columna ${x/2+1}, capa ${z+1}, ${open?'libre':'tapada'}">
+   <span>${U('astro'+v)}</span></button>`;
+ }).join('');
+}
+function room(id){
+ S.rooms=S.rooms||{};
+ const r=S.rooms[id]||(S.rooms[id]={level:1,stars:0});
+ const t=ROOM_INFO[id],water=id==='agua';
+ if(!r.board||r.board.level!==r.level)r.board=t.newBoard(r.level);
+ const b=r.board;
+ let selected=-1;
+ const again=()=>room(id);
+ const solved=()=>water?Rooms.flood(b).size===b.pipes.length:b.pieces.every(v=>v<0);
+ function complete(){
+  if(r.board!==b)return;
+  const stars=Rooms.rating(id,b),coins=10+stars*5,pe=stars;
+  r.stars+=stars;r.level++;r.board=null;
+  addPE(pe);S.coins+=coins;save();hud();winS();
+  const verdict=water?'El agua llega a todos los canales.':'Has retirado todas las parejas.';
+  sheet(`<div class="roomWin ${id}"><div>${U(t.icon)}</div><h2>${t.name} · ${b.level}</h2></div>
+    <div class="roomStars" aria-label="${stars} de 3 estrellas">${'★'.repeat(stars)}<span>${'☆'.repeat(3-stars)}</span></div>
+    <p class="center">${verdict}</p><p class="center big"><b>+${pe} PE · +${coins} monedas</b></p>
+    <button class="btn green" id="roomNext">Jugar el nivel ${r.level}</button>
+    <button class="btn ghost" id="roomBack">Otros juegos</button>
+    <button class="btn ghost" id="x">Volver a la mina</button>`);
+  $('#roomNext').onclick=again;$('#roomBack').onclick=chestSheet;$('#x').onclick=closeSheet;
+ }
+ if(solved())return complete();
+ save();
+ sheet(`<div class="salon ${id}">
+   <div class="salonHead"><div><small>Nivel ${b.level} · ${r.stars} ★</small><h2>${t.name}</h2></div><button class="x" id="x">Cerrar</button></div>
+   <div class="roomRule">${water?'Toca las piezas '+(b.level<=2?'con flecha ':'')+'para girarlas. Lleva el agua a todas las casillas.':'Toca dos fichas iluminadas con el mismo símbolo. Deben tener un lado libre.'}</div>
+   <div class="roomMeter" id="roomMeter"></div>
+   <div class="roomFrame"><div role="group" aria-label="Tablero de ${t.name}" id="roomBoard" style="--cols:${b.n||b.w};--rows:${b.n||b.h}"></div></div>
+   <div class="roomMessage" aria-live="polite" id="roomMessage"></div>
+   <div class="roomBar">
+    <button id="roomUndo" class="btn ghost">Deshacer</button>
+    <button id="roomHint" class="btn blue">Ayuda</button>
+   </div>
+   <div class="roomBar">
+    <button id="roomReset">Reiniciar</button><button id="roomOther">Otros juegos</button>
+   </div></div>`);
+ const board=$('#roomBoard');
+ function repaint(msg='',focus=-1){
+  if(r.board!==b||!board.isConnected)return;
+  if(solved())return complete();
+  const wet=water?Rooms.flood(b):null,n=water?wet.size:b.pieces.filter(v=>v>=0).length/2;
+  const pairs=!water&&Rooms.pairs(b).length;
+  board.innerHTML=water?drawWater(b,wet):drawSky(b,selected);
+  $('#roomUndo').disabled=b.history.length===0;
+  $('#roomMeter').innerHTML=water?`<b>${n} de ${b.pipes.length} con agua</b><span>${(b.used||0)+b.history.length} giros</span>`:
+    `<b>${n} ${n===1?'pareja':'parejas'}</b><span>${pairs?'Hay jugada':'Sin jugadas'}</span>`;
+  $('#roomMessage').textContent=water?msg||(b.hints?'Las piezas reparadas quedan fijas.':`Para 3 estrellas, ${b.par} giros o menos sin ayuda.`):
+    !pairs?'No hay pareja libre. Deshaz la última o pide ayuda.':msg||(selected>=0?`Busca otra ficha de ${ASTROS[b.pieces[selected]][0].toLowerCase()}.`:
+      b.guide?'Prueba con las dos fichas marcadas.':b.hints||b.undos?'Retira todas las parejas.':'Para 3 estrellas, juega sin deshacer ni pedir ayuda.');
+  if(focus>=0)board.querySelector(`[data-pos="${focus}"]:enabled`)?.focus({preventScroll:true});
+  save();
+ }
+ board.onclick=e=>{
+  const button=e.target.closest('button[data-pos]');
+  if(!button||button.disabled||r.board!==b)return;
+  const i=+button.dataset.pos,focus=e.detail===0?i:-1;
+  if(water){
+   const before=Rooms.flood(b).size;
+   if(!Rooms.rotate(b,i))return;
+   const after=Rooms.flood(b).size;
+   tone(after>before?554:277,.14,'sine',.085);
+   if(after>before)tone(830,.18,'sine',.065,.08);
+   repaint('',focus);
+   const item=board.querySelector(`[data-pos="${i}"] svg`);
+   if(!RM&&item?.animate)item.animate([{transform:'rotate(-90deg)'},{transform:'rotate(0)'}],{duration:180,easing:'ease-out'});
+   return;
+  }
+  if(selected===i){selected=-1;repaint('',focus);return}
+  if(selected>=0&&Rooms.match(b,selected,i)){
+   selected=-1;tone(523,.22);tone(784,.27,'sine',.065,.09);
+   repaint('',focus===-1?-1:Rooms.opens(b)[0]);return;
+  }
+  const msg=selected>=0?'Son distintos. Has cambiado de ficha.':'';
+  selected=i;tone(392,.11,'sine',.07);repaint(msg,focus);
+ };
+ $('#roomUndo').onclick=()=>{if(t.undo(b)){selected=-1;repaint('Jugada deshecha.')}};
+ $('#roomHint').onclick=()=>{
+  sheet(`<h2>${water?'Reparar canales':'Ordenar el cielo'}</h2>
+   <p>${water?'Al superar un ejercicio, se corrigen hasta tres piezas y quedan fijas.':'Al superar un ejercicio, vuelves a repartir las fichas que quedan y se señala una pareja libre.'}</p>
+   <p class="sub">Podrás ganar una estrella en este nivel. Solo podrás deshacer las jugadas posteriores a la ayuda.</p>
+   <button id="getHint" class="btn green">Elegir ejercicio</button><button class="btn ghost" id="x">Volver a la partida</button>`);
+  $('#x').onclick=again;
+  $('#getHint').onclick=()=>exercise(t.prize,()=>{
+   if(water)Rooms.helpWater(b);else Rooms.helpStars(b);
+  },again);
+ };
+ $('#roomReset').onclick=()=>{
+  sheet(`<h2>¿Empezar de nuevo?</h2><p>Volverás al principio de este tablero. Se conservan tus estrellas y los niveles anteriores.</p>
+   <button class="btn blue" id="restart">Reiniciar el nivel ${b.level}</button><button class="btn ghost" id="x">Seguir jugando</button>`);
+  $('#x').onclick=again;$('#restart').onclick=()=>{r.board=null;again()};
+ };
+ $('#x').onclick=closeSheet;$('#roomOther').onclick=chestSheet;
+ repaint();
+}
+
 GAMES.vel.rounds=4;GAMES.mem.rounds=4;GAMES.calc.rounds=4;GAMES.pal.rounds=4;GAMES.tinta.rounds=6;
 
 const MINES=[{n:'Mina del Cobre',a:1,b:10},{n:'Cueva de Cristal',a:11,b:20},{n:'Pozo del Oro',a:21,b:30}];
@@ -2706,7 +3176,7 @@ function shopExtra(redraw){S.pets=S.pets||{};S.frames=S.frames||{};S.up=S.up||{}
  const pet=Object.keys(PETS).map(k=>{const o=PETS[k],own=S.pets[k],on=S.pet===k;return`<div class="it wide">${U(o.ic)}<div><b>${o.n}</b><small>${o.d}</small></div>${on?'<em class="mx">Contigo</em>':own?`<button data-pet="${k}" class="use">Llevar</button>`:`<button data-pet="${k}" ${S.coins<o.p?'disabled':''}>${U('s-coin')}${fmt(o.p)}</button>`}</div>`}).join('');
  const fr=Object.keys(FRAMES).map(k=>{const o=FRAMES[k],own=k==='base'||S.frames[k],on=(S.frame||'base')===k;return`<div class="it"><span class="fsw fr-${k}"></span><b>${o.n}</b>${on?'<em class="mx">Puesto</em>':own?`<button data-fr="${k}" class="use">Poner</button>`:o.p<0?'<small>Con 7 sellos de retos</small>':`<button data-fr="${k}" ${S.coins<o.p?'disabled':''}>${U('s-coin')}${o.p}</button>`}</div>`}).join('');
  const up=Object.keys(UPS).map(k=>{const o=UPS[k];return`<div class="it wide">${U(o.ic)}<div><b>${o.n}</b><small>${o.d}</small></div>${S.up[k]?'<em class="mx">Tuyo</em>':`<button data-up="${k}" ${S.coins<o.p?'disabled':''}>${U('s-coin')}${o.p}</button>`}</div>`}).join('');
- const sec=S.secOpen?'<p class="sub center">La mina secreta ya está abierta: entra desde Retos.</p>':`<div class="it wide">${U('s-lock')}<div><b>Mina secreta</b><small>10 niveles durísimos. Cada uno superado da 1 alma.</small></div><button data-sec="1" ${S.coins<1500?'disabled':''}>${U('s-coin')}1.500</button></div>`;
+ const sec=S.secOpen?'<p class="sub center">La mina secreta ya está abierta. Entra desde Juegos.</p>':`<div class="it wide">${U('s-lock')}<div><b>Mina secreta</b><small>10 niveles durísimos. Cada uno superado da 1 alma.</small></div><button data-sec="1" ${S.coins<1500?'disabled':''}>${U('s-coin')}1.500</button></div>`;
  const html=`<h3 class="shh">Mascotas</h3><div class="shop one">${pet}</div><h3 class="shh">Mejoras para siempre</h3><div class="shop one">${up}</div><h3 class="shh">Marcos del tablero</h3><div class="shop">${fr}</div><h3 class="shh">Mina secreta</h3><div class="shop one">${sec}</div>`;
  const bind=()=>{const buy=(p,f)=>{if(S.coins<p)return;S.coins-=p;f();save();hud();winS();redraw()};
   document.querySelectorAll('[data-pet]').forEach(b=>b.onclick=()=>{const k=b.dataset.pet;if(S.pets[k]){S.pet=k;save();redraw()}else buy(PETS[k].p,()=>{S.pets[k]=1;S.pet=k})});
@@ -3000,7 +3470,7 @@ function finishEx(){const R=run,s=S.ex[R.id],pct=R.ok/R.n,pass=pct>.5;run=null;
  $('#ok').onclick=()=>{closeSheet();if(R.after)R.after();else if(R.resume&&G&&G.over&&!G.win)endLevel()}}
 
 /* ---------- v6: niveles sin fin, renacer, maratón, navegación, feedback ---------- */
-const APPV='3.0';
+const APPV='3.1';
 const DEP=()=>{const r=S.rb||0;return S.vd==null?r:Math.min(r,S.vd)};
 function goDepth(d){if(d===DEP())return;S.dp=S.dp||{};S.dp[DEP()]={lvl:S.lvl,stars:S.stars,best:S.best||{}};const t=S.dp[d]||{lvl:d===0?Math.max(31,(S.maxLvl||30)+1):31,stars:{},best:{}};
  S.vd=d;S.lvl=t.lvl;S.stars=t.stars;S.best=t.best;save();drawMap();window.scrollTo(0,0);setTimeout(scrollCur,50);bang(d?`Profundidad ${d}`:'Superficie')}
@@ -3062,17 +3532,18 @@ function marEnd(){const t=cur.mar.t;if(!t&&!cur.mar.paid){S.coins+=10;cur.mar.pa
  $('#end').onclick=()=>{closeSheet();backToMap()}}
 /* navegación inferior */
 const MARL=8,ALTL=20;function nav(){const n=$('#nav');if(!n)return;newDay();const chest=S.chest!==today(),aOk=S.lvl>ALTL||S.rb;n.innerHTML=[
- ['tree','s-guante','Árbol',TREE.some(t=>nodeState(t)==='buy')||S.pe>=2&&S.talents.length<Talents.nodes.length-1],['chest','s-chest','Retos',(chest&&S.exDone>=3)||S.dDone!==today()],['mind','s-brain','Mente',false],['alt','s-alma','Renacer',canRebirth(),!aOk],['more','s-brain','Más',false]]
+ ['tree','s-guante','Árbol',TREE.some(t=>nodeState(t)==='buy')||S.pe>=2&&S.talents.length<Talents.nodes.length-1],['chest','s-chest','Juegos',(chest&&S.exDone>=3)||S.dDone!==today()],['mind','s-brain','Mente',false],['alt','s-alma','Renacer',canRebirth(),!aOk],['more','s-brain','Más',false]]
  .map(([id,ic,l,dot,lk])=>`<button class="nb ${lk?'lk':''}" data-n="${id}">${U('nav-'+id)}<span>${l}</span>${dot?'<i class="dot"></i>':''}${lk?`<i class="nlk">${U('s-lock')}</i>`:''}</button>`).join('')}
 function lockedSheet(t,l,d){sheet(`<button class="x" id="x">Cerrar</button><h2>${t}</h2><div class="res"><p class="big">Se abre al superar el <b>nivel ${l}</b>.</p><p>${d}</p></div>`);$('#x').onclick=closeSheet}
 function chestSheet(){const dd=S.dDone===today(),wd=S.wDone===weekN(),sn=(S.stamps||0)%7,ok=typeof DEPTH!=='undefined'&&DEPTH[1]&&DEPTH[1].length;
- sheet(`<button class="x" id="x">Cerrar</button><h2>Retos</h2><div class="evc" style="clear:both">${U('s-g2')}<div><b>Mosaico</b><div class="sub">Encaja piezas y completa líneas sin gastar vidas.</div><button class="btn green" id="evMo">${S.mosaic?.score?'Continuar · '+fmt(S.mosaic.score)+' puntos':'Jugar a Mosaico'}</button></div></div>
+ sheet(`<button class="x" id="x">Cerrar</button><h2>Juegos</h2>${gamesGallery()}
  <div class="evc">${U('s-cal')}<div><b>Reto del día</b><div class="sub">${dd?'¡Hecho hoy! Mañana hay otro distinto.':'Un nivel especial distinto cada día. Premio: 1 alma, 50 monedas y un sello.'}</div><div class="sellos">${Array.from({length:7},(_,i)=>`<i class="${i<sn||(dd&&sn===0&&S.stamps)?'on':''}">${U('s-sello')}</i>`).join('')}</div><small class="sub">Con 7 sellos: ${(S.frames||{}).campeon?'300 monedas':'el marco de campeón'}</small>${dd?'':'<button class="btn green" id="evD">Jugar el reto del día</button>'}</div></div>
  <div class="evc">${U('s-trofeo')}<div><b>Reto semanal</b><div class="sub">${wd?'¡Jefe derrotado esta semana! El lunes llega otro.':'Un jefe especial cada semana. Premio: 2 almas, 300 monedas y un trofeo.'}</div><small class="sub">Tus trofeos: ${S.troph||0}</small>${wd?'':'<button class="btn" id="evW">Luchar contra el jefe semanal</button>'}</div></div>
  <div class="daily" id="daily"></div>
  <div class="evc">${U('s-dynH')}<div><b>Maratón</b><div class="sub">Tramos cada vez más difíciles. Récord de ${S.marBest||0}.</div><button class="btn blue" id="evM" ${S.lvl>MARL||S.rb?'':'disabled'}>${S.lvl>MARL||S.rb?'Jugar maratón':'Supera el nivel '+MARL}</button></div></div>
  <div class="evc">${U('s-lock')}<div><b>Mina secreta</b>${S.secOpen?`<div class="sub">${(S.sec||0)>=10?'¡Completada! Puedes volver por monedas.':`Nivel ${(S.sec||0)+1} de 10. Cada nivel superado da 1 alma.`}</div><button class="btn blue" id="evS">Entrar</button>`:'<div class="sub">Diez niveles durísimos con almas de premio. Se abre en la Tienda por 1.500 monedas.</div>'}</div></div>`);
- $('#x').onclick=closeSheet;drawDaily();$('#evMo').onclick=mosaic;$('#evM').onclick=maraton;const go=k=>{closeSheet();setTimeout(()=>preLevel(k),60)};
+ $('#x').onclick=closeSheet;drawDaily();$('#evMo').onclick=mosaic;
+ $('#evWater').onclick=()=>room('agua');$('#evSky').onclick=()=>room('astro');$('#evM').onclick=maraton;const go=k=>{closeSheet();setTimeout(()=>preLevel(k),60)};
  const a=$('#evD');if(a)a.onclick=()=>go('d');const b=$('#evW');if(b)b.onclick=()=>go('w');const c=$('#evS');if(c)c.onclick=()=>go('s')}
 function moreSheet(){sheet(`<button class="x" id="x">Cerrar</button><h2>Más</h2><div class="links">
  <button class="btn" id="mShop">Tienda</button><button class="btn blue" id="mCard">Ficha del minero</button><button class="btn ghost" id="mStats">Tus números</button><button class="btn ghost" id="mStyle">Cambiar aspecto</button><button class="btn ghost" id="mOpts">Ajustes</button><button class="btn ghost" id="mWork">Taller de niveles</button><button class="btn ghost" id="mWhy">Cómo funciona</button><button class="btn ghost" id="mFb">Enviar una opinión</button></div><p class="sub center">Versión ${APPV}</p>`);
@@ -3214,6 +3685,7 @@ function why(){sheet(`<button class="x" id="x">Cerrar</button><h2>Cómo funciona
  <p><b>Rocas:</b> se rompen al explotar gemas a su lado. <b>Pepitas de oro:</b> explota gemas junto a ellas o debajo para bajarlas hasta el fondo.</p>
  <p><b>Sin anuncios:</b> en lugar de ver un anuncio, haces un ejercicio mental a tu ritmo para ganar vidas, movimientos extra, ayudas y el cofre del día.</p>
  <p>En el Árbol, cada talento te ayuda a avanzar. Los PE son puntos de esfuerzo. Puedes recuperarlos para cambiar de ruta. En Oficios están las habilidades que ya conoces.</p><p>Al repetir una mina, aprovechas todo lo aprendido. Cuanto más lejos hayas llegado, más fácil te resultará volver a superar sus niveles.</p></div>
+ <p>En Juegos puedes jugar a Mosaico, Acueductos y Astrolabio sin gastar vidas. Si necesitas ayuda, consíguela con un ejercicio.</p>
  <p class="sub">En Mente, cada juego ajusta su dificultad. Supera tres juegos distintos para ganar un imán. Los faroles se guardan aunque cambie el día.</p>
  <p class="sub">El trofeo de oro es opcional. Completa el nivel en el número de jugadas indicado para ganar dos puntos de esfuerzo extra la primera vez. Puedes usar poderes y herramientas.</p>`);$('#x').onclick=closeSheet}
 function work(){const base=S.custom||LEVELS[Math.min(S.lvl,LEVELS.length)-1];const txt=JSON.stringify({cls:base.cls,colors:base.colors,goals:base.goals,map:base.map,moves:base.moves},null,1);
