@@ -1,0 +1,60 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+(async()=>{
+const browser=await chromium.launch({channel:'chrome'});
+try{
+const page=await browser.newPage({viewport:{width:360,height:740},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+const errors=[];page.on('pageerror',e=>{errors.push(e);console.log(e)});
+page.setDefaultTimeout(4500);
+const url='http://127.0.0.1:8000/';
+await page.goto(url);
+const ev=s=>page.evaluate(s=>window.__ev(s),s);
+const click=s=>page.locator(s).click();
+await ev("load({lvl:12,stars:{1:2},pe:57,peTotal:81,seen:true,lives:0,sound:false,bo:{bomb:2},ex:{mem:{d:6}}});save()");
+await page.reload();
+assert.equal(await ev('S.ex.mem.d'),6);
+assert.equal(await ev('S.pe'),57);
+const solve=async id=>{
+ await click('[data-game='+id+']');await click('#go');
+ for(let i=0;i<3;i++){
+  await page.waitForFunction(i=>__ev('run.i')===i&&document.querySelector('#stage:not([data-answered])'),i);
+  await page.evaluate(id=>{
+   const bs=Array.from(document.querySelectorAll('.puzzle button'));
+   if(id==='parejas'){
+    const pairs={};for(const b of bs)(pairs[b.ariaLabel]??=[]).push(b);
+    document.querySelector('#stage .btn').click();
+    for(const pair of Object.values(pairs))for(const b of pair)b.click();
+   }else if(id==='ruta'){
+    const positions=name=>bs.flatMap((b,i)=>b.ariaLabel.startsWith(name)?[i]:[]);
+    const obj={n:Math.sqrt(bs.length),start:positions('Vagoneta')[0],exit:positions('Cofre')[0],gems:positions('Rubí'),rocks:positions('Roca')};
+    const path=__ev('solveRoute('+JSON.stringify(obj)+')');
+    bs[path[1]].click();document.querySelector('.routeActions button').click();
+    path.slice(1).forEach(i=>bs[i].click());
+   }else{
+    const [target,count]=document.querySelector('.q').textContent.match(/\d+/g).map(Number);
+    for(let m=1;m<2**bs.length;m++){
+     const subset=bs.filter((b,i)=>m&(1<<i));
+     if(subset.length===count&&subset.reduce((s,b)=>s+Number(b.textContent),0)===target){
+      subset.forEach(b=>b.click());document.querySelector('#stage .btn').click();break;
+     }
+    }
+   }
+  },id);
+ }
+ await page.waitForSelector('#ok');console.log(id,await page.locator('#sheet').innerText());await click('#ok');
+};
+await click('[data-l="12"]');await click('#ex');await solve('parejas');assert.equal(await ev('S.lives'),1);
+await click('#x');await page.reload();assert.equal(await ev('S.lamps.length'),1);
+await click('[data-n=mind]');await click('[data-reward=star]');await solve('ruta');assert.equal(await ev('S.bo.star'),1);
+await click('[data-reward=dyn]');await solve('cambio');assert.equal(await ev('S.inv.iman'),1);assert.equal(await ev('S.trips'),1);
+await click('#dailyLink');await click('#bEx');await click('#ok');assert.equal(await ev('S.bo.star'),2);
+await ev("startLevel(12,[],false);G.over=true;G.moves=0;void endLevel()");await click('#exm');await click('[data-game=parejas]');await click('#go');await click('.exq');await click('#exm');await solve('cambio');
+assert.equal(await ev('G.moves'),5);assert.equal(await ev('G.over'),false);
+await ev("G.over=G.win=true;G.moves=0;G.used=8;void endLevel()");
+await click('#continueMap');assert.equal(await ev("S.records['0-12']"),8);
+await click('[data-n=mind]');await click('[data-game=ruta]');await click('#go');
+for(let i=0;i<3;i++){await click('.routeActions .blue');await click('.routeActions .blue');await click('#nx')}
+await click('#re');await click('#x');assert.equal(await ev('S.ex.ruta.ok'),1);
+assert.equal(errors.length,0);
+console.log('OK');
+}finally{await browser.close()}
+})()

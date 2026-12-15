@@ -61,3 +61,12 @@ Necesita Android SDK (aapt, dalvik-exchange, zipalign, apksigner) y **`fuente/an
 
 - Nunca subir claves, tokens, `*.keystore`, `feedback.properties` ni APKs.
 - Todo el texto del juego en español, letra grande, sin prisas.
+
+## 2.7 · Mente y trofeos
+
+- **Mente** permite elegir una vida o un poder y uno de doce juegos. Se puede entrar sin vidas. **Retos** incluye ahora Maratón.
+- Superar tres juegos distintos en cualquier número de días da un imán. El cofre del día sigue contando todos los juegos superados, incluso repetidos.
+- En el mapa, el oro se consigue por número de jugadas. Usar herramientas está permitido. La primera vez da dos puntos de esfuerzo por nivel y profundidad. Los objetivos 1–30 están ajustados a mano con el bot de `fuente/gen/strong.js`. Los siguientes se calculan según la dificultad. La partida normal mantiene sus movimientos.
+- La victoria permite volver directamente al mapa o ganar un poder con un juego mental. Se ha retirado la máquina de premios.
+- `fuente/expedicion.js` y `fuente/expedicion.css` se integran mediante `fuente/build.py`. Se mantiene el guardado `mina-brillante-v1` con nuevos campos opcionales `records`, `lamps` y `trips`.
+- Pruebas desde la raíz con `node fuente/tests/expedicion.cjs`. Para probar la interfaz con Chrome y Playwright, sirve la raíz en localhost y ejecuta `node fuente/tests/movil.cjs` con el paquete `playwright` disponible en Node. Las pruebas usan un perfil temporal.

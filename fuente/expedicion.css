@@ -1,0 +1,81 @@
+.nb[data-n=mind]{background:linear-gradient(#ffeb96,#ffa72d);color:#441849;box-shadow:0 3px #ab501c}
+.nb[data-n=more] svg{display:none}
+.nb[data-n=more]::before{content:'•••';font:bold 26px/32px sans-serif}
+.sheet .mindTitle{text-align:left;padding-left:4px}
+.mindSub{font-size:1.14rem;margin:14px 0 7px}
+.lanterns{clear:both;display:flex;align-items:center;gap:8px;padding:12px 10px;background:radial-gradient(ellipse at 12% 100%,#235481,#21124f 65%);border:2px solid #aa84ef;border-radius:16px;font-size:.94rem;line-height:1.2}
+.lanterns b{color:var(--gold);font-size:1.05rem}
+.lanterns>div:first-child{display:flex;flex:none}
+.lanterns span{width:37px;display:grid;place-items:center;filter:grayscale(1) brightness(.65)}
+.lanterns span.lit{filter:drop-shadow(0 0 7px #ffbb21)}
+.lanterns svg{width:60px;height:60px;min-width:60px;justify-self:center}
+.rewards,.gameMenu,.puzzle,.routeActions{display:grid;gap:7px;grid-template-columns:repeat(4,1fr);width:100%}
+.rewards button,.gameMenu button,.otherGames summary{background:#260c55;color:white;border:2px solid #a477dc;border-radius:15px;line-height:1.15;padding:8px 2px;font-weight:bold}
+.rewards button{font-size:clamp(14px,4vw,.95rem);overflow-wrap:anywhere}
+.rewards button[aria-pressed=true]{background:#ffdf77;color:#351443;border-color:#fff;box-shadow:0 3px #c76c15}
+.rewards button:disabled{opacity:.65}
+.rewards svg{display:block;width:40px;height:40px;margin:auto}
+.rewards small,.gameMenu small{display:block;font-size:.88rem;margin-top:3px}
+.gameMenu{grid-template-columns:1fr}
+.gameMenu button{display:flex;align-items:center;text-align:left;gap:12px;padding:6px 12px;background:linear-gradient(110deg,#3b2082,#26124c)}
+.gameMenu button::after{content:'›';margin-left:auto;color:var(--gold);font-size:1.7rem}
+.gameMenu svg.gi{flex:none;width:50px;height:50px}
+.gameMenu small{font-weight:400;color:#ffe099}
+.otherGames summary{cursor:pointer;padding:14px;margin:9px 0;text-align:center;background:#ffffff0d}
+.puzzle{grid-template-columns:repeat(var(--cols),1fr);max-width:380px}
+.puzzle button{display:grid;place-items:center;padding:1px;aspect-ratio:1;border:2px solid #fff3ce;border-radius:14px;background:#fff0c2;color:#44174c;font:1.8rem 'Lilita One',sans-serif;box-shadow:0 3px #b87448;opacity:1}
+.puzzle button:disabled{cursor:default}
+.puzzle svg{width:88%;height:88%}
+.puzzle .covered{color:#fff;background:repeating-linear-gradient(45deg,#155cae 0 9px,#2269bc 9px 18px);border-color:#95dfff;box-shadow:0 3px #123b81}
+.puzzle .matched{background:#8ff0ac;border-color:#28ba74;box-shadow:none}
+.puzzle .miss{background:#ff887b}
+.tokens{max-width:305px}
+.tokens button{border-radius:50%;background:radial-gradient(#ffe69d,#ffc137);border:4px double #a25707}
+.tokens button[aria-pressed=true]{background:#266750;color:#fff;border-color:#99ffb4;box-shadow:0 3px #0e3c2c}
+.tokens button:disabled:not([aria-pressed=true]){opacity:.55}
+.sum{font-size:1.2rem;font-weight:bold;text-align:center}
+.route button{border-radius:10px;font-size:clamp(15px,4vw,23px);background:#6a4691;border-color:#9c70c7;box-shadow:none;color:white}
+.route button:enabled{background:#dffaff;border-color:#62e1ff;box-shadow:0 0 8px #8dfaff;color:#3b2176}
+.route .rock{background:#231141;border-color:#381863}
+.route .visited{background:#356e85}
+.route .here{background:#ffcf56;border-color:#fff}
+.routeActions{grid-template-columns:1fr 1fr}
+.routeActions button{font-size:1rem;padding:6px}
+.goldGoal{display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.2;margin:8px auto;padding:7px;background:#210d4e;border-radius:12px;color:#ffe391;font-size:.96rem}
+.goldGoal svg,.wonGold svg{width:35px;height:35px;flex:none}
+.wonGold{position:absolute;z-index:3;right:-16px;bottom:2px;filter:drop-shadow(0 2px 2px #4e0a12)}
+@media(max-width:375px){.lanterns span{width:27px}.lanterns svg{min-width:43px;width:43px}.rewards{gap:4px}.ov{padding:9px}.sheet{padding:12px}.nb{font-size:14px}}
+@media(max-width:410px){.s3 .rewards{grid-template-columns:1fr 1fr}.s3 .rewards button{font-size:19px}.s3 .nb{font-size:15px}}
+.streakbar[hidden]{display:none}
+.goal.goldCounter{font-size:1rem;color:#ffe98b;width:auto;padding:0 9px}
+.goldCounter svg{width:29px;height:29px}
+.rewards{grid-template-columns:repeat(2,1fr)}
+.rewards button{display:flex;align-items:center;justify-content:center;gap:7px;font-size:1rem;padding:6px 3px}
+.rewards svg{margin:0;width:36px;height:36px}
+.lanterns{gap:16px}
+.lanterns>div:first-child{padding-left:4px}
+@media(max-width:375px){.rewards button{font-size:17px}.rewards svg{width:30px;height:30px}}
+@media(max-width:365px){.s3 .rewards button{font-size:17px}.s3 .lanterns,.s2 .lanterns{flex-direction:column;gap:3px;text-align:center}}
+/* Espacio para el reloj y para saldos de más de tres cifras. */
+@media(max-width:480px){
+ .hud #lifePill{flex-direction:column;gap:0;line-height:1;padding:2px 10px}
+ .hud #lifeT{font-size:clamp(14px,4vw,17px)}
+ .hud .lvn,.hud #coins{font-size:clamp(18px,5.5vw,25px)}
+ .hud .hearts{align-items:center}
+ .hud .wrap,.hud .hudr{gap:5px}
+ .hud .pill{gap:3px;padding-inline:5px}
+ .coinp .plus{flex:none}
+ .hudr .fbb{flex:none}
+ .plhead{flex-wrap:wrap}
+}
+@media(max-width:359px){
+ .coinp .plus{display:none}
+ .hud .pill svg{width:24px;height:24px}
+ .plhead .x{padding:0 10px}
+}
+@media(max-width:370px){
+ .s3 .plboost,.s2 .plboost{grid-template-columns:1fr}
+ .s3 .plboost .bo,.s2 .plboost .bo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;min-height:60px}
+ .plboost .bo svg{margin:0 auto}
+ .s3 .plboost .bo svg,.s2 .plboost .bo svg{margin:0}
+}

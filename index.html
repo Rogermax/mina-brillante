@@ -9,9 +9,9 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.MINA_WEB="2.6";try{var K="mina-brillante-v1";if(!localStorage.getItem(K)&&window.Android&&Android.legacySave){var v=Android.legacySave();if(v)localStorage.setItem(K,v)}}catch(e){}if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+<script>window.MINA_WEB="2.7";try{var K="mina-brillante-v1";if(!localStorage.getItem(K)&&window.Android&&Android.legacySave){var v=Android.legacySave();if(v)localStorage.setItem(K,v)}}catch(e){}if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
 
-<meta name="claude:search" content="Juego de puzles de gemas en una mina: se tocan grupos de gemas del mismo color para hacerlas estallar, crear dinamita, bombas y estrellas, romper rocas y bajar pepitas de oro en un número limitado de movimientos. Sin anuncios: las vidas, los movimientos extra y los potenciadores se ganan con ejercicios mentales cortos de memoria, velocidad, cálculo, lenguaje y atención. Estilo oscuro de mina con gemas brillantes, mapa de niveles, tragaperras de premios y un taller para crear niveles calibrados. Parecido a los juegos de combinar tres o de explotar bloques.">
+<meta name="claude:search" content="Juego de puzles de gemas en una mina: se tocan grupos de gemas del mismo color para hacerlas estallar, crear dinamita, bombas y estrellas, romper rocas y bajar pepitas de oro en un número limitado de movimientos. Sin anuncios: las vidas, los movimientos extra y los potenciadores se ganan con ejercicios mentales cortos de memoria, velocidad, cálculo, lenguaje y atención. Estilo oscuro de mina con gemas brillantes, mapa de niveles, expediciones mentales y un taller para crear niveles calibrados. Parecido a los juegos de combinar tres o de explotar bloques.">
 <style>@font-face {
   font-family: 'Atkinson Hyperlegible';
   font-style: normal;
@@ -54,7 +54,7 @@
 }</style>
 <style>
 /* VOICE occasion: a bright, joyful arcade puzzle for an older player, never rushed
-   IDEA a lantern-lit gem mine with a timber-framed shaft and a fairground prize machine
+   IDEA a lantern-lit gem mine with a timber-framed shaft and a mental challenge arcade
    PICTURE the board of glowing cut gems inside timber beams, bursting into sparks
    COLOUR night-mine indigo, timber brown, lantern gold, five gem colours each with its own shape
    TYPE Lilita One + Atkinson Hyperlegible
@@ -157,20 +157,6 @@ canvas.fx{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
 .goalrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}
 .badge{display:inline-block;border-radius:99px;padding:2px 12px;font-weight:700;font-size:.9rem}
 .badge.E{background:#2fb35a33;color:#9ff0ae}.badge.N{background:#3d7fe033;color:#a9d1ff}.badge.H{background:#ff5a7333;color:#ffb0bc}
-.slot{background:linear-gradient(#b3122e,#6e0a1c);border-radius:22px;padding:14px;border:4px solid #ffc94a;position:relative;margin:10px 0}
-.bulbs{display:flex;justify-content:space-between;margin:-4px 4px 8px}
-.bulbs i{width:12px;height:12px;border-radius:50%;background:#ffe27a;box-shadow:0 0 10px #ffe27a;animation:blink .6s infinite}
-.bulbs i:nth-child(2n){animation-delay:.3s}
-@keyframes blink{50%{background:#7a5a10;box-shadow:none}}
-.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.reel{background:linear-gradient(#fff,#e9e3f5 50%,#fff);border-radius:12px;height:110px;overflow:hidden;display:grid;place-items:center;border:3px solid #3a0d18;position:relative}
-.reel svg{width:76px;height:76px}
-.reel.spin svg{animation:roll .12s linear infinite}
-@keyframes roll{0%{transform:translateY(-40px);opacity:.4}50%{opacity:1}100%{transform:translateY(40px);opacity:.4}}
-.reel.stop{animation:stopb .25s}
-@keyframes stopb{50%{transform:translateY(6px)}}
-.reel.win{box-shadow:0 0 0 4px #ffe27a,0 0 24px #ffe27a}
-.prize{min-height:2.4em;font:1.4rem 'Lilita One',sans-serif;color:var(--gold);text-align:center;margin-top:8px}
 .starsbig{display:flex;justify-content:center;gap:6px;margin:6px 0}
 .starsbig svg{width:68px;height:68px}
 .starsbig svg:nth-child(2){transform:translateY(-14px)}
@@ -258,7 +244,7 @@ textarea#oc{min-height:80px}
 .rule.word2{background:var(--gold);color:#1b1400}
 .col i{display:inline-block;width:1em;height:1em;border-radius:50%;vertical-align:-.12em;margin-right:.4em;border:2px solid #fff9}
 .intro svg.gi{width:100px;height:100px;display:block;margin:0 auto}
-@media(prefers-reduced-motion:reduce){.node.cur .ball,.pc.pw svg,.bulbs i,.movesbox.low b{animation:none}.frame.shake{animation:none}}
+@media(prefers-reduced-motion:reduce){.node.cur .ball,.pc.pw svg,.movesbox.low b{animation:none}.frame.shake{animation:none}}
 /* map v5 */
 .mine{margin:18px 0 8px;border-radius:24px;overflow:hidden;border:3px solid var(--c2);background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--c) 25%,var(--bg)),var(--bg2));box-shadow:0 10px 30px #0008,inset 0 0 60px #0007}
 .mine h2{margin:0;padding:10px 14px;background:linear-gradient(#b0703e,#7a4423);border-bottom:4px solid #4a2410;color:#fff;font-size:1.45rem;text-shadow:0 2px 0 #3a1a08;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:inset 0 2px 0 #ffffff40,inset 0 -2px 0 #0004;background-image:linear-gradient(#b0703e,#7a4423),repeating-linear-gradient(90deg,#0000 0 60px,#0002 60px 62px)}
@@ -433,6 +419,88 @@ body:has(#play:not([hidden])) .nav{display:none}
 .pc.hint{filter:drop-shadow(0 0 10px #fff27a) drop-shadow(0 0 4px #fff)}
 @media (max-height:700px){.tools button{min-height:56px!important;padding:4px 8px!important}.tools svg{width:28px!important;height:28px!important}.helpline{display:none}.hud{padding:4px 0}.top{margin:6px 0}}
 .helpline{font-size:1.05rem;color:#fff;opacity:.9}
+.nb[data-n=mind]{background:linear-gradient(#ffeb96,#ffa72d);color:#441849;box-shadow:0 3px #ab501c}
+.nb[data-n=more] svg{display:none}
+.nb[data-n=more]::before{content:'•••';font:bold 26px/32px sans-serif}
+.sheet .mindTitle{text-align:left;padding-left:4px}
+.mindSub{font-size:1.14rem;margin:14px 0 7px}
+.lanterns{clear:both;display:flex;align-items:center;gap:8px;padding:12px 10px;background:radial-gradient(ellipse at 12% 100%,#235481,#21124f 65%);border:2px solid #aa84ef;border-radius:16px;font-size:.94rem;line-height:1.2}
+.lanterns b{color:var(--gold);font-size:1.05rem}
+.lanterns>div:first-child{display:flex;flex:none}
+.lanterns span{width:37px;display:grid;place-items:center;filter:grayscale(1) brightness(.65)}
+.lanterns span.lit{filter:drop-shadow(0 0 7px #ffbb21)}
+.lanterns svg{width:60px;height:60px;min-width:60px;justify-self:center}
+.rewards,.gameMenu,.puzzle,.routeActions{display:grid;gap:7px;grid-template-columns:repeat(4,1fr);width:100%}
+.rewards button,.gameMenu button,.otherGames summary{background:#260c55;color:white;border:2px solid #a477dc;border-radius:15px;line-height:1.15;padding:8px 2px;font-weight:bold}
+.rewards button{font-size:clamp(14px,4vw,.95rem);overflow-wrap:anywhere}
+.rewards button[aria-pressed=true]{background:#ffdf77;color:#351443;border-color:#fff;box-shadow:0 3px #c76c15}
+.rewards button:disabled{opacity:.65}
+.rewards svg{display:block;width:40px;height:40px;margin:auto}
+.rewards small,.gameMenu small{display:block;font-size:.88rem;margin-top:3px}
+.gameMenu{grid-template-columns:1fr}
+.gameMenu button{display:flex;align-items:center;text-align:left;gap:12px;padding:6px 12px;background:linear-gradient(110deg,#3b2082,#26124c)}
+.gameMenu button::after{content:'›';margin-left:auto;color:var(--gold);font-size:1.7rem}
+.gameMenu svg.gi{flex:none;width:50px;height:50px}
+.gameMenu small{font-weight:400;color:#ffe099}
+.otherGames summary{cursor:pointer;padding:14px;margin:9px 0;text-align:center;background:#ffffff0d}
+.puzzle{grid-template-columns:repeat(var(--cols),1fr);max-width:380px}
+.puzzle button{display:grid;place-items:center;padding:1px;aspect-ratio:1;border:2px solid #fff3ce;border-radius:14px;background:#fff0c2;color:#44174c;font:1.8rem 'Lilita One',sans-serif;box-shadow:0 3px #b87448;opacity:1}
+.puzzle button:disabled{cursor:default}
+.puzzle svg{width:88%;height:88%}
+.puzzle .covered{color:#fff;background:repeating-linear-gradient(45deg,#155cae 0 9px,#2269bc 9px 18px);border-color:#95dfff;box-shadow:0 3px #123b81}
+.puzzle .matched{background:#8ff0ac;border-color:#28ba74;box-shadow:none}
+.puzzle .miss{background:#ff887b}
+.tokens{max-width:305px}
+.tokens button{border-radius:50%;background:radial-gradient(#ffe69d,#ffc137);border:4px double #a25707}
+.tokens button[aria-pressed=true]{background:#266750;color:#fff;border-color:#99ffb4;box-shadow:0 3px #0e3c2c}
+.tokens button:disabled:not([aria-pressed=true]){opacity:.55}
+.sum{font-size:1.2rem;font-weight:bold;text-align:center}
+.route button{border-radius:10px;font-size:clamp(15px,4vw,23px);background:#6a4691;border-color:#9c70c7;box-shadow:none;color:white}
+.route button:enabled{background:#dffaff;border-color:#62e1ff;box-shadow:0 0 8px #8dfaff;color:#3b2176}
+.route .rock{background:#231141;border-color:#381863}
+.route .visited{background:#356e85}
+.route .here{background:#ffcf56;border-color:#fff}
+.routeActions{grid-template-columns:1fr 1fr}
+.routeActions button{font-size:1rem;padding:6px}
+.goldGoal{display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.2;margin:8px auto;padding:7px;background:#210d4e;border-radius:12px;color:#ffe391;font-size:.96rem}
+.goldGoal svg,.wonGold svg{width:35px;height:35px;flex:none}
+.wonGold{position:absolute;z-index:3;right:-16px;bottom:2px;filter:drop-shadow(0 2px 2px #4e0a12)}
+@media(max-width:375px){.lanterns span{width:27px}.lanterns svg{min-width:43px;width:43px}.rewards{gap:4px}.ov{padding:9px}.sheet{padding:12px}.nb{font-size:14px}}
+@media(max-width:410px){.s3 .rewards{grid-template-columns:1fr 1fr}.s3 .rewards button{font-size:19px}.s3 .nb{font-size:15px}}
+.streakbar[hidden]{display:none}
+.goal.goldCounter{font-size:1rem;color:#ffe98b;width:auto;padding:0 9px}
+.goldCounter svg{width:29px;height:29px}
+.rewards{grid-template-columns:repeat(2,1fr)}
+.rewards button{display:flex;align-items:center;justify-content:center;gap:7px;font-size:1rem;padding:6px 3px}
+.rewards svg{margin:0;width:36px;height:36px}
+.lanterns{gap:16px}
+.lanterns>div:first-child{padding-left:4px}
+@media(max-width:375px){.rewards button{font-size:17px}.rewards svg{width:30px;height:30px}}
+@media(max-width:365px){.s3 .rewards button{font-size:17px}.s3 .lanterns,.s2 .lanterns{flex-direction:column;gap:3px;text-align:center}}
+/* Espacio para el reloj y para saldos de más de tres cifras. */
+@media(max-width:480px){
+ .hud #lifePill{flex-direction:column;gap:0;line-height:1;padding:2px 10px}
+ .hud #lifeT{font-size:clamp(14px,4vw,17px)}
+ .hud .lvn,.hud #coins{font-size:clamp(18px,5.5vw,25px)}
+ .hud .hearts{align-items:center}
+ .hud .wrap,.hud .hudr{gap:5px}
+ .hud .pill{gap:3px;padding-inline:5px}
+ .coinp .plus{flex:none}
+ .hudr .fbb{flex:none}
+ .plhead{flex-wrap:wrap}
+}
+@media(max-width:359px){
+ .coinp .plus{display:none}
+ .hud .pill svg{width:24px;height:24px}
+ .plhead .x{padding:0 10px}
+}
+@media(max-width:370px){
+ .s3 .plboost,.s2 .plboost{grid-template-columns:1fr}
+ .s3 .plboost .bo,.s2 .plboost .bo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;min-height:60px}
+ .plboost .bo svg{margin:0 auto}
+ .s3 .plboost .bo svg,.s2 .plboost .bo svg{margin:0}
+}
+
 </style>
 </head>
 <body>
@@ -494,7 +562,7 @@ body:has(#play:not([hidden])) .nav{display:none}
 </svg>
 
 <header class="hud"><div class="wrap">
- <div class="pill" id="lifePill" role="button" tabindex="0"><span class="hearts" id="hearts"></span><small id="lifeT"></small></div>
+ <div class="pill" id="lifePill" role="button" tabindex="0" ><span class="hearts" id="hearts"></span><small id="lifeT"></small></div>
  <div class="hudr"><button class="pill coinp" id="coinPill" aria-label="Tienda"><svg><use href="#s-coin"/></svg><span id="coins">0</span><i class="plus">+</i></button><button class="fbb" id="fbBtn" aria-label="Enviar opinión"><svg viewBox="0 0 100 100"><path d="M14 22h72v46H44l-18 16V68H14z" fill="#fff" stroke="#2a0f55" stroke-width="6" stroke-linejoin="round"/><circle cx="34" cy="45" r="6" fill="#2a0f55"/><circle cx="50" cy="45" r="6" fill="#2a0f55"/><circle cx="66" cy="45" r="6" fill="#2a0f55"/></svg></button></div>
 </div></header>
 
@@ -893,6 +961,213 @@ Object.assign(ICON,{
  logica:`<svg viewBox="0 0 100 100" class="gi"><circle cx="50" cy="50" r="48" fill="#ede9fe"/><rect x="18" y="50" width="16" height="26" rx="3" fill="#8b5cf6"/><rect x="42" y="34" width="16" height="42" rx="3" fill="#6d28d9"/><rect x="66" y="58" width="16" height="18" rx="3" fill="#a78bfa"/><text x="50" y="28" text-anchor="middle" font-size="20" font-weight="900" fill="#4c1d95" font-family="sans-serif">?</text></svg>`,
  reloj:`<svg viewBox="0 0 100 100" class="gi"><circle cx="50" cy="50" r="48" fill="#dcfce7"/><circle cx="50" cy="50" r="30" fill="#fff" stroke="#166534" stroke-width="5"/><path d="M50 50V30M50 50l14 8" stroke="#166534" stroke-width="5" stroke-linecap="round"/></svg>`});
 
+// Cada prueba tiene tres rondas. La dificultad se guarda por juego.
+const PRUEBAS=['parejas','ruta','cambio'];
+const figuras=['s-g0','s-g1','s-g2','s-g3','s-g4','s-heart','s-lamp','s-cart'];
+const nombres=['Rubí','Zafiro','Esmeralda','Topacio','Amatista','Corazón','Farol','Vagoneta'];
+function parejas(st,d,done){
+ const n=d<3?3:d<6?4:d<10?6:8;
+ const ids=shuffle(figuras.map((_,i)=>i)).slice(0,n);
+ const deck=shuffle([...ids,...ids]);
+ let first=null,left=n,errors=d<4?3:d<9?2:1,locked=true;
+ st.innerHTML=`<p class="q">Recuerda las parejas</p>
+  <div class="puzzle" style="--cols:${n===3?3:4}">${deck.map((id,i)=>`<button disabled aria-label="${nombres[id]}">${U(figuras[id])}</button>`).join('')}</div>
+  <button class="btn green">Ocultar y jugar</button>`;
+ const cards=[...st.querySelectorAll('.puzzle button')],q=st.querySelector('.q');
+ const hide=i=>{const b=cards[i];b.innerHTML='?';b.className='covered';b.disabled=false;b.ariaLabel='Carta '+(i+1)};
+ const show=i=>{const b=cards[i];b.innerHTML=U(figuras[deck[i]]);b.className='';b.disabled=true;b.ariaLabel=nombres[deck[i]]};
+ const status=()=>q.textContent=`Parejas ${n-left}/${n} · Fallos permitidos ${errors}`;
+ st.querySelector('.btn').onclick=e=>{
+  e.currentTarget.remove();cards.forEach((b,i)=>hide(i));status();locked=false;
+ };
+ cards.forEach((b,i)=>b.onclick=()=>{
+  if(locked||b.disabled)return;
+  show(i);
+  if(first===null){first=i;return}
+  const a=first;first=null;
+  if(deck[a]===deck[i]){
+   cards[a].className=b.className='matched';left--;status();tone(780);
+   if(!left){locked=true;done(true)}
+  }else if(!errors){
+   locked=true;cards.forEach((c,j)=>{if(!c.disabled)show(j)});
+   cards[a].className=b.className='miss';done(false,'Estas dos eran distintas. Mira dónde estaban sus parejas.');
+  }else{
+   locked=true;errors--;q.textContent='Son distintas';
+   setTimeout(()=>{hide(a);hide(i);status();locked=false},1300);
+  }
+ });
+}
+function makeChange(d){
+ const count=d<3?2:d<7?3:d<12?4:5;
+ const values=shuffle(Array.from({length:d<3?9:d<7?16:30},(_,i)=>i+1)).slice(0,count+4);
+ const solution=values.slice(0,count);
+ return {values:shuffle(values),solution,count,target:solution.reduce((s,v)=>s+v,0)};
+}
+function cambio(st,d,done){
+ const {values,solution,count,target}=makeChange(d);
+ st.innerHTML=`<p class="q">Suma ${target} con ${count} fichas</p>
+ <div class="puzzle tokens" style="--cols:3">${values.map(v=>`<button aria-pressed="false">${v}</button>`).join('')}</div>
+ <div class="sum" aria-live="polite"></div><button class="btn green" disabled>Comprobar</button>`;
+ const bs=[...st.querySelectorAll('.tokens button')],check=st.querySelector('.btn');
+ const chosen=new Set();
+ const update=()=>{
+  st.querySelector('.sum').textContent=[...chosen].join(' + ')||'Elige las fichas';
+  bs.forEach((b,i)=>{b.setAttribute('aria-pressed',chosen.has(values[i]));b.disabled=chosen.size===count&&!chosen.has(values[i])});
+  check.disabled=chosen.size!==count;
+ };
+ bs.forEach((b,i)=>b.onclick=()=>{const v=values[i];if(!chosen.delete(v))chosen.add(v);update()});
+ update();
+ check.onclick=()=>{
+  check.remove();bs.forEach(b=>b.disabled=true);
+  const sum=[...chosen].reduce((s,v)=>s+v,0);
+  done(sum===target,`Suman ${sum}. Una solución es ${solution.join(' + ')} = ${target}.`);
+ };
+}
+
+function adjacent(i,n){
+ const x=i%n,y=Math.floor(i/n);
+ return [x>0?i-1:-1,x<n-1?i+1:-1,y>0?i-n:-1,y<n-1?i+n:-1].filter(j=>j>=0);
+}
+// Búsqueda en anchura. Se puede volver a pasar por una casilla con más gemas.
+function solveRoute({n,start,exit,rocks,gems}){
+ const bits=i=>gems.includes(i)?1<<gems.indexOf(i):0;
+ const queue=[{path:[start],mask:0}],seen=new Set();
+ for(const {path,mask} of queue){
+  const i=path[path.length-1],key=i+mask*n*n;
+  if(seen.has(key))continue;
+  seen.add(key);
+  if(i===exit&&mask===(1<<gems.length)-1)return path;
+  for(const j of adjacent(i,n))if(!rocks.includes(j))queue.push({path:[...path,j],mask:mask|bits(j)});
+ }
+}
+function makeRoute(d){
+ const n=d<3?3:d<7?4:5,amount=d<4?1:d<9?2:3;
+ for(let tries=0;;tries++){
+  const [start,exit,...rest]=shuffle(Array.from({length:n*n},(_,i)=>i));
+  const map={n,start,exit,gems:rest.slice(0,amount),rocks:tries>=40?[]:rest.slice(amount,amount+Math.min(n+1,Math.ceil(d/2)))};
+  const path=solveRoute(map);
+  if(path&&(path.length>n||tries>=40))return {...map,path};
+ }
+}
+function ruta(st,d,done){
+ const {n,start,exit,rocks,gems,path}=makeRoute(d);
+ const walk=[start];
+ st.innerHTML=`<p class="q"></p><div class="puzzle route" style="--cols:${n}">${'<button></button>'.repeat(n*n)}</div>
+ <div class="routeActions"><button class="btn ghost">Deshacer</button><button class="btn blue">Ver solución</button></div>`;
+ const cells=[...st.querySelectorAll('.puzzle button')],q=st.querySelector('.q');
+ const [undo,help]=st.querySelectorAll('.routeActions button');
+ const draw=()=>{
+  help.dataset.confirm='';help.textContent='Ver solución';
+  const pos=walk[walk.length-1],left=path.length-walk.length,found=gems.filter(i=>walk.includes(i)).length;
+  q.textContent=`Gemas ${found}/${gems.length} · Pasos ${left}`;
+  undo.disabled=walk.length===1;
+  cells.forEach((b,i)=>{
+   const rock=rocks.includes(i),gem=gems.includes(i)&&!walk.includes(i);
+   const id=i===pos?'s-cart':rock?'s-rocks':gem?'s-g0':i===exit?'s-chest':null;
+   const name=i===pos?'Vagoneta':rock?'Roca':gem?'Rubí':i===exit?'Cofre':'Camino';
+   b.ariaLabel=`${name}, fila ${1+Math.floor(i/n)}, columna ${1+i%n}`;
+   b.disabled=!left||rock||!adjacent(pos,n).includes(i);
+   b.className=i===pos?'here':rock?'rock':walk.includes(i)?'visited':'';
+   b.innerHTML=id?U(id):walk.includes(i)?'•':'';
+  });
+  if(pos===exit&&found===gems.length){
+   st.querySelector('.routeActions').remove();done(true);
+  }else if(!left)q.textContent='Sin pasos. Prueba a deshacer.';
+  else if(pos===exit)q.textContent=`Faltan gemas · Pasos ${left}`;
+ };
+ cells.forEach((b,i)=>b.onclick=()=>{walk.push(i);draw()});
+ undo.onclick=()=>{walk.pop();draw()};
+ help.onclick=()=>{
+  if(help.dataset.confirm!=='yes'){help.dataset.confirm='yes';help.textContent='¿Saltar ronda?';return}
+  st.querySelector('.routeActions').remove();
+  cells.forEach((b,i)=>{b.disabled=true;b.innerHTML=path.map((j,k)=>j===i?k:'').filter(k=>k!=='').join('·');b.className=path.includes(i)?'visited':'rock'});
+  q.textContent='Del 0 al '+(path.length-1);
+  done(false,'Los números indican el orden de los pasos.');
+ };
+ draw();
+}
+Object.assign(GAMES,{
+ parejas:{n:'Parejas',area:'Memoria visual',rounds:3,how:'Mira las cartas el tiempo que quieras. Ocúltalas y destapa dos iguales cada vez. Encuentra todas las parejas.',round:parejas},
+ ruta:{n:'La vagoneta',area:'Planificación',rounds:3,how:'Recoge los rubíes y termina en el cofre. Toca una casilla vecina iluminada para avanzar. Puedes deshacer pasos.',round:ruta},
+ cambio:{n:'Suma exacta',area:'Cálculo mental',rounds:3,how:'Elige las fichas que suman la cantidad indicada. Toca otra vez una ficha para quitarla.',round:cambio}
+});
+PRUEBAS.forEach((k,i)=>{GKEYS.push(k);ICON[k]=U(['s-g2','s-cart','s-coin'][i]).replace('<svg ','<svg class="gi" ')});
+
+// El recorrido se conserva entre días. Repetir un juego da su premio, pero
+// para completar la expedición hay que superar tres juegos diferentes.
+function markTrial(id){
+ if(S.lamps.includes(id))return 'Ya tienes este farol. Prueba otro juego para encender el siguiente.';
+ S.lamps.push(id);
+ if(S.lamps.length<3)return `¡Farol encendido! Llevas ${S.lamps.length} de 3.`;
+ S.lamps=[];S.trips++;giveItem('iman',1);
+ return `¡Expedición ${S.trips} completa! Ganas también un imán.`;
+}
+function lanterns(){
+ return `<div class="lanterns"><div>${[0,1,2].map(i=>`<span class="${S.lamps[i]?'lit':''}">${U('s-lamp')}</span>`).join('')}</div>
+ <div><b>Expedición ${S.trips+1} · ${S.lamps.length}/3</b><br>Tres juegos distintos te dan un imán.</div></div>`;
+}
+function training(reward=S.lives<MAXL?'vida':'bomb'){
+ regen();newDay();
+ if(reward==='vida'&&S.lives>=MAXL)reward='bomb';
+ const items={vida:{s:'s-heart',n:'Vida'},...BOO};
+ const reason='una '+items[reward].n.toLowerCase();
+ sheet(`<button class="x" id="x">Cerrar</button><h2 class="mindTitle">Mente</h2>
+  ${lanterns()}
+  <h3 class="mindSub">¿Qué quieres ganar?</h3>
+  <div class="rewards">${Object.entries(items).map(([id,it])=>`<button data-reward="${id}" aria-pressed="${id===reward}" ${id==='vida'&&S.lives>=MAXL?'disabled':''}>${U(it.s)}<span>${it.n}<small>${id==='vida'?S.lives+'/'+MAXL:'× '+S.bo[id]}</small></span></button>`).join('')}</div>
+  <h3 class="mindSub">Elige un juego</h3>
+  ${gameMenu()}
+  <button class="btn ghost" id="dailyLink">Cofre del día · ${S.chest===today()?'abierto':Math.min(3,S.exDone)+'/3'}</button>`);
+ $('#x').onclick=closeSheet;
+ $('#dailyLink').onclick=()=>{chestSheet();$('#daily').scrollIntoView({block:'center'})};
+ document.querySelectorAll('[data-reward]').forEach(b=>b.onclick=()=>training(b.dataset.reward));
+ bindGames(id=>exercise(reason,()=>{
+  if(reward!=='vida')giveItem(reward,1);
+  else return grantLife();
+ },()=>training(reward),false,id,true));
+}
+function grantLife(){
+ regen();
+ if(S.lives>=MAXL){giveItem('bomb',1);return 'una bomba porque ya tienes todas las vidas'}
+ S.lives++;regen();
+}
+function gameMenu(){
+ const tile=k=>`<button data-game="${k}">${ICON[k]}<span><b>${GAMES[k].n}</b><small>${S.lamps.includes(k)?'✓ Farol encendido':'Nivel '+Math.floor(S.ex[k].d)}</small></span></button>`;
+ return `<div class="gameMenu">${PRUEBAS.map(tile).join('')}</div>
+ <details class="otherGames"><summary>Otros juegos (${GKEYS.length-PRUEBAS.length})</summary><div class="gameMenu">${GKEYS.filter(k=>!PRUEBAS.includes(k)).map(tile).join('')}</div></details>`;
+}
+function bindGames(fn){
+ document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>fn(b.dataset.game));
+}
+function pickGame(reason,onPass,after,resume){
+ sheet(`<button class="x" id="x">Salir</button><h2 class="mindTitle">Juegos</h2><p class="center">Para ganar ${reason}</p>${lanterns()}${gameMenu()}`);
+ $('#x').onclick=()=>leaveExercise({resume,after});
+ bindGames(id=>exercise(reason,onPass,after,resume,id));
+}
+function leaveExercise(R){
+ run=null;closeSheet();
+ if(R.resume&&G&&G.over&&!G.win)endLevel();
+ else if(R.after)R.after();
+}
+
+// Número de jugadas para el trofeo, sin cambiar los movimientos de la partida.
+const goldMoves=[5,9,5,5,11,11,8,18,9,14,13,20,7,11,23,10,32,13,13,12,10,11,28,14,22,8,22,25,17,14];
+function goldTarget(k,L){
+ if(!DEP()&&goldMoves[k-1])return goldMoves[k-1];
+ return Math.max(1,Math.ceil(L.moves*(L.cls==='E'?.7:L.cls==='N'?.85:1)));
+}
+const goldKey=k=>DEP()+'-'+k;
+function awardGold(k,L,used){
+ if(typeof k!=='number')return '';
+ const key=goldKey(k),limit=goldTarget(k,L),prev=S.records[key];
+ S.records[key]=Math.min(used,prev??Infinity);
+ if(used<=limit&&(prev===undefined||prev>limit)){
+  addPE(2);
+  return `¡Trofeo de oro! ${used} de ${limit} jugadas. +2 puntos de esfuerzo.`;
+ }
+ return `${used} jugadas · Tu mejor marca es ${S.records[key]}. ${S.records[key]<=limit?'Ya tienes el oro.':'Oro en '+limit+' o menos.'}`;
+}
+
 GAMES.vel.rounds=4;GAMES.mem.rounds=4;GAMES.calc.rounds=4;GAMES.pal.rounds=4;GAMES.tinta.rounds=6;
 
 const MINES=[{n:'Mina del Cobre',a:1,b:10},{n:'Cueva de Cristal',a:11,b:20},{n:'Pozo del Oro',a:21,b:30}];
@@ -901,11 +1176,11 @@ const GEMC=['#ff4f8b','#47a6ff','#44e68b','#ffd83a','#c46dff'];
 const BOO={dyn:{n:'Dinamita',s:'s-dynH',price:80},bomb:{n:'Bomba',s:'s-bomb',price:120},star:{n:'Estrella',s:'s-star',price:180}};
 const CLS={E:'Fácil',N:'Normal',H:'Difícil',M:'Mítico'};
 let MAXL=5;const REGEN=30*60e3,KEY='mina-brillante-v1';
-const EXROT=['serie','vel','balanza','mem','logica','reloj','vel','calc','serie','tinta','balanza','pal','logica','vel','reloj'];
+
 
 /* ---------- state ---------- */
 let S;
-const fresh=()=>({lvl:1,stars:{},coins:150,lives:5,lifeT:0,bo:{dyn:1,bomb:1,star:1},streak:0,stats:{},ex:{},exi:Math.floor(Math.random()*15),exDay:'',exDone:0,chest:'',sound:true,size:1,seen:false,custom:null,pe:0,peTotal:0,tree:[],inv:{guante:1,pico:1,iman:0},name:'',bestStreak:0});
+const fresh=()=>({lvl:1,stars:{},coins:150,lives:5,lifeT:0,bo:{dyn:1,bomb:1,star:1},streak:0,stats:{},ex:{},exDay:'',exDone:0,chest:'',sound:true,size:1,seen:false,custom:null,pe:0,peTotal:0,tree:[],inv:{guante:1,pico:1,iman:0},name:'',bestStreak:0,records:{},lamps:[],trips:0});
 function load(data){let d=data&&data.stars?data:null;if(!d)try{const raw=localStorage.getItem(KEY);if(raw)d=JSON.parse(raw)}catch(e){}
  S=Object.assign(fresh(),d||{});S.bo=Object.assign({dyn:0,bomb:0,star:0},S.bo);
  for(const k of GKEYS)S.ex[k]=Object.assign({d:1,plays:0,ok:0,hist:[]},S.ex[k]);
@@ -945,6 +1220,7 @@ function drawMap(){streakBar();
   let o='';for(let i=0;i<n;i++){const k=m.a+i,L=LV(k),lock=k>S.lvl,cur=k===S.lvl,sd=S.stars[k]||0,[x,y]=pts[i];
    o+=`<button class="node ${L.cls==='H'||L.cls==='M'?'h':''} ${L.cls==='M'?'m':''} ${lock?'lock':''} ${cur?'cur':''} ${sd?'done':''}" data-l="${k}" ${lock?'disabled':''} aria-label="Nivel ${k}" style="left:${x}%;top:${y}px">
     ${sd||cur?`<span class="st3">${[0,1,2].map(j=>`<i class="${j<sd?'f':''}">${U('s-st')}</i>`).join('')}</span>`:''}
+    ${S.records[goldKey(k)]<=goldTarget(k,L)?`<span class="wonGold" title="Trofeo de oro">${U('s-trofeo')}</span>`:''}
     <span class="ball"><span class="num">${k}</span>${lock?`<i class="lk">${U('s-lock')}</i>`:''}</span>
     ${L.bossHp?`<span class="rib boss">${L.cls==='M'?'Jefe mítico':'Jefe'}</span>`:L.cls==='M'?`<span class="rib my">Mítico</span>`:L.cls==='H'?`<span class="rib">Difícil</span>`:cur?`<span class="rib go">¡Juega!</span>`:''}${cur?`<span class="ptr">${U('s-pico')}</span>`:''}</button>`}
   const stars=Array.from({length:n},(_,i)=>S.stars[m.a+i]||0).reduce((a,b)=>a+b,0);
@@ -953,8 +1229,8 @@ function drawMap(){streakBar();
  nav();hud();
 }
 function drawDaily(){if(!$('#daily'))return;newDay();const n=Math.min(3,S.exDone),got=S.chest===today();
- $('#daily').innerHTML=`${U('s-chest')}<div><b>Cofre del día</b><div class="sub" style="margin:0">${got?'¡Abierto hoy! Vuelve mañana.':`Haz 3 ejercicios mentales hoy: ${n} de 3. Premio: una dinamita, una bomba, una estrella y 50 monedas.`}</div><div class="bar"><i style="width:${got?100:n/3*100}%"></i></div>${!got?`<button class="btn blue" id="bEx">${n>=3?'Abrir el cofre':'Hacer un ejercicio'}</button>`:''}</div>`;
- const b=$('#bEx');if(b)b.onclick=()=>{if(S.exDone>=3){S.chest=today();const m=has('cofre')?2:1;S.bo.dyn+=m;S.bo.bomb+=m;S.bo.star+=m;S.coins+=50*m;addPE(3);save();winS();sheet(`<h2>¡Cofre abierto!</h2><div class="boost">${Object.keys(BOO).map(k=>`<div class="bo on">${U(BOO[k].s)}${BOO[k].n}<span class="n">+1</span></div>`).join('')}</div><p class="center big">Y 50 monedas.</p><button class="btn" id="ok">¡Genial!</button>`);$('#ok').onclick=closeSheet;drawMap();hud()}else exercise(`un paso más hacia el cofre (${Math.min(3,S.exDone+1)} de 3)`,()=>{})};
+ $('#daily').innerHTML=`${U('s-chest')}<div><b>Cofre del día</b><div class="sub" style="margin:0">${got?'¡Abierto hoy! Vuelve mañana.':`Supera 3 juegos mentales hoy: ${n} de 3. ${has('cofre')?'Dos dinamitas, dos bombas, dos estrellas y 100 monedas.':'Una dinamita, una bomba, una estrella y 50 monedas.'}`}</div><div class="bar"><i style="width:${got?100:n/3*100}%"></i></div>${!got?`<button class="btn blue" id="bEx">${n>=3?'Abrir el cofre':'Hacer un ejercicio'}</button>`:''}</div>`;
+ const b=$('#bEx');if(b)b.onclick=()=>{newDay();if(S.exDone>=3&&S.chest!==today()){S.chest=today();const m=has('cofre')?2:1;S.bo.dyn+=m;S.bo.bomb+=m;S.bo.star+=m;S.coins+=50*m;addPE(3);save();winS();sheet(`<h2>¡Cofre abierto!</h2><div class="boost">${Object.keys(BOO).map(k=>`<div class="bo on">${U(BOO[k].s)}${BOO[k].n}<span class="n">+${m}</span></div>`).join('')}</div><p class="center big">Y ${50*m} monedas.</p><button class="btn" id="ok">¡Genial!</button>`);$('#ok').onclick=closeSheet;drawMap();hud()}else exercise(`un paso más hacia el cofre (${Math.min(3,S.exDone+1)} de 3)`,()=>{},chestSheet)};
  hud();
 }
 function scrollCur(){const c=document.querySelector('.node.cur');if(c)c.scrollIntoView({block:'center'})}
@@ -999,14 +1275,13 @@ function shopExtra(redraw){S.pets=S.pets||{};S.frames=S.frames||{};S.up=S.up||{}
  return{html,bind}}
 function shop(back){const it=[...Object.keys(BOO).map(b=>({k:b,n:BOO[b].n,s:BOO[b].s,p:BOO[b].price,have:()=>S.bo[b],give:()=>S.bo[b]++})),
   ...Object.keys(TOOLS).map(t=>({k:t,n:TOOLS[t].n,s:TOOLS[t].ic,p:TOOLS[t].price,tip:{guante:'cambia 2 piezas',pico:'rompe una pieza',iman:'pinta su color'}[t],have:()=>S.inv[t]||0,give:()=>S.inv[t]=(S.inv[t]||0)+1})),
-  {k:'vida',n:'Vida',s:'s-heart',p:100,have:()=>S.lives+'/'+MAXL,give:()=>{S.lives=Math.min(MAXL,S.lives+1);regen()},off:()=>S.lives>=MAXL},
-  {k:'tirada',n:'Tirada',s:'s-chest',p:90,have:null,note:'Premio seguro',give:null}];
- const draw=()=>{const ex=shopExtra(()=>{const sc=$('#ov').scrollTop;draw();$('#ov').scrollTop=sc});sheet(`<button class="x" id="x">Cerrar</button><h2>Tienda</h2><p class="center sub" style="margin:0">Tus monedas (el oro) sirven para ayudas, vidas, mascotas, mejoras, marcos y la mina secreta. Se ganan superando niveles, con los movimientos que te sobran y en la máquina de premios.</p>
+  {k:'vida',n:'Vida',s:'s-heart',p:100,have:()=>S.lives+'/'+MAXL,give:()=>{S.lives=Math.min(MAXL,S.lives+1);regen()},off:()=>S.lives>=MAXL}];
+ const draw=()=>{const ex=shopExtra(()=>{const sc=$('#ov').scrollTop;draw();$('#ov').scrollTop=sc});sheet(`<button class="x" id="x">Cerrar</button><h2>Tienda</h2><p class="center sub" style="margin:0">Tus monedas (el oro) sirven para ayudas, vidas, mascotas, mejoras, marcos y la mina secreta. También puedes ganar vidas y poderes jugando en Mente.</p>
   <p class="center big" style="margin:6px 0 0">Tienes <b>${fmt(S.coins)}</b> monedas</p>
   <h3 class="shh">Ayudas</h3><div class="shop">${it.map((o,i)=>`<div class="it">${U(o.s)}<b>${o.n}</b><small>${o.tip?o.tip+' · ':''}${o.have?'Tienes '+o.have():o.note}</small><button data-i="${i}" ${S.coins<o.p||(o.off&&o.off())?'disabled':''}>${U('s-coin')}${o.p}</button></div>`).join('')}</div>${ex.html}`);ex.bind();
   $('#x').onclick=()=>{closeSheet();back&&back()};
   document.querySelectorAll('.shop button[data-i]').forEach(bt=>bt.onclick=()=>{const o=it[+bt.dataset.i];if(S.coins<o.p)return;S.coins-=o.p;save();hud();tone(880,.12,'triangle',.1);
-   if(!o.give){return slot(()=>shop(back))}o.give();save();hud();if(G&&cur)drawTools();draw()})};draw()}
+   o.give();save();hud();if(G&&cur)drawTools();draw()})};draw()}
 function preLevel(k){regen();const L=LV(k);if(!L)return;
   if(S.lives<=0)return noLives(()=>preLevel(k));
   const sel=new Set();
@@ -1025,6 +1300,7 @@ function preLevel(k){regen();const L=LV(k);if(!L)return;
    sheet(`<div class="plhead"><h2>${lvTitle(k)}</h2><span class="badge ${L.cls}">${CLS[L.cls]}</span><button class="x" id="x">Cerrar</button></div>
    <div class="goalrow plgoals">${goalChips({g:Object.assign({},L.goals.gems),r:L.map.join('').replace(/[^123]/g,'').length,n:L.goals.gold||0},L).map(([s,n])=>`<div class="goal">${U(s)}${n}</div>`).join('')}</div>
    <p class="center plobj"><span class="plgt" ${rows.length>=4?'hidden':''}>${goalText(L)}<br></span><b>${L.moves+po.extra} movimientos</b>${tt?`<br><span class="pltarget">★ al completar · ★★ ${fmt(tt[0])} puntos · ★★★ ${fmt(tt[1])}${best?` · tu récord ${fmt(best)}`:''}</span>`:''}</p>
+   ${typeof k==='number'?`<div class="goldGoal">${U('s-trofeo')}${S.records[goldKey(k)]<=goldTarget(k,L)?'Oro conseguido':'Oro en '+goldTarget(k,L)+' jugadas o menos'}${S.records[goldKey(k)]!=null?' · Récord '+S.records[goldKey(k)]:''}</div>`:''}
    ${L.cls==='H'?'<p class="center plwarn">Difícil: sin ayudas casi nadie lo pasa. Llévate alguna.</p>':''}${L.cls==='M'?'<p class="center plwarn">Mítico: casi imposible al principio. Tras renacer se vuelve asequible.</p>':''}
    ${ch.length?`<div class="plfree"><p class="plh">Gratis en este nivel</p>${ch.join('')}</div>`:''}${nm?`<div class="tip pltip"><b>Nuevo</b>${MTIP[nm]}</div>`:TIPS[k]&&!S.rb?`<div class="tip pltip"><b>Nuevo</b>${TIPS[k]}</div>`:''}
    <p class="center plh">Tu mochila <small>(se gasta solo si la usas)</small></p>
@@ -1037,16 +1313,16 @@ function preLevel(k){regen();const L=LV(k);if(!L)return;
    $('#go').onclick=()=>{if(nm){S.seenM=S.seenM||{};S.seenM[nm]=1}const bs=[...sel];bs.forEach(b=>S.bo[b]--);if(S.pet==='dragon'&&(L.cls==='H'||L.cls==='M'))bs.push('bomb');if(S.streak>=(has('racha')?2:3))bs.push('dyn');if(has('estrella')&&L.cls==='H')bs.push('star');if(has('mecha'))bs.push('dyn');closeSheet();startLevel(k,bs,sel.size>0,sel.size)}};
   draw()}
 function noLives(then){regen();const t=S.lifeT?Math.max(0,S.lifeT-Date.now()):0;
- sheet(`<h2>Sin vidas</h2>${U('s-heart0')}<p class="center big">La próxima vida llega en ${Math.ceil(t/60000)} minutos.</p><p class="center">O consíguela ahora con un ejercicio mental de menos de un minuto.</p><button class="btn blue" id="ex">Ganar una vida</button><button class="btn ghost" id="x">Esperar</button>`);
+ sheet(`<h2>${S.lives?'Recupera una vida':'Sin vidas'}</h2>${U('s-heart0')}<p class="center big">La próxima vida llega en ${Math.ceil(t/60000)} minutos.</p><p class="center">O consíguela ahora con un juego mental a tu ritmo.</p><button class="btn blue" id="ex">Ganar una vida</button><button class="btn ghost" id="x">Esperar</button>`);
  $('#sheet>svg').style.cssText='width:90px;height:90px;display:block;margin:0 auto';
- $('#ex').onclick=()=>exercise('una vida',()=>{S.lives=Math.min(MAXL,S.lives+1);regen();save()},then);$('#x').onclick=closeSheet}
+ $('#ex').onclick=()=>exercise('una vida',grantLife,then);$('#x').onclick=closeSheet}
 
 /* ---------- board ---------- */
 let G=null,cur=null,busy=false,cell=50,PE=new Map(),hintT=0,gseq=0,gApplied=0;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ctx=()=>$('#fx').getContext('2d');
 function startLevel(k,boosters,helped,nInv=0){const L=k==='m'?marL(0):LV(k),po=passOpts(k);
- G=MINA.newGame(L,{boosters:[...boosters,...po.ini],extraMoves:po.extra,pow:po.pow,rockMinus:po.rockMinus,bias:po.bias,up:S.up||{}});cur={k,L,helped,extra:0,tools:toolsPerLevel(),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};$('#scorebox').style.visibility=k==='m'?'hidden':'';['sk1','sk2','sk3'].forEach(i=>$('#'+i).classList.remove('on'));$('#scorebox .sbar').style.display=starT(k)?'':'none';setScore(0);lastGoal=null;armed=null;selCell=-1;
+ armed=null;selCell=-1;qEv=[];G=MINA.newGame(L,{boosters:[...boosters,...po.ini],extraMoves:po.extra,pow:po.pow,rockMinus:po.rockMinus,bias:po.bias,up:S.up||{}});cur={k,L,helped,extra:0,tools:toolsPerLevel(),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};$('#scorebox').style.visibility=k==='m'?'hidden':'';['sk1','sk2','sk3'].forEach(i=>$('#'+i).classList.remove('on'));$('#scorebox .sbar').style.display=starT(k)?'':'none';setScore(0);lastGoal=null;armed=null;selCell=-1;
  if(typeof k==='number'){const s=st(k);s.a++;if(helped)s.ah++}save();$('#frame').className='frame fr-'+(S.frame||'base');
  shownSc=0;$('#map').hidden=true;$('#play').hidden=false;window.scrollTo(0,0);build();applySnap(G.cells,true);hudPlay(0);drawTools();idle();
  $('#helpline').textContent=k==='m'?`Maratón · tramo 1 · récord ${S.marBest||0}`:TIPS[k]||'Toca 2 o más gemas iguales que se toquen.';
@@ -1125,7 +1401,7 @@ function fly(el,gid,delay,c){const g=document.querySelector(`.goal[data-g="${gid
  el.animate([{opacity:1},{opacity:0}],{duration:1,delay,fill:'forwards'});
  setTimeout(()=>burst(c.i,c.k==='g'?GEMC[c.c]:'#ffd23f',c.k==='r'?'rock':'gem'),delay+60);
  an.onfinish=()=>{f.remove();flying--;g.animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:240,easing:'ease-out'});tone(1300+Math.random()*400,.05,'sine',.035)};return true}
-function setGoals(goal,delay){const s=++gseq;const g=JSON.parse(JSON.stringify(goal));setTimeout(()=>{if(s>gApplied){gApplied=s;updGoals(g)}},delay)}
+function setGoals(goal,delay){const s=++gseq;const g=JSON.parse(JSON.stringify(goal));setTimeout(()=>{if(G&&s>gApplied){gApplied=s;updGoals(g)}},delay)}
 let shownSc=0;
 async function play(frames){busy=true;clearHints();let combo=0,lastFly=0;
  for(const f of frames){const fx=f.fx||{};
@@ -1156,6 +1432,10 @@ async function play(frames){busy=true;clearHints();let combo=0,lastFly=0;
 let lastGoal=null;
 function updGoals(goal){goal=goal||G.goal;const chips=goalChips(goal,cur.L);
  $('#goals').innerHTML=chips.map(([s,n,id])=>`<div class="goal ${n<=0?'done':''}" data-g="${id}">${U(s)}<span>${n<=0?'✓':n}</span></div>`).join('');
+ if(typeof cur.k==='number'){
+  const limit=goldTarget(cur.k,cur.L);
+  if(G.used<=limit)$('#goals').insertAdjacentHTML('beforeend',`<div class="goal goldCounter" aria-label="Oro, ${G.used} jugadas de ${limit}">${U('s-trofeo')}${G.used}/${limit}</div>`);
+ }
  lastGoal=Object.fromEntries(chips.map(c=>[c[2],c[1]]))}
 function markBig(){document.querySelectorAll('.pc .mk').forEach(e=>e.remove());if(!G||G.over)return;
  for(const c of MINA.candidates(G)){if(!c.grp)continue;const t=MINA.powerFor(G,c.grp);if(!t)continue;
@@ -1177,7 +1457,7 @@ let qEv=[];$('#board').addEventListener('click',async e=>{if(busy&&G&&!G.over&&!
  if(!fr){const p=G.cells[i];const el=p&&PE.get(p.id);if(el){const x=+el.dataset.x,y=+el.dataset.y;el.animate([{transform:tr(x,y)},{transform:tr(x,y,' translateX(-6px) rotate(-6deg)')},{transform:tr(x,y,' translateX(6px) rotate(6deg)')},{transform:tr(x,y)}],{duration:300})}$('#helpline').textContent=p&&p.k==='g'&&G.ice[i]>0?'Gema congelada: no se puede tocar. Rompe el hielo haciendo explotar gemas a su lado, con gemas de su color pegadas o con un poder.':p&&p.k==='g'?'Esa gema está sola: busca 2 o más iguales juntas.':'Eso no se puede tocar.';tone(180,.12,'square',.05);return}
  if(!(cur.L.mech||cur.L.bossHp)||G.used>4)$('#helpline').textContent='El icono pequeño de un grupo es el poder que saldrá. La dinamita va en el sentido más largo del grupo.';
  $('#moves').textContent=G.moves;await play(fr);hudPlay();await petOwl();if(G.over){qEv=[];await wait(500);endLevel()}else if(qEv.length){const q=qEv.shift();$('#board').dispatchEvent(new MouseEvent('click',{clientX:q.clientX,clientY:q.clientY,bubbles:true}))}});
-$('#bQuit').onclick=()=>{if(busy)return;sheet(`<h2>¿Salir del nivel?</h2><p class="center big">${cur&&cur.k==='m'?'Terminas el maratón aquí.':'Si sales ahora, pierdes una vida.'}</p><button class="btn ghost" id="stay">Seguir jugando</button><button class="btn" id="leave">Salir</button>`);
+$('#bQuit').onclick=()=>{if(busy||!G||G.over)return;sheet(`<h2>¿Salir del nivel?</h2><p class="center big">${cur&&cur.k==='m'?'Terminas el maratón aquí.':'Si sales ahora, pierdes una vida.'}</p><button class="btn ghost" id="stay">Seguir jugando</button><button class="btn" id="leave">Salir</button>`);
  $('#stay').onclick=closeSheet;$('#leave').onclick=()=>{closeSheet();if(cur&&cur.k==='m')marEnd();else lose()}};
 
 /* ---------- end of level ---------- */
@@ -1195,6 +1475,7 @@ async function endLevel(){
   const frac=left/cur.L.moves,tt=starT(cur.k),score=G.score,stars=tt?(score>=tt[1]?3:score>=tt[0]?2:1):(frac>=.3?3:frac>=.12?2:1);
   S.best=S.best||{};const best=S.best[cur.k]||0,rec=cur.k!=='t'&&score>best;if(rec)S.best[cur.k]=score;
   const k=cur.k,dbl=1,hm=cur.L.cls==='M'?3:cur.L.cls==='H'?2.5:1,base=Math.round((12+8*stars)*hm*(1+.25*rank('oro'))*(1+.5*rr('r_oro'))*dbl),tot=base+rush;S.coins+=tot;S.streak++;S.bestStreak=Math.max(S.bestStreak||0,S.streak);const newSt=typeof k==='number'?Math.max(0,stars-(S.stars[k]||0)):0;addPE(newSt*dbl);
+  const gold=awardGold(k,cur.L,G.used);
   let evTxt='';if(k==='d'&&S.dDone!==today()){S.dDone=today();S.rp=(S.rp||0)+1;S.coins+=50;S.stamps=(S.stamps||0)+1;evTxt='Reto del día superado: +1 alma, +50 monedas y un sello.';if(S.stamps%7===0){S.frames=S.frames||{};if(!S.frames.campeon){S.frames.campeon=1;evTxt+=' ¡7 sellos! Desbloqueas el marco de campeón (en la Tienda).'}else{S.coins+=300;evTxt+=' ¡7 sellos! +300 monedas.'}}}
   if(k==='w'&&S.wDone!==weekN()){S.wDone=weekN();S.rp=(S.rp||0)+2;S.coins+=300;S.troph=(S.troph||0)+1;evTxt='¡Jefe semanal derrotado! +2 almas, +300 monedas y un trofeo.'}
   if(k==='s'){if((S.sec||0)<10){S.sec=(S.sec||0)+1;S.rp=(S.rp||0)+1;S.coins+=60;evTxt=`Mina secreta: +1 alma y +60 monedas (${S.sec} de 10).`}else{S.coins+=30}}
@@ -1203,11 +1484,14 @@ async function endLevel(){
   sheet(`<h2>¡Nivel superado!</h2><div class="starsbig">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="${i<stars?'#ffc94a':'#3b3150'}" stroke="#7a4a08" stroke-width="1.2"/></svg>`).join('')}</div>
    <p class="center scorebig">${fmt(score)} puntos<small>${rec&&best?'¡Nuevo récord! · ':''}${tt?`★★ ${fmt(tt[0])} · ★★★ ${fmt(tt[1])}`:''}</small></p>
    ${evTxt?`<div class="tip">${evTxt}</div>`:''}<div class="res"><p>Monedas: <b>+${base+rush}</b>${rush?` (${base} por el nivel y ${rush} por los movimientos que sobraron)`:''}. <span class="sub">Gástalas en la Tienda (toca tus monedas arriba).</span></p>${back?`<p>${back} ayuda${back>1?'s':''} sin usar vuelve${back>1?'n':''} a tu mochila.</p>`:''}<p>Racha de victorias: <b>${S.streak}</b></p>${newSt?`<p>Puntos de esfuerzo: <b>+${newSt}</b> (tienes ${S.pe})</p>`:''}</div>
-   <p class="center big">Has ganado una tirada en la máquina de premios.</p><button class="btn" id="slot">Tirar de la palanca</button>`);
-  $('#slot').onclick=()=>slot(()=>backToMap())}
+   ${gold?`<div class="goldGoal">${U('s-trofeo')}${gold}</div>`:''}
+   <button class="btn green" id="continueMap">Volver al mapa</button>
+   <button class="btn blue" id="trainWin">Ganar un poder<small>Elige un juego mental</small></button>`);
+  $('#continueMap').onclick=backToMap;
+  $('#trainWin').onclick=()=>{backToMap();training('bomb')}}
  else{const left=MINA.goalsLeft(G),chips=goalChips(G.goal,cur.L).filter(c=>c[1]>0);const near=left<=Math.max(3,Math.ceil(.15*(cur.total||left+10)));
   sheet(`<h2>${near?'¡Casi lo tienes!':'Sin movimientos'}</h2><p class="center big">Te falta:</p><div class="goalrow">${chips.map(([s,n])=>`<div class="goal">${U(s)}${n}</div>`).join('')}</div>
-   <button class="btn blue" id="exm">+5 movimientos<small>con un ejercicio mental de menos de un minuto</small></button>
+   <button class="btn blue" id="exm">+5 movimientos<small>con un juego mental a tu ritmo</small></button>
    ${cur.bought?'<p class="center sub">Ya compraste movimientos en este nivel. Ahora solo con un ejercicio.</p>':`<button class="btn" id="buy" ${S.coins<120?'disabled':''}>+5 movimientos<small>por 120 monedas, una vez por nivel (tienes ${S.coins})</small></button>`}
    <button class="btn ghost" id="give">Rendirse (pierdes una vida)</button>`);
   const more=()=>{MINA.addMoves(G,5);cur.extra++;hudPlay();idle()};
@@ -1217,48 +1501,35 @@ async function endLevel(){
 function lose(){const back=retBoost();S.lives=Math.max(0,S.lives-1);regen();S.streak=0;save();backToMap();if(back)setTimeout(()=>bang(`${back} ayuda${back>1?'s':''} sin usar vuelve${back>1?'n':''} a tu mochila`),300)}
 function backToMap(){G=null;clearTimeout(hintT);$('#play').hidden=true;$('#map').hidden=false;closeSheet();drawMap();scrollCur()}
 
-/* ---------- prize machine ---------- */
-const SYMS=[['s-coin','monedas'],['s-guante','guante'],['s-dynH','dyn'],['s-coin','monedas'],['s-heart','vida'],['s-bomb','bomb'],['s-pico','pico'],['s-g0','gema'],['s-star','star']];
-function slot(after){let stopped=0;const idx=[0,0,0],tm=[];
- sheet(`<h2>Máquina de premios</h2><div class="slot"><div class="bulbs">${'<i></i>'.repeat(9)}</div><div class="reels">${[0,1,2].map(k=>`<div class="reel spin" id="re${k}">${U(SYMS[0][0])}</div>`).join('')}</div></div>
-  <div class="prize" id="prize"></div><button class="btn" id="stop" disabled>Girando…</button>`);
- for(let k=0;k<3;k++){idx[k]=r(0,SYMS.length-1);tm[k]=setInterval(()=>{idx[k]=(idx[k]+1)%SYMS.length;$('#re'+k+' use').setAttribute('href','#'+SYMS[idx[k]][0]);tone(900+k*120,.03,'square',.02)},170+k*40)}
- S.slotN=(S.slotN||0)+1;const pity=S.slotN%3===0;
- const stopOne=()=>{const k=stopped++;clearInterval(tm[k]);if(k===2&&pity&&idx[0]!==idx[1]&&idx[1]!==idx[2]&&idx[0]!==idx[2]){idx[2]=idx[1];$('#re2 use').setAttribute('href','#'+SYMS[idx[2]][0])}const re=$('#re'+k);re.classList.remove('spin');re.classList.add('stop');tone(300,.1,'triangle',.15);
-  if(stopped===3){const res=idx.map(i=>SYMS[i][1]),cnt={};res.forEach(x=>cnt[x]=(cnt[x]||0)+1);const[top,n]=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];let txt;
-   if(n===3){winS();[0,1,2].forEach(i=>$('#re'+i).classList.add('win'));
-    if(top==='monedas'){S.coins+=80;txt='¡Triple! +80 monedas'}else if(top==='gema'){S.coins+=60;txt='¡Triple de gemas! +60 monedas'}else if(top==='vida'){S.lives=MAXL;regen();txt='¡Triple! Vidas llenas'}else{giveItem(top,2);txt=`¡Triple! +2 ${ITEMN[top]}`}}
-   else if(n===2){tone(660,.2,'triangle',.12);if(top==='monedas'){S.coins+=25;txt='Pareja: +25 monedas'}else if(top==='gema'){S.coins+=20;txt='Pareja: +20 monedas'}else if(top==='vida'){S.lives=Math.min(MAXL,S.lives+1);regen();txt='Pareja: +1 vida'}else{giveItem(top,1);txt=`Pareja: +1 ${ITEMN[top]}`}}
-   else if(Math.random()<.5){S.coins+=15;txt='+15 monedas'}else{const b=pick(['dyn','bomb','star']);giveItem(b,1);txt=`+1 ${ITEMN[b]}`}
-   $('#prize').textContent=txt;$('#stop').textContent='Seguir';$('#stop').disabled=false;save();hud()}};
- [900,1500,2100].forEach(t=>setTimeout(()=>{if(stopped<3&&$('#re0'))stopOne()},t));
- $('#stop').onclick=()=>{if(stopped>=3){closeSheet();after()}};
- sheetClose=()=>tm.forEach(clearInterval)}
-
 /* ---------- exercises (instead of ads) ---------- */
 let run=null;
-function exercise(reason,onPass,after,resume){newDay();const id=EXROT[S.exi%EXROT.length];S.exi++;const g=GAMES[id];
- run={id,i:0,ok:0,n:g.rounds,d:S.ex[id].d,d0:S.ex[id].d,onPass,after,resume,reason};
- sheet(`<button class="x" id="x">Ahora no</button><h2>${g.n}</h2><div class="intro">${ICON[id]}</div><p class="center sub"><b>${g.area}</b> · para conseguir ${reason}</p><p class="big">${g.how}</p><p class="center sub">${run.n} rondas, sin prisa. Hace falta acertar más de la mitad.</p><button class="btn blue" id="go">Empezar</button>`);
- $('#x').onclick=()=>{run=null;closeSheet();if(resume&&G&&G.over&&!G.win)endLevel();else if(after)after()};$('#go').onclick=nextRound}
+function exercise(reason,onPass,after,resume,id,fromHub=false){
+ newDay();
+ if(!id)return pickGame(reason,onPass,after,resume);
+ const g=GAMES[id];
+ run={id,i:0,ok:0,n:g.rounds,d:S.ex[id].d,d0:S.ex[id].d,onPass,after,resume,reason,fromHub};
+ sheet(`<h2>${g.n}</h2><div class="intro">${ICON[id]}</div><p class="center sub"><b>${g.area}</b> · nivel ${Math.floor(run.d)}</p><p class="big">${g.how}</p><p class="center">Acierta ${Math.floor(run.n/2)+1} de ${run.n} rondas para ganar <b>${reason}</b>.</p><button class="btn green" id="go">Empezar</button><button class="btn ghost" id="x">Volver</button>`);
+ $('#x').onclick=()=>{run=null;if(fromHub)after();else pickGame(reason,onPass,after,resume)};$('#go').onclick=nextRound}
 function nextRound(){if(!run)return;if(run.i>=run.n)return finishEx();const tok=run;
- $('#sheet').innerHTML=`<button class="x exq" id="exq">Salir</button><div class="prog" style="padding-right:70px;min-height:46px">${GAMES[run.id].n} · ronda ${run.i+1} de ${run.n}</div><div class="stage" id="stage"></div><div class="fb" id="fb" aria-live="polite"></div>`;
- $('#exq').onclick=()=>{const R=run;run=null;closeSheet();if(R.resume&&G&&G.over&&!G.win)endLevel();else if(R.after)R.after()};
- let st=$('#stage'),tries=0;do{GAMES[run.id].round(st,Math.floor(run.d),(ok,msg)=>{if(run===tok)resEx(ok,msg)});tries++}while(tries<6&&['serie','balanza','logica','reloj','calc'].includes(run.id)&&st.textContent===run.last&&(st.innerHTML=''||true));run.last=st.textContent}
+ $('#sheet').innerHTML=`<button class="x exq" id="x">Salir</button><div class="prog" style="padding-right:70px;min-height:46px">${GAMES[run.id].n} · ronda ${run.i+1} de ${run.n}</div><div class="stage" id="stage"></div><div class="fb" id="fb" aria-live="polite"></div>`;
+ $('#ov').scrollTop=0;$('.exq').onclick=()=>leaveExercise(run);
+ let st=$('#stage'),tries=0;do{GAMES[run.id].round(st,Math.floor(run.d),(ok,msg)=>{if(run===tok&&st===$('#stage')&&!st.dataset.answered){st.dataset.answered=1;resEx(ok,msg)}});tries++}while(tries<6&&['serie','balanza','logica','reloj','calc'].includes(run.id)&&st.textContent===run.last&&(st.innerHTML=''||true));run.last=st.textContent}
 function resEx(ok,msg){run.i++;if(ok){run.ok++;run.d=Math.min(30,run.d+.34)}else run.d=Math.max(1,run.d-1);
  const f=$('#fb');f.className='fb '+(ok?'ok':'no');f.textContent=ok?pick(['¡Muy bien!','¡Correcto!','¡Eso es!']):(msg||'Esta vez no.');
  const tok=run;if(ok)setTimeout(()=>{if(run===tok)nextRound()},1100);else{f.insertAdjacentHTML('beforeend','<button class="btn blue" id="nx" style="margin-top:10px">Siguiente</button>');$('#nx').onclick=()=>{if(run===tok)nextRound()}}}
 function finishEx(){const R=run,s=S.ex[R.id],pct=R.ok/R.n,pass=pct>.5;run=null;
  s.d=R.d;s.plays++;if(pass)s.ok++;s.hist.push({t:today(),p:Math.round(pct*100)});if(s.hist.length>40)s.hist.shift();
- if(pass){S.exDone++;addPE(2+rank('sabio'));R.onPass();winS()}save();hud();
+ let trip='';
+ if(pass){newDay();S.exDone++;addPE(2+rank('sabio'));trip=markTrial(R.id);R.reason=R.onPass()||R.reason;winS()}save();hud();
  const d1=Math.floor(R.d),d0=Math.floor(R.d0);
- sheet(`<h2>${pass?'¡Conseguido!':R.ok>=R.n/2-1?'¡Casi!':'Esta vez no'}</h2><div class="res"><p>Aciertos: <b>${R.ok} de ${R.n}</b></p><p>${pass?`Ganas ${R.reason} y ${2+rank('sabio')} puntos de esfuerzo.`:'Hacía falta acertar más de la mitad. Puedes probar con otro ejercicio.'}</p><p class="sub">${d1>d0?`Subes a dificultad ${d1} en ${GAMES[R.id].n}.`:d1<d0?`El próximo será algo más fácil.`:''}</p></div>
-  ${pass?`<button class="btn green" id="ok">Seguir</button>`:`<button class="btn blue" id="re">Probar otro ejercicio</button><button class="btn ghost" id="ok">Dejarlo</button>`}`);
- if(!pass)$('#re').onclick=()=>exercise(R.reason,R.onPass,R.after,R.resume);
+ sheet(`<h2>${pass?'¡Conseguido!':R.ok>=R.n/2-1?'¡Casi!':'Esta vez no'}</h2><div class="res"><p>Aciertos: <b>${R.ok} de ${R.n}</b></p><p>${pass?`Ganas ${R.reason} y ${2+rank('sabio')} puntos de esfuerzo.</p><p>${trip}`:'Hacía falta acertar más de la mitad. Puedes probar con otro ejercicio.'}</p><p class="sub">${d1>d0?`Subes a dificultad ${d1} en ${GAMES[R.id].n}.`:d1<d0?`El próximo será algo más fácil.`:''}</p></div>
+  ${pass?`<button class="btn green" id="ok">${R.fromHub?'Volver a Mente':'Seguir'}</button>${R.fromHub?'<button class="btn ghost" id="toMap">Ir al mapa</button>':''}`:`<button class="btn blue" id="re">Probar otro ejercicio</button><button class="btn ghost" id="ok">Dejarlo</button>`}`);
+ if($('#toMap'))$('#toMap').onclick=closeSheet;
+ if(!pass)$('#re').onclick=()=>R.fromHub?R.after():exercise(R.reason,R.onPass,R.after,R.resume);
  $('#ok').onclick=()=>{closeSheet();if(R.after)R.after();else if(R.resume&&G&&G.over&&!G.win)endLevel()}}
 
 /* ---------- v6: niveles sin fin, renacer, maratón, navegación, feedback ---------- */
-const APPV='2.5';
+const APPV='2.7';
 const DEP=()=>{const r=S.rb||0;return S.vd==null?r:Math.min(r,S.vd)};
 function goDepth(d){if(d===DEP())return;S.dp=S.dp||{};S.dp[DEP()]={lvl:S.lvl,stars:S.stars,best:S.best||{}};const t=S.dp[d]||{lvl:d===0?Math.max(31,(S.maxLvl||30)+1):31,stars:{},best:{}};
  S.vd=d;S.lvl=t.lvl;S.stars=t.stars;S.best=t.best;save();drawMap();window.scrollTo(0,0);setTimeout(scrollCur,50);bang(d?`Profundidad ${d}`:'Superficie')}
@@ -1312,14 +1583,14 @@ function maraton(){regen();if(S.lives<=0)return noLives(maraton);
 function marNext(){const t=++cur.mar.t,left=Math.min(5,G.moves),L=marL(t),po=passOpts('m');S.coins+=8;let gift='';if(t%5===0){const b=pick(['dyn','bomb','star']);giveItem(b,1);gift=` · +1 ${ITEMN[b]}`}if(t%10===0){S.rp=(S.rp||0)+1;gift+=' · +1 alma'}
  G=MINA.newGame(L,{boosters:po.ini,pow:po.pow,rockMinus:po.rockMinus,bias:po.bias});G.moves=left+L.moves;cur.L=L;lastGoal=null;armed=null;selCell=-1;
  build();applySnap(G.cells,true);hudPlay(0);$('#crackL').innerHTML='';drawIce();idle();$('#helpline').textContent=`Maratón · tramo ${t+1} · récord ${S.marBest||0}`;bang(`¡Tramo ${t+1}!${gift}`,'big');save();hud()}
-function marEnd(){const t=cur.mar.t;if(!t)S.coins+=10;const rec=t>(S.marBest||0),pe=rec?t-(S.marBest||0):0;if(rec){S.marBest=t;addPE(pe)}save();
+function marEnd(){const t=cur.mar.t;if(!t&&!cur.mar.paid){S.coins+=10;cur.mar.paid=true}const rec=t>(S.marBest||0),pe=rec?t-(S.marBest||0):0;if(rec){S.marBest=t;addPE(pe)}save();
  sheet(`<h2>${rec?'¡Nuevo récord!':'Fin del maratón'}</h2><div class="res"><p>Tramos superados: <b>${t}</b></p><p>Récord: <b>${S.marBest||0}</b></p>${pe?`<p>Puntos de esfuerzo: <b>+${pe}</b></p>`:''}<p>Monedas ganadas: <b>${t?t*8:10}</b></p></div>
   ${cur.mar.extra?'':`<button class="btn blue" id="exm">+5 movimientos y sigue<small>con un ejercicio mental · solo una vez por maratón</small></button>`}<button class="btn" id="end">Terminar</button>`);
  const e=$('#exm');if(e)e.onclick=()=>exercise('5 movimientos más',()=>{cur.mar.extra=1;MINA.addMoves(G,5);hudPlay();idle()},null,true);
  $('#end').onclick=()=>{closeSheet();backToMap()}}
 /* navegación inferior */
-const MARL=8,ALTL=20;function nav(){const n=$('#nav');if(!n)return;newDay();const chest=S.chest!==today(),mOk=S.lvl>MARL||S.rb,aOk=S.lvl>ALTL||S.rb;n.innerHTML=[
- ['tree','s-guante','Árbol',TREE.some(t=>nodeState(t)==='buy')],['chest','s-chest','Retos',(chest&&S.exDone>=3)||S.dDone!==today()],['mar','s-dynH','Maratón',false,!mOk],['alt','s-alma','Renacer',canRebirth(),!aOk],['more','s-brain','Más',false]]
+const MARL=8,ALTL=20;function nav(){const n=$('#nav');if(!n)return;newDay();const chest=S.chest!==today(),aOk=S.lvl>ALTL||S.rb;n.innerHTML=[
+ ['tree','s-guante','Árbol',TREE.some(t=>nodeState(t)==='buy')],['chest','s-chest','Retos',(chest&&S.exDone>=3)||S.dDone!==today()],['mind','s-brain','Mente',false],['alt','s-alma','Renacer',canRebirth(),!aOk],['more','s-brain','Más',false]]
  .map(([id,ic,l,dot,lk])=>`<button class="nb ${lk?'lk':''}" data-n="${id}">${U(ic)}<span>${l}</span>${dot?'<i class="dot"></i>':''}${lk?`<i class="nlk">${U('s-lock')}</i>`:''}</button>`).join('')}
 function lockedSheet(t,l,d){sheet(`<button class="x" id="x">Cerrar</button><h2>${t}</h2><div class="res"><p class="big">Se abre al superar el <b>nivel ${l}</b>.</p><p>${d}</p></div>`);$('#x').onclick=closeSheet}
 function chestSheet(){const dd=S.dDone===today(),wd=S.wDone===weekN(),sn=(S.stamps||0)%7,ok=typeof DEPTH!=='undefined'&&DEPTH[1]&&DEPTH[1].length;
@@ -1327,13 +1598,14 @@ function chestSheet(){const dd=S.dDone===today(),wd=S.wDone===weekN(),sn=(S.stam
  <div class="evc">${U('s-cal')}<div><b>Reto del día</b><div class="sub">${dd?'¡Hecho hoy! Mañana hay otro distinto.':'Un nivel especial distinto cada día. Premio: 1 alma, 50 monedas y un sello.'}</div><div class="sellos">${Array.from({length:7},(_,i)=>`<i class="${i<sn||(dd&&sn===0&&S.stamps)?'on':''}">${U('s-sello')}</i>`).join('')}</div><small class="sub">Con 7 sellos: ${(S.frames||{}).campeon?'300 monedas':'el marco de campeón'}</small>${dd?'':'<button class="btn green" id="evD">Jugar el reto del día</button>'}</div></div>
  <div class="evc">${U('s-trofeo')}<div><b>Reto semanal</b><div class="sub">${wd?'¡Jefe derrotado esta semana! El lunes llega otro.':'Un jefe especial cada semana. Premio: 2 almas, 300 monedas y un trofeo.'}</div><small class="sub">Tus trofeos: ${S.troph||0}</small>${wd?'':'<button class="btn" id="evW">Luchar contra el jefe semanal</button>'}</div></div>
  <div class="daily" id="daily"></div>
+ <div class="evc">${U('s-dynH')}<div><b>Maratón</b><div class="sub">Tramos cada vez más difíciles. Récord de ${S.marBest||0}.</div><button class="btn blue" id="evM" ${S.lvl>MARL||S.rb?'':'disabled'}>${S.lvl>MARL||S.rb?'Jugar maratón':'Supera el nivel '+MARL}</button></div></div>
  <div class="evc">${U('s-lock')}<div><b>Mina secreta</b>${S.secOpen?`<div class="sub">${(S.sec||0)>=10?'¡Completada! Puedes volver por monedas.':`Nivel ${(S.sec||0)+1} de 10. Cada nivel superado da 1 alma.`}</div><button class="btn blue" id="evS">Entrar</button>`:'<div class="sub">Diez niveles durísimos con almas de premio. Se abre en la Tienda por 1.500 monedas.</div>'}</div></div>`);
- $('#x').onclick=closeSheet;drawDaily();const go=k=>{closeSheet();setTimeout(()=>preLevel(k),60)};
+ $('#x').onclick=closeSheet;drawDaily();$('#evM').onclick=maraton;const go=k=>{closeSheet();setTimeout(()=>preLevel(k),60)};
  const a=$('#evD');if(a)a.onclick=()=>go('d');const b=$('#evW');if(b)b.onclick=()=>go('w');const c=$('#evS');if(c)c.onclick=()=>go('s')}
 function moreSheet(){sheet(`<button class="x" id="x">Cerrar</button><h2>Más</h2><div class="links">
  <button class="btn" id="mShop">Tienda</button><button class="btn blue" id="mCard">Ficha del minero</button><button class="btn ghost" id="mStats">Tus números</button><button class="btn ghost" id="mOpts">Ajustes</button><button class="btn ghost" id="mWork">Taller de niveles</button><button class="btn ghost" id="mWhy">Cómo funciona</button><button class="btn ghost" id="mFb">Enviar una opinión</button></div><p class="sub center">Versión ${APPV}</p>`);
  $('#x').onclick=closeSheet;$('#mShop').onclick=()=>shop();$('#mCard').onclick=()=>ficha();$('#mStats').onclick=stats;$('#mOpts').onclick=opts;$('#mWork').onclick=work;$('#mWhy').onclick=why;$('#mFb').onclick=()=>{closeSheet();setTimeout(feedback,250)}}
-document.addEventListener('click',e=>{const b=e.target.closest('#nav .nb');if(!b)return;const n=b.dataset.n;if(b.classList.contains('lk'))return n==='mar'?lockedSheet('Maratón',MARL,'Tramos sin fin, cada vez más difíciles, para ver hasta dónde llegas.'):lockedSheet('Renacer',ALTL,'Al llegar al nivel 30 podrás volver a empezar con poderes permanentes que te harán más fuerte que nadie.');({tree:()=>treeScreen(),chest:chestSheet,mar:maraton,alt:altar,more:moreSheet})[n]()});
+document.addEventListener('click',e=>{const b=e.target.closest('#nav .nb');if(!b)return;const n=b.dataset.n;if(b.classList.contains('lk'))return lockedSheet('Renacer',ALTL,'Al llegar al nivel 30 podrás volver a empezar con poderes permanentes que te harán más fuerte que nadie.');({tree:()=>treeScreen(),chest:chestSheet,mind:()=>training(),alt:altar,more:moreSheet})[n]()});
 $('#coinPill').onclick=()=>{if(G&&!$('#play').hidden&&(busy||G.over))return;shop()};
 document.addEventListener('click',e=>{const b=e.target.closest('.dsb');if(b)goDepth(+b.dataset.d)});
 /* feedback */
@@ -1385,7 +1657,7 @@ function treeScreen(keep){if(!keep)skSel=null;
  const buyable=TREE.some(t=>nodeState(t)==='buy');
  sheet(`<button class="x" id="x">Cerrar</button><h2>Árbol del minero</h2>
   <div class="pebox2"><span class="lvbadge">${L}</span><div class="lvx"><b>Minero nivel ${L}</b><div class="xp"><i style="width:${Math.min(100,(S.peTotal-lo)/(hi-lo)*100)}%"></i></div></div><div class="pts"><b>${S.pe}</b><small>puntos de esfuerzo</small></div></div>
-  <p class="howpts">${buyable?'<b>¡Puedes aprender algo!</b> Toca una habilidad que brille.':'Toca una habilidad para ver qué hace.'} Ganas puntos con cada estrella nueva (+1), cada ejercicio mental (+${2+rank('sabio')}) y el cofre del día (+3).</p>
+  <p class="howpts">${buyable?'<b>¡Puedes aprender algo!</b> Toca una habilidad que brille.':'Toca una habilidad para ver qué hace.'} Ganas puntos con cada estrella nueva (+1), cada trofeo de oro (+2), cada ejercicio mental (+${2+rank('sabio')}) y el cofre del día (+3).</p>
   <div class="skt" style="height:${H}px">
    <svg class="lns" viewBox="0 0 100 ${H}" preserveAspectRatio="none">${ls}</svg>
    <div class="root" style="top:62px"><span class="lvbadge">${L}</span><b>${esc((S.name||'Minero').slice(0,14))}</b></div>
@@ -1462,14 +1734,15 @@ function opts(){sheet(`<button class="x" id="x">Cerrar</button><h2>Ajustes</h2><
  $('#x').onclick=closeSheet;document.querySelectorAll('#sizes button').forEach(b=>b.onclick=()=>{S.size=+b.dataset.s;applySize();save();opts()});
  $('#snd').onclick=()=>{S.sound=!S.sound;save();opts()};
  let armed=0;$('#reset').onclick=()=>{if(Date.now()-armed<5000){const sz=S.size;load({stars:{},...fresh(),size:sz,seen:true});save();closeSheet()}else{armed=Date.now();$('#reset').textContent='¿Seguro? Toca otra vez para borrar'}}}
-function onboard(){const C=[['s-g0','Toca gemas iguales','Toca 2 o más gemas del mismo color que se toquen. Cuantas más a la vez, mejor.'],['s-bomb','Haz poderes','Con 5 juntas sale dinamita, con 7 una bomba y con 9 una estrella. ¡Tócalos para explotar!'],['s-brain','Sin anuncios','Cuando necesites vidas o ayudas, haces un reto mental cortito en vez de ver un anuncio.']];
+function onboard(){const C=[['s-g0','Toca gemas iguales','Toca 2 o más gemas del mismo color que se toquen. Cuantas más a la vez, mejor.'],['s-bomb','Haz poderes','Con 5 juntas sale dinamita, con 7 una bomba y con 9 una estrella. ¡Tócalos para explotar!'],['s-brain','Sin anuncios','Toca Mente para ganar vidas y poderes con juegos de memoria, cálculo y lógica.']];
  sheet(`<h2>¡Bienvenido a la mina!</h2><div class="onb">${C.map(([i,t,d])=>`<div class="oc">${U(i)}<div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div><button class="btn green big" id="go">¡Empezar!</button>`);$('#go').onclick=closeSheet}
 function why(){sheet(`<button class="x" id="x">Cerrar</button><h2>Cómo funciona</h2>
  <div class="res"><p><b>Juega:</b> toca 2 o más gemas iguales que se toquen. Cuantas más a la vez, mejor: con 5 sale dinamita, con 7 una bomba y con 9 una estrella. Dos poderes juntos se combinan.</p>
  <p><b>Rocas:</b> se rompen al explotar gemas a su lado. <b>Pepitas de oro:</b> explota gemas junto a ellas o debajo para bajarlas hasta el fondo.</p>
- <p><b>Sin anuncios:</b> en lugar de ver un anuncio, haces un ejercicio mental de menos de un minuto para ganar vidas, movimientos extra, ayudas y el cofre del día.</p>
+ <p><b>Sin anuncios:</b> en lugar de ver un anuncio, haces un ejercicio mental a tu ritmo para ganar vidas, movimientos extra, ayudas y el cofre del día.</p>
  <p><b>Niveles:</b> los fáciles se pasan casi siempre, los normales unas 3 de cada 4 veces y los difíciles necesitan ayudas.</p></div>
- <p class="sub">El ejercicio de velocidad (Vistazo) sale más a menudo: en el estudio ACTIVE, este tipo de entrenamiento se asoció con un 25% menos de diagnósticos de demencia 20 años después (NIH, 2026). Moverse, oír bien y ver gente siguen siendo lo que más protege. No es un producto médico.</p>`);$('#x').onclick=closeSheet}
+ <p class="sub">En Mente, cada juego ajusta su dificultad. Supera tres juegos distintos para ganar un imán. Los faroles se guardan aunque cambie el día.</p>
+ <p class="sub">El trofeo de oro es opcional. Completa el nivel en el número de jugadas indicado para ganar dos puntos de esfuerzo extra la primera vez. Puedes usar poderes y herramientas.</p>`);$('#x').onclick=closeSheet}
 function work(){const base=S.custom||LEVELS[Math.min(S.lvl,LEVELS.length)-1];const txt=JSON.stringify({cls:base.cls,colors:base.colors,goals:base.goals,map:base.map,moves:base.moves},null,1);
  sheet(`<button class="x" id="x">Cerrar</button><h2>Taller de niveles</h2>
   <p class="sub">Cambia el nivel y pulsa Calibrar: el simulador juega cientos de partidas y elige los movimientos para que se cumpla la clase (E: casi siempre, N: 75%, H: 5% sin ayudas y 50% con ayudas). Mapa de 7 columnas: <b>.</b> gema, <b>#</b> hueco, <b>1 2 3</b> roca, <b>o</b> pepita. Colores: 0 rubí, 1 zafiro, 2 esmeralda, 3 topacio, 4 amatista.</p>
@@ -1487,7 +1760,8 @@ const applySize=()=>{document.documentElement.classList.remove('s2','s3');if(S.s
 
 $('#mines').addEventListener('click',e=>{const n=e.target.closest('[data-l]');if(n&&!n.disabled)preLevel(+n.dataset.l)});
 
-$('#lifePill').onclick=()=>{if(S.lives<MAXL)noLives(null)};
+$('#lifePill').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.click()}};
+$('#lifePill').onclick=()=>{if(S.lives<MAXL&&(!G||!G.over&&!busy))noLives(null)};
 
 function start(data){load(data);regen();newDay();applySize();drawMap();scrollCur();
  if(!S.seen){S.seen=true;save();onboard()}
