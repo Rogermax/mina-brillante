@@ -166,7 +166,9 @@ function training(reward=S.lives<MAXL?'vida':'bomb'){
 function grantLife(){
  regen();
  if(S.lives>=MAXL){giveItem('bomb',1);return 'una bomba porque ya tienes todas las vidas'}
- S.lives++;regen();
+ const gain=talents().balsamo&&S.lives+2<=MAXL?2:1;
+ S.lives+=gain;regen();
+ if(gain===2)return 'dos vidas';
 }
 function gameMenu(){
  const tile=k=>`<button data-game="${k}">${ICON[k]}<span><b>${GAMES[k].n}</b><small>${S.lamps.includes(k)?'✓ Farol encendido':'Nivel '+Math.floor(S.ex[k].d)}</small></span></button>`;

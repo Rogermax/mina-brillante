@@ -1,0 +1,298 @@
+// Vista del árbol. Las coordenadas de mundo pertenecen al grafo, no a la pantalla.
+function constellation(startId='raiz'){
+ const T=Talents;
+ const abort=new AbortController();
+ const listen=(el,event,handler,opts={})=>el.addEventListener(event,handler,{...opts,signal:abort.signal});
+ let focus=T.byId.get(startId)||T.core,mode='map',school=Math.max(0,focus.b),route,owned,plan;
+ let cx=0,cy=0,scale=1,screenW=0,screenH=0,low=.1;
+ let raf=0,confirmTo=null,toast='',resize;
+ const dispose=()=>{abort.abort();resize?.disconnect();cancelAnimationFrame(raf)};
+ const schoolOptions=T.schools.map((s,i)=>`<option value="${i}">${s.name}</option>`).join('');
+ sheet(`<section class="atlas" aria-label="Árbol de talentos">
+  <header class="atHeader">
+   <h2>Talentos</h2><strong id="atPe"></strong>
+   <button id="atCraft">Oficios</button><button id="x">Cerrar</button>
+  </header>
+  <div class="atMain">
+   <div class="atMap">
+    <div class="atBar">
+     <select id="atSchool" aria-label="Ir a una rama"><option value="-1">Seis ramas</option>${schoolOptions}</select>
+     <button id="atAll">Ver todo</button><button id="atView">Lista</button>
+    </div>
+    <div id="atWorld" tabindex="0" role="group" aria-label="Mapa de talentos. Usa las flechas para moverte o abre la lista para elegir por nombre.">
+     <svg id="atSky" aria-hidden="true" width="100%" height="100%"></svg>
+     <div class="atZoom">
+      <button id="atPlus" aria-label="Acercar">+</button>
+      <button id="atHome" aria-label="Volver al centro"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><path d="M16 1v10m0 10v10M1 16h10m10 0h10"/></svg></button>
+      <button id="atMinus" aria-label="Alejar">−</button>
+     </div>
+    </div>
+    <div id="atList" hidden></div>
+   </div>
+   <div class="atDetails"><div id="atInfo" aria-live="polite"></div><div class="atFooter">
+    <span id="atCount"></span><button id="atUndo">Deshacer</button><button id="atReset">Recuperar PE</button>
+   </div></div>
+  </div>
+ </section>`,dispose);
+ const world=$('#atWorld'),sky=$('#atSky'),list=$('#atList'),info=$('#atInfo'),picker=$('#atSchool');
+ const at=id=>T.byId.get(id);
+ const hue=b=>b<0?'#ffe5aa':T.schools[b].color;
+ const icon=(id,r)=>`<use href="#${id}" x="${-r}" y="${-r}" width="${r*2}" height="${r*2}"/>`;
+ const xy=(x,y)=>`translate(${x} ${y})`;
+ const circle=(r,cls)=>`<circle class="${cls}" r="${r}"/>`;
+ const star=(r,x,y)=>`<path d="M0 -${r} Q0 0 ${r} 0 Q0 0 0 ${r} Q0 0 -${r} 0 Q0 0 0 -${r}" transform="${xy(x,y)}"/>`;
+ function art(){
+  let seed=496,skyMarks='';
+  const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+  for(let i=0;i<1000;i++){
+   const x=Math.round(rnd()*2800)-1400,y=Math.round(rnd()*2800)-1400;
+   skyMarks+=i%17===0?star(4,x,y):`<circle cx="${x}" cy="${y}" r="${i%5===0?1.5:.85}"/>`;
+  }
+  let rings='';
+  for(const r of [62,110,155,182,320,463,485,612,735,754,895,1054,1190,1325,1348]){
+   rings+=circle(r,'orbit');
+  }
+  for(const r of [163,470,740,1336]){
+   const count=r<200?60:r<500?180:360;
+   for(let j=0;j<count;j++){
+    const len=j%5===0?8:3;
+    rings+=`<path d="M0 ${r}v${len}" transform="rotate(${j*360/count})"/>`;
+   }
+  }
+  for(let j=0;j<12;j++){
+   rings+=`<path d="M0 50V1348" transform="rotate(${j*30})"/>`;
+  }
+  for(const g of T.groups)for(const {crown:c} of g){
+   rings+=`<g transform="${xy(c.x,c.y)}" style="color:${hue(c.b)}">${circle(133,'orbit')}${circle(80,'orbit')}${circle(54,'orbit')}<path d="M0 -76 66 38 -66 38ZM0 76 66 -38 -66 -38Z"/></g>`;
+  }
+  const lines=T.edges.map(([a,b],i)=>`<path id="edge${i}" d="M${a.x} ${a.y}L${b.x} ${b.y}"/>`).join('');
+  const marks=T.nodes.map(n=>{
+   const gate=n.kind==='gate',center=n===T.core,major=n.kind==='crown';
+   const r=center?38:gate?30:major?34:20;
+   return `<g class="atNode ${n.kind==='root'?'origin':n.kind}" style="color:${hue(n.b)}" data-skill="${n.id}" transform="${xy(n.x,n.y)}">
+    ${circle(Math.max(32,r+7),'hot')}${circle(r+5,'aura')}
+    ${major||center?`<rect class="bezel" x="-${r*.78}" y="-${r*.78}" width="${r*1.56}" height="${r*1.56}" transform="rotate(45)"/>`:''}
+    ${circle(r,'rim')}${circle(r-4,'face')}${icon(n.icon,r*.69)}
+    ${gate?`<g transform="translate(0 41)"><rect x="-45" y="-11" width="90" height="23" rx="8" class="tag"/><text y="6">${n.name}</text></g>`:''}
+    ${major?`<text class="atMajor" y="58">${n.name}</text>`:''}
+    <path d="M-5 0 -1 4 6 -4" transform="translate(${r*.72} ${-r*.72})" class="tick"/>
+   </g>`;
+  }).join('');
+  sky.innerHTML=`<defs>
+   <radialGradient id="gemHalo"><stop offset="0" stop-color="#ffebae" stop-opacity=".45"/><stop offset="1" stop-color="#eaa95b" stop-opacity="0"/></radialGradient>
+   <radialGradient id="atStone" cx=".35" cy=".2" r=".85"><stop stop-color="#365365"/><stop offset="1" stop-color="#07111d"/></radialGradient>
+   </defs>
+   <g class="atDust">${skyMarks}</g>
+   <g class="atRings">${rings}</g>
+   <g class="atEdges">${lines}</g>
+   <g id="atNodes">${marks}</g>`;
+ }
+ const clamp=(a,b,x)=>Math.max(a,Math.min(b,x));
+ function position(){
+  const w=screenW/scale,h=screenH/scale;
+  const maxX=Math.max(0,1390-w*.36),maxY=Math.max(0,1390-h*.36);
+  cx=clamp(-maxX,maxX,cx);cy=clamp(-maxY,maxY,cy);
+  sky.setAttribute('viewBox',`${cx-w/2} ${cy-h/2} ${w} ${h}`);
+  world.classList.toggle('distant',scale<.62);
+  $('#atMinus').disabled=scale<=low+.001;
+  $('#atPlus').disabled=scale>=1.8;
+  $('#atAll').textContent=scale<=low+.001?'Centro':'Ver todo';
+ }
+ function measure(){
+  screenW=world.clientWidth;screenH=world.clientHeight;
+  low=Math.min(screenW,screenH)/2770;
+ }
+ function homeZoom(){return clamp(.69,1.3,Math.min(screenW/353,screenH/338))}
+ function frame(x,y,z,instant=false){
+  cancelAnimationFrame(raf);
+  z=clamp(low,1.8,z);
+  if(instant||RM){cx=x;cy=y;scale=z;position();return}
+  const sx=cx,sy=cy,sz=scale,t0=performance.now();
+  function step(now){
+   const f=1-(1-Math.min(1,(now-t0)/300))**3;
+   cx=sx+(x-sx)*f;cy=sy+(y-sy)*f;scale=sz+(z-sz)*f;
+   position();if(f<1)raf=requestAnimationFrame(step);
+  }
+  raf=requestAnimationFrame(step);
+ }
+ function zoom(z,x=0,y=0){
+  cancelAnimationFrame(raf);
+  z=clamp(low,1.8,z);
+  cx+=x*(1/scale-1/z);cy+=y*(1/scale-1/z);scale=z;position();
+ }
+ function refresh(){
+  owned=new Set(['raiz',...S.talents]);route=T.paths(owned);
+  $('#atPe').textContent=S.pe+' PE';
+  $('#atCount').textContent=S.talents.length+' / '+(T.nodes.length-1);
+  $('#atReset').disabled=$('#atUndo').disabled=!S.talents.length;
+ }
+ function highlight(){
+  const path=new Set(plan.list.map(n=>n.id));
+  for(const el of sky.querySelectorAll('[data-skill]')){
+   const n=at(el.dataset.skill);
+   const active=owned.has(n.id);
+   el.classList.toggle('acquired',active);
+   el.classList.toggle('nearby',!active&&n.near.some(id=>owned.has(id)));
+   el.classList.toggle('chosen',n===focus);
+   el.classList.toggle('itinerary',path.has(n.id));
+  }
+  const links=sky.querySelector('.atEdges').children;
+  T.edges.forEach(([a,b],i)=>{
+   const p=owned.has(a.id),q=owned.has(b.id);
+   links[i].setAttribute('class',p&&q?'active':(path.has(a.id)||p)&&(path.has(b.id)||q)?'road':p||q?'next':'');
+  });
+ }
+ function renderList(){
+  const s=T.schools[school];
+  const row=n=>`<button data-list="${n.id}" aria-pressed="${focus===n}">${U(n.icon)}
+   <span><b>${n.name}</b><small>${n.desc}</small></span>
+   <strong>${owned.has(n.id)?'✓':route(n.id).cost+' PE'}</strong></button>`;
+  list.innerHTML=`<b class="atListTitle">${s.name}</b>${row(T.gates[school])}
+   ${T.groups[school].map(g=>row(g.crown)).join('')}
+   <details><summary>Talentos menores</summary>${T.groups[school].map(g=>`<h3>${g.crown.name}</h3>${g.band.map(row).join('')}`).join('')}</details>`;
+ }
+ function setMode(next){
+  mode=next;
+  list.hidden=mode!=='list';world.hidden=!list.hidden;
+  $('#atView').textContent=mode==='map'?'Lista':'Mapa';
+  $('#atAll').hidden=mode==='list';
+  if(mode==='list'){if(focus===T.core)select(T.gates[school],false);else renderList();picker.value=school;list.scrollTop=0}
+  else {measure();frame(focus.x,focus.y,focus===T.core?homeZoom():1,true)}
+ }
+ function describe(){
+  const n=focus,learned=owned.has(n.id);
+  if(n===T.core){
+   info.innerHTML=`<h3>Elige tu camino</h3>
+    <p>Toca un símbolo o abre la lista. Gana puntos de esfuerzo (PE) con estrellas, trofeos y juegos mentales.</p>
+    <button class="atPrimary" id="atGuide">${S.talents.length?'Ver mi última mejora':'Explorar Prisma'}</button>`;
+   $('#atGuide').onclick=()=>select(at(S.talents.at(-1))||T.gates[0]);return;
+  }
+  const num=plan.list.length,afford=plan.cost<=S.pe;
+  const cost=num>1?num+' pasos · '+plan.cost+' PE':n.cost+' PE';
+  const next=plan.list[0];
+  const label=confirmTo===n.id?'Confirmar · '+plan.cost+' PE':num>1?'Aprender ruta · '+plan.cost+' PE':'Aprender · '+n.cost+' PE';
+  const rank=n.kind==='small'?talents()[n.effect]||0:0;
+  let actions='';
+  let target;
+  if(learned){
+   const branch=n.kind==='gate'?T.groups[n.b][0].crown:n.kind==='small'?T.groups[n.b][n.ring].crown:n;
+   target=!owned.has(branch.id)?branch:T.groups[n.b].find(g=>!owned.has(g.crown.id))?.crown;
+   actions=target?`<button id="atNext" class="atPrimary">Ver ${target.name}</button>`:'<button class="atPrimary" id="atNext">Volver al centro</button>';
+  }else if(afford){
+   actions=`<button class="atPrimary" id="atBuy">${label}</button>`;
+  }else if(num>1)actions=`<button class="atPrimary" id="atStep">Primer paso · ${next.name}</button>`;
+  else actions='<button class="atPrimary" id="atEarn">Ganar puntos en Mente</button>';
+  info.innerHTML=`<div class="atName" style="--school:${hue(n.b)}">${U(n.icon)}<h3>${n.name}</h3>
+   <small>${learned?'✓ Aprendido':cost}</small></div>
+   <p>${n.desc}${rank>0?' · '+rank+' de 10':''}</p>
+   ${toast?`<p class="atNote">${toast}</p>`:!learned&&!afford&&num===1?`<p class="atNote">Te faltan ${plan.cost-S.pe} PE.</p>`:''}
+   ${actions}`;
+  if($('#atNext'))$('#atNext').onclick=()=>select(target||T.core);
+  if($('#atStep'))$('#atStep').onclick=()=>select(next);
+  if($('#atEarn'))$('#atEarn').onclick=()=>{dispose();training()};
+  if($('#atBuy'))$('#atBuy').onclick=()=>{
+   if(num>1&&confirmTo!==n.id){
+    confirmTo=n.id;toast='Se aprenderán los '+num+' talentos iluminados.';describe();return;
+   }
+   if(!T.learn(S,n.id))return;
+   save();winS();refresh();select(n,false,num>1?'Has aprendido la ruta completa.':'Talento aprendido.');
+   if(!RM)$('#atPe').animate([{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:380});
+  };
+ }
+ function select(n,center=true,message=''){
+  focus=n;confirmTo=null;toast=message;
+  if(n.b>=0)school=n.b;
+  picker.value=n===T.core&&mode==='map'?-1:school;
+  plan=route(n.id);highlight();describe();
+  if(mode==='list'){
+   const sc=list.scrollTop,open=list.querySelector('details')?.open;
+   renderList();list.querySelector('details').open=!!open;list.scrollTop=sc;
+  }else if(center){
+   measure();
+   const z=n===T.core?homeZoom():Math.max(.94,Math.min(1.35,scale));
+   frame(n.x,n.y,z);
+  }
+ }
+ function overview(){
+  if(scale<=low+.001){select(T.core);return}
+  frame(0,0,low);
+ }
+ function recover(all){
+  const n=all?S.talents.length:1;
+  if(n===0)return;
+  const last=at(S.talents.at(-1));
+  if(all){
+   const cost=S.talents.reduce((sum,id)=>sum+at(id).cost,0);
+   info.innerHTML=`<h3>¿Recuperar ${cost} PE?</h3><p>Se quitarán tus ${n} talentos. Mantienes los oficios y el progreso de la mina.</p>
+    <div class="atConfirm"><button id="atCancel">Cancelar</button><button id="atYes" class="atPrimary">Recuperar</button></div>`;
+   $('#atCancel').onclick=()=>select(focus,false);$('#atYes').onclick=apply;
+  }else apply();
+  function apply(){
+   const amount=T.refund(S,n);
+   save();refresh();select(all?T.core:last,true,'Recuperas '+amount+' PE.');
+  }
+ }
+ function chooseBranch(){
+  if(picker.value==='-1'){setMode('map');select(T.core);return}
+  const idx=+picker.value;
+  select(T.gates[idx]);
+  if(mode==='list')list.scrollTop=0;
+ }
+ $('#x').onclick=closeSheet;
+ $('#atCraft').onclick=()=>{dispose();treeScreen()};
+ $('#atUndo').onclick=()=>recover(false);
+ $('#atReset').onclick=()=>recover(true);
+ $('#atView').onclick=()=>setMode(mode==='map'?'list':'map');
+ $('#atAll').onclick=overview;picker.onchange=chooseBranch;
+ $('#atHome').onclick=()=>select(T.core);
+ $('#atPlus').onclick=()=>zoom(scale*1.5);
+ $('#atMinus').onclick=()=>zoom(scale/1.5);
+ list.onclick=e=>{const el=e.target.closest('[data-list]');if(el)select(at(el.dataset.list))};
+ // Gestos propios del mapa. Un arrastre jamás compra un talento.
+ const fingers=new Map();
+ let anchor=null,dragged=false,span=0;
+ const distance=()=>{const [p,q]=fingers.values();return Math.hypot(p.x-q.x,p.y-q.y)};
+ listen(sky,'pointerdown',e=>{
+  if(e.button!==0)return;
+  cancelAnimationFrame(raf);sky.setPointerCapture(e.pointerId);
+  const p={x:e.clientX,y:e.clientY};
+  fingers.set(e.pointerId,p);
+  if(fingers.size===1){dragged=false;anchor={...p,id:e.target.closest('[data-skill]')?.dataset.skill}}
+  else {dragged=true;span=distance()}
+ });
+ listen(sky,'pointermove',e=>{
+  const p=fingers.get(e.pointerId);if(!p)return;
+  const dx=e.clientX-p.x,dy=e.clientY-p.y;
+  p.x=e.clientX;p.y=e.clientY;
+  if(fingers.size>=2){
+   const [u,v]=fingers.values(),d=distance(),rect=world.getBoundingClientRect();
+   if(span>1)zoom(scale*d/span,(u.x+v.x)/2-rect.x-screenW/2,(u.y+v.y)/2-rect.y-screenH/2);
+   span=d;
+  }else{
+   if(Math.hypot(p.x-anchor.x,p.y-anchor.y)>6)dragged=true;
+   if(dragged){cx-=dx/scale;cy-=dy/scale;position()}
+  }
+ });
+ listen(sky,'pointerup',e=>{
+  if(!fingers.delete(e.pointerId)||dragged||fingers.size)return;
+  if(scale<.62){
+   const rect=world.getBoundingClientRect();
+   frame(cx+(e.clientX-rect.x-screenW/2)/scale,cy+(e.clientY-rect.y-screenH/2)/scale,1.05);
+  }else if(anchor.id)select(at(anchor.id));
+ });
+ listen(sky,'pointercancel',e=>{dragged=true;fingers.delete(e.pointerId)});
+ listen(sky,'wheel',e=>{
+  e.preventDefault();
+  const box=world.getBoundingClientRect();zoom(scale*Math.exp(-e.deltaY*.002),e.clientX-box.x-screenW/2,e.clientY-box.y-screenH/2);
+ },{passive:false});
+ listen(world,'keydown',e=>{
+  const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(delta){e.preventDefault();cx+=delta[0]*80/scale;cy+=delta[1]*80/scale;position()}
+  if(e.key==='Home')select(T.core);
+  if(e.key==='+'||e.key==='-')zoom(scale*(e.key==='+'?1.5:1/1.5));
+ });
+ art();refresh();select(focus,false);measure();
+ frame(focus.x,focus.y,focus===T.core?homeZoom():1.05,true);
+ resize=new ResizeObserver(()=>{if(mode==='map'){const wasAll=scale<=low+.001;measure();scale=wasAll?low:Math.max(low,scale);position()}});
+ resize.observe(world);
+}

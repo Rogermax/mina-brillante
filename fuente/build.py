@@ -49,6 +49,9 @@ images=':root{'+''.join(background(var, file) for var,file in [
 parts = {
     '<!--PIEDRAS-->': '\n'.join(gemas())+'\n'+open(d+'ornamentos.svg').read(),
     '/*CAVERNA*/': images+open(d+'caverna.css').read()+open(d+'estilos.css').read(),
+    '/*CONSTELACIONES*/': open(d+'constelaciones.js').read(),
+    '/*ATLAS_CSS*/': open(d+'constelaciones.css').read(),
+    '/*TALENTOS*/': open(d+'talentos.js').read().split('if(typeof module')[0],
     '/*ESTILOS*/': open(d+'estilos.js').read(),
     '/*ENGINE*/': eng,
     '/*LEVELS*/': lv,
