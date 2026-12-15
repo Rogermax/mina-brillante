@@ -130,3 +130,7 @@ html[data-style=cielo]{
  [data-style=cielo] .landscape::before{background-size:100% 100%}
  [data-style=cobre] .landscape::before{background-size:110% 100%}
 }
+.sampleBar{display:flex;align-items:center;justify-content:space-between;max-width:560px;margin:6px auto -6px;padding:0 12px;border-top:1px solid var(--line);font-size:max(15px,.84rem);color:var(--mute)}
+.sampleBar a{color:var(--gold);font-weight:bold;text-decoration:none;padding:9px 0}
+.sampleTag{margin:6px 0;font-weight:bold;text-align:center;color:var(--gold)}
+.sampleLink{display:grid;place-items:center;text-align:center;text-decoration:none}

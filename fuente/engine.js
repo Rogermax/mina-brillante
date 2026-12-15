@@ -12,7 +12,7 @@ function newGame(L,opts={}){
   moves:L.moves+(opts.extraMoves||0),colors:L.colors,min:L.min||2,goal:{g:Object.assign({},L.goals.gems||{}),r:0,n:L.goals.gold||0,i:0,k:0,l:0,b:0},ice:new Array(W*H).fill(0),
   nSpawned:0,over:false,win:false,frames:[],used:0,score:0,bIds:[],up:opts.up||{},pw:opts.pow||[5,7,9],bias:0,
   talents:opts.talents||{},echo:Math.max(1,Math.min(3.6,opts.echo||1)),source:'',chainMove:false,
-  bossCycle:opts.talents?.guardia?4:3,savedMoves:0,turnCharge:0,extraGems:0,extraDamage:0};
+  guardian:opts.guardian||0,bossCycle:opts.talents?.guardia?4:3,savedMoves:0,turnCharge:0,extraGems:0,extraDamage:0};
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const ch=L.map[y][x],i=y*W+x;
   if(ch==='#'){G.hole[i]=true;continue}
   if('123'.includes(ch)){G.cells[i]={id:UID++,k:'r',hp:Math.max(1,+ch-(opts.rockMinus||0))};if(L.goals.rocks)G.goal.r++}
@@ -148,8 +148,26 @@ function tap(G,i){
 function afterMove(G){
  if(G.goal.l>0&&!G.lavaHit&&(!G.talents.dique||G.used%2===0)){const ls=G.cells.map((c,i)=>c&&c.lava?i:-1).filter(i=>i>=0).sort(()=>G.rnd()-.5);
   for(const l of ls){const t=nb(G,l).filter(n=>G.cells[n]&&G.cells[n].k==='g');if(t.length){const n=t[Math.floor(G.rnd()*t.length)];G.cells[n]={id:UID++,k:'r',hp:1,lava:1};G.goal.l++;push(G,'fall',{type:'lava',at:n});break}}}
- const bi=G.cells.findIndex(c=>c&&c.boss);if(bi>=0&&G.used%G.bossCycle===0){const gs=G.cells.map((c,i)=>c&&c.k==='g'?i:-1).filter(i=>i>=0).sort(()=>G.rnd()-.5).slice(0,2);
-  for(const n of gs)G.cells[n]={id:UID++,k:'r',hp:1,foe:1};if(gs.length)push(G,'fall',{type:'boss',at:bi,cells:gs})}
+ const bi=G.cells.findIndex(c=>c&&c.boss);
+ if(bi>=0&&G.used%G.bossCycle===0){
+  // Cada guardián tiene una respuesta distinta. En el tercer encuentro
+  // se puede interrumpir el ataque reservando un poder para este turno.
+  const interrupted=G.guardian===2&&G.source==='power';
+  if(interrupted)push(G,'fall',{type:'parry',at:bi});
+  else{
+   const kind=G.guardian;
+   const targets=G.cells.flatMap((c,i)=>c&&c.k==='g'&&!G.ice[i]?[i]:[]);
+   // Mantener al menos dos gemas disponibles incluso en tableros pequeños.
+   const count=Math.max(0,Math.min(2,targets.length-2));
+   const gs=targets.sort(()=>G.rnd()-.5).slice(0,count);
+   for(const n of gs){
+    if(kind===1)G.ice[n]=1;
+    else if(kind===2)G.cells[n]={id:UID++,k:'r',hp:1,foe:1,ch:G.cells[n].c};
+    else G.cells[n]={id:UID++,k:'r',hp:1,foe:1};
+   }
+   if(gs.length)push(G,'fall',{type:'boss',at:bi,cells:gs,guardian:kind});
+  }
+ }
  let ch=0;for(const c of G.cells)if(c&&c.cham){let n=Math.floor(G.rnd()*(G.colors-1));if(n>=c.c)n++;c.c=n;ch++}if(ch)push(G,'fall',{type:'cham'})}
 function useTool(G,tool,i,j){if(G.over)return null;const p=G.cells[i];if(!p)return null;G.frames=[];
  G.source='tool';G.chainMove=false;

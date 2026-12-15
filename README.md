@@ -96,3 +96,11 @@ La paleta de la barra superior o **Más → Cambiar aspecto** permite elegir ent
 **Juegos** reúne los retos periódicos, Mosaico y dos puzles sin reloj ni coste de vidas. En **Acueductos** gira las piezas para llevar el agua a todas las casillas. En **Astrolabio** retira parejas de fichas descubiertas y con un lateral libre. Cada tablero tiene una solución inicial. Si se agotan las parejas, se puede deshacer, reiniciar o ganar una redistribución con un juego mental. En Acueductos el ejercicio repara hasta tres piezas.
 
 Se guardan el tablero en curso y la siguiente etapa de cada juego en `S.rooms`. Cada nivel completado da de uno a tres PE y de 15 a 25 monedas. Los símbolos se dibujan con `fuente/astros.svg`, las reglas están en `fuente/salas.js` y la interfaz en `fuente/salon.js` y `fuente/salon.css`. Pruebas con `node fuente/tests/salas.cjs` y, con el servidor y Playwright, `node fuente/tests/salon.cjs 8000`.
+
+## 3.2 · Guardianes y comparativa
+
+Abre [comparar.html](comparar.html) desde la raíz de la web o desde la carpeta descargada. Las pruebas se ejecutan en memoria y se reinician al recargar la página. Incluyen los tres paisajes con acceso directo a sus respectivos puzles, una partida de árbol con 95 PE y dos perfiles para probar el mismo guardián con una semilla común. El perfil de regreso ha invertido 63 PE y vuelve a la superficie desde la primera profundidad. Es una demostración y no altera la partida habitual.
+
+El Centinela de cobre deja caer rocas, el Búho de hielo congela gemas y el León dorado encadena fichas. Para impedir las cadenas, activa un poder cuando el contador indique que falta una jugada. Los ataques se alternan por tramos de diez niveles y por profundidad. Ninguno añade objetivos obligatorios. El talento Guardia retrasa los ataques. La vida y el aviso del próximo ataque están encima de las gemas.
+
+La pantalla de nivel está en `fuente/campana.js` y `fuente/campana.css`. La ilustración panorámica de los tres guardianes está incluida en el juego sin conexión. `fuente/muestra.js` contiene los perfiles de prueba. Verifica los ataques con `node fuente/tests/guardianes.cjs` y la comparación con `node fuente/tests/muestra.cjs 8000`.

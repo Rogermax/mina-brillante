@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07171d">
+<title>Las tres minas · Mina Brillante</title>
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark;--gold:#ffdf9f;--paper:#fff3dc;--muted:#c0d3d5;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);font:17px/1.36 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#06131a}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,#07151be8,#06151ae3 58%,#06131a 92%),url(fuente/panorama.webp) center/cover}
+main{width:min(1160px,94%);margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 0 max(26px,env(safe-area-inset-bottom))}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:20px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(27px,3vw,40px)/1 var(--serif);display:flex;align-items:center;gap:14px;letter-spacing:-.02em;color:var(--paper)}
+h1 svg{color:#e4ba74;width:70px;flex-shrink:0}
+.sub{color:var(--muted);font-size:16px;margin-top:8px}
+a{color:inherit;text-underline-offset:4px;touch-action:manipulation}
+a:focus-visible{outline:3px solid #9deee6;outline-offset:3px}
+a.button{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;min-height:50px;border:1px solid #dcbf80a1;padding:9px 16px;border-radius:11px;color:var(--gold);font-size:17px;font-weight:600;background:#08161966;line-height:1.26;transition:filter .2s,box-shadow .2s,transform .2s}
+a.button.primary{border:1px solid #ffe6aa;background:linear-gradient(#ffe49e,#dcb06c);color:#281d10;box-shadow:0 3px 8px #0005,inset 0 1px #fff2ca88}
+a.button:active{transform:translateY(2px)}
+@media(hover:hover){a.button:hover{filter:brightness(1.13);box-shadow:0 2px 22px #ffe2af28}}
+.editions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,23px)}
+.cover{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(380px,52vh,550px);padding:clamp(14px,1.7vw,23px);border:1px solid #c6aa69ad;border-radius:18px;overflow:hidden;isolation:isolate;box-shadow:0 18px 34px #0004}
+.cover::before,.cover::after{content:'';position:absolute;inset:0;z-index:-1}
+.cover::before{background:linear-gradient(180deg,transparent 26%,var(--shadow) 70%,var(--solid) 94%),var(--art) 50% 25%/cover}
+.cover::after{inset:7px;border:1px solid #f1c17955;border-radius:12px;mask-image:linear-gradient(#000 0%,transparent 65%)}
+.cover h2{font:normal clamp(30px,3.2vw,45px)/1.1 var(--serif);letter-spacing:-.035em;text-shadow:0 1px 5px #02161c;margin:8px 0}
+.cover p{font-size:16px;font-weight:500;line-height:1.34;min-height:3em;color:#e3eeee;margin:0 0 10px;text-wrap:pretty}
+.cover .button+.button{margin-top:9px}
+.cover small{background:var(--solid);border:1px solid #ebc67a88;position:absolute;display:grid;place-items:center;top:17px;left:17px;color:var(--gold);font:20px var(--serif);width:46px;height:46px;border-radius:100%;outline:1px solid #ffe4a6a6;outline-offset:3px}
+.cave{--art:url(fuente/caverna.webp);--solid:#0b262c;--shadow:#071e23ef}
+.chart{--art:url(fuente/mapa.webp);--solid:#f4e3bf;--shadow:#faeac9f5;border-color:#f6dfa6;color:#102f3a}
+.chart small{color:#723c18;outline-color:#723c18;border-color:#723c18}
+.chart::after{border-color:#48331c66}
+.chart h2{font-style:italic;text-shadow:none}
+.chart p{color:#23373e}
+.chart .button{color:#123845;border-color:#996f45;background:#fcf1d0aa}
+.chart .button.primary{color:#f7f2dc;background:linear-gradient(#245263,#143d4c);border-color:#082a32}
+.stars{--art:url(fuente/cielo.webp);--solid:#14142e;--shadow:#12102deb;border-color:#b79ddb}
+.stars .button.primary{background:linear-gradient(#ebdffe,#bfacf1);border-color:#e1caff;color:#191333}
+.stars .button:not(.primary){border-color:#8370b8;color:#f0dcff}
+.tests{display:grid;grid-template-columns:1fr 1.32fr;gap:clamp(14px,1.6vw,23px);margin-top:20px}
+.tests article{padding:18px 22px 20px;border-radius:16px;box-shadow:inset 0 0 0 1px #c9b18155;background:linear-gradient(115deg,#112a32,#0a1e26);display:flex;flex-direction:column;justify-content:space-between}
+.tests h2{color:#f3d9ac;font:normal clamp(25px,2.4vw,32px)/1.2 var(--serif);letter-spacing:-.02em}
+.tests p{color:var(--muted);font-size:16px;margin:6px 0 16px}
+.actions{display:flex;align-items:stretch;gap:10px}
+.actions a{flex:1}
+.tests .button{color:#ffebbe;border-color:#a3916e;background:#19343b}
+footer{padding-top:22px;font-size:16px;color:var(--muted)}
+footer a{color:var(--gold)}
+@media(max-width:890px){.tests,.editions{gap:12px}.cover p{min-height:4.2em}.actions a.button,.cover a.button{font-size:16px;padding-inline:8px}.tests article{padding:16px}.actions{gap:8px}}
+@media(max-width:730px){
+ main{width:min(94%,510px);padding-top:18px}
+ header{align-items:flex-start;flex-direction:column;gap:6px;margin-bottom:14px;padding-inline:4px}
+ h1{font-size:32px;gap:8px}h1 svg{width:53px}
+ .sub{margin-top:4px;text-wrap:pretty}
+ .editions,.tests{grid-template-columns:1fr}
+ .cover{min-height:300px;padding:17px}
+ .cover h2{font-size:35px}
+ .cover p{min-height:0;max-width:350px;margin-bottom:14px;text-shadow:0 1px 4px var(--solid)}
+ .cover::before{background:linear-gradient(180deg,transparent 10%,var(--shadow) 61%,var(--solid)),var(--art) center 28%/cover}
+ .cover a.button{font-size:17px;min-height:48px}
+ .tests{margin-top:12px}
+ .cover small{width:37px;height:37px}
+ footer{flex-direction:column;align-items:flex-start}
+ .actions{flex-wrap:wrap}
+ .actions a{flex-basis:135px}
+}
+
+.duelSelect{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.duelSelect select{font:600 16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border:1px solid #94805c;background:#0b1c22;color:var(--gold);padding:10px 24px 10px 9px;border-radius:10px;cursor:pointer}
+.tests .duelSelect+p{margin-top:0}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div>
+  <h1><svg aria-hidden="true" viewBox="0 0 100 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.8"><path d="M4 40 28 16l8 7L50 5l17 20 7-7 22 22H4Zm17 0L36 23m31 2 13 15M50 5l-4 19 6-4 9 15"/><path d="m43 40 7-9 7 9" fill="currentColor"/></svg>Mina Brillante</h1>
+  <p class="sub">Prueba tres paisajes y sus juegos. Tu partida habitual queda intacta.</p>
+ </div>
+</header>
+<section class="editions" aria-label="Tres paisajes">
+ <article class="cover cave">
+  <small aria-hidden="true">I</small><h2>Caverna</h2>
+  <p>Faroles sobre el lago. Encaja las gemas de Mosaico y completa líneas.</p>
+  <a class="button primary" href="index.html?prueba=libre&amp;estilo=cobre">Explorar la caverna</a>
+  <a class="button" href="index.html?prueba=libre&amp;estilo=cobre&amp;juego=mosaico">Jugar a Mosaico</a>
+ </article>
+ <article class="cover chart">
+  <small aria-hidden="true">II</small><h2>Cartografía</h2>
+  <p>Montañas grabadas en papel. Gira los canales para llevar el agua a cada rincón.</p>
+  <a class="button primary" href="index.html?prueba=libre&amp;estilo=mapa">Explorar el mapa</a>
+  <a class="button" href="index.html?prueba=libre&amp;estilo=mapa&amp;juego=agua">Jugar a Acueductos</a>
+ </article>
+ <article class="cover stars">
+  <small aria-hidden="true">III</small><h2>Observatorio</h2>
+  <p>Una bóveda de amatista. Encuentra parejas de astros y descubre las capas ocultas.</p>
+  <a class="button primary" href="index.html?prueba=libre&amp;estilo=cielo">Explorar el cielo</a>
+  <a class="button" href="index.html?prueba=libre&amp;estilo=cielo&amp;juego=astro">Jugar a Astrolabio</a>
+ </article>
+</section>
+<section class="tests" aria-label="Pruebas de progresión">
+ <article>
+  <h2>Elige tu camino</h2>
+  <p>Reparte 95 puntos entre 402 talentos. Prueba otra ruta o gana un poder con un juego mental.</p>
+  <div class="actions">
+   <a class="button" href="index.html?prueba=arbol">Árbol</a>
+   <a class="button" href="index.html?prueba=libre&amp;juego=mente">Mente</a>
+  </div>
+ </article>
+ <article>
+  <div class="duelSelect"><h2>Un jefe, dos visitas</h2>
+   <select id="jefe" aria-label="Elegir guardián">
+    <option value="10">10 · Centinela de cobre</option>
+    <option value="20">20 · Búho de hielo</option>
+    <option value="30">30 · León dorado</option>
+   </select>
+  </div>
+  <p>Compara el primer intento con una vuelta desde el nivel 50 con 63 puntos invertidos. ¿Cuántas jugadas te ahorras?</p>
+  <div class="actions">
+   <a class="button" href="index.html?prueba=novato">Primera visita</a>
+   <a class="button" href="index.html?prueba=regreso">Con experiencia</a>
+  </div>
+ </article>
+</section>
+<footer><span>Las pruebas se reinician al recargar la página.</span><a href="index.html">Abrir mi partida habitual →</a></footer>
+</main>
+<script>
+ const guard=document.getElementById('jefe');
+ function chooseGuard(){
+  for(const a of document.querySelectorAll('.duelSelect ~ .actions a')){
+   const u=new URL(a.href);
+   u.searchParams.set('jefe',guard.value);
+   a.href=u.href;
+  }
+ }
+ guard.addEventListener('change',chooseGuard);
+ window.addEventListener('pageshow',chooseGuard);
+</script>
+</body>
+</html>

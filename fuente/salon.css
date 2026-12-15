@@ -36,8 +36,6 @@
 .tessera svg{filter:drop-shadow(0 2px 2px #0008)}
 .tessera:disabled span{filter:brightness(.48) saturate(.62)}
 .tessera:enabled span:after{content:'';position:absolute;top:3%;left:50%;width:11%;height:4%;border-radius:18px;background:#ffe8b6;transform:translateX(-50%)}
-.tessera[aria-pressed=true] span{background:#5b3729;box-shadow:inset 0 0 0 3px #ffbd52,0 0 0 2px #f4c666,0 0 14px #ffe5a0;transform:translateY(-3%)}
-.tessera.guided span{border-color:#72ffca;box-shadow:0 0 0 2px #7beeca,0 0 22px #55eec5}
 .roomMessage{color:var(--ink);font-size:.96rem;line-height:1.2;min-height:2.4em;text-align:center;display:grid;place-items:center}
 .roomBar>*{flex:1}
 .salon .roomBar .btn{font-size:1.02rem;min-height:50px;margin-top:8px;padding:8px 4px}

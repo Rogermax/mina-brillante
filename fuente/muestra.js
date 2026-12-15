@@ -1,0 +1,37 @@
+// Las muestras solo viven en la pestaña. Nunca leen ni escriben la partida habitual.
+const samples={
+ libre:'Partida de prueba',arbol:'Árbol de prueba',novato:'Primera visita',regreso:'Vuelta a la mina'
+};
+const sample=Object.prototype.hasOwnProperty.call(samples,params.get('prueba'))?params.get('prueba'):'';
+const duel=sample==='novato'||sample==='regreso';
+const trialLevel=[10,20,30].find(k=>params.get('jefe')===String(k))||10;
+function sampleState(){
+ const data={seen:true,sound:false,stars:{},pe:0,peTotal:0,talents:[]};
+ if(sample==='arbol'){
+  data.pe=data.peTotal=95;
+ }else if(duel){
+  const advanced=sample==='regreso';
+  data.lvl=advanced?50:trialLevel;
+  data.rb=advanced?1:0;data.vd=0;
+  for(let i=1;i<data.lvl;i++)data.stars[i]=1;
+  if(advanced){
+   data.pe=data.peTotal=63;
+   for(const id of ['espejo','tiempo','forja','margen','taller','seismo'])Talents.learn(data,id);
+  }
+ }
+ return data;
+}
+function sampleSwitch(){
+ if(!duel)return '';
+ const advanced=sample==='regreso';
+ return `<a class="btn ghost sampleLink" href="index.html?jefe=${trialLevel}&amp;prueba=${advanced?'novato':'regreso'}">${advanced?'Probar la primera visita':'Volver con experiencia'}</a>`;
+}
+function openSample(){
+ document.querySelector('.hud').insertAdjacentHTML('beforeend',`<div class="sampleBar">
+  <a href="comparar.html" aria-label="Volver a las propuestas">‹ Propuestas</a><span>${samples[sample]}</span></div>`);
+ if(duel)return preLevel(trialLevel);
+ if(sample==='arbol')return constellation();
+ const routes={mosaico:mosaic,agua:()=>room('agua'),astro:()=>room('astro'),mente:()=>training(),mina:()=>preLevel(1)};
+ const name=params.get('juego');
+ if(Object.prototype.hasOwnProperty.call(routes,name))routes[name]();
+}

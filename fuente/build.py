@@ -45,10 +45,13 @@ def background(var, filename):
 
 images=':root{'+''.join(background(var, file) for var,file in [
     ('cave','caverna'),('wide','panorama'),('map','mapa'),('map-wide','mapa-ancho'),
-    ('sky','cielo'),('sky-wide','cielo-ancho')])+'}'
+    ('sky','cielo'),('sky-wide','cielo-ancho'),('guards','guardianes')])+'}'
 parts = {
     '<!--PIEDRAS-->': '\n'.join(gemas())+'\n'+open(d+'ornamentos.svg').read()+'\n'+open(d+'astros.svg').read(),
     '/*SALAS*/': open(d+'salas.js').read().split('if(typeof module')[0],
+    '/*CAMPANA*/': open(d+'campana.js').read(),
+    '/*CAMPANA_CSS*/': open(d+'campana.css').read(),
+    '/*MUESTRA*/': open(d+'muestra.js').read(),
     '/*SALON*/': open(d+'salon.js').read(),
     '/*SALON_CSS*/': open(d+'salon.css').read(),
     '/*CAVERNA*/': images+open(d+'caverna.css').read()+open(d+'estilos.css').read(),

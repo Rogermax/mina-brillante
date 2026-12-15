@@ -30,7 +30,7 @@ const Talents=(()=>{
    crowns:[
     ['acero','Acero templado','s-pico','El pico quita dos puntos de resistencia más en su golpe central.'],
     ['deshielo','Deshielo','s-ice','El hielo pierde un punto más por golpe.'],
-    ['guardia','Guardia','s-boss','Los jefes arrojan rocas cada cuatro jugadas en vez de tres.'],
+    ['guardia','Guardia','s-boss','Los guardianes atacan cada cuatro jugadas en vez de tres.'],
     ['dique','Dique','s-lava','La lava solo puede extenderse en las jugadas pares.'],
     ['seismo','Fractura','s-r3','Los grupos de cinco o más quitan un punto más a las rocas y los jefes.'],
     ['titan','Titán','s-boss','Tus golpes contra jefes hacen un 50 % más de daño.']
@@ -208,7 +208,8 @@ const Talents=(()=>{
   if(e>=2.6)ini.push('star');
   const extra=base.extra+(a.tiempo||0)+(a.margen&&L.cls==='N'?1:0)+(a.tenacidad&&L.bossHp?2:0)+Math.floor((e-1)*1.6);
   const pow=[base.pow[0]-(a.fusion||0),base.pow[1]-(a.yunque||0),base.pow[2]-(a.yunque||0)];
-  return {...base,extra,pow,ini,bias:base.bias+.01*(a.caida||0),talents:a,echo:e};
+  const guardian=L.bossHp?(Math.max(0,Math.floor(k/10)-1)+depth)%3:0;
+  return {...base,guardian,extra,pow,ini,bias:base.bias+.01*(a.caida||0),talents:a,echo:e};
  }
  function mental(a,id,perfect,trip,lit){
   const pair={mem:'memoria',parejas:'memoria',cambio:'calculo',calc:'calculo',ruta:'mapas',serie:'mapas',vel:'vista',tinta:'vista',logica:'mente',balanza:'mente',pal:'letras',reloj:'letras'};
