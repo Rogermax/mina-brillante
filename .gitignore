@@ -1,0 +1,12 @@
+# Generado por fuente/build.py (paso intermedio)
+fuente/index.html
+# Secretos: nunca al repo (es público)
+*.keystore
+*.jks
+fuente/android/feedback.properties
+*.properties
+# Binarios y basura
+*.apk
+*.log
+__pycache__/
+node_modules/

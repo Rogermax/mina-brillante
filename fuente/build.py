@@ -1,0 +1,44 @@
+# Junta src.html + motor + niveles en fuente/index.html. Uso: python3 fuente/build.py
+import json,re,os
+d=os.path.dirname(os.path.abspath(__file__))+'/'
+s=open(d+'src.html').read()
+eng=open(d+'engine.js').read().split('// ENGINE END')[0]
+lv=open(d+'levels.js').read().split('// LEVELS END')[0]
+ex=open(d+'exgames.js').read()
+mv='const MOVES='+open(d+'moves.json').read()+';'
+import os
+KEEP=['cls','colors','goals','map','moves','cham','bossHp','mech','st','d']
+def load2(dd,k):
+    f=d+f'gen2/out/{dd}_{k}.json'
+    if os.path.exists(f):
+        L=json.load(open(f))['L'];return {x:L[x] for x in KEEP if x in L}
+    return None
+stars=json.load(open(d+'stars.json'))
+gl=[]
+k=31
+while os.path.exists(d+f'gen/out/{k}.json') or load2(0,k):
+    L=load2(0,k)
+    if not L:
+        L0=json.load(open(d+f'gen/out/{k}.json'))['L'];L={x:L0[x] for x in ['cls','colors','goals','map','moves']};L['st']=stars[k-1]
+    gl.append(L);k+=1
+mv+='\nconst STARS='+json.dumps(stars)+';'
+mv+='\nLEVELS.forEach((L,i)=>{if(STARS[i])L.st=STARS[i]});'
+for kb in (10,20,30):
+    L=load2(0,kb)
+    if L: mv+=f'\nLEVELS[{kb-1}]='+json.dumps(L,separators=(',',':'))+f';MOVES[{kb-1}]={L["moves"]};'
+mv+='\nLEVELS.push(...'+json.dumps(gl,separators=(',',':'))+');'
+dep={}
+for dd in (1,2,3):
+    arr=[];k=1
+    while True:
+        L=load2(dd,k)
+        if not L: break
+        arr.append(L);k+=1
+    dep[dd]=arr
+mv+='\nconst DEPTH='+json.dumps(dep,separators=(',',':'))+';'
+print('d0 gen',len(gl),'depths',{a:len(b) for a,b in dep.items()})
+
+for a,b in [('/*ENGINE*/',eng),('/*LEVELS*/',lv),('/*MOVES*/',mv),('/*EXGAMES*/',ex)]:
+    assert a in s; s=s.replace(a,b,1)
+open(d+'index.html','w').write(s)
+print(len(s))
