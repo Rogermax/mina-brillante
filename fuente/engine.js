@@ -1,0 +1,145 @@
+// ENGINE START
+const MINA=(()=>{
+const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+let UID=1;
+const POW_ORDER={dynH:1,dynV:1,bomb:2,star:3};
+function nb(G,i){const x=i%G.W,y=(i/G.W)|0,o=[];if(x>0)o.push(i-1);if(x<G.W-1)o.push(i+1);if(y>0)o.push(i-G.W);if(y<G.H-1)o.push(i+G.W);return o.filter(j=>!G.hole[j])}
+const gem=(G)=>{const g=gem0(G);if(G.L.cham&&G.rnd()<G.L.cham)g.cham=1;return g};
+const gem0=(G)=>{if(G.bias&&G.rnd()<G.bias){const need=Object.keys(G.goal.g).filter(c=>G.goal.g[c]>0);if(need.length)return{id:UID++,k:'g',c:+need[Math.floor(G.rnd()*need.length)]}}return{id:UID++,k:'g',c:Math.floor(G.rnd()*G.colors)}};
+function newGame(L,opts={}){
+ const H=L.map.length,W=L.map[0].length;
+ const G={L,W,H,rnd:mul(opts.seed??(Math.random()*2**31|0)),cells:new Array(W*H).fill(null),hole:new Array(W*H).fill(false),
+  moves:L.moves+(opts.extraMoves||0),colors:L.colors,min:L.min||2,goal:{g:Object.assign({},L.goals.gems||{}),r:0,n:L.goals.gold||0,i:0,k:0,l:0,b:0},ice:new Array(W*H).fill(0),
+  nSpawned:0,over:false,win:false,frames:[],used:0,score:0,bIds:[],up:opts.up||{},pw:opts.pow||[5,7,9],bias:0};
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const ch=L.map[y][x],i=y*W+x;
+  if(ch==='#'){G.hole[i]=true;continue}
+  if('123'.includes(ch)){G.cells[i]={id:UID++,k:'r',hp:Math.max(1,+ch-(opts.rockMinus||0))};if(L.goals.rocks)G.goal.r++}
+  else if(ch==='o'){G.cells[i]={id:UID++,k:'n'};G.nSpawned++}
+  else if(ch==='k'){G.cells[i]={id:UID++,k:'r',hp:1,ch:Math.floor(G.rnd()*G.colors)};G.goal.k++}
+  else if(ch==='l'){G.cells[i]={id:UID++,k:'r',hp:1,lava:1};G.goal.l++}
+  else if(ch==='B'){const hp=L.bossHp||15;G.cells[i]={id:UID++,k:'r',hp,boss:1,max:hp};G.goal.b=hp}
+  else{G.cells[i]=gem(G);if(ch==='c')G.cells[i].cham=1;if(ch==='i'||ch==='I'){G.ice[i]=ch==='I'?3:1;G.goal.i++}}}
+ for(const b of opts.boosters||[]){const gs=G.cells.map((c,i)=>c&&c.k==='g'?i:-1).filter(i=>i>=0);const i=gs[Math.floor(G.rnd()*gs.length)];
+  G.cells[i]={id:UID++,k:'p',p:b==='dyn'?(G.rnd()<.5?'dynH':'dynV'):b};G.bIds.push(G.cells[i].id)}
+ G.bias=opts.bias||0;ensureMove(G);G.frames=[];return G}
+function group(G,i){const c=G.cells[i];if(!c||c.k!=='g')return[i];const seen=new Set([i]),st=[i];
+ while(st.length){const j=st.pop();for(const n of nb(G,j)){const q=G.cells[n];if(!seen.has(n)&&q&&q.k==='g'&&q.c===c.c){seen.add(n);st.push(n)}}}return[...seen]}
+function collectGem(G,i,cl){const p=G.cells[i];G.score+=10;if(G.goal.g[p.c]>0)G.goal.g[p.c]--;cl.push({id:p.id,i,k:'g',c:p.c});G.cells[i]=null;
+ iceHit(G,i,cl,1)}
+function iceHit(G,i,cl,d=1){if(!(G.ice[i]>0))return;const n=Math.min(d,G.ice[i]);G.ice[i]-=n;G.score+=40*n;cl.push({i,k:'ice',hp:G.ice[i],dmg:n});if(!G.ice[i]&&G.goal.i>0)G.goal.i--}
+const frozen=(G,i)=>G.ice[i]>0&&G.cells[i]&&G.cells[i].k==='g';
+function damageRock(G,i,cl,dmg=1){const p=G.cells[i];const d=Math.max(1,Math.min(dmg,p.hp));p.hp-=d;G.score+=20*d+(p.hp<=0?40:0);
+ if(p.boss){G.goal.b=Math.max(0,p.hp);G.score+=40*d;cl.push({id:p.id,i,k:'b',hp:p.hp,dmg:d});if(p.hp<=0){G.cells[i]=null;G.score+=1500}return}
+ if(p.ch!=null){cl.push({id:p.id,i,k:'k',hp:0,dmg:d});G.cells[i]={id:UID++,k:'g',c:p.ch};if(G.goal.k>0)G.goal.k--;return}
+ if(p.lava){cl.push({id:p.id,i,k:'l',hp:0,dmg:d});G.cells[i]=null;G.lavaHit=true;if(G.goal.l>0)G.goal.l--;return}
+ cl.push({id:p.id,i,k:'r',hp:p.hp,dmg:d});if(p.hp<=0){G.cells[i]=null;if(G.L.goals.rocks&&!p.foe&&G.goal.r>0)G.goal.r--}}
+const snap=G=>G.cells.map(c=>c&&Object.assign({},c));
+function push(G,kind,fx,cl){G.frames.push({kind,fx,cl:cl||[],snap:snap(G),goal:JSON.parse(JSON.stringify(G.goal)),moves:G.moves,score:G.score,ice:G.ice.slice()})}
+function topColor(G){const cnt=new Array(G.colors).fill(0);for(const c of G.cells)if(c&&c.k==='g')cnt[c.c]+=1+(G.goal.g[c.c]>0?100:0);return cnt.indexOf(Math.max(...cnt))}
+function powerArea(G,i,p){const x=i%G.W,y=(i/G.W)|0,o=[];
+ for(let j=0;j<G.W*G.H;j++){if(G.hole[j])continue;const xx=j%G.W,yy=(j/G.W)|0,dx=Math.abs(xx-x),dy=Math.abs(yy-y);
+  if(p==='dynH'&&yy===y||p==='dynV'&&xx===x||p==='bomb'&&dx+dy<=2||p==='cross'&&(xx===x||yy===y)||p==='big'&&(dx<=1||dy<=1)||p==='mega'&&dx+dy<=4||p==='all')o.push(j)}
+ if(p==='star'||p==='star2'){const cs=[topColor(G)];if(p==='star2'){const save=cs[0];const cnt=new Array(G.colors).fill(0);for(const c of G.cells)if(c&&c.k==='g'&&c.c!==save)cnt[c.c]++;cs.push(cnt.indexOf(Math.max(...cnt)))}
+  for(let j=0;j<G.W*G.H;j++){const c=G.cells[j];if(c&&c.k==='g'&&cs.includes(c.c))o.push(j)}o.push(i)}
+ return o}
+function blast(G,area,fx,at){const cl=[],chain=[],hit=new Map(),got=[];const ax=at%G.W,ay=(at/G.W)|0;
+ const D=j=>{const dx=Math.abs(j%G.W-ax),dy=Math.abs(((j/G.W)|0)-ay),md=dx+dy;switch(fx){case'dynH':case'dynV':return 2;case'cross':return 3;case'bomb':return md<=1?3:2;case'big':return dx===0||dy===0?4:3;case'mega':return md<=1?5:md<=2?4:md<=3?3:2;case'all':return 3;default:return 1}};
+ const add=(j,d)=>hit.set(j,Math.max(hit.get(j)||0,d));
+ for(const j of area){const q=G.cells[j];if(!q)continue;
+  if(q.k==='g'){collectGem(G,j,cl);got.push(j)}else if(q.k==='r')add(j,D(j));else if(q.k==='p'&&j!==at)chain.push(j)}
+ if(at!=null&&at>=0&&!got.includes(at))got.push(at);
+ const adj=fx==='star'?2:fx==='star2'?3:1;
+ for(const j of got)for(const n of nb(G,j)){const q=G.cells[n];if(q&&q.k==='r')add(n,adj)}
+ if(fx==='star'||fx==='star2')for(let j=0;j<G.cells.length;j++){const md=Math.abs(j%G.W-ax)+Math.abs(((j/G.W)|0)-ay);if(md>(fx==='star2'?2:1))continue;const q=G.cells[j];if(q&&q.k==='r')add(j,5);else if(G.ice[j]>0)iceHit(G,j,cl,5)}
+ const gs=new Set(got.filter(j=>j!==at));for(const j of area)if(G.ice[j]>0&&!(G.cells[j]&&G.cells[j].k==='r')){const d=D(j)-(gs.has(j)?1:0);if(d>0)iceHit(G,j,cl,d)}
+ const dm={};for(const[j,d]of hit){const q=G.cells[j];if(q&&q.k==='r'){damageRock(G,j,cl,d);dm[j]=d}}
+ for(const j of area)if(!(j in dm)){const d=D(j);if(d>=2)dm[j]=d}
+ push(G,'clear',{type:fx,at,area,dmg:dm},cl);
+ for(const j of chain){const q=G.cells[j];if(!q||q.k!=='p')continue;G.cells[j]=null;blast(G,powerArea(G,j,q.p),q.p,j)}}
+function comboType(ts){const s=ts.filter(t=>t==='star').length,b=ts.filter(t=>t==='bomb').length,d=ts.filter(t=>t.startsWith('dyn')).length;
+ if(s>=2)return'all';if(s)return'star2';if(b&&d)return'big';if(b>=2)return'mega';if(d>=2)return'cross';return ts[0]}
+function powerFor(G,grp){if(grp.length<G.pw[0])return null;if(grp.length>=G.pw[2])return'star';if(grp.length>=G.pw[1])return'bomb';
+ const xs=grp.map(j=>j%G.W),ys=grp.map(j=>(j/G.W)|0);return(Math.max(...xs)-Math.min(...xs))>=(Math.max(...ys)-Math.min(...ys))?'dynH':'dynV'}
+function tap(G,i){
+ if(G.over)return null;const p=G.cells[i];if(!p)return null;G.frames=[];G.lavaHit=false;
+ if(p.k==='g'){if(G.ice[i]>0)return null;const grp=group(G,i);if(grp.length<G.min)return null;G.moves--;G.used++;if(grp.length>=3)G.score+=grp.length*(grp.length-1)*5;
+  const cl=[],rocks=new Set();
+  const nugs=new Set();
+  const iceN=new Set();for(const j of grp){collectGem(G,j,cl);for(const n of nb(G,j)){const q=G.cells[n];if(q&&q.k==='r')rocks.add(n);if(q&&q.k==='n')nugs.add(n);if(frozen(G,n))iceN.add(n)}}
+  for(const n of iceN)iceHit(G,n,cl,1);
+  for(const n of nugs){let b=n+G.W;while(b<G.W*G.H&&(G.hole[b]||(G.cells[b]&&G.cells[b].k==='r')))b+=G.W;if(b<G.W*G.H&&G.cells[b]&&G.cells[b].k==='g'){const t=G.cells[b];G.cells[b]=G.cells[n];G.cells[n]=t}}
+  for(const n of rocks){const q=G.cells[n];damageRock(G,n,cl,q.boss&&grp.length>=5?2:1)}
+  let made=null;if(grp.length>=G.pw[0]){const t=powerFor(G,grp);made={id:UID++,k:'p',p:t};G.cells[i]=made}
+  push(G,'clear',{type:'group',at:i,size:grp.length,made:made&&made.p},cl)}
+ else if(p.k==='p'){G.moves--;G.used++;
+  const adj=nb(G,i).filter(n=>G.cells[n]&&G.cells[n].k==='p');const ts=[p.p,...adj.map(n=>G.cells[n].p)];
+  const cl=[{id:p.id,i,k:'p'}];for(const n of adj){cl.push({id:G.cells[n].id,i:n,k:'p'});G.cells[n]=null}G.cells[i]=null;
+  G.score+=50*ts.length+(adj.length?250*adj.length:0);const t=adj.length?comboType(ts):p.p;if(adj.length)push(G,'clear',{type:'merge',at:i,parts:adj},cl);
+  blast(G,powerArea(G,i,t),t,i)}
+ else return null;
+ settle(G);if(goalsLeft(G)>0)afterMove(G);checkEnd(G);return G.frames}
+function afterMove(G){
+ if(G.goal.l>0&&!G.lavaHit){const ls=G.cells.map((c,i)=>c&&c.lava?i:-1).filter(i=>i>=0).sort(()=>G.rnd()-.5);
+  for(const l of ls){const t=nb(G,l).filter(n=>G.cells[n]&&G.cells[n].k==='g');if(t.length){const n=t[Math.floor(G.rnd()*t.length)];G.cells[n]={id:UID++,k:'r',hp:1,lava:1};G.goal.l++;push(G,'fall',{type:'lava',at:n});break}}}
+ const bi=G.cells.findIndex(c=>c&&c.boss);if(bi>=0&&G.used%3===0){const gs=G.cells.map((c,i)=>c&&c.k==='g'?i:-1).filter(i=>i>=0).sort(()=>G.rnd()-.5).slice(0,2);
+  for(const n of gs)G.cells[n]={id:UID++,k:'r',hp:1,foe:1};if(gs.length)push(G,'fall',{type:'boss',at:bi,cells:gs})}
+ let ch=0;for(const c of G.cells)if(c&&c.cham){let n=Math.floor(G.rnd()*(G.colors-1));if(n>=c.c)n++;c.c=n;ch++}if(ch)push(G,'fall',{type:'cham'})}
+function useTool(G,tool,i,j){if(G.over)return null;const p=G.cells[i];if(!p)return null;G.frames=[];
+ if(tool==='pico'){const cl=[];if(p.k==='p'){G.cells[i]=null;cl.push({id:p.id,i,k:'p'});push(G,'clear',{type:'pico',at:i},cl);blast(G,powerArea(G,i,p.p),p.p,i);settle(G);checkEnd(G,true);return G.frames}
+  if(p.k==='g')collectGem(G,i,cl);else if(p.k==='r')damageRock(G,i,cl,2);else return null;
+  if(G.up.pico)for(const n of nb(G,i)){const q=G.cells[n];if(!q)continue;if(q.k==='g')collectGem(G,n,cl);else if(q.k==='r')damageRock(G,n,cl)}
+  push(G,'clear',{type:'pico',at:i},cl)}
+ else if(tool==='iman'){if(p.k!=='g')return null;const x=i%G.W,y=(i/G.W)|0,area=[],rad=G.up.iman?2:1;for(let yy=y-rad;yy<=y+rad;yy++)for(let xx=x-rad;xx<=x+rad;xx++){if(xx<0||yy<0||xx>=G.W||yy>=G.H)continue;const k=yy*G.W+xx,q=G.cells[k];if(q&&q.k==='g'&&q.c!==p.c){q.c=p.c;area.push(k)}}
+  push(G,'fall',{type:'paint',at:i,area});ensureMove(G);return G.frames}
+ else if(tool==='guante'){const q=G.cells[j];if(j==null||!nb(G,i).includes(j)||!q||p.k==='r'||q.k==='r')return null;G.cells[i]=q;G.cells[j]=p;push(G,'fall',{type:'swap',a:i,b:j});ensureMove(G);return G.frames}
+ else return null;
+ settle(G);checkEnd(G,true);return G.frames}
+function giftPower(G,t){G.frames=[];const gs=G.cells.map((c,i)=>c&&c.k==='g'?i:-1).filter(i=>i>=0);if(!gs.length)return G.frames;const i=gs[Math.floor(G.rnd()*gs.length)];
+ G.cells[i]={id:UID++,k:'p',p:t==='dyn'?(G.rnd()<.5?'dynH':'dynV'):t};push(G,'fall',{type:'gift',at:i});return G.frames}
+function goalsLeft(G){const o=G.goal;return Object.values(o.g).reduce((a,b)=>a+b,0)+o.r+o.n+(o.i||0)+(o.k||0)+(o.l||0)+(o.b||0)}
+function slotsOf(G,x){const s=[];for(let y=G.H-1;y>=0;y--){const i=y*G.W+x;if(G.hole[i])continue;const c=G.cells[i];if(c&&(c.k==='r'||(c.k==='g'&&G.ice[i]>0)))continue;s.push(i)}return s}
+function settle(G){
+ for(let guard=0;guard<20;guard++){
+  let nugOn=G.cells.filter(c=>c&&c.k==='n').length;
+  for(let x=0;x<G.W;x++){const s=slotsOf(G,x);const items=s.map(i=>G.cells[i]).filter(Boolean);
+   s.forEach((i,k)=>{G.cells[i]=items[k]||null});
+   for(let k=items.length;k<s.length;k++){
+    if(G.nSpawned<(G.L.goals.gold||0)&&nugOn<1){G.cells[s[k]]={id:UID++,k:'n'};G.nSpawned++;nugOn++}
+    else G.cells[s[k]]=gem(G)}}
+  push(G,'fall');
+  const cl=[];for(let x=0;x<G.W;x++){const s=slotsOf(G,x);const b=s[0];const c=b!==undefined&&G.cells[b];if(c&&c.k==='n'){cl.push({id:c.id,i:b,k:'n'});G.cells[b]=null;G.score+=150;if(G.goal.n>0)G.goal.n--}}
+  if(!cl.length)break;push(G,'clear',{type:'gold'},cl)}}
+function hasMove(G){for(let i=0;i<G.cells.length;i++){const c=G.cells[i];if(!c)continue;if(c.k==='p')return true;if(c.k==='g'&&nb(G,i).some(n=>G.cells[n]&&G.cells[n].k==='g'&&G.cells[n].c===c.c)&&(G.min<=2||group(G,i).length>=G.min))return true}return false}
+function ensureMove(G){let t=0;while(!hasMove(G)&&t++<50){for(const c of G.cells)if(c&&c.k==='g')c.c=Math.floor(G.rnd()*G.colors);if(t===1)G.shuffled=true}
+ if(t)push(G,'fall',{type:'shuffle'})}
+function checkEnd(G){if(goalsLeft(G)===0){G.over=true;G.win=true;return}ensureMove(G);if(G.moves<=0)G.over=true}
+function addMoves(G,n){G.moves+=n;G.over=false}
+function goldRush(G){G.frames=[];const n=G.moves;let k=0;for(;k<n;k++){const gs=G.cells.map((c,i)=>c&&c.k==='g'?i:-1).filter(i=>i>=0);if(!gs.length)break;const i=gs[Math.floor(G.rnd()*gs.length)];const t=G.rnd()<.5?'dynH':'dynV';G.cells[i]=null;G.moves--;blast(G,powerArea(G,i,t),t,i);settle(G)}return G.frames}
+const MOVEBONUS=200;
+function rushStep(G,doBlast){G.frames=[];if(G.moves<=0)return G.frames;G.moves--;G.score+=MOVEBONUS;
+ if(doBlast){const gs=G.cells.map((c,i)=>c&&c.k==='g'?i:-1).filter(i=>i>=0);if(gs.length){const i=gs[Math.floor(G.rnd()*gs.length)];const t=G.rnd()<.5?'dynH':'dynV';G.cells[i]=null;G.score+=50;blast(G,powerArea(G,i,t),t,i);settle(G)}}
+ return G.frames}
+function finalScore(G){while(G.moves>0)rushStep(G,true);return G.score}
+function candidates(G){const seen=new Set(),o=[];for(let i=0;i<G.cells.length;i++){if(seen.has(i))continue;const c=G.cells[i];if(!c)continue;
+ if(c.k==='p'){o.push({i,p:c.p});continue}if(c.k!=='g')continue;const g=group(G,i);g.forEach(j=>seen.add(j));const t=g.find(j=>!(G.ice[j]>0));if(g.length>=G.min&&t!=null)o.push({i:t,grp:g})}return o}
+function rockVal(G,q){if(q.boss)return 2.2;if(q.lava)return 2.4*(1+3/(G.goal.l+1));if(q.ch!=null)return 1.6*(1+4/(G.goal.k+1));if(q.foe)return G.goal.b>0?.4:0;return G.L.goals.rocks?1.6*(1+4/(G.goal.r+1)):0}
+function useful(G,cells,p){let v=0;const rocks=new Set();const need=Object.assign({},G.goal.g);
+ for(const j of cells){const q=G.cells[j];if(G.ice[j]>0&&(!q||q.k==='g'))v+=1.8*(1+4/(G.goal.i+1));if(!q)continue;if(q.k==='g'&&need[q.c]>0){need[q.c]--;v+=1}
+  if(p&&q.k==='r')rocks.add(j);if(p&&q.k==='p')v+=3}
+ if(!p)for(const j of cells)for(const n of nb(G,j)){const q=G.cells[n];if(q&&q.k==='r')rocks.add(n)}
+ for(const j of rocks)v+=rockVal(G,G.cells[j]);
+ if(G.goal.n>0&&!p){const ns=new Set();for(const j of cells)for(const n of nb(G,j)){const q=G.cells[n];if(q&&q.k==='n')ns.add(n)}v+=ns.size*2.5*(1+2/G.goal.n)}
+ if(G.goal.n>0){for(const j of cells){const x=j%G.W,y=(j/G.W)|0;for(let yy=y-1;yy>=0;yy--){const q=G.cells[yy*G.W+x];if(q&&q.k==='n'){v+=2.5*(1+2/G.goal.n);break}}}}
+ return v}
+function scored(G){const cs=candidates(G);
+ for(const c of cs){if(c.grp){c.s=useful(G,c.grp,false)+c.grp.length*.15+(c.grp.length>=G.pw[2]?9:c.grp.length>=G.pw[1]?6:c.grp.length>=G.pw[0]?4:0)}
+  else{const adj=nb(G,c.i).filter(n=>G.cells[n]&&G.cells[n].k==='p').map(n=>G.cells[n].p);const t=adj.length?comboType([c.p,...adj]):c.p;c.s=useful(G,powerArea(G,c.i,t),true)+2}}
+ cs.sort((a,b)=>b.s-a.s);return cs}
+function botPick(G,skill){const cs=scored(G);if(!cs.length)return-1;
+ if(G.rnd()<skill)return cs[0].i;const k=Math.min(cs.length,4);return cs[Math.floor(G.rnd()*k)].i}
+function simulate(L,{n=300,boosters=[],skill=.75,extra=0}={}){let w=0;for(let k=0;k<n;k++){const G=newGame(L,{boosters,extraMoves:extra});
+ while(!G.over){const i=botPick(G,skill);if(i<0)break;tap(G,i)}if(G.win)w++}return w/n}
+return{newGame,giftPower,afterMove,powerFor,rushStep,finalScore,MOVEBONUS,tap,useTool,group,goalsLeft,addMoves,goldRush,candidates,scored,botPick,simulate,powerArea,hasMove}
+})();
+// ENGINE END
+if(typeof module!=='undefined')module.exports=MINA;
