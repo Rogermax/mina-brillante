@@ -38,7 +38,17 @@ for dd in (1,2,3):
 mv+='\nconst DEPTH='+json.dumps(dep,separators=(',',':'))+';'
 print('d0 gen',len(gl),'depths',{a:len(b) for a,b in dep.items()})
 
-for a,b in [('/*ENGINE*/',eng),('/*LEVELS*/',lv),('/*MOVES*/',mv),('/*EXGAMES*/',ex),('/*EXPEDICION*/',open(d+'expedicion.js').read()),('/*MENTE_CSS*/',open(d+'expedicion.css').read())]:
+parts = {
+    '/*ENGINE*/': eng,
+    '/*LEVELS*/': lv,
+    '/*MOVES*/': mv,
+    '/*EXGAMES*/': ex,
+    '/*EXPEDICION*/': open(d+'expedicion.js').read(),
+    '/*MENTE_CSS*/': open(d+'expedicion.css').read(),
+    '/*MOSAICO*/': open(d+'mosaico.js').read(),
+    '/*MOSAICO_CSS*/': open(d+'mosaico.css').read(),
+}
+for a,b in parts.items():
     assert a in s; s=s.replace(a,b,1)
 open(d+'index.html','w').write(s)
 print(len(s))

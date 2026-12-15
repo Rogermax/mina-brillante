@@ -5,7 +5,7 @@ try{
 const page=await browser.newPage({viewport:{width:360,height:740},isMobile:true,hasTouch:true,serviceWorkers:'block'});
 const errors=[];page.on('pageerror',e=>{errors.push(e);console.log(e)});
 page.setDefaultTimeout(4500);
-const url='http://127.0.0.1:8000/';
+const url='http://127.0.0.1:'+(Number(process.argv[2])||8000)+'/';
 await page.goto(url);
 const ev=s=>page.evaluate(s=>window.__ev(s),s);
 const click=s=>page.locator(s).click();
@@ -54,6 +54,18 @@ await click('#continueMap');assert.equal(await ev("S.records['0-12']"),8);
 await click('[data-n=mind]');await click('[data-game=ruta]');await click('#go');
 for(let i=0;i<3;i++){await click('.routeActions .blue');await click('.routeActions .blue');await click('#nx')}
 await click('#re');await click('#x');assert.equal(await ev('S.ex.ruta.ok'),1);
+const initialPE=await ev('S.pe');
+await click('[data-n=chest]');await click('#evMo');await click('#moStart');
+await click('[data-at="0"]');await click('#moUndo');assert.equal(await ev('S.mosaic.score'),0);
+await click('[data-at="0"]');await click('[data-at="3"]');await click('[data-at="6"]');
+await page.reload();await click('[data-n=chest]');await click('#evMo');assert.equal(await ev('S.mosaic.score'),90);
+await ev("S.mosaic.board=Array.from({length:36},(_,i)=>(i+Math.floor(i/6))%2);S.mosaic.tray=[1,3,9];mosaic()");
+await click('#moHelp');await click('[data-game=cambio]');await click('#go');await click('.exq');
+assert(await ev('!S.mosaic.rescued'));await click('#moHelp');await click('[data-game=ruta]');await click('#x');await solve('cambio');
+assert(await ev('S.mosaic.rescued&&S.mosaic.tray.every(k=>k===0)'));
+await click('#moReset');await click('#yes');assert.equal(await ev('S.mosaic.score'),0);
+await ev('S.mosaicLines=4;S.mosaic.board.fill(1,0,3);mosaic()');
+await click('[data-at="3"]');assert.equal(await ev('S.mosaic.cleared'),1);assert.equal(await ev('S.pe'),initialPE+3);
 assert.equal(errors.length,0);
 console.log('OK');
 }finally{await browser.close()}

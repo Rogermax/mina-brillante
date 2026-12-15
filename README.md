@@ -70,3 +70,11 @@ Necesita Android SDK (aapt, dalvik-exchange, zipalign, apksigner) y **`fuente/an
 - La victoria permite volver directamente al mapa o ganar un poder con un juego mental. Se ha retirado la máquina de premios.
 - `fuente/expedicion.js` y `fuente/expedicion.css` se integran mediante `fuente/build.py`. Se mantiene el guardado `mina-brillante-v1` con nuevos campos opcionales `records`, `lamps` y `trips`.
 - Pruebas desde la raíz con `node fuente/tests/expedicion.cjs`. Para probar la interfaz con Chrome y Playwright, sirve la raíz en localhost y ejecuta `node fuente/tests/movil.cjs` con el paquete `playwright` disponible en Node. Las pruebas usan un perfil temporal.
+
+## 2.8 · Mosaico
+
+En **Retos → Mosaico**, encaja piezas en un tablero de 6 × 6. Mantén pulsado para ver la posición. Completar varias líneas en una misma jugada suma más puntos. Cada cinco líneas se gana un punto de esfuerzo. No se gastan vidas y el tablero se guarda después de cada colocación.
+
+Se puede deshacer la última jugada si no cerró líneas ni cambió la bandeja. Cuando ya no cabe ninguna pieza, un ejercicio permite cambiar la bandeja por tres gemas sueltas una vez por partida. Reiniciar conserva el récord y el progreso de las cinco líneas.
+
+El motor y la interfaz están en `fuente/mosaico.js` y `fuente/mosaico.css`. Ejecuta `node fuente/tests/mosaico.cjs` para comprobar los límites, los cruces y 500 partidas simuladas.

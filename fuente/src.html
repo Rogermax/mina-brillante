@@ -375,6 +375,7 @@ body:has(#play:not([hidden])) .nav{display:none}
 @media (max-height:700px){.tools button{min-height:56px!important;padding:4px 8px!important}.tools svg{width:28px!important;height:28px!important}.helpline{display:none}.hud{padding:4px 0}.top{margin:6px 0}}
 .helpline{font-size:1.05rem;color:#fff;opacity:.9}
 /*MENTE_CSS*/
+/*MOSAICO_CSS*/
 </style>
 </head>
 <body>
@@ -478,6 +479,7 @@ const U=id=>`<svg viewBox="0 0 100 100"><use href="#${id}"/></svg>`;
 LEVELS.forEach((L,i)=>{if(MOVES[i])L.moves=MOVES[i]});
 /*EXGAMES*/
 /*EXPEDICION*/
+/*MOSAICO*/
 GAMES.vel.rounds=4;GAMES.mem.rounds=4;GAMES.calc.rounds=4;GAMES.pal.rounds=4;GAMES.tinta.rounds=6;
 
 const MINES=[{n:'Mina del Cobre',a:1,b:10},{n:'Cueva de Cristal',a:11,b:20},{n:'Pozo del Oro',a:21,b:30}];
@@ -839,7 +841,7 @@ function finishEx(){const R=run,s=S.ex[R.id],pct=R.ok/R.n,pass=pct>.5;run=null;
  $('#ok').onclick=()=>{closeSheet();if(R.after)R.after();else if(R.resume&&G&&G.over&&!G.win)endLevel()}}
 
 /* ---------- v6: niveles sin fin, renacer, maratón, navegación, feedback ---------- */
-const APPV='2.7';
+const APPV='2.8';
 const DEP=()=>{const r=S.rb||0;return S.vd==null?r:Math.min(r,S.vd)};
 function goDepth(d){if(d===DEP())return;S.dp=S.dp||{};S.dp[DEP()]={lvl:S.lvl,stars:S.stars,best:S.best||{}};const t=S.dp[d]||{lvl:d===0?Math.max(31,(S.maxLvl||30)+1):31,stars:{},best:{}};
  S.vd=d;S.lvl=t.lvl;S.stars=t.stars;S.best=t.best;save();drawMap();window.scrollTo(0,0);setTimeout(scrollCur,50);bang(d?`Profundidad ${d}`:'Superficie')}
@@ -904,13 +906,13 @@ const MARL=8,ALTL=20;function nav(){const n=$('#nav');if(!n)return;newDay();cons
  .map(([id,ic,l,dot,lk])=>`<button class="nb ${lk?'lk':''}" data-n="${id}">${U(ic)}<span>${l}</span>${dot?'<i class="dot"></i>':''}${lk?`<i class="nlk">${U('s-lock')}</i>`:''}</button>`).join('')}
 function lockedSheet(t,l,d){sheet(`<button class="x" id="x">Cerrar</button><h2>${t}</h2><div class="res"><p class="big">Se abre al superar el <b>nivel ${l}</b>.</p><p>${d}</p></div>`);$('#x').onclick=closeSheet}
 function chestSheet(){const dd=S.dDone===today(),wd=S.wDone===weekN(),sn=(S.stamps||0)%7,ok=typeof DEPTH!=='undefined'&&DEPTH[1]&&DEPTH[1].length;
- sheet(`<button class="x" id="x">Cerrar</button><h2>Retos</h2><p class="sub center" style="margin:0">Las almas sirven para comprar pasivas en Renacer. Los sellos se coleccionan: con 7 hay premio.</p>
+ sheet(`<button class="x" id="x">Cerrar</button><h2>Retos</h2><div class="evc" style="clear:both">${U('s-g2')}<div><b>Mosaico</b><div class="sub">Encaja piezas y completa líneas sin gastar vidas.</div><button class="btn green" id="evMo">${S.mosaic?.score?'Continuar · '+fmt(S.mosaic.score)+' puntos':'Jugar a Mosaico'}</button></div></div>
  <div class="evc">${U('s-cal')}<div><b>Reto del día</b><div class="sub">${dd?'¡Hecho hoy! Mañana hay otro distinto.':'Un nivel especial distinto cada día. Premio: 1 alma, 50 monedas y un sello.'}</div><div class="sellos">${Array.from({length:7},(_,i)=>`<i class="${i<sn||(dd&&sn===0&&S.stamps)?'on':''}">${U('s-sello')}</i>`).join('')}</div><small class="sub">Con 7 sellos: ${(S.frames||{}).campeon?'300 monedas':'el marco de campeón'}</small>${dd?'':'<button class="btn green" id="evD">Jugar el reto del día</button>'}</div></div>
  <div class="evc">${U('s-trofeo')}<div><b>Reto semanal</b><div class="sub">${wd?'¡Jefe derrotado esta semana! El lunes llega otro.':'Un jefe especial cada semana. Premio: 2 almas, 300 monedas y un trofeo.'}</div><small class="sub">Tus trofeos: ${S.troph||0}</small>${wd?'':'<button class="btn" id="evW">Luchar contra el jefe semanal</button>'}</div></div>
  <div class="daily" id="daily"></div>
  <div class="evc">${U('s-dynH')}<div><b>Maratón</b><div class="sub">Tramos cada vez más difíciles. Récord de ${S.marBest||0}.</div><button class="btn blue" id="evM" ${S.lvl>MARL||S.rb?'':'disabled'}>${S.lvl>MARL||S.rb?'Jugar maratón':'Supera el nivel '+MARL}</button></div></div>
  <div class="evc">${U('s-lock')}<div><b>Mina secreta</b>${S.secOpen?`<div class="sub">${(S.sec||0)>=10?'¡Completada! Puedes volver por monedas.':`Nivel ${(S.sec||0)+1} de 10. Cada nivel superado da 1 alma.`}</div><button class="btn blue" id="evS">Entrar</button>`:'<div class="sub">Diez niveles durísimos con almas de premio. Se abre en la Tienda por 1.500 monedas.</div>'}</div></div>`);
- $('#x').onclick=closeSheet;drawDaily();$('#evM').onclick=maraton;const go=k=>{closeSheet();setTimeout(()=>preLevel(k),60)};
+ $('#x').onclick=closeSheet;drawDaily();$('#evMo').onclick=mosaic;$('#evM').onclick=maraton;const go=k=>{closeSheet();setTimeout(()=>preLevel(k),60)};
  const a=$('#evD');if(a)a.onclick=()=>go('d');const b=$('#evW');if(b)b.onclick=()=>go('w');const c=$('#evS');if(c)c.onclick=()=>go('s')}
 function moreSheet(){sheet(`<button class="x" id="x">Cerrar</button><h2>Más</h2><div class="links">
  <button class="btn" id="mShop">Tienda</button><button class="btn blue" id="mCard">Ficha del minero</button><button class="btn ghost" id="mStats">Tus números</button><button class="btn ghost" id="mOpts">Ajustes</button><button class="btn ghost" id="mWork">Taller de niveles</button><button class="btn ghost" id="mWhy">Cómo funciona</button><button class="btn ghost" id="mFb">Enviar una opinión</button></div><p class="sub center">Versión ${APPV}</p>`);
