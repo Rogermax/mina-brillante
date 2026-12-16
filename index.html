@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.MINA_WEB="3.3";try{var K="mina-brillante-v1";if(!localStorage.getItem(K)&&window.Android&&Android.legacySave){var v=Android.legacySave();if(v)localStorage.setItem(K,v)}}catch(e){}if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+<script>window.MINA_WEB="3.4";try{var K="mina-brillante-v1";if(!localStorage.getItem(K)&&window.Android&&Android.legacySave){var v=Android.legacySave();if(v)localStorage.setItem(K,v)}}catch(e){}if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
 
 <meta name="claude:search" content="Juego de puzles de gemas en una mina: se tocan grupos de gemas del mismo color para hacerlas estallar, crear dinamita, bombas y estrellas, romper rocas y bajar pepitas de oro en un número limitado de movimientos. Sin anuncios: las vidas, los movimientos extra y los potenciadores se ganan con ejercicios mentales cortos de memoria, velocidad, cálculo, lenguaje y atención. Estilo oscuro de mina con gemas brillantes, mapa de niveles, expediciones mentales y un taller para crear niveles calibrados. Parecido a los juegos de combinar tres o de explotar bloques.">
 <style>@font-face {
@@ -819,6 +819,24 @@ html[data-style=cielo]{
 .sampleBar a{color:var(--gold);font-weight:bold;text-decoration:none;padding:9px 0}
 .sampleTag{margin:6px 0;font-weight:bold;text-align:center;color:var(--gold)}
 .sampleLink{display:grid;place-items:center;text-align:center;text-decoration:none}
+/* Fichas y tableros propios de cada colección */
+html[data-style=mapa]{--talla-cobre:none;--talla-mapa:inline}
+html[data-style=cielo]{--talla-cobre:none;--talla-cielo:inline}
+[data-style=mapa] .frame.fr-base{background:linear-gradient(130deg,#916e43,#f0d998 28%,#835632 54%,#edcb90 80%,#916031);box-shadow:0 6px 16px #2c20155c,inset 0 0 0 2px #704622,inset 0 0 0 5px #f7deaa,inset 0 0 0 7px #80572f}
+[data-style=mapa] .board{background:#baa178;box-shadow:0 0 0 2px #704622}
+[data-style=mapa] .tile{background:linear-gradient(135deg,#fff1ce,#edd4a7);border-radius:16%;box-shadow:0 0 0 1px #ebd7b6,0 2px 3px #6b463c55}
+[data-style=mapa] .tile.b{background:linear-gradient(135deg,#f6dfb6,#e2c99a)}
+[data-style=mapa] .pc:not(.pw,.hint,.boss,.gift)>svg{filter:drop-shadow(0 1px 1px #6e402977)}
+[data-style=mapa] .moGrid{background:#96724b;border:2px solid #6c4a26}
+[data-style=mapa] .moGrid button:disabled{background:#f8e7c1}
+[data-style=mapa] .moGrid button:enabled:not(.moPreview){background:#e8c994}
+[data-style=mapa] .moGrid button i{background:#284e51;box-shadow:none}
+[data-style=cielo] .board{background:linear-gradient(#191434a1,#13152fe5),var(--sky) center 22%/cover}
+[data-style=cielo] .tile,[data-style=cielo] .tile.b{background:#17163166;border:1px solid #b69af233;border-radius:20%}
+[data-style=cielo] .tile.b{background:#50407a44}
+[data-style=cielo] .pc:not(.pw,.hint,.boss,.gift)>svg{filter:drop-shadow(0 1px 4px #a592ff44)}
+.styles .tallas{display:flex;gap:4px;padding-top:6px}
+.styles .tallas svg{width:32px;height:32px}
 
 /* El árbol tiene su propio espacio de navegación, independiente del mapa de niveles. */
 #ov:has(.atlas){padding:0;background:#06131c;overflow:hidden}
@@ -1196,6 +1214,40 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
  #play #goals .goal{padding-inline:4px;font-size:16px}
  #play #goals .goal svg{width:23px}
 }
+#tiles button{padding:0;border:0}
+#tiles .tile:focus-visible{z-index:6;outline:3px solid #fff;outline-offset:-1px;background:transparent;box-shadow:inset 0 0 0 5px #7f3319}
+#layer{pointer-events:none}
+#tiles .tile.hasPower{box-shadow:inset 0 0 0 1px #ffdc8599}
+[data-style=mapa] #tiles .tile.hasPower{box-shadow:inset 0 0 0 2px #a35b2f}
+#board .pc .mk{width:53%;height:53%;right:-6%;bottom:-6%;border-radius:50%;background:#10232dec;border:1px solid #e8c384;z-index:3;display:grid;place-items:center;filter:drop-shadow(0 1px 3px #010811a1)}
+#board .pc .mk svg{filter:none;animation:none}
+/* Cuaderno de viaje */
+#sheet:has(.travel){padding:14px clamp(8px,3vw,16px)}
+.travel .plhead h2{flex:1;text-align:left}
+.travelNav,.travelMore,.travelRecord,.travelRecord span{display:flex;align-items:center;gap:8px}
+.travelNav button,.travelGrid button,.travel select,#replayGold{background:var(--card);border:1px solid var(--line);border-radius:11px;color:var(--ink)}
+.travel select{flex:1;min-width:0;min-height:48px;padding-inline:8px;display:block;font:inherit;font-weight:bold;font-size:clamp(16px,4vw,1.05rem);text-overflow:ellipsis}
+.travelNav button{flex:none;font:34px/1 var(--book);height:48px;width:46px;color:var(--gold);padding:0 0 6px}
+.travelNav{margin:8px 0 10px}
+.travel .guardCover{margin-bottom:5px}
+.travel .guardCover small{margin:0 0 6px;font-size:clamp(15px,4.2vw,.91rem)}
+.travelRecord{justify-content:space-between;font-size:1.04rem;color:var(--gold);font-weight:bold;margin:0 4px 8px}
+.travelRecord svg{width:32px;height:32px}
+.travelGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.travelGrid button{min-height:67px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;font-size:clamp(21px,5.7vw,1.4rem);font-weight:bold;padding:6px 1px 5px}
+.travelGrid button:disabled,.travelNav button:disabled{opacity:.55}
+.travelGrid button svg{width:22px;height:22px;position:absolute;top:-7px;right:-5px;filter:drop-shadow(0 1px 1px #000b)}
+.travelGrid button[aria-current]{background:var(--brass);color:#182928;border-color:#ffe8b6}
+.travelGrid button small{font-size:clamp(14px,3.8vw,.9rem);color:var(--gold);letter-spacing:-.03em}
+.travelGrid button[aria-current] small{color:#182928}
+#replayGold{width:100%;display:flex;align-items:center;gap:10px;padding:10px;text-align:left}
+#replayGold svg{width:42px;height:42px;flex-shrink:0}
+#replayGold small{display:block;color:var(--mute);line-height:1.18;font-size:.95rem;margin-top:3px}
+#replayGold i{margin-left:auto;font:normal 1.65rem var(--book);color:var(--gold)}
+.travel .btn,.travelMore select{min-height:50px;font-size:1.02rem;padding-inline:6px}
+.travelMore>*{margin-top:8px;flex:1}
+@media(max-height:700px){.travelGrid button{min-height:57px}.travel .guardCover{min-height:77px;max-width:320px}.travelNav{margin-block:5px}}
+@media(max-width:350px){.travelGrid{gap:4px}#replayGold svg{width:26px}.travelNav{gap:4px}.travelGrid button small{font-size:13px}}
 
 </style>
 </head>
@@ -1241,7 +1293,7 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
   <symbol id="s-dragon" viewBox="0 0 100 100"><path d="M18 70c0-26 14-46 34-46s32 18 32 40-14 30-32 30S18 86 18 70z" fill="#3fbf6a" stroke="#0e4a24" stroke-width="5"/><path d="M30 26l6 12M50 18v14M70 26l-6 12" stroke="#ffcf3a" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="56" r="6" fill="#111"/><circle cx="64" cy="56" r="6" fill="#111"/><circle cx="42" cy="54" r="2" fill="#fff"/><circle cx="66" cy="54" r="2" fill="#fff"/><ellipse cx="52" cy="74" rx="14" ry="8" fill="#a8f0c0"/><path d="M84 60q12-6 10-20" stroke="#ff6a3d" stroke-width="6" fill="none" stroke-linecap="round"/></symbol>
   <symbol id="s-sello" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#ff3d7a" stroke="#7a0a30" stroke-width="5"/><circle cx="50" cy="50" r="28" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="6 5"/><path d="M36 50l10 10 20-22" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <linearGradient id="cut0" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#ffb8a8"/><stop offset=".18" stop-color="#ff5255"/><stop offset=".6" stop-color="#ed1d39"/><stop offset="1" stop-color="#a20529"/></linearGradient>
-<symbol id="s-g0" viewBox="0 0 100 100"><polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="#a20529" stroke="#ffb8a8" stroke-linejoin="round" stroke-width="3"/>
+<symbol id="cobre-g0" viewBox="0 0 100 100"><polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="#a20529" stroke="#ffb8a8" stroke-linejoin="round" stroke-width="3"/>
 <polygon points="9,27 50,4 33.4,22.1" fill="#ffb8a8"/>
 <polygon points="9,27 25.8,36.4 33.4,22.1" fill="#ff5255"/>
 <polygon points="50,4 50.0,22.9 33.4,22.1" fill="#ed1d39"/>
@@ -1269,7 +1321,7 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
 <polygon points="50.0,22.9 74.2,36.4 74.2,63.6 50.0,77.1 25.8,63.6 25.8,36.4" fill="url(#cut0)"/>
 <polygon points="50.0,22.9 74.2,36.4 74.2,63.6 50.0,77.1 25.8,63.6 25.8,36.4" fill="none" stroke="white" stroke-width="1.6" opacity=".4"/></symbol>
 <linearGradient id="cut1" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#b6faff"/><stop offset=".18" stop-color="#42c8ff"/><stop offset=".6" stop-color="#167afa"/><stop offset="1" stop-color="#1444b0"/></linearGradient>
-<symbol id="s-g1" viewBox="0 0 100 100"><polygon points="95.0,50.0 90.5,69.5 78.1,85.2 60.0,93.9 40.0,93.9 21.9,85.2 9.5,69.5 5.0,50.0 9.5,30.5 21.9,14.8 40.0,6.1 60.0,6.1 78.1,14.8 90.5,30.5" fill="#1444b0" stroke="#b6faff" stroke-linejoin="round" stroke-width="3"/>
+<symbol id="cobre-g1" viewBox="0 0 100 100"><polygon points="95.0,50.0 90.5,69.5 78.1,85.2 60.0,93.9 40.0,93.9 21.9,85.2 9.5,69.5 5.0,50.0 9.5,30.5 21.9,14.8 40.0,6.1 60.0,6.1 78.1,14.8 90.5,30.5" fill="#1444b0" stroke="#b6faff" stroke-linejoin="round" stroke-width="3"/>
 <polygon points="90.5,30.5 95.0,50.0 84.6,42.1" fill="#101c6c"/>
 <polygon points="90.5,30.5 73.9,38.5 84.6,42.1" fill="#1444b0"/>
 <polygon points="95.0,50.0 76.5,50.0 84.6,42.1" fill="#42c8ff"/>
@@ -1329,7 +1381,7 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
 <polygon points="76.5,50.0 73.9,61.5 66.6,70.8 55.9,75.9 44.1,75.9 33.4,70.8 26.1,61.5 23.4,50.0 26.1,38.5 33.4,29.2 44.1,24.1 55.9,24.1 66.6,29.2 73.9,38.5" fill="url(#cut1)"/>
 <polygon points="76.5,50.0 73.9,61.5 66.6,70.8 55.9,75.9 44.1,75.9 33.4,70.8 26.1,61.5 23.4,50.0 26.1,38.5 33.4,29.2 44.1,24.1 55.9,24.1 66.6,29.2 73.9,38.5" fill="none" stroke="white" stroke-width="1.6" opacity=".4"/></symbol>
 <linearGradient id="cut2" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#bcffdd"/><stop offset=".18" stop-color="#49faae"/><stop offset=".6" stop-color="#11c874"/><stop offset="1" stop-color="#00855e"/></linearGradient>
-<symbol id="s-g2" viewBox="0 0 100 100"><polygon points="26,7 74,7 93,26 93,74 74,93 26,93 7,74 7,26" fill="#00855e" stroke="#bcffdd" stroke-linejoin="round" stroke-width="3"/>
+<symbol id="cobre-g2" viewBox="0 0 100 100"><polygon points="26,7 74,7 93,26 93,74 74,93 26,93 7,74 7,26" fill="#00855e" stroke="#bcffdd" stroke-linejoin="round" stroke-width="3"/>
 <polygon points="7,26 26,7 22.9,22.9" fill="#bcffdd"/>
 <polygon points="7,26 24.6,35.8 22.9,22.9" fill="#49faae"/>
 <polygon points="26,7 35.8,24.6 22.9,22.9" fill="#11c874"/>
@@ -1365,7 +1417,7 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
 <polygon points="35.8,24.6 64.2,24.6 75.4,35.8 75.4,64.2 64.2,75.4 35.8,75.4 24.6,64.2 24.6,35.8" fill="url(#cut2)"/>
 <polygon points="35.8,24.6 64.2,24.6 75.4,35.8 75.4,64.2 64.2,75.4 35.8,75.4 24.6,64.2 24.6,35.8" fill="none" stroke="white" stroke-width="1.6" opacity=".4"/></symbol>
 <linearGradient id="cut3" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#fff6b8"/><stop offset=".18" stop-color="#ffdb51"/><stop offset=".6" stop-color="#ffac0e"/><stop offset="1" stop-color="#dc6401"/></linearGradient>
-<symbol id="s-g3" viewBox="0 0 100 100"><polygon points="50,5 96,88 4,88" fill="#dc6401" stroke="#fff6b8" stroke-linejoin="round" stroke-width="3"/>
+<symbol id="cobre-g3" viewBox="0 0 100 100"><polygon points="50,5 96,88 4,88" fill="#dc6401" stroke="#fff6b8" stroke-linejoin="round" stroke-width="3"/>
 <polygon points="4,88 50,5 31.4,49.1" fill="#fff6b8"/>
 <polygon points="4,88 22.9,76.5 31.4,49.1" fill="#ffdb51"/>
 <polygon points="50,5 50.0,27.6 31.4,49.1" fill="#ffac0e"/>
@@ -1381,7 +1433,7 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
 <polygon points="50.0,27.6 77.1,76.5 22.9,76.5" fill="url(#cut3)"/>
 <polygon points="50.0,27.6 77.1,76.5 22.9,76.5" fill="none" stroke="white" stroke-width="1.6" opacity=".4"/></symbol>
 <linearGradient id="cut4" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#f9d5ff"/><stop offset=".18" stop-color="#e998ff"/><stop offset=".6" stop-color="#b258f7"/><stop offset="1" stop-color="#8227bd"/></linearGradient>
-<symbol id="s-g4" viewBox="0 0 100 100"><polygon points="50,2 91,50 50,98 9,50" fill="#8227bd" stroke="#f9d5ff" stroke-linejoin="round" stroke-width="3"/>
+<symbol id="cobre-g4" viewBox="0 0 100 100"><polygon points="50,2 91,50 50,98 9,50" fill="#8227bd" stroke="#f9d5ff" stroke-linejoin="round" stroke-width="3"/>
 <polygon points="9,50 50,2 33.4,30.6" fill="#f9d5ff"/>
 <polygon points="9,50 25.8,50.0 33.4,30.6" fill="#e998ff"/>
 <polygon points="50,2 50.0,21.7 33.4,30.6" fill="#b258f7"/>
@@ -1400,6 +1452,86 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
 <polygon points="50.0,78.3 25.8,50.0 33.4,69.4" fill="#f9d5ff"/>
 <polygon points="50.0,21.7 74.2,50.0 50.0,78.3 25.8,50.0" fill="url(#cut4)"/>
 <polygon points="50.0,21.7 74.2,50.0 50.0,78.3 25.8,50.0" fill="none" stroke="white" stroke-width="1.6" opacity=".4"/></symbol>
+<linearGradient id="tinta0" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#e45538"/><stop offset=".6" stop-color="#ae2828"/><stop offset="1" stop-color="#671921"/></linearGradient>
+<symbol id="mapa-g0" viewBox="0 0 100 100">
+<path d="M50 5 90 28 90 72 50 95 10 72 10 28Z" fill="#671921" stroke="#523317" stroke-width="3" stroke-linejoin="round" transform="translate(0 3)"/>
+<path d="M50 5 90 28 90 72 50 95 10 72 10 28Z" fill="url(#tinta0)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
+<path d="M50 5 90 28 90 72 50 95 10 72 10 28Z" fill="none" stroke="#fff1ce" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 50) scale(.83) translate(-50 -50)"/>
+<g color="#fff1ce" fill="#fff1ce"><path d="M50 17 58 42 79 50 58 58 50 83 42 58 21 50 42 42Z"/><circle cx="50" cy="50" r="6" fill="#a52b23"/></g></symbol>
+<symbol id="cielo-g0" viewBox="0 0 100 100">
+<path d="M50 5 90 28 90 72 50 95 10 72 10 28Z" fill="#671921" stroke="url(#metal)" stroke-width="6" stroke-linejoin="round"/>
+<use href="#cobre-g0" width="100" height="100" transform="translate(50 50) scale(.89) translate(-50 -50)"/>
+<path d="M50 5 90 28 90 72 50 95 10 72 10 28Z" fill="#671921" fill-opacity=".72" stroke="#fff3c377" stroke-width="2" transform="translate(50 50) scale(.69) translate(-50 -50)"/>
+<g color="#fff8e4" fill="#fff8e4"><circle cx="50" cy="50" r="12"/><path d="M50 21v8m0 42v8M21 50h8m42 0h8M30 30l6 6m28 28 6 6M30 70l6-6m28-28 6-6" fill="none" stroke="currentColor" stroke-width="5.8" stroke-linecap="round"/></g></symbol>
+<symbol id="s-g0" viewBox="0 0 100 100">
+<use href="#cobre-g0" width="100" height="100" style="display:var(--talla-cobre,inline)"/>
+<use href="#mapa-g0" width="100" height="100" style="display:var(--talla-mapa,none)"/>
+<use href="#cielo-g0" width="100" height="100" style="display:var(--talla-cielo,none)"/>
+</symbol>
+<linearGradient id="tinta1" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#3187b2"/><stop offset=".6" stop-color="#1b528e"/><stop offset="1" stop-color="#0f355d"/></linearGradient>
+<symbol id="mapa-g1" viewBox="0 0 100 100">
+<path d="M5 50a45 45 0 1 0 90 0 45 45 0 1 0-90 0Z" fill="#0f355d" stroke="#523317" stroke-width="3" stroke-linejoin="round" transform="translate(0 3)"/>
+<path d="M5 50a45 45 0 1 0 90 0 45 45 0 1 0-90 0Z" fill="url(#tinta1)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
+<path d="M5 50a45 45 0 1 0 90 0 45 45 0 1 0-90 0Z" fill="none" stroke="#eafaff" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 50) scale(.83) translate(-50 -50)"/>
+<g color="#eafaff" fill="#eafaff"><path d="M20 42q10-11 20-2t20 0 20 0M20 60q10-11 20-2t20 0 20 0" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></g></symbol>
+<symbol id="cielo-g1" viewBox="0 0 100 100">
+<path d="M5 50a45 45 0 1 0 90 0 45 45 0 1 0-90 0Z" fill="#0f355d" stroke="url(#metal)" stroke-width="6" stroke-linejoin="round"/>
+<use href="#cobre-g1" width="100" height="100" transform="translate(50 50) scale(.89) translate(-50 -50)"/>
+<path d="M5 50a45 45 0 1 0 90 0 45 45 0 1 0-90 0Z" fill="#0f355d" fill-opacity=".72" stroke="#fff3c377" stroke-width="2" transform="translate(50 50) scale(.69) translate(-50 -50)"/>
+<g color="#fff8e4" fill="#fff8e4"><path d="M62 20A32 32 0 1 0 80 66A27 27 0 0 1 62 20Z"/><path d="M68 29l4 9 10 4-10 3-4 9-4-9-9-3 9-4Z"/></g></symbol>
+<symbol id="s-g1" viewBox="0 0 100 100">
+<use href="#cobre-g1" width="100" height="100" style="display:var(--talla-cobre,inline)"/>
+<use href="#mapa-g1" width="100" height="100" style="display:var(--talla-mapa,none)"/>
+<use href="#cielo-g1" width="100" height="100" style="display:var(--talla-cielo,none)"/>
+</symbol>
+<linearGradient id="tinta2" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#38936e"/><stop offset=".6" stop-color="#0c694f"/><stop offset="1" stop-color="#0a4337"/></linearGradient>
+<symbol id="mapa-g2" viewBox="0 0 100 100">
+<path d="M26 8H74L92 26V74L74 92H26L8 74V26Z" fill="#0a4337" stroke="#523317" stroke-width="3" stroke-linejoin="round" transform="translate(0 3)"/>
+<path d="M26 8H74L92 26V74L74 92H26L8 74V26Z" fill="url(#tinta2)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
+<path d="M26 8H74L92 26V74L74 92H26L8 74V26Z" fill="none" stroke="#ffefbc" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 50) scale(.83) translate(-50 -50)"/>
+<g color="#ffefbc" fill="#ffefbc"><path d="m50 17 19 25h-9l13 16H62l15 13H55V82H45V71H23l15-13H27l13-16h-9Z"/></g></symbol>
+<symbol id="cielo-g2" viewBox="0 0 100 100">
+<path d="M26 8H74L92 26V74L74 92H26L8 74V26Z" fill="#0a4337" stroke="url(#metal)" stroke-width="6" stroke-linejoin="round"/>
+<use href="#cobre-g2" width="100" height="100" transform="translate(50 50) scale(.89) translate(-50 -50)"/>
+<path d="M26 8H74L92 26V74L74 92H26L8 74V26Z" fill="#0a4337" fill-opacity=".72" stroke="#fff3c377" stroke-width="2" transform="translate(50 50) scale(.69) translate(-50 -50)"/>
+<g color="#fff8e4" fill="#fff8e4"><circle cx="50" cy="50" r="20"/><path d="M30 52C6 68 23 71 52 57S90 33 65 39" stroke="#085e54" fill="none" stroke-width="11"/><path d="M30 52C6 68 23 71 52 57S90 33 65 39" stroke="currentColor" fill="none" stroke-width="5"/></g></symbol>
+<symbol id="s-g2" viewBox="0 0 100 100">
+<use href="#cobre-g2" width="100" height="100" style="display:var(--talla-cobre,inline)"/>
+<use href="#mapa-g2" width="100" height="100" style="display:var(--talla-mapa,none)"/>
+<use href="#cielo-g2" width="100" height="100" style="display:var(--talla-cielo,none)"/>
+</symbol>
+<linearGradient id="tinta3" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#ffde72"/><stop offset=".6" stop-color="#eaa535"/><stop offset="1" stop-color="#915016"/></linearGradient>
+<symbol id="mapa-g3" viewBox="0 0 100 100">
+<path d="M50 7 95 88H5Z" fill="#915016" stroke="#523317" stroke-width="3" stroke-linejoin="round" transform="translate(0 3)"/>
+<path d="M50 7 95 88H5Z" fill="url(#tinta3)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
+<path d="M50 7 95 88H5Z" fill="none" stroke="#60380d" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 59) scale(.83) translate(-50 -59)"/>
+<g color="#60380d" fill="#60380d"><path d="m24 74 24-37 14 21 4-5 13 21Zm23-22-9 13 11-2 7 3Z" fill-rule="evenodd"/></g></symbol>
+<symbol id="cielo-g3" viewBox="0 0 100 100">
+<path d="M50 7 95 88H5Z" fill="#915016" stroke="url(#metal)" stroke-width="6" stroke-linejoin="round"/>
+<use href="#cobre-g3" width="100" height="100" transform="translate(50 59) scale(.89) translate(-50 -59)"/>
+<path d="M50 7 95 88H5Z" fill="#915016" fill-opacity=".72" stroke="#fff3c377" stroke-width="2" transform="translate(50 59) scale(.69) translate(-50 -59)"/>
+<g color="#fff1aa" fill="#fff1aa"><path d="M50 35 56 52 75 55 60 65 64 80 50 70 35 80 40 65 25 55 44 52Z"/></g></symbol>
+<symbol id="s-g3" viewBox="0 0 100 100">
+<use href="#cobre-g3" width="100" height="100" style="display:var(--talla-cobre,inline)"/>
+<use href="#mapa-g3" width="100" height="100" style="display:var(--talla-mapa,none)"/>
+<use href="#cielo-g3" width="100" height="100" style="display:var(--talla-cielo,none)"/>
+</symbol>
+<linearGradient id="tinta4" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#a269b6"/><stop offset=".6" stop-color="#714797"/><stop offset="1" stop-color="#492369"/></linearGradient>
+<symbol id="mapa-g4" viewBox="0 0 100 100">
+<path d="M50 3 93 50 50 97 7 50Z" fill="#492369" stroke="#523317" stroke-width="3" stroke-linejoin="round" transform="translate(0 3)"/>
+<path d="M50 3 93 50 50 97 7 50Z" fill="url(#tinta4)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
+<path d="M50 3 93 50 50 97 7 50Z" fill="none" stroke="#f5e6ff" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 50) scale(.83) translate(-50 -50)"/>
+<g color="#f5e6ff" fill="#f5e6ff"><path d="M35 64Q20 36 66 23Q80 66 40 68L32 78 28 73 58 35Z"/></g></symbol>
+<symbol id="cielo-g4" viewBox="0 0 100 100">
+<path d="M50 3 93 50 50 97 7 50Z" fill="#492369" stroke="url(#metal)" stroke-width="6" stroke-linejoin="round"/>
+<use href="#cobre-g4" width="100" height="100" transform="translate(50 50) scale(.89) translate(-50 -50)"/>
+<path d="M50 3 93 50 50 97 7 50Z" fill="#492369" fill-opacity=".72" stroke="#fff3c377" stroke-width="2" transform="translate(50 50) scale(.69) translate(-50 -50)"/>
+<g color="#fff8e4" fill="#fff8e4"><path d="M31 53 64 23 59 43 77 34 58 64Z"/><circle cx="44" cy="60" r="13"/><path d="M36 58q3-7 10-7" fill="none" stroke="#743da4" stroke-width="4"/></g></symbol>
+<symbol id="s-g4" viewBox="0 0 100 100">
+<use href="#cobre-g4" width="100" height="100" style="display:var(--talla-cobre,inline)"/>
+<use href="#mapa-g4" width="100" height="100" style="display:var(--talla-mapa,none)"/>
+<use href="#cielo-g4" width="100" height="100" style="display:var(--talla-cielo,none)"/>
+</symbol>
 <linearGradient id="metal" x1="0" x2=".28" y1="0" y2="1">
  <stop stop-color="#fff5c3"/><stop offset=".38" stop-color="#e4b46a"/><stop offset=".62" stop-color="#9d622b"/><stop offset="1" stop-color="#f8cc77"/>
 </linearGradient>
@@ -1474,6 +1606,9 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
  <g stroke="currentColor" stroke-width="2" fill="none"><circle cx="50" cy="24" r="18"/><ellipse cx="50" cy="24" rx="38" ry="9" transform="rotate(-20 50 24)"/></g>
  <path d="M50 10l3 11 8 3-8 3-3 11-3-11-8-3 8-3ZM80 28l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="currentColor"/>
 </symbol>
+<symbol id="nav-viaje" viewBox="0 0 32 32">
+ <circle cx="16" cy="16" r="13"/><path d="m22 8-3 11-11 5 5-11Z"/><path d="m13 13 6 6M16 3v3m0 20v3M3 16h3m20 0h3"/>
+</symbol>
 
 <!-- Emblemas del observatorio. Las siluetas también se distinguen en monocromo. -->
 <symbol id="astro0" viewBox="0 0 100 100">
@@ -1545,7 +1680,7 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
    <div class="goals" id="goals"></div>
    <button class="iconbtn" id="bQuit" aria-label="Pausar o salir del nivel">Pausa</button>
   </div>
-  <div class="frame" id="frame"><div class="board" id="board"><div id="tiles"></div><div id="crackL"></div><div id="layer"></div><div id="iceL"></div><canvas class="fx" id="fx"></canvas></div></div>
+  <div class="frame" id="frame"><div class="board" id="board"><div id="tiles" role="group" aria-label="Tablero. Usa las flechas y pulsa Intro para jugar."></div><div id="crackL"></div><div id="layer" aria-hidden="true"></div><div id="iceL"></div><canvas class="fx" id="fx"></canvas></div></div>
   <div class="tools" id="tools"></div>
   <p class="helpline" id="helpline">Toca 2 o más gemas iguales que se toquen.</p>
  </section>
@@ -2404,7 +2539,7 @@ function styleMenu(){
   <p class="sub">Cambia de paisaje y conserva tu partida.</p>
   <div class="styles">${Object.entries(styles).map(([id,t])=>`
   <button data-style-for="${id}" aria-pressed="${S.style===id}">
-   <span><b>${t.n}</b><small>${t.desc}</small></span>${S.style===id?'<i>✓</i>':''}
+   <span><b>${t.n}</b><small>${t.desc}</small><span class="tallas" aria-hidden="true">${[0,1,2,3,4].map(k=>U(id+'-g'+k)).join('')}</span></span>${S.style===id?'<i>✓</i>':''}
   </button>`).join('')}</div>`);
  $('#x').onclick=closeSheet;
  document.querySelectorAll('[data-style-for]').forEach(b=>b.onclick=()=>{
@@ -3540,6 +3675,70 @@ function victory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGold,pr
  $('#trainWin').onclick=()=>{backToMap();training('bomb')};
 }
 
+// Acceso directo a una galería, sus marcas y los trofeos que aún se pueden lograr.
+function visitAltar(){
+ if(S.lvl>ALTL||S.rb)return altar();
+ lockedSheet('Renacer',ALTL,'Al superar el nivel 30 podrás bajar a una nueva profundidad. Mantendrás los talentos y podrás volver a los niveles anteriores.');
+}
+const medalsAt=k=>S.records[goldKey(k)]<=goldTarget(k,LV(k));
+function travel(start=Math.floor((S.lvl-1)/10)){
+ const mines=mineList().filter(m=>m.a<=S.lvl);
+ let page=Math.max(0,Math.min(mines.length-1,start));
+ const current=S.lvl;
+ function draw(){
+  const mine=mines[page],levels=Array.from({length:mine.b-mine.a+1},(_,i)=>mine.a+i);
+  const gold=levels.filter(medalsAt).length;
+  const stars=levels.reduce((n,k)=>n+(S.stars[k]||0),0);
+  const guard=(page+DEP())%3;
+  const target=levels.find(k=>k<current&&!medalsAt(k));
+  const depth=d=>d?'Profundidad '+d:'Superficie';
+  const record=target&&S.records[goldKey(target)];
+  sheet(`<section class="travel">
+   <div class="plhead"><h2>Viajar</h2><button class="x" id="x">Cerrar</button></div>
+   <div class="travelNav">
+    <button id="prevMine" aria-label="Mina anterior" ${page?'':'disabled'}>‹</button>
+    <select id="jumpMine" aria-label="Elegir mina">${mines.map((m,i)=>`<option value="${i}" ${i===page?'selected':''}>${m.a}–${m.b} · ${m.n}</option>`).join('')}</select>
+    <button id="nextMine" aria-label="Mina siguiente" ${page===mines.length-1?'disabled':''}>›</button>
+   </div>
+   <div class="guardCover guard${guard}"><small>Guardián · ${mine.b}</small><span>${GUARDS[guard].name}</span></div>
+   <div class="travelRecord"><span>★ ${stars} / ${3*levels.length}</span><span>${U('s-trofeo')} ${gold} / ${levels.length}</span></div>
+   <div class="travelGrid">
+   ${levels.map(k=>{
+    const won=medalsAt(k),locked=k>current,score=S.stars[k]||0;
+    return `<button data-visit="${k}" ${locked?'disabled':''} ${current===k?'aria-current="step"':''} aria-label="Nivel ${k}, ${locked?'bloqueado':current===k?'actual':score+' estrellas'+(won?' y trofeo de oro':'')}">
+     ${won?U('s-trofeo'):''}${k}<small>${locked?'':current===k?'Jugar':'★'.repeat(score)+'·'.repeat(3-score)}</small>
+    </button>`;
+   }).join('')}
+   </div>
+   ${target?`<button id="replayGold" data-visit="${target}">
+    ${U('s-trofeo')}<span><b>Ve a por el oro del nivel ${target}</b>
+    <small>${record!=null?'Tu marca es '+record+'. ':''}Gana en ${goldTarget(target,LV(target))} jugadas o menos para conseguir 2 PE.</small></span><i>›</i>
+   </button>`:gold===levels.length?' <p class="bestMark">¡Todos los trofeos de esta mina!</p>':
+    '<p class="center sub">Vuelve con tus mejoras para batir tus récords.</p>'}
+   <button id="backFrontier" class="btn green">Continuar · Nivel ${current}</button>
+   <div class="travelMore">
+    ${S.rb?`<select id="jumpDepth" aria-label="Cambiar profundidad">${Array.from({length:S.rb+1},(_,d)=>`<option value="${d}" ${d===DEP()?'selected':''}>${depth(d)}</option>`).join('')}</select>`:''}
+    <button id="travelAltar" class="btn ghost">Renacer ${canRebirth()?'· Disponible':S.rb?'':'· Nivel 30'}</button>
+   </div>
+  </section>`);
+  $('#x').onclick=closeSheet;
+  $('#prevMine').onclick=()=>{page--;draw()};
+  $('#nextMine').onclick=()=>{page++;draw()};
+  $('#jumpMine').onchange=e=>{page=+e.target.value;draw()};
+  $('#travelAltar').onclick=visitAltar;
+  const depths=$('#jumpDepth');
+  if(depths)depths.onchange=()=>{goDepth(+depths.value);travel()};
+  const go=k=>{
+   closeSheet();
+   document.querySelector(`.node[data-l="${k}"]`)?.scrollIntoView({block:'center'});
+   preLevel(k);
+  };
+  $('#backFrontier').onclick=()=>go(current);
+  for(const b of document.querySelectorAll('[data-visit]'))b.onclick=()=>go(+b.dataset.visit);
+ }
+ draw();
+}
+
 GAMES.vel.rounds=4;GAMES.mem.rounds=4;GAMES.calc.rounds=4;GAMES.pal.rounds=4;GAMES.tinta.rounds=6;
 
 const MINES=[{n:'Mina del Cobre',a:1,b:10},{n:'Cueva de Cristal',a:11,b:20},{n:'Pozo del Oro',a:21,b:30}];
@@ -3700,7 +3899,7 @@ function pauseGame(){
 function startLevel(k,boosters,helped,nInv=0){
  const L=k==='m'?marL(0):LV(k),po=passOpts(k);
  G=MINA.newGame(L,{
-  seed:duel&&k===trialLevel?31000+k:undefined,boosters:[...boosters,...po.ini],
+  seed:duel&&k===trialLevel?31000+k:sample==='libre'&&k===1?20261216:undefined,boosters:[...boosters,...po.ini],
   extraMoves:po.extra,pow:po.pow,rockMinus:po.rockMinus,bias:po.bias,up:S.up||{},
   talents:po.talents,echo:po.echo,guardian:po.guardian
  });
@@ -3713,7 +3912,7 @@ function startLevel(k,boosters,helped,nInv=0){
 }
 function presentBoard(restored){
  const {k,L}=cur,game=G;
- armed=null;selCell=-1;qEv=[];lastGoal=null;
+ armed=null;selCell=-1;queued=null;lastGoal=null;
  $('#scorebox').style.visibility=k==='m'?'hidden':'';
  for(const id of ['sk1','sk2','sk3'])$('#'+id).classList.remove('on');
  $('#scorebox .sbar').style.display=starT(k)?'':'none';setScore(G.score);
@@ -3757,18 +3956,113 @@ function fitBoard(){
  if(!G||$('#play').hidden||cur?.settling)return;
  if(busy){fitTimer=setTimeout(fitBoard,180);return}
  if(cell===boardSize())return;
- qEv=[];build();applySnap(G.cells,true);drawIce();markBig();
+ queued=null;build();applySnap(G.cells,true);drawIce();markBig();
  $('#crackL').innerHTML='';
  if(selCell>=0)PE.get(G.cells[selCell]?.id)?.classList.add('sel');
 }
 window.addEventListener('resize',()=>{clearTimeout(fitTimer);fitTimer=setTimeout(fitBoard,100)});
+// Una sola insignia por grupo y la misma información al recorrer las casillas con teclado.
+const gemNames=['Rubí','Zafiro','Esmeralda','Topacio','Amatista'];
+const powerNames={dynH:'Dinamita horizontal',dynV:'Dinamita vertical',star:'Estrella',bomb:'Bomba'};
+function markBig(){
+ document.querySelectorAll('.pc .mk').forEach(el=>el.remove());
+ const info=new Map();
+ if(!G)return;
+ if(!G.over)for(const {grp} of MINA.candidates(G)){
+  if(!grp)continue;
+  const power=MINA.powerFor(G,grp);
+  for(const i of grp)info.set(i,{power,count:grp.length});
+  if(!power)continue;
+  const j=Math.max(...grp.filter(i=>!G.ice[i])),el=PE.get(G.cells[j]?.id);
+  if(!el)continue;
+  const badge=document.createElement('i');
+  badge.className='mk';badge.innerHTML=U('s-'+power);el.appendChild(badge);
+ }
+ for(const tile of document.querySelectorAll('#tiles .tile')){
+  const i=+tile.dataset.i,p=G.cells[i],meta=info.get(i);
+  tile.classList.toggle('hasPower',!!meta?.power);
+  let name='Hueco';
+  if(p){
+   if(p.k==='g'){
+    name=gemNames[p.c];
+    if(G.ice[i])name+=', congelada';
+    else if(meta)name+=', grupo de '+meta.count+(meta.power?', crea '+powerNames[meta.power]:'');
+    else name+=', sin grupo';
+   }else if(p.k==='p')name=powerNames[p.p];
+   else if(p.boss)name=GUARDS[G.guardian].name+', '+p.hp+' de vida';
+   else if(p.k==='n')name='Pepita de oro';
+   else if(p.lava)name='Lava';
+   else if(p.ch!=null)name=gemNames[p.ch]+' con cadenas';
+   else name='Roca de '+p.hp;
+  }
+  tile.setAttribute('aria-label',`Fila ${Math.floor(i/G.W)+1}, columna ${i%G.W+1}. ${name}`);
+ }
+}
+$('#tiles').addEventListener('keydown',e=>{
+ if(!G||G.over||!$('#ov').hidden)return;
+ const step={ArrowLeft:-1,ArrowRight:1,ArrowDown:G.W,ArrowUp:-G.W}[e.key];
+ if(!step)return;
+ e.preventDefault();
+ const tile=e.target.closest('.tile');
+ let pos=+tile.dataset.i;
+ const row=Math.floor(pos/G.W);
+ do{
+  pos+=step;
+  if(pos<0||pos>=G.cells.length||Math.abs(step)===1&&Math.floor(pos/G.W)!==row)return;
+ }while(G.hole[pos]);
+ const dest=$('#tiles [data-i="'+pos+'"]');
+ if(!dest)return;
+ tile.tabIndex=-1;dest.tabIndex=0;dest.focus();
+});
+function cellAt(e){
+ const tile=e.target.closest('.tile');
+ if(tile&&e.detail===0)return +tile.dataset.i;
+ const rc=$('#board').getBoundingClientRect();
+ const x=Math.floor((e.clientX-rc.left)/cell),y=Math.floor((e.clientY-rc.top)/cell);
+ return x<0||y<0||x>=G.W||y>=G.H?-1:y*G.W+x;
+}
+let queued=null;
+function bufferTap(i){
+ // Evita aplicar un doble toque a una ficha que todavía está cayendo.
+ const p=G.cells[i],el=p&&PE.get(p.id);
+ if(!el||+el.dataset.x!==i%G.W||+el.dataset.y!==Math.floor(i/G.W))return;
+ queued={id:p.id,i};
+}
+async function hitTile(i){
+ if(!G||G.over||i<0||!$('#ov').hidden)return;
+ if(busy){if(!armed)bufferTap(i);return}
+ if(armed){idle();return toolTap(i)}
+ const saved=G.savedMoves,fr=MINA.tap(G,i);idle();
+ const message=$('#helpline');
+ if(!fr){
+  const p=G.cells[i],el=p&&PE.get(p.id);
+  if(el&&!RM){
+   const x=+el.dataset.x,y=+el.dataset.y;
+   el.animate([{transform:tr(x,y)},{transform:tr(x,y,' translateX(-4px)')},{transform:tr(x,y,' translateX(4px)')},{transform:tr(x,y)}],{duration:240});
+  }
+  message.textContent=p?.boss?guardHelp():p?.k==='g'&&G.ice[i]>0?'Rompe el hielo con grupos a su lado o con un poder.':
+   p?.k==='g'?'Esa gema está sola. Busca dos o más iguales juntas.':'Toca un grupo de gemas junto a esa pieza.';
+  tone(196,.17,'sine',.065);return;
+ }
+ save();
+ if(cur.L.bossHp)message.textContent=guardHelp();
+ else if(!cur.L.mech||G.used>4)message.textContent='El símbolo del grupo indica qué poder puedes crear.';
+ if(G.savedMoves>saved){
+  const b=$('#movesbox').getBoundingClientRect();ptsPop(b.left+b.width/2,b.bottom,'+'+(G.savedMoves-saved)+' mov.');
+ }
+ $('#moves').textContent=G.moves;await play(fr);hudPlay();await petOwl();
+ const next=queued;queued=null;
+ if(G.over){if(!RM)await wait(420);endLevel()}
+ else if(next&&G.cells[next.i]?.id===next.id)hitTile(next.i);
+}
 
 async function petTopo(){if(!G||G.over||busy||G.used)return;const t=[];G.cells.forEach((c,i)=>{if(c&&c.k==='r'&&!c.boss&&!c.foe)t.push(i);else if(G.ice[i]>0&&c&&c.k==='g')t.push(i)});if(!t.length)return;
  cur.molePlayed=true;t.sort(()=>Math.random()-.5);bang('El topo abre paso');busy=true;for(const i of t.slice(0,2)){const p=G.cells[i];if(!p)continue;const up=G.up;G.up={};const fr=MINA.useTool(G,'pico',i);G.up=up;if(fr){tone(300,.1,'square',.06);busy=false;await play(fr);busy=true}}busy=false;hudPlay();save();if(G.over)endLevel();else idle()}
 async function petOwl(){if(S.pet!=='buho'||!G||G.over||G.used%6)return;const fr=MINA.giftPower(G,'dyn');if(fr.length){save();bang('Dinamita de la lechuza');await play(fr);hudPlay()}}
 function build(){cell=boardSize();
  const b=$('#board');b.style.width=cell*G.W+'px';b.style.height=cell*G.H+'px';$('#frame').style.width=cell*G.W+20+'px';
- $('#tiles').innerHTML=G.hole.map((h,i)=>h?'':`<div data-i="${i}" class="tile ${((i%G.W)+((i/G.W)|0))%2?'b':''}" style="left:${(i%G.W)*cell+2}px;top:${((i/G.W)|0)*cell+2}px;width:${cell-4}px;height:${cell-4}px"></div>`).join('');
+ const first=G.hole.findIndex(v=>!v);
+ $('#tiles').innerHTML=G.hole.map((h,i)=>h?'':`<button tabindex="${i===first?0:-1}" data-i="${i}" class="tile ${((i%G.W)+((i/G.W)|0))%2?'b':''}" style="left:${(i%G.W)*cell+2}px;top:${((i/G.W)|0)*cell+2}px;width:${cell-4}px;height:${cell-4}px"></button>`).join('');
  $('#layer').innerHTML='';PE.clear();parts=[];const cv=$('#fx'),dpr=Math.min(3,window.devicePixelRatio||1);cv.width=cell*G.W*dpr;cv.height=cell*G.H*dpr;ctx().setTransform(dpr,0,0,dpr,0,0)}
 const tr=(x,y,e='')=>`translate(${x*cell+cell*.05}px,${y*cell+cell*.05}px)${e}`;
 const sym=p=>p.k==='g'?'s-g'+p.c:p.k==='r'?(p.boss?'s-boss':p.ch!=null?'s-k'+p.ch:p.lava?'s-lava':'s-r'+Math.max(1,p.hp)):p.k==='n'?'s-n':'s-'+p.p;
@@ -3877,9 +4171,6 @@ function updGoals(goal){goal=goal||G.goal;const chips=goalChips(goal,cur.L);
   if(G.used<=limit)$('#goals').insertAdjacentHTML('beforeend',`<div class="goal goldCounter" aria-label="Oro, ${G.used} jugadas de ${limit}">${U('s-trofeo')}${G.used}/${limit}</div>`);
  }
  lastGoal=Object.fromEntries(chips.map(c=>[c[2],c[1]]))}
-function markBig(){document.querySelectorAll('.pc .mk').forEach(e=>e.remove());if(!G||G.over)return;
- for(const c of MINA.candidates(G)){if(!c.grp)continue;const t=MINA.powerFor(G,c.grp);if(!t)continue;
-  for(const j of c.grp){const p=G.cells[j],el=p&&PE.get(p.id);if(!el)continue;const m=document.createElement('i');m.className='mk';m.innerHTML=U('s-'+t);el.appendChild(m)}}}
 function crackAt(i,d,delay=0){const L=$('#crackL');if(!L||d<2)return;const cls=d>=5?'c5':d>=3?'c3':'c2';const old=L.querySelector(`[data-i="${i}"]`);if(old){const od=+old.dataset.d;if(od>=d)return;old.remove()}const e=document.createElement('i');e.className='crk '+cls;e.dataset.i=i;e.dataset.d=d;e.addEventListener('animationend',()=>e.remove());e.style.cssText=`left:${(i%G.W)*cell}px;top:${((i/G.W)|0)*cell}px;width:${cell}px;height:${cell}px;animation-delay:${delay}ms`;L.appendChild(e)}
 function dmgPop(i,d,delay){const b=$('#board').getBoundingClientRect(),[cx,cy]=ctr(i);ptsPop(b.left+cx,b.top+cy-cell*.55,d>=2?'¡x'+d+'!':'-1',delay+120,'dmg'+(d>=5?' d5':d>=3?' d3':''))}
 function drawIce(a){a=a||(G&&G.ice);const L=$('#iceL');if(!a||!L)return;L.innerHTML=a.map((v,i)=>v?`<i class="icel ${v>2?'i3':v>1?'i2':''}" style="left:${(i%G.W)*cell+2}px;top:${((i/G.W)|0)*cell+2}px;width:${cell-4}px;height:${cell-4}px">${v>1?'<b>'+v+'</b>':''}</i>`:'').join('')}
@@ -3889,17 +4180,10 @@ function idle(){clearTimeout(hintT);clearHints();
  hintT=setTimeout(()=>{if(!G||G.over||busy||!$('#ov').hidden)return;const i=MINA.scored(G)[0]?.i??-1;if(i<0)return;
   const cells=G.cells[i].k==='g'?MINA.group(G,i):[i];cells.forEach(j=>{const p=G.cells[j];const el=p&&PE.get(p.id);el&&el.classList.add('hint')});$('#helpline').textContent=G.guardian===2&&G.used%G.bossCycle===G.bossCycle-1?guardHelp():'Prueba con el grupo iluminado.'},7000)}
 setInterval(()=>{if(!G||busy||RM||$('#play').hidden||document.hidden)return;const els=[...PE.values()];const el=els[Math.floor(Math.random()*els.length)];if(!el)return;const s=document.createElement('i');s.className='glint';el.appendChild(s);setTimeout(()=>s.remove(),950)},450);
-const cellAt=e=>{const rc=$('#board').getBoundingClientRect();const x=Math.floor((e.clientX-rc.left)/cell),y=Math.floor((e.clientY-rc.top)/cell);return x<0||y<0||x>=G.W||y>=G.H?-1:y*G.W+x};
 $('#board').addEventListener('pointerdown',e=>{if(busy||!G||G.over||armed)return;const i=cellAt(e);if(i<0)return;const p=G.cells[i];if(!p)return;
  const cells=p.k==='g'?MINA.group(G,i):[i];if(cells.length<2&&p.k==='g')return;cells.forEach(j=>{const q=G.cells[j];const el=q&&PE.get(q.id);el&&el.classList.add('press')});tone(520,.04,'sine',.04)});
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>$('#board').addEventListener(ev,()=>document.querySelectorAll('.pc.press').forEach(e=>e.classList.remove('press'))));
-let qEv=[];$('#board').addEventListener('click',async e=>{if(busy&&G&&!G.over&&!armed){if(qEv.length<3)qEv.push({clientX:e.clientX,clientY:e.clientY});return}if(busy||!G||G.over)return;const i=cellAt(e);if(i<0)return;if(armed){idle();return toolTap(i)}const saved=G.savedMoves,fr=MINA.tap(G,i);idle();
- if(!fr){const p=G.cells[i];const el=p&&PE.get(p.id);if(el){const x=+el.dataset.x,y=+el.dataset.y;el.animate([{transform:tr(x,y)},{transform:tr(x,y,' translateX(-6px) rotate(-6deg)')},{transform:tr(x,y,' translateX(6px) rotate(6deg)')},{transform:tr(x,y)}],{duration:300})}$('#helpline').textContent=p&&p.k==='g'&&G.ice[i]>0?'Gema congelada: no se puede tocar. Rompe el hielo haciendo explotar gemas a su lado, con gemas de su color pegadas o con un poder.':p&&p.k==='g'?'Esa gema está sola: busca 2 o más iguales juntas.':'Eso no se puede tocar.';tone(180,.12,'square',.05);return}
- save();
- if(cur.L.bossHp)$('#helpline').textContent=guardHelp();
- else if(!cur.L.mech||G.used>4)$('#helpline').textContent='El símbolo del grupo indica qué poder puedes crear.';
- if(G.savedMoves>saved){const b=$('#movesbox').getBoundingClientRect();ptsPop(b.left+b.width/2,b.bottom,'+'+(G.savedMoves-saved)+' mov.')}
- $('#moves').textContent=G.moves;await play(fr);hudPlay();await petOwl();if(G.over){qEv=[];await wait(500);endLevel()}else if(qEv.length){const q=qEv.shift();$('#board').dispatchEvent(new MouseEvent('click',{clientX:q.clientX,clientY:q.clientY,bubbles:true}))}});
+$('#board').addEventListener('click',e=>{if(G)hitTile(cellAt(e))});
 $('#bQuit').onclick=pauseGame;
 
 /* ---------- end of level ---------- */
@@ -3982,7 +4266,7 @@ function finishEx(){const R=run,s=S.ex[R.id],pct=R.ok/R.n,pass=pct>.5;run=null;
  $('#ok').onclick=()=>{closeSheet();if(R.after)R.after();else if(R.resume&&G&&G.over&&!G.win)endLevel()}}
 
 /* ---------- v6: niveles sin fin, renacer, maratón, navegación, feedback ---------- */
-const APPV='3.3';
+const APPV='3.4';
 const DEP=()=>{const r=S.rb||0;return S.vd==null?r:Math.min(r,S.vd)};
 function goDepth(d){if(d===DEP())return;S.dp=S.dp||{};S.dp[DEP()]={lvl:S.lvl,stars:S.stars,best:S.best||{}};const t=S.dp[d]||{lvl:d===0?Math.max(31,(S.maxLvl||30)+1):31,stars:{},best:{}};
  S.vd=d;S.lvl=t.lvl;S.stars=t.stars;S.best=t.best;save();drawMap();window.scrollTo(0,0);setTimeout(scrollCur,50);bang(d?`Profundidad ${d}`:'Superficie')}
@@ -4043,8 +4327,8 @@ function marEnd(){const t=cur.mar.t;if(!t&&!cur.mar.paid){S.coins+=10;cur.mar.pa
  const e=$('#exm');if(e)e.onclick=()=>exercise('5 movimientos más',()=>{cur.mar.extra=1;MINA.addMoves(G,5);hudPlay();idle()},null,true);
  $('#end').onclick=()=>{closeSheet();backToMap()}}
 /* navegación inferior */
-const MARL=8,ALTL=20;function nav(){const n=$('#nav');if(!n)return;newDay();const chest=S.chest!==today(),aOk=S.lvl>ALTL||S.rb;n.innerHTML=[
- ['tree','s-guante','Árbol',TREE.some(t=>nodeState(t)==='buy')||S.pe>=2&&S.talents.length<Talents.nodes.length-1],['chest','s-chest','Juegos',(chest&&S.exDone>=3)||S.dDone!==today()],['mind','s-brain','Mente',false],['alt','s-alma','Renacer',canRebirth(),!aOk],['more','s-brain','Más',false]]
+const MARL=8,ALTL=20;function nav(){const n=$('#nav');if(!n)return;newDay();const chest=S.chest!==today();n.innerHTML=[
+ ['tree','s-guante','Árbol',TREE.some(t=>nodeState(t)==='buy')||S.pe>=2&&S.talents.length<Talents.nodes.length-1],['chest','s-chest','Juegos',(chest&&S.exDone>=3)||S.dDone!==today()],['mind','s-brain','Mente',false],['viaje','nav-viaje','Viajar',canRebirth()],['more','s-brain','Más',false]]
  .map(([id,ic,l,dot,lk])=>`<button class="nb ${lk?'lk':''}" data-n="${id}">${U('nav-'+id)}<span>${l}</span>${dot?'<i class="dot"></i>':''}${lk?`<i class="nlk">${U('s-lock')}</i>`:''}</button>`).join('')}
 function lockedSheet(t,l,d){sheet(`<button class="x" id="x">Cerrar</button><h2>${t}</h2><div class="res"><p class="big">Se abre al superar el <b>nivel ${l}</b>.</p><p>${d}</p></div>`);$('#x').onclick=closeSheet}
 function chestSheet(){const dd=S.dDone===today(),wd=S.wDone===weekN(),sn=(S.stamps||0)%7,ok=typeof DEPTH!=='undefined'&&DEPTH[1]&&DEPTH[1].length;
@@ -4058,9 +4342,9 @@ function chestSheet(){const dd=S.dDone===today(),wd=S.wDone===weekN(),sn=(S.stam
  $('#evWater').onclick=()=>room('agua');$('#evSky').onclick=()=>room('astro');$('#evM').onclick=maraton;const go=k=>{closeSheet();setTimeout(()=>preLevel(k),60)};
  const a=$('#evD');if(a)a.onclick=()=>go('d');const b=$('#evW');if(b)b.onclick=()=>go('w');const c=$('#evS');if(c)c.onclick=()=>go('s')}
 function moreSheet(){sheet(`<button class="x" id="x">Cerrar</button><h2>Más</h2><div class="links">
- <button class="btn" id="mShop">Tienda</button><button class="btn blue" id="mCard">Ficha del minero</button><button class="btn ghost" id="mStats">Tus números</button><button class="btn ghost" id="mStyle">Cambiar aspecto</button><button class="btn ghost" id="mOpts">Ajustes</button><button class="btn ghost" id="mWork">Taller de niveles</button><button class="btn ghost" id="mWhy">Cómo funciona</button><button class="btn ghost" id="mFb">Enviar una opinión</button></div><p class="sub center">Versión ${APPV}</p>`);
- $('#x').onclick=closeSheet;$('#mShop').onclick=()=>shop();$('#mCard').onclick=()=>ficha();$('#mStats').onclick=stats;$('#mStyle').onclick=styleMenu;$('#mOpts').onclick=opts;$('#mWork').onclick=work;$('#mWhy').onclick=why;$('#mFb').onclick=()=>{closeSheet();setTimeout(feedback,250)}}
-document.addEventListener('click',e=>{const b=e.target.closest('#nav .nb');if(!b)return;const n=b.dataset.n;if(b.classList.contains('lk'))return lockedSheet('Renacer',ALTL,'Al llegar al nivel 30 podrás volver a empezar con poderes permanentes que te harán más fuerte que nadie.');({tree:()=>constellation(),chest:chestSheet,mind:()=>training(),alt:altar,more:moreSheet})[n]()});
+ <button class="btn" id="mShop">Tienda</button><button class="btn blue" id="mCard">Ficha del minero</button><button class="btn ghost" id="mAltar">Renacer</button><button class="btn ghost" id="mStats">Tus números</button><button class="btn ghost" id="mStyle">Cambiar aspecto</button><button class="btn ghost" id="mOpts">Ajustes</button><button class="btn ghost" id="mWork">Taller de niveles</button><button class="btn ghost" id="mWhy">Cómo funciona</button><button class="btn ghost" id="mFb">Enviar una opinión</button></div><p class="sub center">Versión ${APPV}</p>`);
+ $('#x').onclick=closeSheet;$('#mShop').onclick=()=>shop();$('#mCard').onclick=()=>ficha();$('#mAltar').onclick=visitAltar;$('#mStats').onclick=stats;$('#mStyle').onclick=styleMenu;$('#mOpts').onclick=opts;$('#mWork').onclick=work;$('#mWhy').onclick=why;$('#mFb').onclick=()=>{closeSheet();setTimeout(feedback,250)}}
+document.addEventListener('click',e=>{const b=e.target.closest('#nav .nb');if(!b)return;const n=b.dataset.n;({tree:()=>constellation(),chest:chestSheet,mind:()=>training(),viaje:()=>travel(),more:moreSheet})[n]()});
 $('#coinPill').onclick=()=>{if(G&&!$('#play').hidden&&(busy||G.over))return;shop()};
 document.addEventListener('click',e=>{const b=e.target.closest('.dsb');if(b)goDepth(+b.dataset.d)});
 /* feedback */
@@ -4199,6 +4483,7 @@ function why(){sheet(`<button class="x" id="x">Cerrar</button><h2>Cómo funciona
  <p>En el Árbol, cada talento te ayuda a avanzar. Los PE son puntos de esfuerzo. Puedes recuperarlos para cambiar de ruta. En Oficios están las habilidades que ya conoces.</p><p>Al repetir una mina, aprovechas todo lo aprendido. Cuanto más lejos hayas llegado, más fácil te resultará volver a superar sus niveles.</p></div>
  <p>En Juegos puedes jugar a Mosaico, Acueductos y Astrolabio sin gastar vidas. Si necesitas ayuda, consíguela con un ejercicio.</p>
  <p class="sub">En Mente, cada juego ajusta su dificultad. Supera tres juegos distintos para ganar un imán. Los faroles se guardan aunque cambie el día.</p>
+ <p>En Viajar puedes saltar a otra mina, repetir cualquier nivel desbloqueado o entrar en Renacer.</p>
  <p class="sub">El trofeo de oro es opcional. Completa el nivel en el número de jugadas indicado para ganar dos puntos de esfuerzo extra la primera vez. Puedes usar poderes y herramientas.</p>`);$('#x').onclick=closeSheet}
 function work(){const base=S.custom||LEVELS[Math.min(S.lvl,LEVELS.length)-1];const txt=JSON.stringify({cls:base.cls,colors:base.colors,goals:base.goals,map:base.map,moves:base.moves},null,1);
  sheet(`<button class="x" id="x">Cerrar</button><h2>Taller de niveles</h2>

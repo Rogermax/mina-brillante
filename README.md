@@ -113,3 +113,11 @@ Los móviles en horizontal utilizan una segunda columna para controles. Las pant
 
 - `node fuente/tests/partida.cjs` compara los resultados al reanudar las jugadas de 240 tableros.
 - `node fuente/tests/recuperar.cjs 8000` prueba el cierre durante una jugada, el gasto de herramientas, las vidas, una compra de movimientos y la recuperación de una victoria con Playwright.
+
+## 3.4 · Fichas y viajes
+
+- Cada paisaje tiene su propia colección. Las gemas conservan los colores y las siluetas al cambiar la apariencia. **Tableros** en [la comparativa](comparar.html#tableros) muestra la misma distribución inicial en los tres estilos. Para actualizar esas imágenes con el juego compilado, ejecuta `node fuente/tests/capturas.cjs 8000`.
+- **Viajar** permite ir a cualquier galería desbloqueada, volver a niveles que todavía no tienen oro y consultar el récord que hace falta mejorar. **Renacer** se encuentra en **Viajar** y en **Más**.
+- Cada grupo grande lleva un indicador del poder que crea. También se puede recorrer el tablero con las flechas y activar una casilla con Intro o espacio.
+- La comparativa y el juego se pueden abrir sin conexión después de la primera carga. El gestor de caché está en `fuente/web/service-worker.js`. Los estilos y las muestras comparten una única copia del juego. Nuevo icono para la web y los recursos de Android.
+- Pruebas con Playwright desde la raíz en `node fuente/tests/viaje.cjs 8000` y `node fuente/tests/offline.cjs 8000`.

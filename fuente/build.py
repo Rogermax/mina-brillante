@@ -1,6 +1,6 @@
 # Junta src.html + motor + niveles en fuente/index.html. Uso: python3 fuente/build.py
 import json,re,os,base64
-from gemas import gemas
+from gemas import gemas, colecciones
 d=os.path.dirname(os.path.abspath(__file__))+'/'
 s=open(d+'src.html').read()
 eng=open(d+'engine.js').read().split('// ENGINE END')[0]
@@ -47,8 +47,9 @@ images=':root{'+''.join(background(var, file) for var,file in [
     ('cave','caverna'),('wide','panorama'),('map','mapa'),('map-wide','mapa-ancho'),
     ('sky','cielo'),('sky-wide','cielo-ancho'),('guards','guardianes')])+'}'
 parts = {
-    '<!--PIEDRAS-->': '\n'.join(gemas())+'\n'+open(d+'ornamentos.svg').read()+'\n'+open(d+'astros.svg').read(),
+    '<!--PIEDRAS-->': '\n'.join([*gemas(), *colecciones()])+'\n'+open(d+'ornamentos.svg').read()+'\n'+open(d+'astros.svg').read(),
     '/*SALAS*/': open(d+'salas.js').read().split('if(typeof module')[0],
+    '/*VIAJE*/': open(d+'viaje.js').read(),
     '/*PARTIDA*/': open(d+'partida.js').read(),
     '/*CAMPANA*/': open(d+'campana.js').read(),
     '/*CAMPANA_CSS*/': open(d+'campana.css').read(),

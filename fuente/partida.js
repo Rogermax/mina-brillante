@@ -45,7 +45,7 @@ function pauseGame(){
 function startLevel(k,boosters,helped,nInv=0){
  const L=k==='m'?marL(0):LV(k),po=passOpts(k);
  G=MINA.newGame(L,{
-  seed:duel&&k===trialLevel?31000+k:undefined,boosters:[...boosters,...po.ini],
+  seed:duel&&k===trialLevel?31000+k:sample==='libre'&&k===1?20261216:undefined,boosters:[...boosters,...po.ini],
   extraMoves:po.extra,pow:po.pow,rockMinus:po.rockMinus,bias:po.bias,up:S.up||{},
   talents:po.talents,echo:po.echo,guardian:po.guardian
  });
@@ -58,7 +58,7 @@ function startLevel(k,boosters,helped,nInv=0){
 }
 function presentBoard(restored){
  const {k,L}=cur,game=G;
- armed=null;selCell=-1;qEv=[];lastGoal=null;
+ armed=null;selCell=-1;queued=null;lastGoal=null;
  $('#scorebox').style.visibility=k==='m'?'hidden':'';
  for(const id of ['sk1','sk2','sk3'])$('#'+id).classList.remove('on');
  $('#scorebox .sbar').style.display=starT(k)?'':'none';setScore(G.score);
@@ -102,8 +102,102 @@ function fitBoard(){
  if(!G||$('#play').hidden||cur?.settling)return;
  if(busy){fitTimer=setTimeout(fitBoard,180);return}
  if(cell===boardSize())return;
- qEv=[];build();applySnap(G.cells,true);drawIce();markBig();
+ queued=null;build();applySnap(G.cells,true);drawIce();markBig();
  $('#crackL').innerHTML='';
  if(selCell>=0)PE.get(G.cells[selCell]?.id)?.classList.add('sel');
 }
 window.addEventListener('resize',()=>{clearTimeout(fitTimer);fitTimer=setTimeout(fitBoard,100)});
+// Una sola insignia por grupo y la misma información al recorrer las casillas con teclado.
+const gemNames=['Rubí','Zafiro','Esmeralda','Topacio','Amatista'];
+const powerNames={dynH:'Dinamita horizontal',dynV:'Dinamita vertical',star:'Estrella',bomb:'Bomba'};
+function markBig(){
+ document.querySelectorAll('.pc .mk').forEach(el=>el.remove());
+ const info=new Map();
+ if(!G)return;
+ if(!G.over)for(const {grp} of MINA.candidates(G)){
+  if(!grp)continue;
+  const power=MINA.powerFor(G,grp);
+  for(const i of grp)info.set(i,{power,count:grp.length});
+  if(!power)continue;
+  const j=Math.max(...grp.filter(i=>!G.ice[i])),el=PE.get(G.cells[j]?.id);
+  if(!el)continue;
+  const badge=document.createElement('i');
+  badge.className='mk';badge.innerHTML=U('s-'+power);el.appendChild(badge);
+ }
+ for(const tile of document.querySelectorAll('#tiles .tile')){
+  const i=+tile.dataset.i,p=G.cells[i],meta=info.get(i);
+  tile.classList.toggle('hasPower',!!meta?.power);
+  let name='Hueco';
+  if(p){
+   if(p.k==='g'){
+    name=gemNames[p.c];
+    if(G.ice[i])name+=', congelada';
+    else if(meta)name+=', grupo de '+meta.count+(meta.power?', crea '+powerNames[meta.power]:'');
+    else name+=', sin grupo';
+   }else if(p.k==='p')name=powerNames[p.p];
+   else if(p.boss)name=GUARDS[G.guardian].name+', '+p.hp+' de vida';
+   else if(p.k==='n')name='Pepita de oro';
+   else if(p.lava)name='Lava';
+   else if(p.ch!=null)name=gemNames[p.ch]+' con cadenas';
+   else name='Roca de '+p.hp;
+  }
+  tile.setAttribute('aria-label',`Fila ${Math.floor(i/G.W)+1}, columna ${i%G.W+1}. ${name}`);
+ }
+}
+$('#tiles').addEventListener('keydown',e=>{
+ if(!G||G.over||!$('#ov').hidden)return;
+ const step={ArrowLeft:-1,ArrowRight:1,ArrowDown:G.W,ArrowUp:-G.W}[e.key];
+ if(!step)return;
+ e.preventDefault();
+ const tile=e.target.closest('.tile');
+ let pos=+tile.dataset.i;
+ const row=Math.floor(pos/G.W);
+ do{
+  pos+=step;
+  if(pos<0||pos>=G.cells.length||Math.abs(step)===1&&Math.floor(pos/G.W)!==row)return;
+ }while(G.hole[pos]);
+ const dest=$('#tiles [data-i="'+pos+'"]');
+ if(!dest)return;
+ tile.tabIndex=-1;dest.tabIndex=0;dest.focus();
+});
+function cellAt(e){
+ const tile=e.target.closest('.tile');
+ if(tile&&e.detail===0)return +tile.dataset.i;
+ const rc=$('#board').getBoundingClientRect();
+ const x=Math.floor((e.clientX-rc.left)/cell),y=Math.floor((e.clientY-rc.top)/cell);
+ return x<0||y<0||x>=G.W||y>=G.H?-1:y*G.W+x;
+}
+let queued=null;
+function bufferTap(i){
+ // Evita aplicar un doble toque a una ficha que todavía está cayendo.
+ const p=G.cells[i],el=p&&PE.get(p.id);
+ if(!el||+el.dataset.x!==i%G.W||+el.dataset.y!==Math.floor(i/G.W))return;
+ queued={id:p.id,i};
+}
+async function hitTile(i){
+ if(!G||G.over||i<0||!$('#ov').hidden)return;
+ if(busy){if(!armed)bufferTap(i);return}
+ if(armed){idle();return toolTap(i)}
+ const saved=G.savedMoves,fr=MINA.tap(G,i);idle();
+ const message=$('#helpline');
+ if(!fr){
+  const p=G.cells[i],el=p&&PE.get(p.id);
+  if(el&&!RM){
+   const x=+el.dataset.x,y=+el.dataset.y;
+   el.animate([{transform:tr(x,y)},{transform:tr(x,y,' translateX(-4px)')},{transform:tr(x,y,' translateX(4px)')},{transform:tr(x,y)}],{duration:240});
+  }
+  message.textContent=p?.boss?guardHelp():p?.k==='g'&&G.ice[i]>0?'Rompe el hielo con grupos a su lado o con un poder.':
+   p?.k==='g'?'Esa gema está sola. Busca dos o más iguales juntas.':'Toca un grupo de gemas junto a esa pieza.';
+  tone(196,.17,'sine',.065);return;
+ }
+ save();
+ if(cur.L.bossHp)message.textContent=guardHelp();
+ else if(!cur.L.mech||G.used>4)message.textContent='El símbolo del grupo indica qué poder puedes crear.';
+ if(G.savedMoves>saved){
+  const b=$('#movesbox').getBoundingClientRect();ptsPop(b.left+b.width/2,b.bottom,'+'+(G.savedMoves-saved)+' mov.');
+ }
+ $('#moves').textContent=G.moves;await play(fr);hudPlay();await petOwl();
+ const next=queued;queued=null;
+ if(G.over){if(!RM)await wait(420);endLevel()}
+ else if(next&&G.cells[next.i]?.id===next.id)hitTile(next.i);
+}

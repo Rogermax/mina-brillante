@@ -1,0 +1,50 @@
+// Una copia de la aplicación sirve a todas las apariencias y muestras.
+const CACHE='mina-__VERSION__';
+const CORE=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+const PREVIEW=['comparar.html','fuente/caverna.webp','fuente/mapa.webp','fuente/cielo.webp','fuente/panorama.webp',
+ 'fuente/web/tablero-cobre.png','fuente/web/tablero-mapa.png','fuente/web/tablero-cielo.png'];
+const scope=self.registration.scope;
+const known=new Set([...CORE,...PREVIEW]);
+self.addEventListener('install',event=>{
+ event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE);
+  await cache.addAll(CORE);
+  await self.skipWaiting();
+ })());
+});
+self.addEventListener('activate',event=>{
+ event.waitUntil((async()=>{
+  const old=(await caches.keys()).filter(name=>/^mina-\d/.test(name)&&name!==CACHE);
+  await Promise.all(old.map(name=>caches.delete(name)));
+  await self.clients.claim();
+ })());
+});
+// La web de juego no necesita descargar las imágenes adicionales de la comparativa.
+self.addEventListener('message',event=>{
+ if(event.data!=='guardar-muestras')return;
+ event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE);
+  const missing=[];
+  for(const name of PREVIEW)if(!await cache.match(name))missing.push(name);
+  if(missing.length)await cache.addAll(missing);
+ })().catch(()=>{}));
+});
+self.addEventListener('fetch',event=>{
+ const request=event.request;
+ if(request.method!=='GET'||!request.url.startsWith(scope))return;
+ const key=request.url.slice(scope.length).split('?')[0]||'index.html';
+ if(!known.has(key))return;
+ // La red sigue teniendo prioridad para que una actualización llegue al abrir.
+ const fresh=fetch(request,{cache:'no-cache'});
+ event.waitUntil(fresh.then(async response=>{
+  if(response.ok&&response.type==='basic'){
+   const copy=response.clone();
+   const cache=await caches.open(CACHE);
+   await cache.put(key,copy);
+  }
+ }).catch(()=>{}));
+ event.respondWith(fresh.catch(async()=>{
+  const cache=await caches.open(CACHE);
+  return await cache.match(key)||Response.error();
+ }));
+});

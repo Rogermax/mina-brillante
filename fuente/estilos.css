@@ -134,3 +134,21 @@ html[data-style=cielo]{
 .sampleBar a{color:var(--gold);font-weight:bold;text-decoration:none;padding:9px 0}
 .sampleTag{margin:6px 0;font-weight:bold;text-align:center;color:var(--gold)}
 .sampleLink{display:grid;place-items:center;text-align:center;text-decoration:none}
+/* Fichas y tableros propios de cada colección */
+html[data-style=mapa]{--talla-cobre:none;--talla-mapa:inline}
+html[data-style=cielo]{--talla-cobre:none;--talla-cielo:inline}
+[data-style=mapa] .frame.fr-base{background:linear-gradient(130deg,#916e43,#f0d998 28%,#835632 54%,#edcb90 80%,#916031);box-shadow:0 6px 16px #2c20155c,inset 0 0 0 2px #704622,inset 0 0 0 5px #f7deaa,inset 0 0 0 7px #80572f}
+[data-style=mapa] .board{background:#baa178;box-shadow:0 0 0 2px #704622}
+[data-style=mapa] .tile{background:linear-gradient(135deg,#fff1ce,#edd4a7);border-radius:16%;box-shadow:0 0 0 1px #ebd7b6,0 2px 3px #6b463c55}
+[data-style=mapa] .tile.b{background:linear-gradient(135deg,#f6dfb6,#e2c99a)}
+[data-style=mapa] .pc:not(.pw,.hint,.boss,.gift)>svg{filter:drop-shadow(0 1px 1px #6e402977)}
+[data-style=mapa] .moGrid{background:#96724b;border:2px solid #6c4a26}
+[data-style=mapa] .moGrid button:disabled{background:#f8e7c1}
+[data-style=mapa] .moGrid button:enabled:not(.moPreview){background:#e8c994}
+[data-style=mapa] .moGrid button i{background:#284e51;box-shadow:none}
+[data-style=cielo] .board{background:linear-gradient(#191434a1,#13152fe5),var(--sky) center 22%/cover}
+[data-style=cielo] .tile,[data-style=cielo] .tile.b{background:#17163166;border:1px solid #b69af233;border-radius:20%}
+[data-style=cielo] .tile.b{background:#50407a44}
+[data-style=cielo] .pc:not(.pw,.hint,.boss,.gift)>svg{filter:drop-shadow(0 1px 4px #a592ff44)}
+.styles .tallas{display:flex;gap:4px;padding-top:6px}
+.styles .tallas svg{width:32px;height:32px}

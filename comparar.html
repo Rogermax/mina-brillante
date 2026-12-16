@@ -75,6 +75,21 @@ footer a{color:var(--gold)}
 .duelSelect{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
 .duelSelect select{font:600 16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border:1px solid #94805c;background:#0b1c22;color:var(--gold);padding:10px 24px 10px 9px;border-radius:10px;cursor:pointer}
 .tests .duelSelect+p{margin-top:0}
+
+.switch{display:flex;flex-shrink:0;gap:4px;padding:4px;border:1px solid #8e825e;border-radius:14px;background:#06151a}
+.switch button{font:600 16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border:0;border-radius:10px;min-height:44px;padding:10px 15px;cursor:pointer;background:transparent;color:var(--paper)}
+.switch button[aria-pressed=true]{color:#10282d;background:linear-gradient(145deg,#ffeab8,#ebc481)}
+.switch button:focus-visible{outline:3px solid #9deee6}
+.example{display:none}
+.showBoards .example{display:block;position:relative;margin:0 auto 15px;width:100%;max-width:287px;box-shadow:0 6px 22px #0005;border-radius:14px}
+.example img{display:block;width:100%;height:auto;border-radius:14px}
+.showBoards .cover{padding:16px;justify-content:center;text-align:center}
+.showBoards .cover h2{order:-1;font-size:clamp(28px,2.4vw,36px);margin:0 0 14px}
+.showBoards .cover:before{background:linear-gradient(180deg,var(--shadow),var(--solid)),var(--art) 50% 30%/cover}
+.showBoards .cover small,.showBoards .cover p,.showBoards .cover a.button:not(.primary){display:none}
+.showBoards .cover .primary{max-width:288px;width:100%;align-self:center}
+@media(min-width:731px) and (max-width:985px){header .sub{max-width:425px}.switch button{padding-inline:13px}}
+@media(max-width:730px){.switch{margin-top:7px;width:100%}.switch button{flex:1}.showBoards .cover{padding:16px}}
 </style>
 </head>
 <body>
@@ -84,21 +99,34 @@ footer a{color:var(--gold)}
   <h1><svg aria-hidden="true" viewBox="0 0 100 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.8"><path d="M4 40 28 16l8 7L50 5l17 20 7-7 22 22H4Zm17 0L36 23m31 2 13 15M50 5l-4 19 6-4 9 15"/><path d="m43 40 7-9 7 9" fill="currentColor"/></svg>Mina Brillante</h1>
   <p class="sub">Prueba tres paisajes y sus juegos. Tu partida habitual queda intacta.</p>
  </div>
+ <div class="switch" aria-label="Vista de las propuestas">
+  <button type="button" aria-pressed="true" id="landscapes">Paisajes</button>
+  <button type="button" aria-pressed="false" id="boards">Tableros</button>
+ </div>
 </header>
 <section class="editions" aria-label="Tres paisajes">
  <article class="cover cave">
+  <a class="example" href="index.html?prueba=libre&amp;estilo=cobre&amp;juego=mina" aria-label="Jugar el nivel 1 de Caverna">
+   <img alt="Tablero de Caverna" width="545" height="618" src="fuente/web/tablero-cobre.png">
+  </a>
   <small aria-hidden="true">I</small><h2>Caverna</h2>
   <p>Faroles sobre el lago. Encaja las gemas de Mosaico y completa líneas.</p>
   <a class="button primary" href="index.html?prueba=libre&amp;estilo=cobre">Explorar la caverna</a>
   <a class="button" href="index.html?prueba=libre&amp;estilo=cobre&amp;juego=mosaico">Jugar a Mosaico</a>
  </article>
  <article class="cover chart">
+  <a class="example" href="index.html?prueba=libre&amp;estilo=mapa&amp;juego=mina" aria-label="Jugar el nivel 1 de Cartografía">
+   <img alt="Tablero de Cartografía" width="545" height="618" src="fuente/web/tablero-mapa.png">
+  </a>
   <small aria-hidden="true">II</small><h2>Cartografía</h2>
   <p>Montañas grabadas en papel. Gira los canales para llevar el agua a cada rincón.</p>
   <a class="button primary" href="index.html?prueba=libre&amp;estilo=mapa">Explorar el mapa</a>
   <a class="button" href="index.html?prueba=libre&amp;estilo=mapa&amp;juego=agua">Jugar a Acueductos</a>
  </article>
  <article class="cover stars">
+  <a class="example" href="index.html?prueba=libre&amp;estilo=cielo&amp;juego=mina" aria-label="Jugar el nivel 1 de Observatorio">
+   <img alt="Tablero de Observatorio" width="545" height="618" src="fuente/web/tablero-cielo.png">
+  </a>
   <small aria-hidden="true">III</small><h2>Observatorio</h2>
   <p>Una bóveda de amatista. Encuentra parejas de astros y descubre las capas ocultas.</p>
   <a class="button primary" href="index.html?prueba=libre&amp;estilo=cielo">Explorar el cielo</a>
@@ -132,6 +160,33 @@ footer a{color:var(--gold)}
 <footer><span>Las pruebas se reinician al recargar la página.</span><a href="index.html">Abrir mi partida habitual →</a></footer>
 </main>
 <script>
+ if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  navigator.serviceWorker.register('sw.js')
+   .then(()=>navigator.serviceWorker.ready)
+   .then(reg=>reg.active?.postMessage('guardar-muestras')).catch(()=>{});
+ }
+ const landscapes=document.getElementById('landscapes'),boards=document.getElementById('boards');
+ const links=document.querySelectorAll('.cover .primary');
+ const initial=[...links].map(a=>[a.href,a.textContent]);
+ function setView(show){
+  document.body.classList.toggle('showBoards',show);
+  landscapes.setAttribute('aria-pressed',String(!show));
+  boards.setAttribute('aria-pressed',String(show));
+  document.querySelector('.sub').textContent=show?'La misma jugada inicial con tres juegos de fichas. Elige un tablero para probarlo.':'Prueba tres paisajes y sus juegos. Tu partida habitual queda intacta.';
+  links.forEach((a,i)=>{
+   a.href=show?a.parentElement.querySelector('.example').href:initial[i][0];
+   a.textContent=show?'Jugar el nivel 1':initial[i][1];
+  });
+ }
+ function render(){setView(location.hash==='#tableros')}
+ function changeView(next){
+  try{history.replaceState(null,'',next?'#tableros':'#paisajes')}catch{}
+  setView(next);
+ }
+ landscapes.onclick=()=>changeView(false);
+ boards.onclick=()=>changeView(true);
+ window.addEventListener('hashchange',render);
+ render();
  const guard=document.getElementById('jefe');
  function chooseGuard(){
   for(const a of document.querySelectorAll('.duelSelect ~ .actions a')){

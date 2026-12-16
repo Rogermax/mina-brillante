@@ -19,7 +19,7 @@ function styleMenu(){
   <p class="sub">Cambia de paisaje y conserva tu partida.</p>
   <div class="styles">${Object.entries(styles).map(([id,t])=>`
   <button data-style-for="${id}" aria-pressed="${S.style===id}">
-   <span><b>${t.n}</b><small>${t.desc}</small></span>${S.style===id?'<i>✓</i>':''}
+   <span><b>${t.n}</b><small>${t.desc}</small><span class="tallas" aria-hidden="true">${[0,1,2,3,4].map(k=>U(id+'-g'+k)).join('')}</span></span>${S.style===id?'<i>✓</i>':''}
   </button>`).join('')}</div>`);
  $('#x').onclick=closeSheet;
  document.querySelectorAll('[data-style-for]').forEach(b=>b.onclick=()=>{
