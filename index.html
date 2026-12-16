@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.MINA_WEB="3.2";try{var K="mina-brillante-v1";if(!localStorage.getItem(K)&&window.Android&&Android.legacySave){var v=Android.legacySave();if(v)localStorage.setItem(K,v)}}catch(e){}if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+<script>window.MINA_WEB="3.3";try{var K="mina-brillante-v1";if(!localStorage.getItem(K)&&window.Android&&Android.legacySave){var v=Android.legacySave();if(v)localStorage.setItem(K,v)}}catch(e){}if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
 
 <meta name="claude:search" content="Juego de puzles de gemas en una mina: se tocan grupos de gemas del mismo color para hacerlas estallar, crear dinamita, bombas y estrellas, romper rocas y bajar pepitas de oro en un número limitado de movimientos. Sin anuncios: las vidas, los movimientos extra y los potenciadores se ganan con ejercicios mentales cortos de memoria, velocidad, cálculo, lenguaje y atención. Estilo oscuro de mina con gemas brillantes, mapa de niveles, expediciones mentales y un taller para crear niveles calibrados. Parecido a los juegos de combinar tres o de explotar bloques.">
 <style>@font-face {
@@ -1091,6 +1091,111 @@ html[data-style=cielo]{
 body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width:max-content;max-width:93vw;text-align:center;background:linear-gradient(#132a32f5,#061920f5);font:700 clamp(19px,5.2vw,26px)/1.15 'Atkinson Hyperlegible',sans-serif;color:#fff2cf;text-shadow:none;border:1px solid #ccae6a;border-radius:13px;padding:8px 15px;box-shadow:0 4px 15px #0004;animation:notifyMine 1.1s ease-out both}
 @keyframes notifyMine{0%{opacity:0;transform:translate(-50%,6px)}14%,70%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
 @media(prefers-reduced-motion:reduce){body .bang,body .bang.big{transform:translateX(-50%);animation:none!important}}
+/* Final de partida */
+#collectRush{position:fixed;z-index:18;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));border:1px solid #ebc377;line-height:1.2;color:#fff4d8;background:#10292f;padding:12px 18px;font-size:1.08rem;font-weight:bold;border-radius:12px;width:max-content;max-width:95vw;box-shadow:0 6px 12px #0005}
+#sheet:has(.victory){padding:0 14px 15px;overflow:hidden}
+.victoryHero{margin:0 -14px;padding:18px 10px 14px;text-align:center;border-bottom:1px solid #b5975f;color:#fff6e3;background:linear-gradient(180deg,#06141e28,#071721ac 39%,#041922f7),var(--horizon) center 40%/cover}
+.victoryHero.bossWin{background:linear-gradient(180deg,#06141e22,#02101d88 35%,#041922f7),var(--guards) center var(--cut)/101% 304%}
+#sheet .victory h2{color:#ffebbe;font-size:clamp(26px,7vw,34px);line-height:1.05;letter-spacing:-.02em;text-shadow:0 2px 6px #0007;margin-top:8px}
+.victoryHero p,.bestMark,.gainSummary{margin:0;text-align:center;line-height:1.25}
+.victoryStars{display:flex;justify-content:center;align-items:flex-end;gap:6px;height:67px}
+.victoryStars i{width:53px;height:53px;filter:grayscale(1) brightness(.66) drop-shadow(0 2px 4px #0009)}
+.victoryStars i:nth-child(2){height:66px;width:66px;align-self:flex-start;transform:translateY(-8px)}
+.victoryStars .earned{filter:drop-shadow(0 2px 4px #0009) drop-shadow(0 0 10px #ffc96777)}
+.victoryStars svg{width:100%;height:100%}
+.payout{display:flex;justify-content:center;text-align:center;margin:15px 0}
+.payout div{flex:1;line-height:1.2;color:var(--mute);font-size:.92rem}
+.payout div+div{border-left:1px solid var(--line)}
+.payout b{display:block;color:var(--ink);font-size:clamp(24px,6.6vw,32px);font-variant-numeric:tabular-nums}
+.bestMark{font-size:1.15rem;font-weight:700;color:var(--ok);margin-bottom:10px}
+.gainSummary{color:var(--mute);margin:8px 0;font-size:.95rem}
+.victory .btn{min-height:50px;margin-top:9px}
+.winOptions{display:flex;align-items:stretch;gap:8px}
+.winOptions .btn{font-size:1.02rem;flex:1;line-height:1.12;padding-inline:5px}
+.victory .goldGoal{margin:7px auto;line-height:1.2;text-align:center}
+@media(prefers-reduced-motion:no-preference){
+ .victoryStars .earned svg{animation:earned .5s ease-out backwards}
+ .victoryStars .earned:nth-child(2) svg{animation-delay:.18s}
+ .victoryStars .earned:nth-child(3) svg{animation-delay:.36s}
+}
+@keyframes earned{0%{opacity:0;transform:scale(.6)}65%{opacity:1;transform:scale(1.1)}100%{transform:scale(1)}}
+@media(max-height:700px){.victoryHero{padding-block:11px}.victoryStars{height:56px}.victoryStars i{width:45px;height:45px}.victoryStars i:nth-child(2){height:54px;width:54px;transform:translateY(0)}.payout{margin-block:9px}}
+/* Mantener los botones de las tres herramientas en una fila con letra grande. */
+#play #tools{display:flex;flex-flow:row nowrap;justify-content:center;align-items:center;margin:15px 3px 4px;gap:clamp(7px,2.4vw,16px)}
+#play #tools .tool{flex:1;min-width:0;max-width:118px;padding-inline:3px!important;font-size:clamp(15px,4.2vw,.97rem);line-height:1.15;justify-content:center}
+#play #tools .petb{width:clamp(34px,10vw,62px);height:auto;flex-shrink:0;animation:none}
+#play #tools .petb svg{width:100%;height:auto}
+#play .tool b{right:-5px;height:26px;line-height:24px;padding:0 6px;font-size:clamp(15px,4.3vw,.92rem);white-space:nowrap}
+#play .tool b.free{font-size:clamp(14px,3.8vw,.9rem)}
+#play .top{max-width:100%}
+#play .frame{margin-inline:auto}
+#play #helpline{line-height:1.22;margin:9px auto 6px;text-wrap:pretty}
+#play .goals .goal{min-height:43px}
+#play .goals:has(.guardChip){flex-wrap:nowrap}
+#play .goals:has(.guardChip) .goal{flex-shrink:1;min-width:0}
+#play .guardChip>div{flex-shrink:0}
+#play .guardChip small{flex-shrink:0}
+#play .guardChip .guardBadge{flex-shrink:0}
+#play .goldCounter{width:auto;min-width:76px;padding:3px 7px;line-height:1.1;font-size:clamp(16px,4.8vw,1.05rem)}
+#play .goldCounter svg{width:30px}
+#play #bQuit{padding-inline:10px;font-size:clamp(16px,4.4vw,1rem)}
+#play .pc.boss{transform-origin:50% 50%}
+@media(max-width:440px){
+ #play .scv b{font-size:clamp(19px,5.6vw,1.4rem)}
+ #play .scv small{display:none}
+ #play .top{gap:7px}
+ #play .top .movesbox{padding-inline:8px;gap:5px}
+ #play .top .movesbox b{font-size:clamp(26px,7vw,1.7rem)}
+ #play .top .movesbox small{font-size:clamp(14px,3.8vw,.88rem)}
+ #play .top .goal:not(.guardChip){width:auto;padding-inline:7px}
+ #play .top .goal svg{width:32px;height:32px}
+ #play .top .goal.guardChip{font-size:clamp(17px,4.9vw,1rem);gap:7px}
+ #play .top .guardChip small{font-size:clamp(15px,4.3vw,.9rem)}
+ .hud #coins,.hud .lvn{font-size:clamp(18px,5vw,1.2rem)}
+ #lifeT{font-size:clamp(14px,3.8vw,.85rem)}
+}
+@media(max-width:365px){
+ #play .top{column-gap:4px;margin:6px -4px;max-width:none}
+ #play .top .movesbox{display:grid;justify-items:center;gap:0;line-height:1.05;padding:2px 6px;min-width:0}
+ #play .top .goal.guardChip{gap:4px;padding-inline:4px}
+ #play .top .goldCounter{gap:2px;padding-inline:4px}
+ #play .top .goldCounter svg{width:24px;height:26px}
+ #play #goals{gap:4px}
+ #play .frame{margin:auto}
+ #play #tools{margin-inline:0;gap:7px}
+ .hud #lifePill,.hud .coinp{padding-inline:6px}
+ .hud #lifePill{line-height:1.05}
+ .hud .hudr{gap:5px}
+ .hud .coinp .plus{display:none}
+}
+@media(orientation:landscape) and (max-height:610px) and (min-width:560px){
+ body:has(#play:not([hidden])) .hud{display:none}
+ main.wrap:has(#play:not([hidden])){max-width:930px;padding:6px max(8px,env(safe-area-inset-left)) 6px max(8px,env(safe-area-inset-right))}
+ #play:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;align-items:center;gap:5px 16px;min-height:calc(100svh - 12px)}
+ #play #frame{grid-area:1/1/4/2;align-self:center;justify-self:center}
+ #play .top{grid-area:1/2;margin:0;gap:8px}
+ #play .top #movesbox{display:grid;justify-items:center;gap:0;line-height:1.1;padding:2px 5px}
+ #play .movesbox b,#play .scv b{font-size:23px}
+ #play .scv small{display:none}
+ #play .movesbox small{font-size:15px}
+ #play #bQuit{font-size:17px;padding-inline:7px}
+ #play #goals{gap:4px}
+ #play #goals .goal{font-size:18px;width:auto;padding-inline:6px;gap:3px}
+ #play #goals .goal svg{width:30px}
+ #play #goals .guardBadge{width:32px;height:32px}
+ #play #goals .guardChip small{font-size:15px}
+ #play #tools{grid-area:2/2;gap:9px;margin:11px 5px 0}
+ #play #tools .petb{max-width:36px}
+ #play #tools .tool{font-size:16px}
+ #play #tools .tool b{font-size:15px}
+ #play #helpline{grid-area:3/2;display:block;font-size:17px}
+}
+@media(orientation:landscape) and (max-width:660px) and (max-height:610px){
+ #play #tools .petb,#play .guardBadge{display:none}
+ #play .top{gap:4px}
+ #play #goals .goal{padding-inline:4px;font-size:16px}
+ #play #goals .goal svg{width:23px}
+}
 
 </style>
 </head>
@@ -1438,7 +1543,7 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
    <div class="movesbox" id="movesbox"><b id="moves">0</b><small>movimientos</small></div>
    <div class="scorebox" id="scorebox"><div class="scv"><b id="score">0</b><small>puntos</small></div><div class="sbar"><i id="sfill"></i><em id="sk1" style="left:7%">★</em><em id="sk2">★</em><em id="sk3">★</em></div></div>
    <div class="goals" id="goals"></div>
-   <button class="iconbtn" id="bQuit" aria-label="Salir del nivel">Salir</button>
+   <button class="iconbtn" id="bQuit" aria-label="Pausar o salir del nivel">Pausa</button>
   </div>
   <div class="frame" id="frame"><div class="board" id="board"><div id="tiles"></div><div id="crackL"></div><div id="layer"></div><div id="iceL"></div><canvas class="fx" id="fx"></canvas></div></div>
   <div class="tools" id="tools"></div>
@@ -1462,7 +1567,16 @@ const U=id=>`<svg viewBox="0 0 100 100"><use href="#${id}"/></svg>`;
 
 // ENGINE START
 const MINA=(()=>{
-const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function mul(a){
+ const next=()=>{
+  a=(a+0x6D2B79F5)|0;
+  let t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;
+  return ((t^t>>>14)>>>0)/4294967296;
+ };
+ next.state=()=>a>>>0;
+ return next;
+}
 let UID=1;
 const POW_ORDER={dynH:1,dynV:1,bomb:2,star:3};
 function nb(G,i){const x=i%G.W,y=(i/G.W)|0,o=[];if(x>0)o.push(i-1);if(x<G.W-1)o.push(i+1);if(y>0)o.push(i-G.W);if(y<G.H-1)o.push(i+G.W);return o.filter(j=>!G.hole[j])}
@@ -1693,7 +1807,25 @@ function botPick(G,skill){const cs=scored(G);if(!cs.length)return-1;
  if(G.rnd()<skill)return cs[0].i;const k=Math.min(cs.length,4);return cs[Math.floor(G.rnd()*k)].i}
 function simulate(L,{n=300,boosters=[],skill=.75,extra=0}={}){let w=0;for(let k=0;k<n;k++){const G=newGame(L,{boosters,extraMoves:extra});
  while(!G.over){const i=botPick(G,skill);if(i<0)break;tap(G,i)}if(G.win)w++}return w/n}
-return{newGame,giftPower,afterMove,powerFor,rushStep,finalScore,MOVEBONUS,tap,useTool,group,goalsLeft,addMoves,goldRush,candidates,scored,botPick,simulate,powerArea,hasMove}
+// Las animaciones son transitorias. Las cargas fraccionarias de los talentos,
+// el azar y los identificadores de los objetos de la mochila sí se conservan.
+function snapshot(G){
+ const {frames,rnd,...board}=G;
+ return {board,random:rnd.state()};
+}
+function resume(data){
+ if(!data||!Number.isInteger(data.random))return null;
+ const g=data.board;
+ if(!g||!Number.isInteger(g.W)||!Number.isInteger(g.H)||g.H<1||g.W<1||
+    g.W>20||g.H>20||!g.L?.map||!g.goal?.g||!g.talents||
+    !Number.isInteger(g.moves)||!Array.isArray(g.bIds)||
+    ![g.cells,g.ice,g.hole].every(a=>Array.isArray(a)&&a.length===g.W*g.H))return null;
+ const ids=g.cells.filter(Boolean).map(c=>c.id);
+ if(![...ids,...g.bIds].every(Number.isSafeInteger)||new Set(ids).size!==ids.length)return null;
+ UID=Math.max(UID,...ids.map(x=>x+1),...g.bIds.map(x=>x+1));
+ return {...g,rnd:mul(data.random),frames:[]};
+}
+return{newGame,snapshot,resume,giftPower,afterMove,powerFor,rushStep,finalScore,MOVEBONUS,tap,useTool,group,goalsLeft,addMoves,goldRush,candidates,scored,botPick,simulate,powerArea,hasMove}
 })();
 
 // LEVELS START
@@ -3336,6 +3468,78 @@ function giftFx(){
  if(ids.length)tone(659,.3,'sine',.04,.2);
 }
 
+// Se cobra el mismo bonus tanto si se ven las explosiones como si se recogen al instante.
+async function celebrate(left){
+ winS();
+ const star=$('#sk1');
+ star.classList.add('on');
+ if(!RM)star.animate([{transform:'translate(-50%,-52%) scale(1.7)'},{transform:'translate(-50%,-52%) scale(1)'}],{duration:380});
+ if(!left){if(!RM)await wait(300);return}
+ let skip=RM;
+ const button=document.createElement('button');
+ button.id='collectRush';button.textContent='Recoger el bonus';
+ const collect=()=>{skip=true};
+ if(!skip){
+  $('#play').appendChild(button);button.onclick=collect;
+  document.addEventListener('pointerdown',collect);
+  await wait(300);
+ }
+ let n=0;
+ const start=performance.now();
+ // Hasta tres pulsos. En cascadas largas el límite de tiempo evita iniciar otro pulso.
+ while(G.moves>0){
+  const show=!skip&&n<3&&performance.now()-start<1400;
+  const fr=MINA.rushStep(G,true);
+  if(show){
+   $('#moves').textContent=G.moves;
+   tone(554+n*85,.17,'sine',.055);
+   const mb=$('#movesbox').getBoundingClientRect();
+   ptsPop(mb.left+mb.width/2,mb.bottom,'+'+MINA.MOVEBONUS);
+   await play(fr);n++;
+  }
+ }
+ document.removeEventListener('pointerdown',collect);button.remove();
+ $('#moves').textContent='0';shownSc=G.score;setScore(G.score);
+}
+function victory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGold,prev}){
+ const campaign=typeof k==='number',points=newSt+(firstGold?2:0);
+ const extra=[G.extraGems?'+'+G.extraGems+' gemas':'',G.extraDamage?'+'+G.extraDamage+' de daño':'',G.savedMoves?'+'+G.savedMoves+' mov.':''].filter(Boolean);
+ const comparison=campaign&&prev>G.used?`Tu marca mejora de ${prev} a ${G.used} ${G.used===1?'jugada':'jugadas'}.`:'';
+ const first=!S.talents.length&&S.pe>=2;
+ const par=campaign?goldTarget(k,cur.L):0,won=campaign&&S.records[goldKey(k)]<=par;
+ const duelResult=duel&&k===trialLevel;
+ const next=campaign&&!duelResult&&k<S.lvl;
+ const title=campaign?'Nivel '+k+' superado':lvTitle(k)+' · Victoria';
+ sheet(`<section class="victory">
+   <div class="victoryHero ${cur.L.bossHp?'bossWin guard'+G.guardian:''}">
+    <div class="victoryStars" aria-label="${stars} de 3 estrellas">${[1,2,3].map(i=>`<i class="${i<=stars?'earned':''}">${U('s-st')}</i>`).join('')}</div>
+    <h2>${title}</h2><p>${fmt(score)} puntos${rec&&best?' · Nuevo récord':''}</p>
+   </div>
+   <div class="payout">
+    <div><b>${G.used}</b>${G.used===1?'Jugada':'Jugadas'}</div>
+    <div><b>+${fmt(base+rush)}</b>Monedas</div>
+    ${points?`<div><b>+${points}</b>PE</div>`:`<div><b>${S.streak}</b>Racha</div>`}
+   </div>
+   ${comparison?`<div class="bestMark">${comparison}</div>`:''}
+   ${campaign?`<div class="goldGoal">${U('s-trofeo')}${firstGold?'Nuevo trofeo de oro':won?'Oro conseguido':'Oro en '+par+' jugadas o menos'}${firstGold?' · +2 PE incluidos':!comparison&&!firstGold&&prev!=null?' · Mejor marca '+S.records[goldKey(k)]:''}</div>`:''}
+   ${evTxt?`<div class="tip">${evTxt}</div>`:''}
+   ${extra.length?`<p class="gainSummary">Tus mejoras aportaron ${extra.join(' · ')}</p>`:''}
+   ${back?`<p class="gainSummary">${back} ${back===1?'ayuda vuelve':'ayudas vuelven'} a la mochila.</p>`:''}
+   ${next?`<button class="btn green" id="nextLevel">Jugar el nivel ${k+1}</button>`:''}
+   ${duelResult?sampleSwitch():''}
+   ${first?'<button class="btn blue" id="firstTalent">Aprender mi primer talento</button>':''}
+   <div class="winOptions">
+    ${!first?`<button class="btn ghost" id="winTree">Árbol · ${S.pe} PE</button>`:''}
+    <button class="btn blue" id="trainWin">Ganar un poder<small>Juego mental</small></button>
+   </div>
+   <button class="btn ${next?'ghost':'green'}" id="continueMap">Volver al mapa</button>
+  </section>`);
+ $('#continueMap').onclick=backToMap;
+ if(next)$('#nextLevel').onclick=()=>{backToMap();preLevel(k+1)};
+ $(first?'#firstTalent':'#winTree').onclick=()=>{backToMap();constellation()};
+ $('#trainWin').onclick=()=>{backToMap();training('bomb')};
+}
+
 GAMES.vel.rounds=4;GAMES.mem.rounds=4;GAMES.calc.rounds=4;GAMES.pal.rounds=4;GAMES.tinta.rounds=6;
 
 const MINES=[{n:'Mina del Cobre',a:1,b:10},{n:'Cueva de Cristal',a:11,b:20},{n:'Pozo del Oro',a:21,b:30}];
@@ -3356,7 +3560,6 @@ function load(data){let d=data&&data.stars?data:null;if(!d)try{const raw=localSt
  if(!d||d.pe===undefined){S.peTotal=Object.values(S.stars).reduce((a,b)=>a+b,0)+2*GKEYS.reduce((a,k)=>a+S.ex[k].ok,0);S.pe=S.peTotal}
  S.talents=Array.isArray(S.talents)?[...new Set(S.talents)].filter(id=>id!=='raiz'&&Talents.byId.has(id)):[];
  S.tree=S.tree||[];S.rt=S.rt||{};S.rp=S.rp||0;S.rb=S.rb||0;S.inv=Object.assign({guante:0,pico:0,iman:0},S.inv);S.pets=S.pets||{};S.frames=S.frames||{};S.up=S.up||{};S.seenM=S.seenM||{};setMax()}
-const save=()=>{if(sample)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 function regen(){if(S.lives>=MAXL){S.lifeT=0;return}if(!S.lifeT)S.lifeT=Date.now()+REGEN;while(S.lives<MAXL&&Date.now()>=S.lifeT){S.lives++;S.lifeT+=REGEN}if(S.lives>=MAXL)S.lifeT=0}
 function newDay(){if(S.exDay!==today()){S.exDay=today();S.exDone=0}}
 const st=k=>S.stats[k]||(S.stats[k]={a:0,w:0,wh:0,ah:0});
@@ -3450,18 +3653,120 @@ function noLives(then){regen();const t=S.lifeT?Math.max(0,S.lifeT-Date.now()):0;
 let G=null,cur=null,busy=false,cell=50,PE=new Map(),hintT=0,gseq=0,gApplied=0;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ctx=()=>$('#fx').getContext('2d');
-function startLevel(k,boosters,helped,nInv=0){const L=k==='m'?marL(0):LV(k),po=passOpts(k);
- armed=null;selCell=-1;qEv=[];G=MINA.newGame(L,{seed:duel&&k===trialLevel?31000+k:undefined,boosters:[...boosters,...po.ini],extraMoves:po.extra,pow:po.pow,rockMinus:po.rockMinus,bias:po.bias,up:S.up||{},talents:po.talents,echo:po.echo,guardian:po.guardian});cur={k,L,helped,extra:0,tools:toolsPerLevel(po.talents),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};$('#scorebox').style.visibility=k==='m'?'hidden':'';['sk1','sk2','sk3'].forEach(i=>$('#'+i).classList.remove('on'));$('#scorebox .sbar').style.display=starT(k)?'':'none';setScore(0);lastGoal=null;armed=null;selCell=-1;
- if(typeof k==='number'){const s=st(k);s.a++;if(helped)s.ah++}save();$('#frame').className='frame fr-'+(S.frame||'base');
- shownSc=0;$('#map').hidden=true;$('#play').hidden=false;window.scrollTo(0,0);build();applySnap(G.cells,true);hudPlay(0);drawTools();idle();
+// Una sola escritura incluye el inventario y el tablero que lo usó.
+// Si se cierra durante la celebración se recupera la victoria previa al reparto.
+function stateForDisk(){
+ if(!G||!cur||cur.closed||typeof cur.k!=='number')return S;
+ const {L,...level}=cur;
+ return {...S,pending:{v:1,depth:DEP(),level,game:MINA.snapshot(G)}};
+}
+function save(){
+ if(sample||cur?.settling)return;
+ try{localStorage.setItem(KEY,JSON.stringify(stateForDisk()))}catch(e){}
+}
+function recoverCampaign(){
+ const pending=S.pending;
+ delete S.pending;
+ if(!pending||pending.v!==1||pending.depth!==DEP())return false;
+ const level=pending.level;
+ if(!level||!level.tools||!Array.isArray(level.invIds)||!Number.isInteger(level.k)||
+    level.k<1||level.k>S.lvl||level.closed||level.settling)return false;
+ const game=MINA.resume(pending.game);
+ if(!game)return false;
+ G=game;
+ cur={...level,L:G.L};
+ presentBoard(true);
+ if(G.over)endLevel();
+ else{
+  sheet(`<h2>Nivel ${cur.k} en pausa</h2>
+   <p class="center">Te quedan <b>${G.moves} movimientos</b>. Tienes ${fmt(G.score)} puntos.</p>
+   <button class="btn green" id="resumeLevel">Seguir jugando</button>
+   <button class="btn ghost" id="stopLevel">Salir del nivel</button>`);
+  $('#resumeLevel').onclick=()=>{closeSheet();idle()};
+  $('#stopLevel').onclick=()=>{closeSheet();pauseGame()};
+ }
+ return true;
+}
+function pauseGame(){
+ if(busy||!G||G.over)return;
+ const mar=cur.k==='m',campaign=typeof cur.k==='number'&&!sample;
+ sheet(`<h2>${campaign?'Nivel '+cur.k+' en pausa':'¿Salir del nivel?'}</h2>
+  ${campaign?'<p class="center">Si cierras la aplicación, podrás continuar desde esta jugada.</p>':''}
+  <button class="btn green" id="stay">Seguir jugando</button>
+  <button class="btn ghost" id="leave">${mar?'Terminar el maratón':'Abandonar · Pierdes una vida'}</button>`);
+ $('#stay').onclick=()=>{closeSheet();idle()};
+ $('#leave').onclick=()=>{closeSheet();if(mar)marEnd();else lose()};
+}
+function startLevel(k,boosters,helped,nInv=0){
+ const L=k==='m'?marL(0):LV(k),po=passOpts(k);
+ G=MINA.newGame(L,{
+  seed:duel&&k===trialLevel?31000+k:undefined,boosters:[...boosters,...po.ini],
+  extraMoves:po.extra,pow:po.pow,rockMinus:po.rockMinus,bias:po.bias,up:S.up||{},
+  talents:po.talents,echo:po.echo,guardian:po.guardian
+ });
+ cur={k,L,helped,extra:0,tools:toolsPerLevel(po.talents),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};
+ if(typeof k==='number'){
+  const history=st(k);history.a++;
+  if(helped)history.ah++;
+ }
+ save();presentBoard(false);
+}
+function presentBoard(restored){
+ const {k,L}=cur,game=G;
+ armed=null;selCell=-1;qEv=[];lastGoal=null;
+ $('#scorebox').style.visibility=k==='m'?'hidden':'';
+ for(const id of ['sk1','sk2','sk3'])$('#'+id).classList.remove('on');
+ $('#scorebox .sbar').style.display=starT(k)?'':'none';setScore(G.score);
+ $('#frame').className='frame fr-'+(S.frame||'base');
+ shownSc=G.score;$('#map').hidden=true;$('#play').hidden=false;window.scrollTo(0,0);
+ build();applySnap(G.cells,true);hudPlay(0);drawTools();idle();
  $('#helpline').textContent=k==='m'?`Maratón · tramo 1 · récord ${S.marBest||0}`:TIPS[k]||'Toca 2 o más gemas iguales que se toquen.';
- if(TIPS[k]&&!S.rb&&(L.goals.rocks||L.goals.gold))setTimeout(()=>{G&&G.cells.forEach(p=>{if(p&&(p.k==='r'||p.k==='n')){const el=PE.get(p.id);el&&el.classList.add('hint');setTimeout(()=>el&&el.classList.remove('hint'),9000)}})},700);
- if(L.bossHp||L.mech&&!TIPS[k]){const m=(L.bossHp?['boss']:L.mech).find(x=>MTIP[x]);if(m)$('#helpline').textContent=m==='boss'?guardAdvice(G.guardian,G.bossCycle):MTIP[m]}
- $('#crackL').innerHTML='';drawIce();giftFx();if(S.pet==='topo'&&k!=='m')setTimeout(petTopo,G.bIds.length?1800:900)}
+ if(!restored&&TIPS[k]&&!S.rb&&(L.goals.rocks||L.goals.gold))setTimeout(()=>{
+  if(G===game&&!G.used)for(const p of G.cells)if(p&&(p.k==='r'||p.k==='n')){
+   const el=PE.get(p.id);el?.classList.add('hint');setTimeout(()=>el?.classList.remove('hint'),9000);
+  }
+ },700);
+ if(L.bossHp||L.mech&&!TIPS[k]){
+  const m=(L.bossHp?['boss']:L.mech).find(x=>MTIP[x]);
+  if(m)$('#helpline').textContent=m==='boss'?guardHelp():MTIP[m];
+ }
+ $('#crackL').innerHTML='';drawIce();
+ if(!restored)giftFx();
+ if(S.pet==='topo'&&k!=='m'&&!cur.molePlayed&&!G.used){
+  setTimeout(()=>{if(G===game&&!G.over&&!busy&&!G.used&&$('#ov').hidden)petTopo()},G.bIds.length?1200:650);
+ }
+}
+function guardHelp(){
+ const next=G.bossCycle-G.used%G.bossCycle;
+ if(G.guardian===2&&next===1)return 'Activa un poder ahora para evitar las cadenas.';
+ if(G.guardian===1&&G.ice.some(v=>v>0))return 'Rompe el hielo con grupos junto a las gemas congeladas.';
+ return 'Toca grupos junto al guardián. Los de cinco o más hacen doble daño.';
+}
+// En horizontal, reserva la columna derecha para marcadores y herramientas.
+// clientWidth sigue siendo fiable si un tablero anterior era más ancho que el móvil.
+function boardSize(){
+ const area=$('#play'),width=area.clientWidth,height=document.documentElement.clientHeight;
+ const across=getComputedStyle(area).display==='grid';
+ const w=across?width-Math.max(232,Math.min(335,width*.4))-16:width;
+ const h=across?height-14:height-$('.hud').offsetHeight-(height<=700?190:222);
+ const min=Math.min(across?36:40,(w-20)/G.W);
+ return Math.max(12,Math.floor(Math.min(500/G.W,(w-20)/G.W,Math.max(min,(h-20)/G.H))));
+}
+let fitTimer=0;
+function fitBoard(){
+ if(!G||$('#play').hidden||cur?.settling)return;
+ if(busy){fitTimer=setTimeout(fitBoard,180);return}
+ if(cell===boardSize())return;
+ qEv=[];build();applySnap(G.cells,true);drawIce();markBig();
+ $('#crackL').innerHTML='';
+ if(selCell>=0)PE.get(G.cells[selCell]?.id)?.classList.add('sel');
+}
+window.addEventListener('resize',()=>{clearTimeout(fitTimer);fitTimer=setTimeout(fitBoard,100)});
+
 async function petTopo(){if(!G||G.over||busy||G.used)return;const t=[];G.cells.forEach((c,i)=>{if(c&&c.k==='r'&&!c.boss&&!c.foe)t.push(i);else if(G.ice[i]>0&&c&&c.k==='g')t.push(i)});if(!t.length)return;
- t.sort(()=>Math.random()-.5);bang('¡El topo ayuda!');busy=true;for(const i of t.slice(0,2)){const p=G.cells[i];if(!p)continue;const up=G.up;G.up={};const fr=MINA.useTool(G,'pico',i);G.up=up;if(fr){tone(300,.1,'square',.06);busy=false;await play(fr);busy=true}}busy=false;hudPlay();idle()}
-async function petOwl(){if(S.pet!=='buho'||!G||G.over||G.used%6)return;const fr=MINA.giftPower(G,'dyn');if(fr.length){bang('¡La lechuza te trae dinamita!');await play(fr);hudPlay()}}
-function build(){const fw=Math.min(window.innerWidth-24,520,(window.innerHeight-(window.innerHeight<700?265:300))*G.W/G.H);cell=Math.floor((fw-20)/G.W);
+ cur.molePlayed=true;t.sort(()=>Math.random()-.5);bang('El topo abre paso');busy=true;for(const i of t.slice(0,2)){const p=G.cells[i];if(!p)continue;const up=G.up;G.up={};const fr=MINA.useTool(G,'pico',i);G.up=up;if(fr){tone(300,.1,'square',.06);busy=false;await play(fr);busy=true}}busy=false;hudPlay();save();if(G.over)endLevel();else idle()}
+async function petOwl(){if(S.pet!=='buho'||!G||G.over||G.used%6)return;const fr=MINA.giftPower(G,'dyn');if(fr.length){save();bang('Dinamita de la lechuza');await play(fr);hudPlay()}}
+function build(){cell=boardSize();
  const b=$('#board');b.style.width=cell*G.W+'px';b.style.height=cell*G.H+'px';$('#frame').style.width=cell*G.W+20+'px';
  $('#tiles').innerHTML=G.hole.map((h,i)=>h?'':`<div data-i="${i}" class="tile ${((i%G.W)+((i/G.W)|0))%2?'b':''}" style="left:${(i%G.W)*cell+2}px;top:${((i/G.W)|0)*cell+2}px;width:${cell-4}px;height:${cell-4}px"></div>`).join('');
  $('#layer').innerHTML='';PE.clear();parts=[];const cv=$('#fx'),dpr=Math.min(3,window.devicePixelRatio||1);cv.width=cell*G.W*dpr;cv.height=cell*G.H*dpr;ctx().setTransform(dpr,0,0,dpr,0,0)}
@@ -3554,7 +3859,7 @@ async function play(frames){busy=true;clearHints();let combo=0,lastFly=0;
     if(wants&&fly(el,gid,delay,c)){lastFly=Math.max(lastFly,performance.now()+delay+700);continue}
     popEl(el,delay,c)}
    setGoals(f.goal,maxD+720);if(f.ice){const ic=f.ice;setTimeout(()=>drawIce(ic),maxD+120)}
-   if(f.score!=null&&f.score>shownSc){const d=f.score-shownSc;shownSc=f.score;if(fx.type==='merge'){const b=$('#board').getBoundingClientRect(),[cx,cy]=ctr(at);ptsPop(b.left+cx,b.top+cy,'¡Combo! +'+fmt(d),0,'big');tone(1319,.2,'triangle',.12);tone(1568,.25,'triangle',.1,.1)}else ptsAtCell(fx.type==='gold'&&f.cl[0]?f.cl[0].i:at,d,maxD*.6);const v=f.score;setTimeout(()=>setScore(v),maxD+300)}
+   if(f.score!=null&&f.score>shownSc){const d=f.score-shownSc;shownSc=f.score;if(fx.type==='merge'){const b=$('#board').getBoundingClientRect(),[cx,cy]=ctr(at);ptsPop(b.left+cx,b.top+cy,'¡Combo! +'+fmt(d),0,'big');tone(1319,.2,'triangle',.12);tone(1568,.25,'triangle',.1,.1)}else ptsAtCell(fx.type==='gold'&&f.cl[0]?f.cl[0].i:at,d,maxD*.6);const v=f.score,game=G;setTimeout(()=>{if(G===game&&!cur.closed)setScore(v)},maxD+300)}
    await wait(maxD+(conv?270:250));
    applySnap(f.snap,true);
    if(fx.made){const[cx,cy]=ctr(at);add({t:'ring',x:cx,y:cy,r0:cell*.2,r1:cell*1.3,c:'#fff3a0',w:8,dl:.05});for(let k=0;k<12;k++){const a=k/12*6.28;add({t:'glow',x:cx,y:cy,vx:Math.cos(a)*4,vy:Math.sin(a)*4,r:cell*.2,c:'#ffe27a',dl:.04})}tone(988,.2,'triangle',.1);tone(1319,.25,'triangle',.08,.08);await wait(120)}}
@@ -3581,8 +3886,8 @@ function drawIce(a){a=a||(G&&G.ice);const L=$('#iceL');if(!a||!L)return;L.innerH
 function hudPlay(delay=700){markBig();if(G){const b=G.cells.find(c=>c&&c.boss),el=b&&PE.get(b.id);if(el){el.dataset.hp=b.hp;el.dataset.cd=G.bossCycle-(G.used%G.bossCycle)}}$('#moves').textContent=G.moves;$('#movesbox').classList.toggle('low',G.moves<=5);if(delay)setGoals(G.goal,delay);else{gApplied=++gseq;updGoals()}}
 function clearHints(){document.querySelectorAll('.pc.hint,.pc.press').forEach(e=>e.classList.remove('hint','press'))}
 function idle(){clearTimeout(hintT);clearHints();
- hintT=setTimeout(()=>{if(!G||G.over||busy)return;const i=MINA.botPick(G,1);if(i<0)return;
-  const cells=G.cells[i].k==='g'?MINA.group(G,i):[i];cells.forEach(j=>{const p=G.cells[j];const el=p&&PE.get(p.id);el&&el.classList.add('hint')});$('#helpline').textContent='Pista: prueba con las que se mueven.'},7000)}
+ hintT=setTimeout(()=>{if(!G||G.over||busy||!$('#ov').hidden)return;const i=MINA.scored(G)[0]?.i??-1;if(i<0)return;
+  const cells=G.cells[i].k==='g'?MINA.group(G,i):[i];cells.forEach(j=>{const p=G.cells[j];const el=p&&PE.get(p.id);el&&el.classList.add('hint')});$('#helpline').textContent=G.guardian===2&&G.used%G.bossCycle===G.bossCycle-1?guardHelp():'Prueba con el grupo iluminado.'},7000)}
 setInterval(()=>{if(!G||busy||RM||$('#play').hidden||document.hidden)return;const els=[...PE.values()];const el=els[Math.floor(Math.random()*els.length)];if(!el)return;const s=document.createElement('i');s.className='glint';el.appendChild(s);setTimeout(()=>s.remove(),950)},450);
 const cellAt=e=>{const rc=$('#board').getBoundingClientRect();const x=Math.floor((e.clientX-rc.left)/cell),y=Math.floor((e.clientY-rc.top)/cell);return x<0||y<0||x>=G.W||y>=G.H?-1:y*G.W+x};
 $('#board').addEventListener('pointerdown',e=>{if(busy||!G||G.over||armed)return;const i=cellAt(e);if(i<0)return;const p=G.cells[i];if(!p)return;
@@ -3590,24 +3895,22 @@ $('#board').addEventListener('pointerdown',e=>{if(busy||!G||G.over||armed)return
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>$('#board').addEventListener(ev,()=>document.querySelectorAll('.pc.press').forEach(e=>e.classList.remove('press'))));
 let qEv=[];$('#board').addEventListener('click',async e=>{if(busy&&G&&!G.over&&!armed){if(qEv.length<3)qEv.push({clientX:e.clientX,clientY:e.clientY});return}if(busy||!G||G.over)return;const i=cellAt(e);if(i<0)return;if(armed){idle();return toolTap(i)}const saved=G.savedMoves,fr=MINA.tap(G,i);idle();
  if(!fr){const p=G.cells[i];const el=p&&PE.get(p.id);if(el){const x=+el.dataset.x,y=+el.dataset.y;el.animate([{transform:tr(x,y)},{transform:tr(x,y,' translateX(-6px) rotate(-6deg)')},{transform:tr(x,y,' translateX(6px) rotate(6deg)')},{transform:tr(x,y)}],{duration:300})}$('#helpline').textContent=p&&p.k==='g'&&G.ice[i]>0?'Gema congelada: no se puede tocar. Rompe el hielo haciendo explotar gemas a su lado, con gemas de su color pegadas o con un poder.':p&&p.k==='g'?'Esa gema está sola: busca 2 o más iguales juntas.':'Eso no se puede tocar.';tone(180,.12,'square',.05);return}
- if(!(cur.L.mech||cur.L.bossHp)||G.used>4)$('#helpline').textContent='El icono pequeño de un grupo es el poder que saldrá. La dinamita va en el sentido más largo del grupo.';
+ save();
+ if(cur.L.bossHp)$('#helpline').textContent=guardHelp();
+ else if(!cur.L.mech||G.used>4)$('#helpline').textContent='El símbolo del grupo indica qué poder puedes crear.';
  if(G.savedMoves>saved){const b=$('#movesbox').getBoundingClientRect();ptsPop(b.left+b.width/2,b.bottom,'+'+(G.savedMoves-saved)+' mov.')}
  $('#moves').textContent=G.moves;await play(fr);hudPlay();await petOwl();if(G.over){qEv=[];await wait(500);endLevel()}else if(qEv.length){const q=qEv.shift();$('#board').dispatchEvent(new MouseEvent('click',{clientX:q.clientX,clientY:q.clientY,bubbles:true}))}});
-$('#bQuit').onclick=()=>{if(busy||!G||G.over)return;sheet(`<h2>¿Salir del nivel?</h2><p class="center big">${cur&&cur.k==='m'?'Terminas el maratón aquí.':'Si sales ahora, pierdes una vida.'}</p><button class="btn ghost" id="stay">Seguir jugando</button><button class="btn" id="leave">Salir</button>`);
- $('#stay').onclick=closeSheet;$('#leave').onclick=()=>{closeSheet();if(cur&&cur.k==='m')marEnd();else lose()}};
+$('#bQuit').onclick=pauseGame;
 
 /* ---------- end of level ---------- */
 async function endLevel(){
  if(cur&&cur.k==='m'){if(G.win)return marNext();return marEnd()}
- if(G.win)storeUnusedTools();
- if(G.win){const left=G.moves,back=retBoost();{const e=$('#sk1');if(e&&!e.classList.contains('on')){e.classList.add('on');e.animate([{transform:'translate(-50%,-52%) scale(2.2)'},{transform:'translate(-50%,-52%) scale(1)'}],{duration:500})}}
-  bang('¡Conseguido!');winS();await wait(900);
-  let rush=0;if(left>0){bang('¡Bonus final!','big');await wait(700);rush=left*5;let n=0,skip=false;const sk=()=>{skip=true};document.addEventListener('pointerdown',sk);
-   const mb=$('#movesbox').getBoundingClientRect();
-   while(G.moves>0){const anim=!skip&&n<8,pre=G.score;const fr=MINA.rushStep(G,true);n++;$('#moves').textContent=G.moves;tone(520+Math.min(n,20)*35,.07,'triangle',.08);
-    ptsPop(mb.left+mb.width/2,mb.top+mb.height/2,'+'+MINA.MOVEBONUS);
-    if(anim){shownSc=pre+MINA.MOVEBONUS;await play(fr)}else{shownSc=G.score;await wait(skip?25:110)}setScore(G.score)}
-   document.removeEventListener('pointerdown',sk);applySnap(G.cells.map(c=>c&&Object.assign({},c)),false);await wait(400)}
+ if(cur.settling||cur.closed)return;
+ if(G.win){cur.settling=true;storeUnusedTools()}
+ if(G.win){
+  const left=G.moves,back=retBoost();
+  await celebrate(left);
+  let rush=left*5;
   const a=G.talents;
   G.score=Math.round((G.score+10*left*(a.ahorro||0))*(1+.02*(a.brillo||0)));setScore(G.score);
   const frac=left/cur.L.moves,tt=starT(cur.k),score=G.score,stars=tt?(score>=tt[1]?3:score>=tt[0]?2:1):(frac>=.3?3:frac>=.12?2:1);
@@ -3616,38 +3919,28 @@ async function endLevel(){
   const firstGold=typeof k==='number'&&G.used<=goldTarget(k,cur.L)&&!(S.records[goldKey(k)]<=goldTarget(k,cur.L));
   const award=Talents.earnings(a,levelCoins,rush,cur.L,stars,k<S.lvl,firstGold);
   const base=award.base;rush=award.rush;S.coins+=base+rush;S.streak++;S.bestStreak=Math.max(S.bestStreak||0,S.streak);const newSt=typeof k==='number'?Math.max(0,stars-(S.stars[k]||0)):0;addPE(newSt*dbl);
-  const gold=awardGold(k,cur.L,G.used);
+  const prev=S.records[goldKey(k)];awardGold(k,cur.L,G.used);
   let evTxt='';if(k==='d'&&S.dDone!==today()){S.dDone=today();S.rp=(S.rp||0)+1;S.coins+=50;S.stamps=(S.stamps||0)+1;evTxt='Reto del día superado: +1 alma, +50 monedas y un sello.';if(S.stamps%7===0){S.frames=S.frames||{};if(!S.frames.campeon){S.frames.campeon=1;evTxt+=' ¡7 sellos! Desbloqueas el marco de campeón (en la Tienda).'}else{S.coins+=300;evTxt+=' ¡7 sellos! +300 monedas.'}}}
   if(k==='w'&&S.wDone!==weekN()){S.wDone=weekN();S.rp=(S.rp||0)+2;S.coins+=300;S.troph=(S.troph||0)+1;evTxt='¡Jefe semanal derrotado! +2 almas, +300 monedas y un trofeo.'}
   if(k==='s'){if((S.sec||0)<10){S.sec=(S.sec||0)+1;S.rp=(S.rp||0)+1;S.coins+=60;evTxt=`Mina secreta: +1 alma y +60 monedas (${S.sec} de 10).`}else{S.coins+=30}}
   if(typeof k==='number'){const s=st(k);s.w++;if(cur.helped||cur.extra)s.wh++;S.stars[k]=Math.max(S.stars[k]||0,stars);if(k===S.lvl)S.lvl=k+1}
-  save();hud();
-  sheet(`<h2>¡Nivel superado!</h2><div class="starsbig">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="${i<stars?'#ffc94a':'#3b3150'}" stroke="#7a4a08" stroke-width="1.2"/></svg>`).join('')}</div>
-   <p class="center scorebig">${fmt(score)} puntos<small>${rec&&best?'¡Nuevo récord! · ':''}${tt?`★★ ${fmt(tt[0])} · ★★★ ${fmt(tt[1])}`:''}</small></p>
-   ${evTxt?`<div class="tip">${evTxt}</div>`:''}<div class="res"><p>Monedas: <b>+${base+rush}</b>${rush?` (${base} por el nivel y ${rush} por los movimientos que sobraron)`:''}. <span class="sub">Gástalas en la Tienda (toca tus monedas arriba).</span></p>${back?`<p>${back} ayuda${back>1?'s':''} sin usar vuelve${back>1?'n':''} a tu mochila.</p>`:''}<p>Racha de victorias: <b>${S.streak}</b></p>${newSt?`<p>Puntos de esfuerzo: <b>+${newSt}</b> (tienes ${S.pe})</p>`:''}</div>
-   ${G.extraGems||G.savedMoves||G.extraDamage?`<p class="center sub gainSummary">${[G.extraGems?'+'+G.extraGems+' gemas':'',G.extraDamage?'+'+G.extraDamage+' daño':'',G.savedMoves?'+'+G.savedMoves+' mov.':''].filter(Boolean).join(' · ')} por tus mejoras</p>`:''}
-   ${gold?`<div class="goldGoal">${U('s-trofeo')}${gold}</div>`:''}
-   ${cur.k===trialLevel?sampleSwitch():''}
-   <button class="btn green" id="continueMap">Volver al mapa</button>
-   ${!S.talents.length&&S.pe>=2?'<button class="btn" id="firstTalent">Aprender mi primer talento</button>':''}
-   <button class="btn blue" id="trainWin">Ganar un poder<small>Elige un juego mental</small></button>`);
-  $('#continueMap').onclick=backToMap;
-  if($('#firstTalent'))$('#firstTalent').onclick=()=>{backToMap();constellation()};
-  $('#trainWin').onclick=()=>{backToMap();training('bomb')}}
+  cur.settling=false;cur.closed=true;save();hud();
+  victory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGold,prev});
+ }
  else{const offer=G.talents.rescate?7:5,price=G.talents.canje?96:120;const left=MINA.goalsLeft(G),chips=goalChips(G.goal,cur.L).filter(c=>c[1]>0);const near=left<=Math.max(3,Math.ceil(.15*(cur.total||left+10)));
   sheet(`<h2>${near?'¡Casi lo tienes!':'Sin movimientos'}</h2><p class="center big">Te falta:</p><div class="goalrow">${chips.map(([s,n])=>`<div class="goal">${U(s)}${n}</div>`).join('')}</div>
    <button class="btn blue" id="exm">+${offer} movimientos<small>con un juego mental a tu ritmo</small></button>
    ${cur.bought?'<p class="center sub">Ya compraste movimientos en este nivel. Ahora solo con un ejercicio.</p>':`<button class="btn" id="buy" ${S.coins<price?'disabled':''}>+5 movimientos<small>por ${price} monedas, una vez por nivel (tienes ${S.coins})</small></button>`}
    <button class="btn ghost" id="give">Rendirse (pierdes una vida)</button>${cur.k===trialLevel?sampleSwitch():''}`);
-  const more=(n=5)=>{MINA.addMoves(G,n);cur.extra++;hudPlay();idle()};
+  const more=(n=5)=>{MINA.addMoves(G,n);cur.extra++;save();hudPlay();idle()};
   $('#exm').onclick=()=>exercise(offer+' movimientos más',()=>more(offer),null,true);
-  const bb=$('#buy');if(bb)bb.onclick=()=>{S.coins-=price;cur.bought=1;save();hud();closeSheet();more()};
+  const bb=$('#buy');if(bb)bb.onclick=()=>{S.coins-=price;cur.bought=1;hud();closeSheet();more()};
   $('#give').onclick=()=>{closeSheet();lose()}}}
 function storeUnusedTools(){
  if(!has('cinturon')||!cur?.tools||cur.k==='t')return;
  for(const t in cur.tools)if(cur.tools[t]>0){S.inv[t]=(S.inv[t]||0)+1;cur.tools[t]=0}
 }
-function lose(){if(G?.over)storeUnusedTools();const back=retBoost();S.lives=Math.max(0,S.lives-1);regen();S.streak=0;save();backToMap();if(back)setTimeout(()=>bang(`${back} ayuda${back>1?'s':''} sin usar vuelve${back>1?'n':''} a tu mochila`),300)}
+function lose(){if(cur)cur.closed=true;if(G?.over)storeUnusedTools();const back=retBoost();S.lives=Math.max(0,S.lives-1);regen();S.streak=0;save();backToMap();if(back)setTimeout(()=>bang(`${back} ayuda${back>1?'s':''} sin usar vuelve${back>1?'n':''} a tu mochila`),300)}
 function backToMap(){G=null;clearTimeout(hintT);$('#play').hidden=true;$('#map').hidden=false;closeSheet();drawMap();scrollCur()}
 
 /* ---------- exercises (instead of ads) ---------- */
@@ -3689,7 +3982,7 @@ function finishEx(){const R=run,s=S.ex[R.id],pct=R.ok/R.n,pass=pct>.5;run=null;
  $('#ok').onclick=()=>{closeSheet();if(R.after)R.after();else if(R.resume&&G&&G.over&&!G.win)endLevel()}}
 
 /* ---------- v6: niveles sin fin, renacer, maratón, navegación, feedback ---------- */
-const APPV='3.2';
+const APPV='3.3';
 const DEP=()=>{const r=S.rb||0;return S.vd==null?r:Math.min(r,S.vd)};
 function goDepth(d){if(d===DEP())return;S.dp=S.dp||{};S.dp[DEP()]={lvl:S.lvl,stars:S.stars,best:S.best||{}};const t=S.dp[d]||{lvl:d===0?Math.max(31,(S.maxLvl||30)+1):31,stars:{},best:{}};
  S.vd=d;S.lvl=t.lvl;S.stars=t.stars;S.best=t.best;save();drawMap();window.scrollTo(0,0);setTimeout(scrollCur,50);bang(d?`Profundidad ${d}`:'Superficie')}
@@ -3928,9 +4221,9 @@ $('#lifePill').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault()
 $('#lifePill').onclick=()=>{if(S.lives<MAXL&&(!G||!G.over&&!busy))noLives(null)};
 
 function start(data){load(sample?sampleState():data);useStyle(validStyle(params.get("estilo"))?params.get("estilo"):S.style);regen();newDay();applySize();drawMap();scrollCur();
- if(sample)openSample();else if(!S.seen){S.seen=true;save();onboard()}
+ if(sample)openSample();else if(!recoverCampaign()&&!S.seen){S.seen=true;save();onboard()}
  setInterval(hud,1000);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
- if(!sample)window.claude?.hot?.snapshot?.(()=>S)}
+ if(!sample)window.claude?.hot?.snapshot?.(stateForDisk)}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 window.__ev=s=>eval(s);
 }

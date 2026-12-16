@@ -76,3 +76,108 @@
 body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width:max-content;max-width:93vw;text-align:center;background:linear-gradient(#132a32f5,#061920f5);font:700 clamp(19px,5.2vw,26px)/1.15 'Atkinson Hyperlegible',sans-serif;color:#fff2cf;text-shadow:none;border:1px solid #ccae6a;border-radius:13px;padding:8px 15px;box-shadow:0 4px 15px #0004;animation:notifyMine 1.1s ease-out both}
 @keyframes notifyMine{0%{opacity:0;transform:translate(-50%,6px)}14%,70%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
 @media(prefers-reduced-motion:reduce){body .bang,body .bang.big{transform:translateX(-50%);animation:none!important}}
+/* Final de partida */
+#collectRush{position:fixed;z-index:18;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));border:1px solid #ebc377;line-height:1.2;color:#fff4d8;background:#10292f;padding:12px 18px;font-size:1.08rem;font-weight:bold;border-radius:12px;width:max-content;max-width:95vw;box-shadow:0 6px 12px #0005}
+#sheet:has(.victory){padding:0 14px 15px;overflow:hidden}
+.victoryHero{margin:0 -14px;padding:18px 10px 14px;text-align:center;border-bottom:1px solid #b5975f;color:#fff6e3;background:linear-gradient(180deg,#06141e28,#071721ac 39%,#041922f7),var(--horizon) center 40%/cover}
+.victoryHero.bossWin{background:linear-gradient(180deg,#06141e22,#02101d88 35%,#041922f7),var(--guards) center var(--cut)/101% 304%}
+#sheet .victory h2{color:#ffebbe;font-size:clamp(26px,7vw,34px);line-height:1.05;letter-spacing:-.02em;text-shadow:0 2px 6px #0007;margin-top:8px}
+.victoryHero p,.bestMark,.gainSummary{margin:0;text-align:center;line-height:1.25}
+.victoryStars{display:flex;justify-content:center;align-items:flex-end;gap:6px;height:67px}
+.victoryStars i{width:53px;height:53px;filter:grayscale(1) brightness(.66) drop-shadow(0 2px 4px #0009)}
+.victoryStars i:nth-child(2){height:66px;width:66px;align-self:flex-start;transform:translateY(-8px)}
+.victoryStars .earned{filter:drop-shadow(0 2px 4px #0009) drop-shadow(0 0 10px #ffc96777)}
+.victoryStars svg{width:100%;height:100%}
+.payout{display:flex;justify-content:center;text-align:center;margin:15px 0}
+.payout div{flex:1;line-height:1.2;color:var(--mute);font-size:.92rem}
+.payout div+div{border-left:1px solid var(--line)}
+.payout b{display:block;color:var(--ink);font-size:clamp(24px,6.6vw,32px);font-variant-numeric:tabular-nums}
+.bestMark{font-size:1.15rem;font-weight:700;color:var(--ok);margin-bottom:10px}
+.gainSummary{color:var(--mute);margin:8px 0;font-size:.95rem}
+.victory .btn{min-height:50px;margin-top:9px}
+.winOptions{display:flex;align-items:stretch;gap:8px}
+.winOptions .btn{font-size:1.02rem;flex:1;line-height:1.12;padding-inline:5px}
+.victory .goldGoal{margin:7px auto;line-height:1.2;text-align:center}
+@media(prefers-reduced-motion:no-preference){
+ .victoryStars .earned svg{animation:earned .5s ease-out backwards}
+ .victoryStars .earned:nth-child(2) svg{animation-delay:.18s}
+ .victoryStars .earned:nth-child(3) svg{animation-delay:.36s}
+}
+@keyframes earned{0%{opacity:0;transform:scale(.6)}65%{opacity:1;transform:scale(1.1)}100%{transform:scale(1)}}
+@media(max-height:700px){.victoryHero{padding-block:11px}.victoryStars{height:56px}.victoryStars i{width:45px;height:45px}.victoryStars i:nth-child(2){height:54px;width:54px;transform:translateY(0)}.payout{margin-block:9px}}
+/* Mantener los botones de las tres herramientas en una fila con letra grande. */
+#play #tools{display:flex;flex-flow:row nowrap;justify-content:center;align-items:center;margin:15px 3px 4px;gap:clamp(7px,2.4vw,16px)}
+#play #tools .tool{flex:1;min-width:0;max-width:118px;padding-inline:3px!important;font-size:clamp(15px,4.2vw,.97rem);line-height:1.15;justify-content:center}
+#play #tools .petb{width:clamp(34px,10vw,62px);height:auto;flex-shrink:0;animation:none}
+#play #tools .petb svg{width:100%;height:auto}
+#play .tool b{right:-5px;height:26px;line-height:24px;padding:0 6px;font-size:clamp(15px,4.3vw,.92rem);white-space:nowrap}
+#play .tool b.free{font-size:clamp(14px,3.8vw,.9rem)}
+#play .top{max-width:100%}
+#play .frame{margin-inline:auto}
+#play #helpline{line-height:1.22;margin:9px auto 6px;text-wrap:pretty}
+#play .goals .goal{min-height:43px}
+#play .goals:has(.guardChip){flex-wrap:nowrap}
+#play .goals:has(.guardChip) .goal{flex-shrink:1;min-width:0}
+#play .guardChip>div{flex-shrink:0}
+#play .guardChip small{flex-shrink:0}
+#play .guardChip .guardBadge{flex-shrink:0}
+#play .goldCounter{width:auto;min-width:76px;padding:3px 7px;line-height:1.1;font-size:clamp(16px,4.8vw,1.05rem)}
+#play .goldCounter svg{width:30px}
+#play #bQuit{padding-inline:10px;font-size:clamp(16px,4.4vw,1rem)}
+#play .pc.boss{transform-origin:50% 50%}
+@media(max-width:440px){
+ #play .scv b{font-size:clamp(19px,5.6vw,1.4rem)}
+ #play .scv small{display:none}
+ #play .top{gap:7px}
+ #play .top .movesbox{padding-inline:8px;gap:5px}
+ #play .top .movesbox b{font-size:clamp(26px,7vw,1.7rem)}
+ #play .top .movesbox small{font-size:clamp(14px,3.8vw,.88rem)}
+ #play .top .goal:not(.guardChip){width:auto;padding-inline:7px}
+ #play .top .goal svg{width:32px;height:32px}
+ #play .top .goal.guardChip{font-size:clamp(17px,4.9vw,1rem);gap:7px}
+ #play .top .guardChip small{font-size:clamp(15px,4.3vw,.9rem)}
+ .hud #coins,.hud .lvn{font-size:clamp(18px,5vw,1.2rem)}
+ #lifeT{font-size:clamp(14px,3.8vw,.85rem)}
+}
+@media(max-width:365px){
+ #play .top{column-gap:4px;margin:6px -4px;max-width:none}
+ #play .top .movesbox{display:grid;justify-items:center;gap:0;line-height:1.05;padding:2px 6px;min-width:0}
+ #play .top .goal.guardChip{gap:4px;padding-inline:4px}
+ #play .top .goldCounter{gap:2px;padding-inline:4px}
+ #play .top .goldCounter svg{width:24px;height:26px}
+ #play #goals{gap:4px}
+ #play .frame{margin:auto}
+ #play #tools{margin-inline:0;gap:7px}
+ .hud #lifePill,.hud .coinp{padding-inline:6px}
+ .hud #lifePill{line-height:1.05}
+ .hud .hudr{gap:5px}
+ .hud .coinp .plus{display:none}
+}
+@media(orientation:landscape) and (max-height:610px) and (min-width:560px){
+ body:has(#play:not([hidden])) .hud{display:none}
+ main.wrap:has(#play:not([hidden])){max-width:930px;padding:6px max(8px,env(safe-area-inset-left)) 6px max(8px,env(safe-area-inset-right))}
+ #play:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;align-items:center;gap:5px 16px;min-height:calc(100svh - 12px)}
+ #play #frame{grid-area:1/1/4/2;align-self:center;justify-self:center}
+ #play .top{grid-area:1/2;margin:0;gap:8px}
+ #play .top #movesbox{display:grid;justify-items:center;gap:0;line-height:1.1;padding:2px 5px}
+ #play .movesbox b,#play .scv b{font-size:23px}
+ #play .scv small{display:none}
+ #play .movesbox small{font-size:15px}
+ #play #bQuit{font-size:17px;padding-inline:7px}
+ #play #goals{gap:4px}
+ #play #goals .goal{font-size:18px;width:auto;padding-inline:6px;gap:3px}
+ #play #goals .goal svg{width:30px}
+ #play #goals .guardBadge{width:32px;height:32px}
+ #play #goals .guardChip small{font-size:15px}
+ #play #tools{grid-area:2/2;gap:9px;margin:11px 5px 0}
+ #play #tools .petb{max-width:36px}
+ #play #tools .tool{font-size:16px}
+ #play #tools .tool b{font-size:15px}
+ #play #helpline{grid-area:3/2;display:block;font-size:17px}
+}
+@media(orientation:landscape) and (max-width:660px) and (max-height:610px){
+ #play #tools .petb,#play .guardBadge{display:none}
+ #play .top{gap:4px}
+ #play #goals .goal{padding-inline:4px;font-size:16px}
+ #play #goals .goal svg{width:23px}
+}

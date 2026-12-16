@@ -49,6 +49,7 @@ images=':root{'+''.join(background(var, file) for var,file in [
 parts = {
     '<!--PIEDRAS-->': '\n'.join(gemas())+'\n'+open(d+'ornamentos.svg').read()+'\n'+open(d+'astros.svg').read(),
     '/*SALAS*/': open(d+'salas.js').read().split('if(typeof module')[0],
+    '/*PARTIDA*/': open(d+'partida.js').read(),
     '/*CAMPANA*/': open(d+'campana.js').read(),
     '/*CAMPANA_CSS*/': open(d+'campana.css').read(),
     '/*MUESTRA*/': open(d+'muestra.js').read(),

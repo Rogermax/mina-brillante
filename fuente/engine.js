@@ -1,6 +1,15 @@
 // ENGINE START
 const MINA=(()=>{
-const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function mul(a){
+ const next=()=>{
+  a=(a+0x6D2B79F5)|0;
+  let t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;
+  return ((t^t>>>14)>>>0)/4294967296;
+ };
+ next.state=()=>a>>>0;
+ return next;
+}
 let UID=1;
 const POW_ORDER={dynH:1,dynV:1,bomb:2,star:3};
 function nb(G,i){const x=i%G.W,y=(i/G.W)|0,o=[];if(x>0)o.push(i-1);if(x<G.W-1)o.push(i+1);if(y>0)o.push(i-G.W);if(y<G.H-1)o.push(i+G.W);return o.filter(j=>!G.hole[j])}
@@ -231,7 +240,25 @@ function botPick(G,skill){const cs=scored(G);if(!cs.length)return-1;
  if(G.rnd()<skill)return cs[0].i;const k=Math.min(cs.length,4);return cs[Math.floor(G.rnd()*k)].i}
 function simulate(L,{n=300,boosters=[],skill=.75,extra=0}={}){let w=0;for(let k=0;k<n;k++){const G=newGame(L,{boosters,extraMoves:extra});
  while(!G.over){const i=botPick(G,skill);if(i<0)break;tap(G,i)}if(G.win)w++}return w/n}
-return{newGame,giftPower,afterMove,powerFor,rushStep,finalScore,MOVEBONUS,tap,useTool,group,goalsLeft,addMoves,goldRush,candidates,scored,botPick,simulate,powerArea,hasMove}
+// Las animaciones son transitorias. Las cargas fraccionarias de los talentos,
+// el azar y los identificadores de los objetos de la mochila sí se conservan.
+function snapshot(G){
+ const {frames,rnd,...board}=G;
+ return {board,random:rnd.state()};
+}
+function resume(data){
+ if(!data||!Number.isInteger(data.random))return null;
+ const g=data.board;
+ if(!g||!Number.isInteger(g.W)||!Number.isInteger(g.H)||g.H<1||g.W<1||
+    g.W>20||g.H>20||!g.L?.map||!g.goal?.g||!g.talents||
+    !Number.isInteger(g.moves)||!Array.isArray(g.bIds)||
+    ![g.cells,g.ice,g.hole].every(a=>Array.isArray(a)&&a.length===g.W*g.H))return null;
+ const ids=g.cells.filter(Boolean).map(c=>c.id);
+ if(![...ids,...g.bIds].every(Number.isSafeInteger)||new Set(ids).size!==ids.length)return null;
+ UID=Math.max(UID,...ids.map(x=>x+1),...g.bIds.map(x=>x+1));
+ return {...g,rnd:mul(data.random),frames:[]};
+}
+return{newGame,snapshot,resume,giftPower,afterMove,powerFor,rushStep,finalScore,MOVEBONUS,tap,useTool,group,goalsLeft,addMoves,goldRush,candidates,scored,botPick,simulate,powerArea,hasMove}
 })();
 // ENGINE END
 if(typeof module!=='undefined')module.exports=MINA;

@@ -111,3 +111,75 @@ function giftFx(){
  });
  if(ids.length)tone(659,.3,'sine',.04,.2);
 }
+
+// Se cobra el mismo bonus tanto si se ven las explosiones como si se recogen al instante.
+async function celebrate(left){
+ winS();
+ const star=$('#sk1');
+ star.classList.add('on');
+ if(!RM)star.animate([{transform:'translate(-50%,-52%) scale(1.7)'},{transform:'translate(-50%,-52%) scale(1)'}],{duration:380});
+ if(!left){if(!RM)await wait(300);return}
+ let skip=RM;
+ const button=document.createElement('button');
+ button.id='collectRush';button.textContent='Recoger el bonus';
+ const collect=()=>{skip=true};
+ if(!skip){
+  $('#play').appendChild(button);button.onclick=collect;
+  document.addEventListener('pointerdown',collect);
+  await wait(300);
+ }
+ let n=0;
+ const start=performance.now();
+ // Hasta tres pulsos. En cascadas largas el límite de tiempo evita iniciar otro pulso.
+ while(G.moves>0){
+  const show=!skip&&n<3&&performance.now()-start<1400;
+  const fr=MINA.rushStep(G,true);
+  if(show){
+   $('#moves').textContent=G.moves;
+   tone(554+n*85,.17,'sine',.055);
+   const mb=$('#movesbox').getBoundingClientRect();
+   ptsPop(mb.left+mb.width/2,mb.bottom,'+'+MINA.MOVEBONUS);
+   await play(fr);n++;
+  }
+ }
+ document.removeEventListener('pointerdown',collect);button.remove();
+ $('#moves').textContent='0';shownSc=G.score;setScore(G.score);
+}
+function victory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGold,prev}){
+ const campaign=typeof k==='number',points=newSt+(firstGold?2:0);
+ const extra=[G.extraGems?'+'+G.extraGems+' gemas':'',G.extraDamage?'+'+G.extraDamage+' de daño':'',G.savedMoves?'+'+G.savedMoves+' mov.':''].filter(Boolean);
+ const comparison=campaign&&prev>G.used?`Tu marca mejora de ${prev} a ${G.used} ${G.used===1?'jugada':'jugadas'}.`:'';
+ const first=!S.talents.length&&S.pe>=2;
+ const par=campaign?goldTarget(k,cur.L):0,won=campaign&&S.records[goldKey(k)]<=par;
+ const duelResult=duel&&k===trialLevel;
+ const next=campaign&&!duelResult&&k<S.lvl;
+ const title=campaign?'Nivel '+k+' superado':lvTitle(k)+' · Victoria';
+ sheet(`<section class="victory">
+   <div class="victoryHero ${cur.L.bossHp?'bossWin guard'+G.guardian:''}">
+    <div class="victoryStars" aria-label="${stars} de 3 estrellas">${[1,2,3].map(i=>`<i class="${i<=stars?'earned':''}">${U('s-st')}</i>`).join('')}</div>
+    <h2>${title}</h2><p>${fmt(score)} puntos${rec&&best?' · Nuevo récord':''}</p>
+   </div>
+   <div class="payout">
+    <div><b>${G.used}</b>${G.used===1?'Jugada':'Jugadas'}</div>
+    <div><b>+${fmt(base+rush)}</b>Monedas</div>
+    ${points?`<div><b>+${points}</b>PE</div>`:`<div><b>${S.streak}</b>Racha</div>`}
+   </div>
+   ${comparison?`<div class="bestMark">${comparison}</div>`:''}
+   ${campaign?`<div class="goldGoal">${U('s-trofeo')}${firstGold?'Nuevo trofeo de oro':won?'Oro conseguido':'Oro en '+par+' jugadas o menos'}${firstGold?' · +2 PE incluidos':!comparison&&!firstGold&&prev!=null?' · Mejor marca '+S.records[goldKey(k)]:''}</div>`:''}
+   ${evTxt?`<div class="tip">${evTxt}</div>`:''}
+   ${extra.length?`<p class="gainSummary">Tus mejoras aportaron ${extra.join(' · ')}</p>`:''}
+   ${back?`<p class="gainSummary">${back} ${back===1?'ayuda vuelve':'ayudas vuelven'} a la mochila.</p>`:''}
+   ${next?`<button class="btn green" id="nextLevel">Jugar el nivel ${k+1}</button>`:''}
+   ${duelResult?sampleSwitch():''}
+   ${first?'<button class="btn blue" id="firstTalent">Aprender mi primer talento</button>':''}
+   <div class="winOptions">
+    ${!first?`<button class="btn ghost" id="winTree">Árbol · ${S.pe} PE</button>`:''}
+    <button class="btn blue" id="trainWin">Ganar un poder<small>Juego mental</small></button>
+   </div>
+   <button class="btn ${next?'ghost':'green'}" id="continueMap">Volver al mapa</button>
+  </section>`);
+ $('#continueMap').onclick=backToMap;
+ if(next)$('#nextLevel').onclick=()=>{backToMap();preLevel(k+1)};
+ $(first?'#firstTalent':'#winTree').onclick=()=>{backToMap();constellation()};
+ $('#trainWin').onclick=()=>{backToMap();training('bomb')};
+}

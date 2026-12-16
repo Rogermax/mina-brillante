@@ -104,3 +104,12 @@ Abre [comparar.html](comparar.html) desde la raíz de la web o desde la carpeta 
 El Centinela de cobre deja caer rocas, el Búho de hielo congela gemas y el León dorado encadena fichas. Para impedir las cadenas, activa un poder cuando el contador indique que falta una jugada. Los ataques se alternan por tramos de diez niveles y por profundidad. Ninguno añade objetivos obligatorios. El talento Guardia retrasa los ataques. La vida y el aviso del próximo ataque están encima de las gemas.
 
 La pantalla de nivel está en `fuente/campana.js` y `fuente/campana.css`. La ilustración panorámica de los tres guardianes está incluida en el juego sin conexión. `fuente/muestra.js` contiene los perfiles de prueba. Verifica los ataques con `node fuente/tests/guardianes.cjs` y la comparación con `node fuente/tests/muestra.cjs 8000`.
+
+## 3.3 · Partidas y dispositivos
+
+En los niveles numerados se guarda la partida en el mismo registro que el inventario, al comenzar y tras cada acción. Si se cierra la aplicación, la siguiente apertura permite continuar. Los identificadores de las ayudas, las cargas de los talentos y la semilla del generador se restauran. Durante el reparto del premio se conserva el último tablero hasta haber completado la entrega. Las muestras, los retos temporales, el taller y el maratón no se reanudan con este mecanismo.
+
+Los móviles en horizontal utilizan una segunda columna para controles. Las pantallas de victoria muestran la mejora frente al récord anterior y permiten ir al nivel siguiente. **Recoger el bonus** acelera la celebración y mantiene la puntuación y las monedas. La preferencia de movimiento reducido omite esta animación.
+
+- `node fuente/tests/partida.cjs` compara los resultados al reanudar las jugadas de 240 tableros.
+- `node fuente/tests/recuperar.cjs 8000` prueba el cierre durante una jugada, el gasto de herramientas, las vidas, una compra de movimientos y la recuperación de una victoria con Playwright.
