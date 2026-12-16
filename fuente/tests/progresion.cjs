@@ -3,7 +3,13 @@ const M=require('../engine'),T=require('../talentos'),levels=require('../levels'
 const {mk}=require('../gen/strong');
 const assert=require('node:assert/strict');
 const repetitions=Number(process.argv[2])||80;
-const pick=mk();
+// El jugador de prueba tiene su propio azar para imaginar posibles jugadas.
+// Las cinco partidas comparables de cada ronda arrancan con las mismas semillas.
+let seed=1;
+const pick=mk(3,.7,1.5,6,()=>{
+ seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+ return seed/4294967296;
+});
 function profile(name,paths,lv=0,rb=0){
  const s={name,talents:[],lvl:lv,pe:2000,rb};
  for(const target of paths)T.learn(s,target);
@@ -22,6 +28,7 @@ function simulate(s,k,d){
  const po=T.campaign(s,k,d,L,{pow:[5,7,9],bias:0,ini:[],extra:0});
  let wins=0,used=0;
  for(let trial=1;trial<=repetitions;trial++){
+  seed=(trial*1000+k)>>>0;
   const g=M.newGame(L,{...po,extraMoves:po.extra,boosters:po.ini,seed:trial*1000+k});
   for(let turn=0;!g.over&&turn<L.moves+po.extra+8;turn++){
    const j=pick(g);if(j<0)break;

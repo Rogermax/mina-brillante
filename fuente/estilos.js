@@ -1,12 +1,12 @@
 const styles={
  cobre:{n:'Caverna',desc:'Piedra, latón y luz de farol',ic:'crest',meta:'#081d23'},
  mapa:{n:'Cartografía',desc:'Papel, tinta y grabados alpinos',ic:'rose',meta:'#f7e9c9'},
- cielo:{n:'Observatorio',desc:'Amatistas y constelaciones',ic:'orbit',meta:'#0c1028'}
+ cielo:{n:'Observatorio',desc:'Gemas con astros grabados',ic:'orbit',meta:'#0c1028'}
 };
 const params=new URLSearchParams(location.search);
 const validStyle=k=>Object.prototype.hasOwnProperty.call(styles,k);
 function useStyle(k){
- if(!validStyle(k))k='cobre';
+ if(!validStyle(k))k='cielo';
  S.style=k;
  document.documentElement.dataset.style=k;
  const theme=document.querySelector('meta[name=theme-color]');

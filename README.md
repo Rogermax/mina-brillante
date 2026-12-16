@@ -121,3 +121,11 @@ Los móviles en horizontal utilizan una segunda columna para controles. Las pant
 - Cada grupo grande lleva un indicador del poder que crea. También se puede recorrer el tablero con las flechas y activar una casilla con Intro o espacio.
 - La comparativa y el juego se pueden abrir sin conexión después de la primera carga. El gestor de caché está en `fuente/web/service-worker.js`. Los estilos y las muestras comparten una única copia del juego. Nuevo icono para la web y los recursos de Android.
 - Pruebas con Playwright desde la raíz en `node fuente/tests/viaje.cjs 8000` y `node fuente/tests/offline.cjs 8000`.
+## 3.5 · Observatorio y rutas guiadas
+
+- Observatorio es el estilo inicial de las partidas sin una apariencia guardada. Las cinco tallas de `fuente/gemas.py` llevan un sol, una luna, Saturno, una estrella y un cometa grabados bajo el reflejo del cristal. Abre [el nivel 1 de prueba](index.html?estilo=cielo&prueba=libre&juego=mina) para verlas sin alterar tu partida.
+- El nivel 1 ofrece dos grupos de rubíes en la primera partida y una pista si se tarda en jugar. Los intentos siguientes utilizan el generador habitual.
+- En **Árbol → Rutas guiadas** puedes elegir entre seis objetivos. El mapa recuerda el destino, enseña la siguiente mejora y calcula cuánto falta. Elegir un objetivo o cancelarlo no cuesta PE. Cada compra es voluntaria.
+- **Más → Ajustes** permite elegir entre tres tamaños de texto, activar las pistas automáticas, silenciar los sonidos o reducir las animaciones. La opción de vibración solo aparece en dispositivos compatibles. La preferencia de movimiento reducido del sistema tiene prioridad. El borrado de la partida pide una segunda confirmación.
+- **Más → Tu progreso** muestra las victorias, los intentos y la dificultad que has alcanzado en cada ejercicio. Las victorias se agrupan por nivel entre todas las profundidades. **Viajar** separa los récords de cada profundidad.
+- En `fuente/tests/`, ejecuta `node observatorio.cjs 8000`, `node rutas.cjs 8000` y `node ajustes.cjs 8000` con Chrome, Playwright y el servidor de la raíz en marcha. El simulador de progresión usa semillas independientes y repetibles para el tablero y el jugador automático.

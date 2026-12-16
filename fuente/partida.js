@@ -44,12 +44,15 @@ function pauseGame(){
 }
 function startLevel(k,boosters,helped,nInv=0){
  const L=k==='m'?marL(0):LV(k),po=passOpts(k);
+ // La primera visita siempre ofrece dos grupos de rubíes. Los reintentos varían.
+ const intro=k===1&&S.lvl===1&&!S.rb&&!S.stats[1]?.a;
+ const seed=duel&&k===trialLevel?31000+k:intro?20261216:undefined;
  G=MINA.newGame(L,{
-  seed:duel&&k===trialLevel?31000+k:sample==='libre'&&k===1?20261216:undefined,boosters:[...boosters,...po.ini],
+  seed,boosters:[...boosters,...po.ini],
   extraMoves:po.extra,pow:po.pow,rockMinus:po.rockMinus,bias:po.bias,up:S.up||{},
   talents:po.talents,echo:po.echo,guardian:po.guardian
  });
- cur={k,L,helped,extra:0,tools:toolsPerLevel(po.talents),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};
+ cur={k,L,helped,intro,extra:0,tools:toolsPerLevel(po.talents),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};
  if(typeof k==='number'){
   const history=st(k);history.a++;
   if(helped)history.ah++;
@@ -57,7 +60,7 @@ function startLevel(k,boosters,helped,nInv=0){
  save();presentBoard(false);
 }
 function presentBoard(restored){
- const {k,L}=cur,game=G;
+ const {k,L}=cur,game=G,tip=DEP()===0?TIPS[k]:null;
  armed=null;selCell=-1;queued=null;lastGoal=null;
  $('#scorebox').style.visibility=k==='m'?'hidden':'';
  for(const id of ['sk1','sk2','sk3'])$('#'+id).classList.remove('on');
@@ -65,13 +68,13 @@ function presentBoard(restored){
  $('#frame').className='frame fr-'+(S.frame||'base');
  shownSc=G.score;$('#map').hidden=true;$('#play').hidden=false;window.scrollTo(0,0);
  build();applySnap(G.cells,true);hudPlay(0);drawTools();idle();
- $('#helpline').textContent=k==='m'?`Maratón · tramo 1 · récord ${S.marBest||0}`:TIPS[k]||'Toca 2 o más gemas iguales que se toquen.';
- if(!restored&&TIPS[k]&&!S.rb&&(L.goals.rocks||L.goals.gold))setTimeout(()=>{
+ $('#helpline').textContent=k==='m'?`Maratón · tramo 1 · récord ${S.marBest||0}`:tip||'Toca un grupo de gemas del mismo color.';
+ if(!restored&&S.hints!==false&&tip&&!S.rb&&(L.goals.rocks||L.goals.gold))setTimeout(()=>{
   if(G===game&&!G.used)for(const p of G.cells)if(p&&(p.k==='r'||p.k==='n')){
    const el=PE.get(p.id);el?.classList.add('hint');setTimeout(()=>el?.classList.remove('hint'),9000);
   }
  },700);
- if(L.bossHp||L.mech&&!TIPS[k]){
+ if(L.bossHp||L.mech&&!tip){
   const m=(L.bossHp?['boss']:L.mech).find(x=>MTIP[x]);
   if(m)$('#helpline').textContent=m==='boss'?guardHelp():MTIP[m];
  }
@@ -192,6 +195,7 @@ async function hitTile(i){
  }
  save();
  if(cur.L.bossHp)message.textContent=guardHelp();
+ else if(cur.intro&&G.goal.g[0]>0)message.textContent=G.goal.g[0]===1?'Solo falta un rubí rojo.':'Te faltan '+G.goal.g[0]+' rubíes rojos.';
  else if(!cur.L.mech||G.used>4)message.textContent='El símbolo del grupo indica qué poder puedes crear.';
  if(G.savedMoves>saved){
   const b=$('#movesbox').getBoundingClientRect();ptsPop(b.left+b.width/2,b.bottom,'+'+(G.savedMoves-saved)+' mov.');

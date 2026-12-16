@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-style="cielo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mina Brillante</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#081d23">
+<meta name="theme-color" content="#0c1028">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.MINA_WEB="3.4";try{var K="mina-brillante-v1";if(!localStorage.getItem(K)&&window.Android&&Android.legacySave){var v=Android.legacySave();if(v)localStorage.setItem(K,v)}}catch(e){}if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+<script>window.MINA_WEB="3.5";try{var K="mina-brillante-v1";if(!localStorage.getItem(K)&&window.Android&&Android.legacySave){var v=Android.legacySave();if(v)localStorage.setItem(K,v)}}catch(e){}if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
 
 <meta name="claude:search" content="Juego de puzles de gemas en una mina: se tocan grupos de gemas del mismo color para hacerlas estallar, crear dinamita, bombas y estrellas, romper rocas y bajar pepitas de oro en un número limitado de movimientos. Sin anuncios: las vidas, los movimientos extra y los potenciadores se ganan con ejercicios mentales cortos de memoria, velocidad, cálculo, lenguaje y atención. Estilo oscuro de mina con gemas brillantes, mapa de niveles, expediciones mentales y un taller para crear niveles calibrados. Parecido a los juegos de combinar tres o de explotar bloques.">
 <style>@font-face {
@@ -837,6 +837,40 @@ html[data-style=cielo]{--talla-cobre:none;--talla-cielo:inline}
 [data-style=cielo] .pc:not(.pw,.hint,.boss,.gift)>svg{filter:drop-shadow(0 1px 4px #a592ff44)}
 .styles .tallas{display:flex;gap:4px;padding-top:6px}
 .styles .tallas svg{width:32px;height:32px}
+/* Preferencias de lectura y respuesta */
+.settings h3{margin:12px 0 8px;font-size:1.04rem}
+.settings .seg{flex-wrap:nowrap;gap:6px}
+.settings .seg button{flex:1;padding:5px 2px;font-size:clamp(16px,4.4vw,.97rem);line-height:1.05;border-width:1px}
+.settings .seg button[aria-pressed=true]{background:var(--brass);color:#251c1b;border:1px solid #aa7c35}
+.settings .prefSample{text-align:center;margin:10px 0 15px}
+.pref{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:11px 6px;background:none;border:0;border-top:1px solid var(--line);line-height:1.16}
+.pref small{display:block;color:var(--mute);font-size:.92rem;margin-top:3px}
+.pref i{display:grid;place-items:center;flex:none;width:56px;min-height:44px;border-radius:12px;border:1px solid var(--line);font-size:1rem;font-style:normal;font-weight:bold;background:var(--card)}
+.pref[aria-pressed=true] i{border-color:#b99158;background:var(--brass);color:#251c1b}
+.startOver{border-top:1px solid var(--line)}
+.startOver summary{padding:14px 0;cursor:pointer;color:var(--mute)}
+.startOver p{margin-block:0}
+.startOver button#reset{color:var(--no)}
+[data-style=mapa] .gameMenu button::after{color:#7b451c}
+[data-style=mapa] .sheet .badge.E{color:#184923}
+html.still *,html.still *:before,html.still *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+html.still .pc.hint{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #fff09a);outline:3px solid #fff9b6;border-radius:10px}
+html.still body .bang,html.still body .bang.big{transform:translateX(-50%);animation:none!important}
+/* El cuaderno cabe en vertical incluso con letra muy grande. */
+.logbook .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+.logbook .stats small{font-size:.92rem;line-height:1.2}
+.logbook h3{margin:18px 0 6px}
+.logbook p{margin:4px 0 8px;line-height:1.3}
+.logbook small{color:var(--mute);display:block;font-size:.95rem}
+.logbook ul{margin:0;padding:0;list-style:none}
+.logbook li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;padding:10px 0;border-bottom:1px solid var(--line);font-size:1rem}
+.logbook strong{color:var(--gold);text-align:right;font-size:.95rem}
+.logbook .gameEntry{grid-template-columns:36px 1fr auto}
+.logbook .gameEntry svg{width:34px;height:34px;display:block}
+.logbook summary{cursor:pointer;padding:12px 0;color:var(--gold);font-weight:bold;min-height:44px}
+.pageMeter{grid-column:1/-1;background:#7a7fb159;border-radius:4px;height:6px}
+.pageMeter i{display:block;background:var(--gold);height:100%;border-radius:4px}
+@media(max-width:360px){.logbook .gameEntry{grid-template-columns:1fr auto}.logbook .gameEntry span:first-child{display:none}}
 
 /* El árbol tiene su propio espacio de navegación, independiente del mapa de niveles. */
 #ov:has(.atlas){padding:0;background:#06131c;overflow:hidden}
@@ -968,6 +1002,19 @@ html[data-style=cielo]{--talla-cobre:none;--talla-cielo:inline}
 .atFooter button:not(:disabled){text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ecc78660}
 .atName svg{color:var(--school)}
 .atNode .tick{filter:drop-shadow(0 1px 2px #00131d)}
+.atGuideRow{display:flex;gap:8px;align-items:stretch}
+.atGuideRow button{flex:1}
+.guide .plhead h2{flex:1;text-align:left;font-size:clamp(23px,6.6vw,1.65rem)}
+.guide .plhead .x{padding:0 12px}
+.guide p{margin:8px 0 0;line-height:1.28}
+.guideGoals{display:grid;gap:10px;margin-top:12px}
+.guideGoals button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 10px 13px 7px;text-align:left;display:flex;align-items:flex-start;gap:8px;font-size:.95rem;line-height:1.18}
+.guideGoals button[aria-pressed=true]{border:2px solid var(--gold)}
+.guideGoals i{flex:none;padding:2px;display:grid;place-items:center}
+.guideGoals svg{width:37px;height:37px}
+.guideGoals b{display:block;color:var(--ink);font-size:1.06rem}
+.guideGoals small{display:block;font-size:.93rem;margin:4px 0;font-weight:bold;color:var(--gold)}
+.guideGoals small:last-child{font-size:.91rem;margin:5px 0 0;font-weight:400;color:var(--mute)}
 
 /* Juegos independientes */
 .roomIntro{clear:both;color:var(--mute);margin:8px 0 12px}
@@ -1320,6 +1367,40 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
 <polygon points="25.8,63.6 25.8,36.4 16.8,50.0" fill="#ff5255"/>
 <polygon points="50.0,22.9 74.2,36.4 74.2,63.6 50.0,77.1 25.8,63.6 25.8,36.4" fill="url(#cut0)"/>
 <polygon points="50.0,22.9 74.2,36.4 74.2,63.6 50.0,77.1 25.8,63.6 25.8,36.4" fill="none" stroke="white" stroke-width="1.6" opacity=".4"/></symbol>
+<linearGradient id="mesa0" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ff9491"/><stop offset="0.42" stop-color="#ff304a"/><stop offset="0.88" stop-color="#b5092a"/><stop offset="1" stop-color="#ff304a"/></linearGradient>
+<linearGradient id="hueco0" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#590827"/><stop offset="0.67" stop-color="#b5092a"/><stop offset="1" stop-color="#ff304a"/></linearGradient>
+<path id="incision0" d="M50 39a11 11 0 1 1 0 22 11 11 0 0 1 0-22ZM73.00 50.00 L64.64 46.73 L64.64 53.27ZM66.26 66.26 L62.67 58.04 L58.04 62.67ZM50.00 73.00 L53.27 64.64 L46.73 64.64ZM33.74 66.26 L41.96 62.67 L37.33 58.04ZM27.00 50.00 L35.36 53.27 L35.36 46.73ZM33.74 33.74 L37.33 41.96 L41.96 37.33ZM50.00 27.00 L46.73 35.36 L53.27 35.36ZM66.26 33.74 L58.04 37.33 L62.67 41.96Z"/>
+<symbol id="cielo-g0" viewBox="0 0 100 100">
+<polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="#b5092a" stroke="url(#metal)" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="9.82,27.46 50.00,4.92 33.39,22.05" fill="#ffe7df"/>
+<polygon points="50.00,4.92 50.00,19.64 33.39,22.05" fill="#ff9491"/>
+<polygon points="50.00,19.64 22.94,34.82 33.39,22.05" fill="#ff304a"/>
+<polygon points="22.94,34.82 9.82,27.46 33.39,22.05" fill="#ff9491"/>
+<polygon points="50.00,4.92 90.18,27.46 66.61,22.05" fill="#ff9491"/>
+<polygon points="90.18,27.46 77.06,34.82 66.61,22.05" fill="#ff304a"/>
+<polygon points="77.06,34.82 50.00,19.64 66.61,22.05" fill="#b5092a"/>
+<polygon points="50.00,19.64 50.00,4.92 66.61,22.05" fill="#ffe7df"/>
+<polygon points="90.18,27.46 90.18,72.54 83.21,50.00" fill="#b5092a"/>
+<polygon points="90.18,72.54 77.06,65.18 83.21,50.00" fill="#590827"/>
+<polygon points="77.06,65.18 77.06,34.82 83.21,50.00" fill="#ff304a"/>
+<polygon points="77.06,34.82 90.18,27.46 83.21,50.00" fill="#ff9491"/>
+<polygon points="90.18,72.54 50.00,95.08 66.61,77.94" fill="#590827"/>
+<polygon points="50.00,95.08 50.00,80.36 66.61,77.94" fill="#b5092a"/>
+<polygon points="50.00,80.36 77.06,65.18 66.61,77.94" fill="#ff9491"/>
+<polygon points="77.06,65.18 90.18,72.54 66.61,77.94" fill="#ff304a"/>
+<polygon points="50.00,95.08 9.82,72.54 33.39,77.94" fill="#b5092a"/>
+<polygon points="9.82,72.54 22.94,65.18 33.39,77.94" fill="#590827"/>
+<polygon points="22.94,65.18 50.00,80.36 33.39,77.94" fill="#ff304a"/>
+<polygon points="50.00,80.36 50.00,95.08 33.39,77.94" fill="#ff9491"/>
+<polygon points="9.82,72.54 9.82,27.46 16.79,50.00" fill="#ffe7df"/>
+<polygon points="9.82,27.46 22.94,34.82 16.79,50.00" fill="#ff9491"/>
+<polygon points="22.94,34.82 22.94,65.18 16.79,50.00" fill="#ff304a"/>
+<polygon points="22.94,65.18 9.82,72.54 16.79,50.00" fill="#ff9491"/>
+<polygon points="50.00,19.64 77.06,34.82 77.06,65.18 50.00,80.36 22.94,65.18 22.94,34.82" fill="url(#mesa0)" stroke="#ffe7df" stroke-width="1.25" stroke-opacity=".6"/>
+<use href="#incision0" x=".8" y="2.9" fill="#ffe7df" opacity=".84"/>
+<use href="#incision0" fill="#590827" opacity=".94"/>
+<use href="#incision0" y="1.45" fill="url(#hueco0)"/>
+<polygon points="50.00,19.64 77.06,34.82 77.06,65.18 50.00,80.36 22.94,65.18 22.94,34.82" fill="url(#reflejoEstelar)"/></symbol>
 <linearGradient id="cut1" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#b6faff"/><stop offset=".18" stop-color="#42c8ff"/><stop offset=".6" stop-color="#167afa"/><stop offset="1" stop-color="#1444b0"/></linearGradient>
 <symbol id="cobre-g1" viewBox="0 0 100 100"><polygon points="95.0,50.0 90.5,69.5 78.1,85.2 60.0,93.9 40.0,93.9 21.9,85.2 9.5,69.5 5.0,50.0 9.5,30.5 21.9,14.8 40.0,6.1 60.0,6.1 78.1,14.8 90.5,30.5" fill="#1444b0" stroke="#b6faff" stroke-linejoin="round" stroke-width="3"/>
 <polygon points="90.5,30.5 95.0,50.0 84.6,42.1" fill="#101c6c"/>
@@ -1380,6 +1461,72 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
 <polygon points="66.6,29.2 73.9,38.5 77.8,27.8" fill="#42c8ff"/>
 <polygon points="76.5,50.0 73.9,61.5 66.6,70.8 55.9,75.9 44.1,75.9 33.4,70.8 26.1,61.5 23.4,50.0 26.1,38.5 33.4,29.2 44.1,24.1 55.9,24.1 66.6,29.2 73.9,38.5" fill="url(#cut1)"/>
 <polygon points="76.5,50.0 73.9,61.5 66.6,70.8 55.9,75.9 44.1,75.9 33.4,70.8 26.1,61.5 23.4,50.0 26.1,38.5 33.4,29.2 44.1,24.1 55.9,24.1 66.6,29.2 73.9,38.5" fill="none" stroke="white" stroke-width="1.6" opacity=".4"/></symbol>
+<linearGradient id="mesa1" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#83e6ff"/><stop offset="0.42" stop-color="#1a9aff"/><stop offset="0.88" stop-color="#1146c1"/><stop offset="1" stop-color="#1a9aff"/></linearGradient>
+<linearGradient id="hueco1" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#071959"/><stop offset="0.67" stop-color="#1146c1"/><stop offset="1" stop-color="#1a9aff"/></linearGradient>
+<path id="incision1" d="M55 29A21 21 0 1 0 70 60A18 18 0 0 1 55 29ZM62 35 64.5 42 71 44 64.5 46.5 62 53 59.5 46.5 53 44 59.5 42Z"/>
+<symbol id="cielo-g1" viewBox="0 0 100 100">
+<polygon points="95.0,50.0 90.5,69.5 78.1,85.2 60.0,93.9 40.0,93.9 21.9,85.2 9.5,69.5 5.0,50.0 9.5,30.5 21.9,14.8 40.0,6.1 60.0,6.1 78.1,14.8 90.5,30.5" fill="#1146c1" stroke="url(#metal)" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="89.69,30.89 94.10,50.00 84.63,42.10" fill="#1146c1"/>
+<polygon points="94.10,50.00 79.70,50.00 84.63,42.10" fill="#071959"/>
+<polygon points="79.70,50.00 76.73,37.13 84.63,42.10" fill="#1a9aff"/>
+<polygon points="76.73,37.13 89.69,30.89 84.63,42.10" fill="#83e6ff"/>
+<polygon points="94.10,50.00 89.69,69.11 84.63,57.90" fill="#071959"/>
+<polygon points="89.69,69.11 76.73,62.87 84.63,57.90" fill="#1146c1"/>
+<polygon points="76.73,62.87 79.70,50.00 84.63,57.90" fill="#83e6ff"/>
+<polygon points="79.70,50.00 94.10,50.00 84.63,57.90" fill="#1a9aff"/>
+<polygon points="89.69,69.11 77.54,84.50 77.78,72.15" fill="#071959"/>
+<polygon points="77.54,84.50 68.55,73.23 77.78,72.15" fill="#1146c1"/>
+<polygon points="68.55,73.23 76.73,62.87 77.78,72.15" fill="#83e6ff"/>
+<polygon points="76.73,62.87 89.69,69.11 77.78,72.15" fill="#1a9aff"/>
+<polygon points="77.54,84.50 59.80,93.02 65.43,82.04" fill="#071959"/>
+<polygon points="59.80,93.02 56.60,78.97 65.43,82.04" fill="#1146c1"/>
+<polygon points="56.60,78.97 68.55,73.23 65.43,82.04" fill="#83e6ff"/>
+<polygon points="68.55,73.23 77.54,84.50 65.43,82.04" fill="#1a9aff"/>
+<polygon points="59.80,93.02 40.20,93.02 50.00,85.56" fill="#071959"/>
+<polygon points="40.20,93.02 43.40,78.97 50.00,85.56" fill="#1146c1"/>
+<polygon points="43.40,78.97 56.60,78.97 50.00,85.56" fill="#83e6ff"/>
+<polygon points="56.60,78.97 59.80,93.02 50.00,85.56" fill="#1a9aff"/>
+<polygon points="40.20,93.02 22.46,84.50 34.57,82.04" fill="#1146c1"/>
+<polygon points="22.46,84.50 31.45,73.23 34.57,82.04" fill="#071959"/>
+<polygon points="31.45,73.23 43.40,78.97 34.57,82.04" fill="#1a9aff"/>
+<polygon points="43.40,78.97 40.20,93.02 34.57,82.04" fill="#83e6ff"/>
+<polygon points="22.46,84.50 10.31,69.11 22.22,72.15" fill="#1146c1"/>
+<polygon points="10.31,69.11 23.27,62.87 22.22,72.15" fill="#071959"/>
+<polygon points="23.27,62.87 31.45,73.23 22.22,72.15" fill="#1a9aff"/>
+<polygon points="31.45,73.23 22.46,84.50 22.22,72.15" fill="#83e6ff"/>
+<polygon points="10.31,69.11 5.90,50.00 15.37,57.90" fill="#83e6ff"/>
+<polygon points="5.90,50.00 20.30,50.00 15.37,57.90" fill="#1a9aff"/>
+<polygon points="20.30,50.00 23.27,62.87 15.37,57.90" fill="#1146c1"/>
+<polygon points="23.27,62.87 10.31,69.11 15.37,57.90" fill="#e1fcff"/>
+<polygon points="5.90,50.00 10.31,30.89 15.37,42.10" fill="#e1fcff"/>
+<polygon points="10.31,30.89 23.27,37.13 15.37,42.10" fill="#83e6ff"/>
+<polygon points="23.27,37.13 20.30,50.00 15.37,42.10" fill="#1a9aff"/>
+<polygon points="20.30,50.00 5.90,50.00 15.37,42.10" fill="#83e6ff"/>
+<polygon points="10.31,30.89 22.46,15.50 22.22,27.85" fill="#e1fcff"/>
+<polygon points="22.46,15.50 31.45,26.77 22.22,27.85" fill="#83e6ff"/>
+<polygon points="31.45,26.77 23.27,37.13 22.22,27.85" fill="#1a9aff"/>
+<polygon points="23.27,37.13 10.31,30.89 22.22,27.85" fill="#83e6ff"/>
+<polygon points="22.46,15.50 40.20,6.98 34.57,17.96" fill="#e1fcff"/>
+<polygon points="40.20,6.98 43.40,21.03 34.57,17.96" fill="#83e6ff"/>
+<polygon points="43.40,21.03 31.45,26.77 34.57,17.96" fill="#1a9aff"/>
+<polygon points="31.45,26.77 22.46,15.50 34.57,17.96" fill="#83e6ff"/>
+<polygon points="40.20,6.98 59.80,6.98 50.00,14.44" fill="#e1fcff"/>
+<polygon points="59.80,6.98 56.60,21.03 50.00,14.44" fill="#83e6ff"/>
+<polygon points="56.60,21.03 43.40,21.03 50.00,14.44" fill="#1a9aff"/>
+<polygon points="43.40,21.03 40.20,6.98 50.00,14.44" fill="#83e6ff"/>
+<polygon points="59.80,6.98 77.54,15.50 65.43,17.96" fill="#e1fcff"/>
+<polygon points="77.54,15.50 68.55,26.77 65.43,17.96" fill="#83e6ff"/>
+<polygon points="68.55,26.77 56.60,21.03 65.43,17.96" fill="#1a9aff"/>
+<polygon points="56.60,21.03 59.80,6.98 65.43,17.96" fill="#83e6ff"/>
+<polygon points="77.54,15.50 89.69,30.89 77.78,27.85" fill="#83e6ff"/>
+<polygon points="89.69,30.89 76.73,37.13 77.78,27.85" fill="#1a9aff"/>
+<polygon points="76.73,37.13 68.55,26.77 77.78,27.85" fill="#1146c1"/>
+<polygon points="68.55,26.77 77.54,15.50 77.78,27.85" fill="#e1fcff"/>
+<polygon points="79.70,50.00 76.73,62.87 68.55,73.23 56.60,78.97 43.40,78.97 31.45,73.23 23.27,62.87 20.30,50.00 23.27,37.13 31.45,26.77 43.40,21.03 56.60,21.03 68.55,26.77 76.73,37.13" fill="url(#mesa1)" stroke="#e1fcff" stroke-width="1.25" stroke-opacity=".6"/>
+<use href="#incision1" x=".8" y="2.9" fill="#e1fcff" opacity=".84"/>
+<use href="#incision1" fill="#071959" opacity=".94"/>
+<use href="#incision1" y="1.45" fill="url(#hueco1)"/>
+<polygon points="79.70,50.00 76.73,62.87 68.55,73.23 56.60,78.97 43.40,78.97 31.45,73.23 23.27,62.87 20.30,50.00 23.27,37.13 31.45,26.77 43.40,21.03 56.60,21.03 68.55,26.77 76.73,37.13" fill="url(#reflejoEstelar)"/></symbol>
 <linearGradient id="cut2" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#bcffdd"/><stop offset=".18" stop-color="#49faae"/><stop offset=".6" stop-color="#11c874"/><stop offset="1" stop-color="#00855e"/></linearGradient>
 <symbol id="cobre-g2" viewBox="0 0 100 100"><polygon points="26,7 74,7 93,26 93,74 74,93 26,93 7,74 7,26" fill="#00855e" stroke="#bcffdd" stroke-linejoin="round" stroke-width="3"/>
 <polygon points="7,26 26,7 22.9,22.9" fill="#bcffdd"/>
@@ -1416,6 +1563,48 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
 <polygon points="24.6,64.2 24.6,35.8 15.2,50.0" fill="#49faae"/>
 <polygon points="35.8,24.6 64.2,24.6 75.4,35.8 75.4,64.2 64.2,75.4 35.8,75.4 24.6,64.2 24.6,35.8" fill="url(#cut2)"/>
 <polygon points="35.8,24.6 64.2,24.6 75.4,35.8 75.4,64.2 64.2,75.4 35.8,75.4 24.6,64.2 24.6,35.8" fill="none" stroke="white" stroke-width="1.6" opacity=".4"/></symbol>
+<linearGradient id="mesa2" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#87ffd0"/><stop offset="0.42" stop-color="#1be699"/><stop offset="0.88" stop-color="#00915f"/><stop offset="1" stop-color="#1be699"/></linearGradient>
+<linearGradient id="hueco2" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#004334"/><stop offset="0.67" stop-color="#00915f"/><stop offset="1" stop-color="#1be699"/></linearGradient>
+<path id="incision2" d="M34 45A16.76 16.76 0 0 1 66 45Q50 49 34 45ZM35 57A16.55 16.55 0 0 0 65 57Q50 59 35 57ZM32 45C20 47 20 55 50 55S80 47 68 45C74 47 67 49.7 50 49.7S26 47 32 45Z" transform="rotate(-28 50 50)"/>
+<symbol id="cielo-g2" viewBox="0 0 100 100">
+<polygon points="26,7 74,7 93,26 93,74 74,93 26,93 7,74 7,26" fill="#00915f" stroke="url(#metal)" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="7.86,26.48 26.48,7.86 22.86,22.86" fill="#e2fff4"/>
+<polygon points="26.48,7.86 34.16,21.62 22.86,22.86" fill="#87ffd0"/>
+<polygon points="34.16,21.62 21.62,34.16 22.86,22.86" fill="#1be699"/>
+<polygon points="21.62,34.16 7.86,26.48 22.86,22.86" fill="#87ffd0"/>
+<polygon points="26.48,7.86 73.52,7.86 50.00,15.17" fill="#e2fff4"/>
+<polygon points="73.52,7.86 65.84,21.62 50.00,15.17" fill="#87ffd0"/>
+<polygon points="65.84,21.62 34.16,21.62 50.00,15.17" fill="#1be699"/>
+<polygon points="34.16,21.62 26.48,7.86 50.00,15.17" fill="#87ffd0"/>
+<polygon points="73.52,7.86 92.14,26.48 77.14,22.86" fill="#87ffd0"/>
+<polygon points="92.14,26.48 78.38,34.16 77.14,22.86" fill="#1be699"/>
+<polygon points="78.38,34.16 65.84,21.62 77.14,22.86" fill="#00915f"/>
+<polygon points="65.84,21.62 73.52,7.86 77.14,22.86" fill="#e2fff4"/>
+<polygon points="92.14,26.48 92.14,73.52 84.83,50.00" fill="#00915f"/>
+<polygon points="92.14,73.52 78.38,65.84 84.83,50.00" fill="#004334"/>
+<polygon points="78.38,65.84 78.38,34.16 84.83,50.00" fill="#1be699"/>
+<polygon points="78.38,34.16 92.14,26.48 84.83,50.00" fill="#87ffd0"/>
+<polygon points="92.14,73.52 73.52,92.14 77.14,77.14" fill="#004334"/>
+<polygon points="73.52,92.14 65.84,78.38 77.14,77.14" fill="#00915f"/>
+<polygon points="65.84,78.38 78.38,65.84 77.14,77.14" fill="#87ffd0"/>
+<polygon points="78.38,65.84 92.14,73.52 77.14,77.14" fill="#1be699"/>
+<polygon points="73.52,92.14 26.48,92.14 50.00,84.83" fill="#004334"/>
+<polygon points="26.48,92.14 34.16,78.38 50.00,84.83" fill="#00915f"/>
+<polygon points="34.16,78.38 65.84,78.38 50.00,84.83" fill="#87ffd0"/>
+<polygon points="65.84,78.38 73.52,92.14 50.00,84.83" fill="#1be699"/>
+<polygon points="26.48,92.14 7.86,73.52 22.86,77.14" fill="#00915f"/>
+<polygon points="7.86,73.52 21.62,65.84 22.86,77.14" fill="#004334"/>
+<polygon points="21.62,65.84 34.16,78.38 22.86,77.14" fill="#1be699"/>
+<polygon points="34.16,78.38 26.48,92.14 22.86,77.14" fill="#87ffd0"/>
+<polygon points="7.86,73.52 7.86,26.48 15.17,50.00" fill="#e2fff4"/>
+<polygon points="7.86,26.48 21.62,34.16 15.17,50.00" fill="#87ffd0"/>
+<polygon points="21.62,34.16 21.62,65.84 15.17,50.00" fill="#1be699"/>
+<polygon points="21.62,65.84 7.86,73.52 15.17,50.00" fill="#87ffd0"/>
+<polygon points="34.16,21.62 65.84,21.62 78.38,34.16 78.38,65.84 65.84,78.38 34.16,78.38 21.62,65.84 21.62,34.16" fill="url(#mesa2)" stroke="#e2fff4" stroke-width="1.25" stroke-opacity=".6"/>
+<use href="#incision2" x=".8" y="2.9" fill="#e2fff4" opacity=".84"/>
+<use href="#incision2" fill="#004334" opacity=".94"/>
+<use href="#incision2" y="1.45" fill="url(#hueco2)"/>
+<polygon points="34.16,21.62 65.84,21.62 78.38,34.16 78.38,65.84 65.84,78.38 34.16,78.38 21.62,65.84 21.62,34.16" fill="url(#reflejoEstelar)"/></symbol>
 <linearGradient id="cut3" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#fff6b8"/><stop offset=".18" stop-color="#ffdb51"/><stop offset=".6" stop-color="#ffac0e"/><stop offset="1" stop-color="#dc6401"/></linearGradient>
 <symbol id="cobre-g3" viewBox="0 0 100 100"><polygon points="50,5 96,88 4,88" fill="#dc6401" stroke="#fff6b8" stroke-linejoin="round" stroke-width="3"/>
 <polygon points="4,88 50,5 31.4,49.1" fill="#fff6b8"/>
@@ -1432,6 +1621,28 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
 <polygon points="77.1,76.5 22.9,76.5 50.0,82.7" fill="#ffac0e"/>
 <polygon points="50.0,27.6 77.1,76.5 22.9,76.5" fill="url(#cut3)"/>
 <polygon points="50.0,27.6 77.1,76.5 22.9,76.5" fill="none" stroke="white" stroke-width="1.6" opacity=".4"/></symbol>
+<linearGradient id="mesa3" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ffec85"/><stop offset="0.42" stop-color="#ffbc24"/><stop offset="0.88" stop-color="#e16a04"/><stop offset="1" stop-color="#ffbc24"/></linearGradient>
+<linearGradient id="hueco3" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#873000"/><stop offset="0.67" stop-color="#e16a04"/><stop offset="1" stop-color="#ffbc24"/></linearGradient>
+<path id="incision3" d="M50 43 54.3 54.5 66 55.5 57.3 63 60 74 50 68 40 74 42.7 63 34 55.5 45.7 54.5Z"/>
+<symbol id="cielo-g3" viewBox="0 0 100 100">
+<polygon points="50,5 96,88 4,88" fill="#e16a04" stroke="url(#metal)" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="4.92,87.44 50.00,6.10 31.37,49.06" fill="#ffec85"/>
+<polygon points="50.00,6.10 50.00,23.70 31.37,49.06" fill="#ffbc24"/>
+<polygon points="50.00,23.70 19.64,78.48 31.37,49.06" fill="#e16a04"/>
+<polygon points="19.64,78.48 4.92,87.44 31.37,49.06" fill="#fffce2"/>
+<polygon points="50.00,6.10 95.08,87.44 68.63,49.06" fill="#e16a04"/>
+<polygon points="95.08,87.44 80.36,78.48 68.63,49.06" fill="#873000"/>
+<polygon points="80.36,78.48 50.00,23.70 68.63,49.06" fill="#ffbc24"/>
+<polygon points="50.00,23.70 50.00,6.10 68.63,49.06" fill="#ffec85"/>
+<polygon points="95.08,87.44 4.92,87.44 50.00,82.68" fill="#873000"/>
+<polygon points="4.92,87.44 19.64,78.48 50.00,82.68" fill="#e16a04"/>
+<polygon points="19.64,78.48 80.36,78.48 50.00,82.68" fill="#ffec85"/>
+<polygon points="80.36,78.48 95.08,87.44 50.00,82.68" fill="#ffbc24"/>
+<polygon points="50.00,23.70 80.36,78.48 19.64,78.48" fill="url(#mesa3)" stroke="#fffce2" stroke-width="1.25" stroke-opacity=".6"/>
+<use href="#incision3" x=".8" y="2.9" fill="#fffce2" opacity=".84"/>
+<use href="#incision3" fill="#873000" opacity=".94"/>
+<use href="#incision3" y="1.45" fill="url(#hueco3)"/>
+<polygon points="50.00,23.70 80.36,78.48 19.64,78.48" fill="url(#reflejoEstelar)"/></symbol>
 <linearGradient id="cut4" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#f9d5ff"/><stop offset=".18" stop-color="#e998ff"/><stop offset=".6" stop-color="#b258f7"/><stop offset="1" stop-color="#8227bd"/></linearGradient>
 <symbol id="cobre-g4" viewBox="0 0 100 100"><polygon points="50,2 91,50 50,98 9,50" fill="#8227bd" stroke="#f9d5ff" stroke-linejoin="round" stroke-width="3"/>
 <polygon points="9,50 50,2 33.4,30.6" fill="#f9d5ff"/>
@@ -1452,17 +1663,39 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
 <polygon points="50.0,78.3 25.8,50.0 33.4,69.4" fill="#f9d5ff"/>
 <polygon points="50.0,21.7 74.2,50.0 50.0,78.3 25.8,50.0" fill="url(#cut4)"/>
 <polygon points="50.0,21.7 74.2,50.0 50.0,78.3 25.8,50.0" fill="none" stroke="white" stroke-width="1.6" opacity=".4"/></symbol>
+<linearGradient id="mesa4" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#e9b5ff"/><stop offset="0.42" stop-color="#b975ff"/><stop offset="0.88" stop-color="#7115c0"/><stop offset="1" stop-color="#b975ff"/></linearGradient>
+<linearGradient id="hueco4" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#380966"/><stop offset="0.67" stop-color="#7115c0"/><stop offset="1" stop-color="#b975ff"/></linearGradient>
+<path id="incision4" d="M35 55Q36 51 40 47L56 30 51 43 65 36 56 50 67 47 53 62A10.5 10.5 0 0 1 35 55Z"/>
+<symbol id="cielo-g4" viewBox="0 0 100 100">
+<polygon points="50,2 91,50 50,98 9,50" fill="#7115c0" stroke="url(#metal)" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="9.82,50.00 50.00,2.96 33.39,30.56" fill="#fdeaff"/>
+<polygon points="50.00,2.96 50.00,18.32 33.39,30.56" fill="#e9b5ff"/>
+<polygon points="50.00,18.32 22.94,50.00 33.39,30.56" fill="#b975ff"/>
+<polygon points="22.94,50.00 9.82,50.00 33.39,30.56" fill="#e9b5ff"/>
+<polygon points="50.00,2.96 90.18,50.00 66.61,30.56" fill="#e9b5ff"/>
+<polygon points="90.18,50.00 77.06,50.00 66.61,30.56" fill="#b975ff"/>
+<polygon points="77.06,50.00 50.00,18.32 66.61,30.56" fill="#7115c0"/>
+<polygon points="50.00,18.32 50.00,2.96 66.61,30.56" fill="#fdeaff"/>
+<polygon points="90.18,50.00 50.00,97.04 66.61,69.44" fill="#380966"/>
+<polygon points="50.00,97.04 50.00,81.68 66.61,69.44" fill="#7115c0"/>
+<polygon points="50.00,81.68 77.06,50.00 66.61,69.44" fill="#e9b5ff"/>
+<polygon points="77.06,50.00 90.18,50.00 66.61,69.44" fill="#b975ff"/>
+<polygon points="50.00,97.04 9.82,50.00 33.39,69.44" fill="#7115c0"/>
+<polygon points="9.82,50.00 22.94,50.00 33.39,69.44" fill="#380966"/>
+<polygon points="22.94,50.00 50.00,81.68 33.39,69.44" fill="#b975ff"/>
+<polygon points="50.00,81.68 50.00,97.04 33.39,69.44" fill="#e9b5ff"/>
+<polygon points="50.00,18.32 77.06,50.00 50.00,81.68 22.94,50.00" fill="url(#mesa4)" stroke="#fdeaff" stroke-width="1.25" stroke-opacity=".6"/>
+<use href="#incision4" x=".8" y="2.9" fill="#fdeaff" opacity=".84"/>
+<use href="#incision4" fill="#380966" opacity=".94"/>
+<use href="#incision4" y="1.45" fill="url(#hueco4)"/>
+<polygon points="50.00,18.32 77.06,50.00 50.00,81.68 22.94,50.00" fill="url(#reflejoEstelar)"/></symbol>
+<linearGradient id="reflejoEstelar" x1=".3" y1="0" x2=".73" y2="1"><stop stop-color="#fff" stop-opacity=".38"/><stop offset=".39" stop-color="#fff" stop-opacity=".10"/><stop offset=".395" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <linearGradient id="tinta0" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#e45538"/><stop offset=".6" stop-color="#ae2828"/><stop offset="1" stop-color="#671921"/></linearGradient>
 <symbol id="mapa-g0" viewBox="0 0 100 100">
 <path d="M50 5 90 28 90 72 50 95 10 72 10 28Z" fill="#671921" stroke="#523317" stroke-width="3" stroke-linejoin="round" transform="translate(0 3)"/>
 <path d="M50 5 90 28 90 72 50 95 10 72 10 28Z" fill="url(#tinta0)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
 <path d="M50 5 90 28 90 72 50 95 10 72 10 28Z" fill="none" stroke="#fff1ce" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 50) scale(.83) translate(-50 -50)"/>
 <g color="#fff1ce" fill="#fff1ce"><path d="M50 17 58 42 79 50 58 58 50 83 42 58 21 50 42 42Z"/><circle cx="50" cy="50" r="6" fill="#a52b23"/></g></symbol>
-<symbol id="cielo-g0" viewBox="0 0 100 100">
-<path d="M50 5 90 28 90 72 50 95 10 72 10 28Z" fill="#671921" stroke="url(#metal)" stroke-width="6" stroke-linejoin="round"/>
-<use href="#cobre-g0" width="100" height="100" transform="translate(50 50) scale(.89) translate(-50 -50)"/>
-<path d="M50 5 90 28 90 72 50 95 10 72 10 28Z" fill="#671921" fill-opacity=".72" stroke="#fff3c377" stroke-width="2" transform="translate(50 50) scale(.69) translate(-50 -50)"/>
-<g color="#fff8e4" fill="#fff8e4"><circle cx="50" cy="50" r="12"/><path d="M50 21v8m0 42v8M21 50h8m42 0h8M30 30l6 6m28 28 6 6M30 70l6-6m28-28 6-6" fill="none" stroke="currentColor" stroke-width="5.8" stroke-linecap="round"/></g></symbol>
 <symbol id="s-g0" viewBox="0 0 100 100">
 <use href="#cobre-g0" width="100" height="100" style="display:var(--talla-cobre,inline)"/>
 <use href="#mapa-g0" width="100" height="100" style="display:var(--talla-mapa,none)"/>
@@ -1474,11 +1707,6 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
 <path d="M5 50a45 45 0 1 0 90 0 45 45 0 1 0-90 0Z" fill="url(#tinta1)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
 <path d="M5 50a45 45 0 1 0 90 0 45 45 0 1 0-90 0Z" fill="none" stroke="#eafaff" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 50) scale(.83) translate(-50 -50)"/>
 <g color="#eafaff" fill="#eafaff"><path d="M20 42q10-11 20-2t20 0 20 0M20 60q10-11 20-2t20 0 20 0" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></g></symbol>
-<symbol id="cielo-g1" viewBox="0 0 100 100">
-<path d="M5 50a45 45 0 1 0 90 0 45 45 0 1 0-90 0Z" fill="#0f355d" stroke="url(#metal)" stroke-width="6" stroke-linejoin="round"/>
-<use href="#cobre-g1" width="100" height="100" transform="translate(50 50) scale(.89) translate(-50 -50)"/>
-<path d="M5 50a45 45 0 1 0 90 0 45 45 0 1 0-90 0Z" fill="#0f355d" fill-opacity=".72" stroke="#fff3c377" stroke-width="2" transform="translate(50 50) scale(.69) translate(-50 -50)"/>
-<g color="#fff8e4" fill="#fff8e4"><path d="M62 20A32 32 0 1 0 80 66A27 27 0 0 1 62 20Z"/><path d="M68 29l4 9 10 4-10 3-4 9-4-9-9-3 9-4Z"/></g></symbol>
 <symbol id="s-g1" viewBox="0 0 100 100">
 <use href="#cobre-g1" width="100" height="100" style="display:var(--talla-cobre,inline)"/>
 <use href="#mapa-g1" width="100" height="100" style="display:var(--talla-mapa,none)"/>
@@ -1490,11 +1718,6 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
 <path d="M26 8H74L92 26V74L74 92H26L8 74V26Z" fill="url(#tinta2)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
 <path d="M26 8H74L92 26V74L74 92H26L8 74V26Z" fill="none" stroke="#ffefbc" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 50) scale(.83) translate(-50 -50)"/>
 <g color="#ffefbc" fill="#ffefbc"><path d="m50 17 19 25h-9l13 16H62l15 13H55V82H45V71H23l15-13H27l13-16h-9Z"/></g></symbol>
-<symbol id="cielo-g2" viewBox="0 0 100 100">
-<path d="M26 8H74L92 26V74L74 92H26L8 74V26Z" fill="#0a4337" stroke="url(#metal)" stroke-width="6" stroke-linejoin="round"/>
-<use href="#cobre-g2" width="100" height="100" transform="translate(50 50) scale(.89) translate(-50 -50)"/>
-<path d="M26 8H74L92 26V74L74 92H26L8 74V26Z" fill="#0a4337" fill-opacity=".72" stroke="#fff3c377" stroke-width="2" transform="translate(50 50) scale(.69) translate(-50 -50)"/>
-<g color="#fff8e4" fill="#fff8e4"><circle cx="50" cy="50" r="20"/><path d="M30 52C6 68 23 71 52 57S90 33 65 39" stroke="#085e54" fill="none" stroke-width="11"/><path d="M30 52C6 68 23 71 52 57S90 33 65 39" stroke="currentColor" fill="none" stroke-width="5"/></g></symbol>
 <symbol id="s-g2" viewBox="0 0 100 100">
 <use href="#cobre-g2" width="100" height="100" style="display:var(--talla-cobre,inline)"/>
 <use href="#mapa-g2" width="100" height="100" style="display:var(--talla-mapa,none)"/>
@@ -1506,11 +1729,6 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
 <path d="M50 7 95 88H5Z" fill="url(#tinta3)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
 <path d="M50 7 95 88H5Z" fill="none" stroke="#60380d" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 59) scale(.83) translate(-50 -59)"/>
 <g color="#60380d" fill="#60380d"><path d="m24 74 24-37 14 21 4-5 13 21Zm23-22-9 13 11-2 7 3Z" fill-rule="evenodd"/></g></symbol>
-<symbol id="cielo-g3" viewBox="0 0 100 100">
-<path d="M50 7 95 88H5Z" fill="#915016" stroke="url(#metal)" stroke-width="6" stroke-linejoin="round"/>
-<use href="#cobre-g3" width="100" height="100" transform="translate(50 59) scale(.89) translate(-50 -59)"/>
-<path d="M50 7 95 88H5Z" fill="#915016" fill-opacity=".72" stroke="#fff3c377" stroke-width="2" transform="translate(50 59) scale(.69) translate(-50 -59)"/>
-<g color="#fff1aa" fill="#fff1aa"><path d="M50 35 56 52 75 55 60 65 64 80 50 70 35 80 40 65 25 55 44 52Z"/></g></symbol>
 <symbol id="s-g3" viewBox="0 0 100 100">
 <use href="#cobre-g3" width="100" height="100" style="display:var(--talla-cobre,inline)"/>
 <use href="#mapa-g3" width="100" height="100" style="display:var(--talla-mapa,none)"/>
@@ -1522,11 +1740,6 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
 <path d="M50 3 93 50 50 97 7 50Z" fill="url(#tinta4)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
 <path d="M50 3 93 50 50 97 7 50Z" fill="none" stroke="#f5e6ff" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 50) scale(.83) translate(-50 -50)"/>
 <g color="#f5e6ff" fill="#f5e6ff"><path d="M35 64Q20 36 66 23Q80 66 40 68L32 78 28 73 58 35Z"/></g></symbol>
-<symbol id="cielo-g4" viewBox="0 0 100 100">
-<path d="M50 3 93 50 50 97 7 50Z" fill="#492369" stroke="url(#metal)" stroke-width="6" stroke-linejoin="round"/>
-<use href="#cobre-g4" width="100" height="100" transform="translate(50 50) scale(.89) translate(-50 -50)"/>
-<path d="M50 3 93 50 50 97 7 50Z" fill="#492369" fill-opacity=".72" stroke="#fff3c377" stroke-width="2" transform="translate(50 50) scale(.69) translate(-50 -50)"/>
-<g color="#fff8e4" fill="#fff8e4"><path d="M31 53 64 23 59 43 77 34 58 64Z"/><circle cx="44" cy="60" r="13"/><path d="M36 58q3-7 10-7" fill="none" stroke="#743da4" stroke-width="4"/></g></symbol>
 <symbol id="s-g4" viewBox="0 0 100 100">
 <use href="#cobre-g4" width="100" height="100" style="display:var(--talla-cobre,inline)"/>
 <use href="#mapa-g4" width="100" height="100" style="display:var(--talla-mapa,none)"/>
@@ -2521,12 +2734,12 @@ function mosaic(){
 const styles={
  cobre:{n:'Caverna',desc:'Piedra, latón y luz de farol',ic:'crest',meta:'#081d23'},
  mapa:{n:'Cartografía',desc:'Papel, tinta y grabados alpinos',ic:'rose',meta:'#f7e9c9'},
- cielo:{n:'Observatorio',desc:'Amatistas y constelaciones',ic:'orbit',meta:'#0c1028'}
+ cielo:{n:'Observatorio',desc:'Gemas con astros grabados',ic:'orbit',meta:'#0c1028'}
 };
 const params=new URLSearchParams(location.search);
 const validStyle=k=>Object.prototype.hasOwnProperty.call(styles,k);
 function useStyle(k){
- if(!validStyle(k))k='cobre';
+ if(!validStyle(k))k='cielo';
  S.style=k;
  document.documentElement.dataset.style=k;
  const theme=document.querySelector('meta[name=theme-color]');
@@ -2794,8 +3007,47 @@ const Talents=(()=>{
  return {schools,nodes,edges,byId,groups,gates,core,paths,levels,learn,refund,echo,campaign,mental,earnings};
 })();
 
+// Los objetivos son recomendaciones. Solo el jugador puede gastar PE.
+const GUIDES=[
+ ['Más movimientos','tiempo',['margen','aire','rescate','instante','tenacidad','eterno']],
+ ['Más gemas por jugada','prisma',['espejo','pulso','racimo','pureza','arcoiris','reguero']],
+ ['Vencer a los guardianes','cantera',['guardia','seismo','titan','acero','deshielo','dique']],
+ ['Crear más poderes','forja',['taller','fusion','yunque','radio','cruz','cometa']],
+ ['Mejores premios mentales','ingenio',['claridad','farol','viaje','biblioteca','balsamo','prodigio']],
+ ['Monedas y herramientas','fortuna',['bolsa','troquel','canje','corona','lingote','magnetita']]
+];
+function chosenTalent(){
+ const node=Talents.byId.get(S.aim);
+ return node&&!S.talents.includes(node.id)?node:null;
+}
+function talentGuide(){
+ const route=Talents.paths(S.talents),target=chosenTalent();
+ const choices=GUIDES.map(([title,branch,goals])=>{
+  const id=goals.find(key=>!S.talents.includes(key));
+  const gate=Talents.byId.get(branch),node=Talents.byId.get(id);
+  if(!node)return `<p class="center">${title} · Ruta completada</p>`;
+  const path=route(id),steps=path.list.length;
+  return `<button data-aim="${id}" aria-pressed="${target?.id===id}">
+   <i>${U(gate.icon)}</i>
+   <span><b>${title}</b><small>${node.name} · ${path.cost} PE</small>${node.desc}
+   ${steps>1?`<small>Primer paso · ${path.list[0].name} por ${path.list[0].cost} PE</small>`:''}</span>
+  </button>`;
+ }).join('');
+ sheet(`<section class="guide">
+   <div class="plhead"><h2>Rutas guiadas</h2><button class="x" id="x">Volver</button></div>
+   <p>¿Qué te gustaría mejorar? Tienes <b>${S.pe} PE</b>. Elegir una ruta no gasta puntos.</p>
+   ${target?`<button id="clearAim" class="btn ghost">Quitar objetivo · ${target.name}</button>`:''}
+   <div class="guideGoals">${choices}</div>
+  </section>`);
+ $('#x').onclick=()=>constellation();
+ if($('#clearAim'))$('#clearAim').onclick=()=>{delete S.aim;save();constellation('raiz')};
+ for(const el of document.querySelectorAll('[data-aim]')){
+  el.onclick=()=>{S.aim=el.dataset.aim;save();constellation()};
+ }
+}
+
 // Vista del árbol. Las coordenadas de mundo pertenecen al grafo, no a la pantalla.
-function constellation(startId='raiz'){
+function constellation(startId=chosenTalent()?.id||'raiz'){
  const T=Talents;
  const abort=new AbortController();
  const listen=(el,event,handler,opts={})=>el.addEventListener(event,handler,{...opts,signal:abort.signal});
@@ -2812,7 +3064,7 @@ function constellation(startId='raiz'){
   <div class="atMain">
    <div class="atMap">
     <div class="atBar">
-     <select id="atSchool" aria-label="Ir a una rama"><option value="-1">Seis ramas</option>${schoolOptions}</select>
+     <select id="atSchool" aria-label="Ir a una rama"><option value="-1">Seis ramas</option><option value="-2">Rutas guiadas</option>${schoolOptions}</select>
      <button id="atAll">Ver todo</button><button id="atView">Lista</button>
     </div>
     <div id="atWorld" tabindex="0" role="group" aria-label="Mapa de talentos. Usa las flechas para moverte o abre la lista para elegir por nombre.">
@@ -2959,18 +3211,24 @@ function constellation(startId='raiz'){
   const n=focus,learned=owned.has(n.id);
   if(n===T.core){
    info.innerHTML=`<h3>Elige tu camino</h3>
-    <p>Toca un símbolo o abre la lista. Gana puntos de esfuerzo (PE) con estrellas, trofeos y juegos mentales.</p>
-    <button class="atPrimary" id="atGuide">${S.talents.length?'Ver mi última mejora':'Explorar Prisma'}</button>`;
-   $('#atGuide').onclick=()=>select(at(S.talents.at(-1))||T.gates[0]);return;
+    <p>Toca un símbolo o abre la lista. Consigue puntos de esfuerzo (PE) con estrellas, trofeos y juegos mentales.</p>
+    <div class="atGuideRow"><button class="atPrimary" id="atGuide">Rutas guiadas</button>
+    ${chosenTalent()||S.talents.length?'<button id="atLatest">'+(chosenTalent()?'Mi objetivo':'Última mejora')+'</button>':''}</div>`;
+   $('#atGuide').onclick=()=>{dispose();talentGuide()};
+   if($('#atLatest'))$('#atLatest').onclick=()=>select(chosenTalent()||at(S.talents.at(-1)));
+   return;
   }
   const num=plan.list.length,afford=plan.cost<=S.pe;
   const cost=num>1?num+' pasos · '+plan.cost+' PE':n.cost+' PE';
   const next=plan.list[0];
   const label=confirmTo===n.id?'Confirmar · '+plan.cost+' PE':num>1?'Aprender ruta · '+plan.cost+' PE':'Aprender · '+n.cost+' PE';
   const rank=n.kind==='small'?talents()[n.effect]||0:0;
+  const aim=chosenTalent();
   let actions='';
   let target;
-  if(learned){
+  if(learned&&aim&&route(aim.id).list.some(step=>step.b===n.b)){
+   target=aim;actions='<button id="atNext" class="atPrimary">Seguir hacia '+aim.name+'</button>';
+  }else if(learned){
    const branch=n.kind==='gate'?T.groups[n.b][0].crown:n.kind==='small'?T.groups[n.b][n.ring].crown:n;
    target=!owned.has(branch.id)?branch:T.groups[n.b].find(g=>!owned.has(g.crown.id))?.crown;
    actions=target?`<button id="atNext" class="atPrimary">Ver ${target.name}</button>`:'<button class="atPrimary" id="atNext">Volver al centro</button>';
@@ -2980,7 +3238,7 @@ function constellation(startId='raiz'){
   else actions='<button class="atPrimary" id="atEarn">Ganar puntos en Mente</button>';
   info.innerHTML=`<div class="atName" style="--school:${hue(n.b)}">${U(n.icon)}<h3>${n.name}</h3>
    <small>${learned?'✓ Aprendido':cost}</small></div>
-   <p>${n.desc}${rank>0?' · '+rank+' de 10':''}</p>
+   <p>${aim===n?'<b>Tu objetivo · </b>':''}${n.desc}${rank>0?' · '+rank+' de 10':''}</p>
    ${toast?`<p class="atNote">${toast}</p>`:!learned&&!afford&&num===1?`<p class="atNote">Te faltan ${plan.cost-S.pe} PE.</p>`:''}
    ${actions}`;
   if($('#atNext'))$('#atNext').onclick=()=>select(target||T.core);
@@ -2991,7 +3249,9 @@ function constellation(startId='raiz'){
     confirmTo=n.id;toast='Se aprenderán los '+num+' talentos iluminados.';describe();return;
    }
    if(!T.learn(S,n.id))return;
-   save();winS();refresh();select(n,false,num>1?'Has aprendido la ruta completa.':'Talento aprendido.');
+   const reached=S.aim&&S.talents.includes(S.aim);
+   if(reached)delete S.aim;
+   save();winS();refresh();select(n,false,reached?'¡Objetivo conseguido!':num>1?'Has aprendido la ruta completa.':'Talento aprendido.');
    if(!RM)$('#atPe').animate([{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:380});
   };
  }
@@ -3029,6 +3289,7 @@ function constellation(startId='raiz'){
   }
  }
  function chooseBranch(){
+  if(picker.value==='-2'){dispose();talentGuide();return}
   if(picker.value==='-1'){setMode('map');select(T.core);return}
   const idx=+picker.value;
   select(T.gates[idx]);
@@ -3764,12 +4025,66 @@ function newDay(){if(S.exDay!==today()){S.exDay=today();S.exDone=0}}
 const st=k=>S.stats[k]||(S.stats[k]={a:0,w:0,wh:0,ah:0});
 
 /* ---------- sound ---------- */
-let AC=null;
-function tone(f,d=.12,type='sine',v=.12,delay=0){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
-function boom(v=.3){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const n=AC.sampleRate*.4,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**2.5;const s=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=900;s.buffer=b;g.gain.value=v;s.connect(f).connect(g).connect(AC.destination);s.start()}catch(e){}}
-const popS=n=>{const base=440*2**(Math.min(n,12)/12);tone(base,.12,'triangle',.12);tone(base*1.5,.1,'sine',.06,.05)};
-const winS=()=>[523,659,784,1047].forEach((f,k)=>tone(f,.25,'triangle',.12,k*.12));
-const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+// Instrumentos breves sintetizados localmente. El bus común suaviza los picos de las cadenas.
+let AC=null,mix=null;
+function audioReady(){
+ if(!S.sound)return false;
+ try{
+  if(!AC){
+   const Context=window.AudioContext||window.webkitAudioContext;
+   if(!Context)return false;
+   AC=new Context();
+   const limiter=AC.createDynamicsCompressor(),soften=AC.createBiquadFilter();
+   limiter.threshold.value=-16;limiter.knee.value=12;limiter.ratio.value=5;
+   limiter.attack.value=.005;limiter.release.value=.15;
+   soften.type='lowpass';soften.frequency.value=3100;soften.Q.value=.4;
+   mix=AC.createGain();mix.gain.value=.78;
+   mix.connect(soften).connect(limiter).connect(AC.destination);
+  }
+  if(AC.state==='suspended')AC.resume().catch(()=>{});
+  return !!mix;
+ }catch{return false}
+}
+function tone(hz,d=.12,type='sine',v=.12,delay=0){
+ if(!audioReady())return;
+ const t=AC.currentTime+delay,voice=AC.createOscillator(),gain=AC.createGain();
+ const soft=type==='square'||type==='sawtooth';
+ voice.type=soft?'triangle':type;
+ voice.frequency.setValueAtTime(hz,t);
+ if(soft)voice.frequency.exponentialRampToValueAtTime(hz*.83,t+d);
+ gain.gain.setValueAtTime(0,t);
+ gain.gain.linearRampToValueAtTime(v*(soft?.72:.88),t+.008);
+ gain.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.03,d));
+ voice.connect(gain).connect(mix);voice.start(t);voice.stop(t+d+.03);
+}
+function boom(v=.3){
+ if(!audioReady())return;
+ tone(118,.33,'square',.18);tone(67,.42,'sine',.13,.03);
+ const n=Math.floor(AC.sampleRate*.32),b=AC.createBuffer(1,n,AC.sampleRate),data=b.getChannelData(0);
+ for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*Math.min(i/160,1)*(1-i/n)**3;
+ const source=AC.createBufferSource(),gain=AC.createGain();
+ source.buffer=b;gain.gain.value=v*.54;
+ source.connect(gain).connect(mix);source.start();
+}
+function chime(base,delay=0,volume=.095){
+ const open=S.style==='cielo',wood=S.style==='mapa';
+ const len=wood?.22:open?.67:.43;
+ tone(base,len,wood?'triangle':'sine',volume,delay);
+ tone(base*2.004,len*.54,'sine',volume*.29,delay+.008);
+ if(!wood)tone(base*3.01,len*.35,'sine',volume*.09,delay+.012);
+ if(open)tone(base*1.5,len*.82,'sine',volume*.21,delay+.084);
+}
+function popS(n){
+ const notes=[293.66,329.63,392,440,493.88,587.33,659.26,783.99];
+ const base=notes[Math.max(0,Math.min(n-2,notes.length-1))];
+ chime(base);
+ if(n>=5)chime(base*1.5,.075,.054);
+}
+function winS(){
+ [329.63,392,493.88,587.33,783.99].forEach((n,j)=>chime(n,j*.102,j===4?.09:.075));
+}
+function buzz(ms){if(!sample&&S.vibration!==false&&navigator.vibrate)try{navigator.vibrate(ms)}catch{}}
+
 
 /* ---------- HUD ---------- */
 function hud(){regen();$('#hearts').innerHTML=`<svg><use href="#${S.lives?'s-heart':'s-heart0'}"/></svg><b class="lvn">${S.lives}/${MAXL}</b>`;
@@ -3850,7 +4165,7 @@ function noLives(then){regen();const t=S.lifeT?Math.max(0,S.lifeT-Date.now()):0;
 
 /* ---------- board ---------- */
 let G=null,cur=null,busy=false,cell=50,PE=new Map(),hintT=0,gseq=0,gApplied=0;
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const ctx=()=>$('#fx').getContext('2d');
 // Una sola escritura incluye el inventario y el tablero que lo usó.
 // Si se cierra durante la celebración se recupera la victoria previa al reparto.
@@ -3898,12 +4213,15 @@ function pauseGame(){
 }
 function startLevel(k,boosters,helped,nInv=0){
  const L=k==='m'?marL(0):LV(k),po=passOpts(k);
+ // La primera visita siempre ofrece dos grupos de rubíes. Los reintentos varían.
+ const intro=k===1&&S.lvl===1&&!S.rb&&!S.stats[1]?.a;
+ const seed=duel&&k===trialLevel?31000+k:intro?20261216:undefined;
  G=MINA.newGame(L,{
-  seed:duel&&k===trialLevel?31000+k:sample==='libre'&&k===1?20261216:undefined,boosters:[...boosters,...po.ini],
+  seed,boosters:[...boosters,...po.ini],
   extraMoves:po.extra,pow:po.pow,rockMinus:po.rockMinus,bias:po.bias,up:S.up||{},
   talents:po.talents,echo:po.echo,guardian:po.guardian
  });
- cur={k,L,helped,extra:0,tools:toolsPerLevel(po.talents),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};
+ cur={k,L,helped,intro,extra:0,tools:toolsPerLevel(po.talents),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};
  if(typeof k==='number'){
   const history=st(k);history.a++;
   if(helped)history.ah++;
@@ -3911,7 +4229,7 @@ function startLevel(k,boosters,helped,nInv=0){
  save();presentBoard(false);
 }
 function presentBoard(restored){
- const {k,L}=cur,game=G;
+ const {k,L}=cur,game=G,tip=DEP()===0?TIPS[k]:null;
  armed=null;selCell=-1;queued=null;lastGoal=null;
  $('#scorebox').style.visibility=k==='m'?'hidden':'';
  for(const id of ['sk1','sk2','sk3'])$('#'+id).classList.remove('on');
@@ -3919,13 +4237,13 @@ function presentBoard(restored){
  $('#frame').className='frame fr-'+(S.frame||'base');
  shownSc=G.score;$('#map').hidden=true;$('#play').hidden=false;window.scrollTo(0,0);
  build();applySnap(G.cells,true);hudPlay(0);drawTools();idle();
- $('#helpline').textContent=k==='m'?`Maratón · tramo 1 · récord ${S.marBest||0}`:TIPS[k]||'Toca 2 o más gemas iguales que se toquen.';
- if(!restored&&TIPS[k]&&!S.rb&&(L.goals.rocks||L.goals.gold))setTimeout(()=>{
+ $('#helpline').textContent=k==='m'?`Maratón · tramo 1 · récord ${S.marBest||0}`:tip||'Toca un grupo de gemas del mismo color.';
+ if(!restored&&S.hints!==false&&tip&&!S.rb&&(L.goals.rocks||L.goals.gold))setTimeout(()=>{
   if(G===game&&!G.used)for(const p of G.cells)if(p&&(p.k==='r'||p.k==='n')){
    const el=PE.get(p.id);el?.classList.add('hint');setTimeout(()=>el?.classList.remove('hint'),9000);
   }
  },700);
- if(L.bossHp||L.mech&&!TIPS[k]){
+ if(L.bossHp||L.mech&&!tip){
   const m=(L.bossHp?['boss']:L.mech).find(x=>MTIP[x]);
   if(m)$('#helpline').textContent=m==='boss'?guardHelp():MTIP[m];
  }
@@ -4046,6 +4364,7 @@ async function hitTile(i){
  }
  save();
  if(cur.L.bossHp)message.textContent=guardHelp();
+ else if(cur.intro&&G.goal.g[0]>0)message.textContent=G.goal.g[0]===1?'Solo falta un rubí rojo.':'Te faltan '+G.goal.g[0]+' rubíes rojos.';
  else if(!cur.L.mech||G.used>4)message.textContent='El símbolo del grupo indica qué poder puedes crear.';
  if(G.savedMoves>saved){
   const b=$('#movesbox').getBoundingClientRect();ptsPop(b.left+b.width/2,b.bottom,'+'+(G.savedMoves-saved)+' mov.');
@@ -4077,7 +4396,7 @@ function applySnap(snap,place){const seen=new Set(),maxNew=new Array(G.W).fill(-
    if(!RM)el.animate([{transform:tr(x,y-.22,' scale(.87)'),opacity:0},{transform:tr(x,y),opacity:1}],{duration:210,delay:(y+x)*13,fill:'backwards',easing:'ease-out'});
    return
   }
-  if(y0!==y||x0!==x){const d=Math.max(1,Math.abs(y-y0)+Math.abs(x-x0)),dur=RM?120:Math.round(190+90*Math.sqrt(d)),delay=RM?0:x*16+(isNew?50:0);
+  if(!RM&&(y0!==y||x0!==x)){const d=Math.max(1,Math.abs(y-y0)+Math.abs(x-x0)),dur=RM?120:Math.round(190+90*Math.sqrt(d)),delay=RM?0:x*16+(isNew?50:0);
    el.animate([{transform:tr(x0,y0),easing:'cubic-bezier(.5,0,.85,.55)'},{transform:tr(x,y),offset:.74,easing:'ease-out'},{transform:tr(x,y,' scale(1.1,.86)'),offset:.86,easing:'ease-in-out'},{transform:tr(x,y,' scale(.97,1.04)'),offset:.94},{transform:tr(x,y)}],{duration:dur,delay,fill:'backwards'});
    end=Math.max(end,dur+delay)}});
  for(const[id,el]of PE)if(!seen.has(id)){el.remove();PE.delete(id)}
@@ -4135,6 +4454,15 @@ function fly(el,gid,delay,c){const g=document.querySelector(`.goal[data-g="${gid
 function setGoals(goal,delay){const s=++gseq;const g=JSON.parse(JSON.stringify(goal));setTimeout(()=>{if(G&&s>gApplied){gApplied=s;updGoals(g)}},delay)}
 let shownSc=0;
 async function play(frames){busy=true;clearHints();let combo=0,lastFly=0;
+ if(RM){
+  const main=frames.find(f=>f.fx?.type==='group');
+  if(main)popS(main.fx.size);
+  else if(frames.length)tone(392,.15,'sine',.065);
+  const attack=frames.find(f=>f.fx?.type==='boss'||f.fx?.type==='parry')?.fx;
+  if(attack)bang(attack.type==='parry'?'Cadenas evitadas':GUARDS[attack.guardian].attack);
+  applySnap(G.cells,true);drawIce();shownSc=G.score;setScore(G.score);
+  await wait(85);busy=false;return;
+ }
  for(const f of frames){const fx=f.fx||{};
   if(f.kind==='clear'){const at=fx.at??0,ax=at%G.W,ay=(at/G.W)|0,power=fx.type&&!['group','gold','merge'].includes(fx.type);let maxD=0;
    if(power){combo++;powerFx(fx)}
@@ -4174,11 +4502,29 @@ function updGoals(goal){goal=goal||G.goal;const chips=goalChips(goal,cur.L);
 function crackAt(i,d,delay=0){const L=$('#crackL');if(!L||d<2)return;const cls=d>=5?'c5':d>=3?'c3':'c2';const old=L.querySelector(`[data-i="${i}"]`);if(old){const od=+old.dataset.d;if(od>=d)return;old.remove()}const e=document.createElement('i');e.className='crk '+cls;e.dataset.i=i;e.dataset.d=d;e.addEventListener('animationend',()=>e.remove());e.style.cssText=`left:${(i%G.W)*cell}px;top:${((i/G.W)|0)*cell}px;width:${cell}px;height:${cell}px;animation-delay:${delay}ms`;L.appendChild(e)}
 function dmgPop(i,d,delay){const b=$('#board').getBoundingClientRect(),[cx,cy]=ctr(i);ptsPop(b.left+cx,b.top+cy-cell*.55,d>=2?'¡x'+d+'!':'-1',delay+120,'dmg'+(d>=5?' d5':d>=3?' d3':''))}
 function drawIce(a){a=a||(G&&G.ice);const L=$('#iceL');if(!a||!L)return;L.innerHTML=a.map((v,i)=>v?`<i class="icel ${v>2?'i3':v>1?'i2':''}" style="left:${(i%G.W)*cell+2}px;top:${((i/G.W)|0)*cell+2}px;width:${cell-4}px;height:${cell-4}px">${v>1?'<b>'+v+'</b>':''}</i>`:'').join('')}
-function hudPlay(delay=700){markBig();if(G){const b=G.cells.find(c=>c&&c.boss),el=b&&PE.get(b.id);if(el){el.dataset.hp=b.hp;el.dataset.cd=G.bossCycle-(G.used%G.bossCycle)}}$('#moves').textContent=G.moves;$('#movesbox').classList.toggle('low',G.moves<=5);if(delay)setGoals(G.goal,delay);else{gApplied=++gseq;updGoals()}}
+function hudPlay(delay=700){markBig();if(G){const b=G.cells.find(c=>c&&c.boss),el=b&&PE.get(b.id);if(el){el.dataset.hp=b.hp;el.dataset.cd=G.bossCycle-(G.used%G.bossCycle)}}$('#moves').textContent=G.moves;$('#movesbox').classList.toggle('low',G.moves<=5);if(delay&&!RM)setGoals(G.goal,delay);else{gApplied=++gseq;updGoals()}}
 function clearHints(){document.querySelectorAll('.pc.hint,.pc.press').forEach(e=>e.classList.remove('hint','press'))}
-function idle(){clearTimeout(hintT);clearHints();
- hintT=setTimeout(()=>{if(!G||G.over||busy||!$('#ov').hidden)return;const i=MINA.scored(G)[0]?.i??-1;if(i<0)return;
-  const cells=G.cells[i].k==='g'?MINA.group(G,i):[i];cells.forEach(j=>{const p=G.cells[j];const el=p&&PE.get(p.id);el&&el.classList.add('hint')});$('#helpline').textContent=G.guardian===2&&G.used%G.bossCycle===G.bossCycle-1?guardHelp():'Prueba con el grupo iluminado.'},7000)}
+function idle(){
+ clearTimeout(hintT);clearHints();
+ if(S.hints===false||!G||G.over)return;
+ const game=G,first=cur?.intro&&!G.used;
+ hintT=setTimeout(()=>{
+  if(!G||G!==game||G.over||busy||armed||!$('#ov').hidden)return;
+  const choice=MINA.scored(G)[0];
+  if(!choice)return;
+  const cells=choice.grp||[choice.i];
+  for(const j of cells){
+   const p=G.cells[j];
+   if(p&&!G.ice[j])PE.get(p.id)?.classList.add('hint');
+  }
+  let tip='Prueba con el grupo iluminado.';
+  if(G.guardian===2&&G.used%G.bossCycle===G.bossCycle-1)tip=guardHelp();
+  else if(!choice.grp)tip='Toca el poder iluminado para activarlo.';
+  else if(first&&G.cells[choice.i].c===0)tip=`Toca un rubí iluminado y recogerás ${cells.length} de golpe.`;
+  $('#helpline').textContent=tip;
+ },first?3300:7000);
+}
+
 setInterval(()=>{if(!G||busy||RM||$('#play').hidden||document.hidden)return;const els=[...PE.values()];const el=els[Math.floor(Math.random()*els.length)];if(!el)return;const s=document.createElement('i');s.className='glint';el.appendChild(s);setTimeout(()=>s.remove(),950)},450);
 $('#board').addEventListener('pointerdown',e=>{if(busy||!G||G.over||armed)return;const i=cellAt(e);if(i<0)return;const p=G.cells[i];if(!p)return;
  const cells=p.k==='g'?MINA.group(G,i):[i];if(cells.length<2&&p.k==='g')return;cells.forEach(j=>{const q=G.cells[j];const el=q&&PE.get(q.id);el&&el.classList.add('press')});tone(520,.04,'sine',.04)});
@@ -4266,7 +4612,7 @@ function finishEx(){const R=run,s=S.ex[R.id],pct=R.ok/R.n,pass=pct>.5;run=null;
  $('#ok').onclick=()=>{closeSheet();if(R.after)R.after();else if(R.resume&&G&&G.over&&!G.win)endLevel()}}
 
 /* ---------- v6: niveles sin fin, renacer, maratón, navegación, feedback ---------- */
-const APPV='3.4';
+const APPV='3.5';
 const DEP=()=>{const r=S.rb||0;return S.vd==null?r:Math.min(r,S.vd)};
 function goDepth(d){if(d===DEP())return;S.dp=S.dp||{};S.dp[DEP()]={lvl:S.lvl,stars:S.stars,best:S.best||{}};const t=S.dp[d]||{lvl:d===0?Math.max(31,(S.maxLvl||30)+1):31,stars:{},best:{}};
  S.vd=d;S.lvl=t.lvl;S.stars=t.stars;S.best=t.best;save();drawMap();window.scrollTo(0,0);setTimeout(scrollCur,50);bang(d?`Profundidad ${d}`:'Superficie')}
@@ -4342,7 +4688,7 @@ function chestSheet(){const dd=S.dDone===today(),wd=S.wDone===weekN(),sn=(S.stam
  $('#evWater').onclick=()=>room('agua');$('#evSky').onclick=()=>room('astro');$('#evM').onclick=maraton;const go=k=>{closeSheet();setTimeout(()=>preLevel(k),60)};
  const a=$('#evD');if(a)a.onclick=()=>go('d');const b=$('#evW');if(b)b.onclick=()=>go('w');const c=$('#evS');if(c)c.onclick=()=>go('s')}
 function moreSheet(){sheet(`<button class="x" id="x">Cerrar</button><h2>Más</h2><div class="links">
- <button class="btn" id="mShop">Tienda</button><button class="btn blue" id="mCard">Ficha del minero</button><button class="btn ghost" id="mAltar">Renacer</button><button class="btn ghost" id="mStats">Tus números</button><button class="btn ghost" id="mStyle">Cambiar aspecto</button><button class="btn ghost" id="mOpts">Ajustes</button><button class="btn ghost" id="mWork">Taller de niveles</button><button class="btn ghost" id="mWhy">Cómo funciona</button><button class="btn ghost" id="mFb">Enviar una opinión</button></div><p class="sub center">Versión ${APPV}</p>`);
+ <button class="btn" id="mShop">Tienda</button><button class="btn blue" id="mCard">Ficha del minero</button><button class="btn ghost" id="mAltar">Renacer</button><button class="btn ghost" id="mStats">Tu progreso</button><button class="btn ghost" id="mStyle">Cambiar aspecto</button><button class="btn ghost" id="mOpts">Ajustes</button><button class="btn ghost" id="mWork">Taller de niveles</button><button class="btn ghost" id="mWhy">Cómo funciona</button><button class="btn ghost" id="mFb">Enviar una opinión</button></div><p class="sub center">Versión ${APPV}</p>`);
  $('#x').onclick=closeSheet;$('#mShop').onclick=()=>shop();$('#mCard').onclick=()=>ficha();$('#mAltar').onclick=visitAltar;$('#mStats').onclick=stats;$('#mStyle').onclick=styleMenu;$('#mOpts').onclick=opts;$('#mWork').onclick=work;$('#mWhy').onclick=why;$('#mFb').onclick=()=>{closeSheet();setTimeout(feedback,250)}}
 document.addEventListener('click',e=>{const b=e.target.closest('#nav .nb');if(!b)return;const n=b.dataset.n;({tree:()=>constellation(),chest:chestSheet,mind:()=>training(),viaje:()=>travel(),more:moreSheet})[n]()});
 $('#coinPill').onclick=()=>{if(G&&!$('#play').hidden&&(busy||G.over))return;shop()};
@@ -4420,7 +4766,7 @@ function detail(el){const t=TREE.find(x=>x.id===skSel),r=rank(t.id),s=nodeState(
 const TOOLS={guante:{n:'Guante',ic:'s-guante',price:150,help:'Toca una pieza y después una vecina para cambiarlas.'},pico:{n:'Pico',ic:'s-pico',price:100,help:'Toca la pieza o la roca que quieres romper.'},iman:{n:'Imán',ic:'s-iman',price:300,help:'Toca una gema: las piezas de alrededor se vuelven de su color y formas un grupo enorme.'}};
 const ITEMN={dyn:'dinamita',bomb:'bomba',star:'estrella',guante:'guante',pico:'pico',iman:'imán'};
 const MEDAL=[[3,'Bronce','#d08a4e'],[6,'Plata','#cfd8e6'],[10,'Oro','#ffd23f'],[15,'Diamante','#8fe8ff']];
-const TIPS={1:'Toca 2 o más gemas iguales que se toquen. ¡Cuantas más a la vez, mejor!',3:'Rocas: se rompen al explotar gemas pegadas a ellas. Fíjate en las rocas que brillan.',4:'Pepita de oro: explota gemas a su lado o debajo para bajarla hasta el fondo.',6:'Haz un grupo de 5 o más y sale dinamita. Tócala para lanzarla.',8:'Con 7 sale una bomba y con 9 una estrella. Si dos poderes se tocan, al lanzar uno se combinan.',10:'Primer nivel difícil: usa las ayudas y las herramientas de abajo.'};
+const TIPS={1:'Recoge 12 rubíes rojos. Toca uno para recoger todo su grupo.',3:'Rompe las rocas tocando grupos de gemas a su lado.',4:'Pepita de oro: explota gemas a su lado o debajo para bajarla hasta el fondo.',6:'Haz un grupo de 5 o más y sale dinamita. Tócala para lanzarla.',8:'Con 7 sale una bomba y con 9 una estrella. Si dos poderes se tocan, al lanzar uno se combinan.',10:'Primer nivel difícil: usa las ayudas y las herramientas de abajo.'};
 function myCard(){return{n:(S.name||'Minero').slice(0,20),lv:lvlOf(),pt:S.peTotal,st:Object.values(S.stars).reduce((a,b)=>a+b,0),nv:Math.max(0,S.lvl-1),ex:GKEYS.reduce((a,k)=>a+S.ex[k].ok,0),tr:(S.tree||[]).length+S.talents.length,md:Object.fromEntries(GKEYS.map(k=>[k,Math.floor(S.ex[k].d)])),rb:S.bestStreak||0,rn:S.rb||0,mx:Math.max(S.maxLvl||0,S.lvl-1),mb:S.marBest||0}}
 const encCard=c=>'MINA1-'+btoa(unescape(encodeURIComponent(JSON.stringify(c))));
 function decCard(s){try{const m=String(s).trim().match(/MINA1-([A-Za-z0-9+/=]+)/);if(!m)return null;const c=JSON.parse(decodeURIComponent(escape(atob(m[1]))));return c&&typeof c==='object'&&c.md?c:null}catch(e){return null}}
@@ -4447,11 +4793,11 @@ const toolCount=t=>(cur?.tools?.[t]||0)+(S.inv[t]||0);
 function drawTools(){const el=$('#tools');if(!el||!cur)return;el.innerHTML=(S.pet&&PETS[S.pet]?`<span class="petb" title="${PETS[S.pet].n}">${U(PETS[S.pet].ic)}</span>`:'')+Object.keys(TOOLS).map(t=>`<button class="tool ${armed===t?'on':''}" data-tool="${t}">${U(TOOLS[t].ic)}<span>${TOOLS[t].n}</span>${(cur.tools[t]||0)>0?`<b class="free">${cur.tools[t]} gratis</b>`:S.inv[t]>0?`<b>${S.inv[t]}</b>`:'<b>+</b>'}</button>`).join('')}
 function disarm(){armed=null;selCell=-1;document.querySelectorAll('.pc.sel').forEach(e=>e.classList.remove('sel'));drawTools()}
 $('#tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b||busy||!G||G.over)return;const t=b.dataset.tool;
- if(armed===t){disarm();$('#helpline').textContent='Herramienta guardada.';return}
+ if(armed===t){disarm();idle();$('#helpline').textContent='Herramienta guardada.';return}
  if(!toolCount(t)){sheet(`<h2>${TOOLS[t].n}</h2>${U(TOOLS[t].ic)}<p class="center big">${TOOLS[t].help}</p><button class="btn blue" id="ex">Gratis con un ejercicio mental</button><button class="btn" id="buy" ${S.coins<TOOLS[t].price?'disabled':''}>Comprar por ${TOOLS[t].price} monedas<small>tienes ${S.coins}</small></button><p class="sub center">En el Árbol del minero puedes conseguir uno gratis en cada nivel.</p><button class="btn ghost" id="x">Ahora no</button>`);
   $('#sheet>svg').style.cssText='width:90px;height:90px;display:block;margin:0 auto';
   $('#x').onclick=closeSheet;$('#buy').onclick=()=>{S.coins-=TOOLS[t].price;S.inv[t]++;save();closeSheet();drawTools()};$('#ex').onclick=()=>exercise('un '+TOOLS[t].n.toLowerCase(),()=>{S.inv[t]++;save()},drawTools);return}
- armed=t;selCell=-1;drawTools();$('#helpline').textContent=TOOLS[t].help});
+ clearHints();armed=t;selCell=-1;drawTools();$('#helpline').textContent=TOOLS[t].help});
 function consume(t){if(cur.tools[t]>0){cur.tools[t]--;setTimeout(()=>$('#helpline').textContent=`Usaste un ${TOOLS[t].n.toLowerCase()} gratis de este nivel.`,50)}else{S.inv[t]--;setTimeout(()=>$('#helpline').textContent=`Usaste un ${TOOLS[t].n.toLowerCase()} de tu mochila (te quedan ${S.inv[t]}).`,50)}cur.helped=true;save()}
 async function toolTap(i){const t=armed;
  if(t==='guante'){const p=G.cells[i];if(!p||p.k==='r'){$('#helpline').textContent='Las rocas no se pueden mover.';return}
@@ -4463,18 +4809,95 @@ async function toolTap(i){const t=armed;
  consume(t);disarm();if(t==='iman'){const[cx,cy]=ctr(i);add({t:'ring',x:cx,y:cy,r0:cell*1.6,r1:cell*.2,c:'#9fe8ff',w:8,dl:.04});tone(520,.15,'sine',.1);tone(780,.2,'sine',.08,.1)}await play(fr);if(t==='iman'){$('#helpline').textContent='¡Imantado! Ahora toca ese grupo grande.';(fr[0]?.fx?.area||[]).forEach(k=>{const p=G.cells[k],el=p&&PE.get(p.id);el&&el.animate([{filter:'brightness(2.2)'},{filter:'none'}],{duration:700})})}hudPlay();if(G.over){await wait(500);endLevel()}}
 
 /* ---------- info screens ---------- */
-function stats(){const rows=LEVELS.map((L,i)=>{const s=S.stats[i+1];if(!s||!s.a)return'';const tgt=L.cls==='E'?'≈100%':L.cls==='N'?'≈75%':'≈5% · 50%';
-  return`<tr><td>${i+1} <span class="badge ${L.cls}">${CLS[L.cls]}</span></td><td>${s.a}</td><td>${s.w}</td><td>${Math.round(s.w/s.a*100)}%</td><td>${tgt}</td></tr>`}).join('');
- sheet(`<button class="x" id="x">Cerrar</button><h2>Tus números</h2><p class="sub">Victorias por intento en cada nivel, comparadas con el objetivo del diseño (sin ayudas · con ayudas).</p>
-  <div class="scroll"><table><thead><tr><th>Nivel</th><th>Intentos</th><th>Ganados</th><th>Real</th><th>Objetivo</th></tr></thead><tbody>${rows||'<tr><td colspan="5">Aún no hay partidas.</td></tr>'}</tbody></table></div>
-  <h3>Ejercicios mentales</h3><div class="scroll"><table><thead><tr><th>Ejercicio</th><th>Hechos</th><th>Superados</th><th>Dificultad</th></tr></thead><tbody>${GKEYS.map(k=>`<tr><td>${GAMES[k].n}</td><td>${S.ex[k].plays}</td><td>${S.ex[k].ok}</td><td>${Math.floor(S.ex[k].d)}</td></tr>`).join('')}</tbody></table></div>`);$('#x').onclick=closeSheet}
-function opts(){sheet(`<button class="x" id="x">Cerrar</button><h2>Ajustes</h2><h3>Tamaño de la letra</h3><div class="seg" id="sizes">${[1,2,3].map(s=>`<button data-s="${s}" aria-pressed="${S.size===s}" style="font-size:${.9+.25*s}em">A</button>`).join('')}</div>
-  <h3>Sonido</h3><div class="seg"><button id="snd" aria-pressed="${S.sound}">${S.sound?'Activado':'Apagado'}</button></div>
-  <p class="sub">El progreso se guarda en este teléfono.</p><button class="btn ghost" id="reset">Borrar todo y empezar de cero</button>`);
- $('#x').onclick=closeSheet;document.querySelectorAll('#sizes button').forEach(b=>b.onclick=()=>{S.size=+b.dataset.s;applySize();save();opts()});
- $('#snd').onclick=()=>{S.sound=!S.sound;save();opts()};
- let armed=0;$('#reset').onclick=()=>{if(Date.now()-armed<5000){const sz=S.size;load({stars:{},...fresh(),size:sz,seen:true});save();closeSheet()}else{armed=Date.now();$('#reset').textContent='¿Seguro? Toca otra vez para borrar'}}}
-function onboard(){const C=[['s-g0','Toca gemas iguales','Toca 2 o más gemas del mismo color que se toquen. Cuantas más a la vez, mejor.'],['s-bomb','Crea poderes','Con 5 juntas sale dinamita, con 7 una bomba y con 9 una estrella. ¡Tócalos para explotar!'],['s-brain','Entrena la mente','Toca Mente para ganar vidas y poderes con juegos de memoria, cálculo y lógica.']];
+// Los contadores antiguos de intentos agrupan todas las profundidades.
+// Los récords de jugadas se guardan por separado y se consultan en Viajar.
+function stats(){
+ const levels=Object.keys(S.stats).filter(k=>Number.isSafeInteger(+k)&&+k>0&&S.stats[k]?.a)
+  .sort((a,b)=>b-a).map(k=>({k:+k,played:S.stats[k].a,won:S.stats[k].w||0}));
+ const games=GKEYS.map(k=>({k,played:S.ex[k].plays,won:S.ex[k].ok,level:Math.floor(S.ex[k].d)}))
+  .sort((a,b)=>b.played-a.played);
+ const total=(list,field)=>list.reduce((sum,row)=>sum+row[field],0);
+ const score=(n,unit)=>`<div><b>${fmt(n)}</b><small>${unit}</small></div>`;
+ const count=games.filter(g=>g.played).length;
+ const winRatio=({won,played})=>`<strong>${fmt(won)} de ${fmt(played)}</strong>`;
+ const levelRow=row=>`<li>
+   <span>Nivel ${row.k}</span>${winRatio(row)}
+   <div class="pageMeter" aria-hidden="true"><i style="width:${Math.min(100,100*row.won/row.played)}%"></i></div></li>`;
+ const gameRow=game=>`<li class="gameEntry"><span aria-hidden="true">${ICON[game.k]}</span>
+   <span>${GAMES[game.k].n}<small>${game.played?'Nivel '+game.level:'Por probar'}</small></span>
+   ${game.played?winRatio(game):''}</li>`;
+ sheet(`<section class="logbook">
+  <div class="plhead"><h2>Tu progreso</h2><button class="x" id="x">Cerrar</button></div>
+  <div class="stats">${score(total(levels,'won'),'Victorias en la mina')}${score(total(games,'won'),'Ejercicios superados')}</div>
+  <h3>Juegos mentales</h3>
+  <p>${count?'Has probado '+count+' de los '+games.length+' juegos.':'En Mente puedes ganar vidas y poderes jugando.'}</p>
+  ${count?'<small>Ejercicios superados de los que has hecho</small>':''}
+  <ul>${games.slice(0,3).map(gameRow).join('')}</ul>
+  <details><summary>Ver los demás juegos (${games.length-3})</summary><ul>${games.slice(3).map(gameRow).join('')}</ul></details>
+  <h3>La mina</h3>
+  ${levels.length?`<p>Victorias por nivel en todas las profundidades.</p>
+   <ul>${levels.slice(0,5).map(levelRow).join('')}</ul>
+   ${levels.length>5?`<details><summary>Ver niveles anteriores (${levels.length-5})</summary>
+   <ul>${levels.slice(5).map(levelRow).join('')}</ul></details>`:''}`:'<p>Al jugar el primer nivel verás aquí tus resultados.</p>'}
+  <button class="btn ghost" id="logTravel">Ver mis récords en Viajar</button>
+ </section>`);
+ $('#x').onclick=closeSheet;
+ $('#logTravel').onclick=()=>travel();
+}
+
+const motionPref=matchMedia('(prefers-reduced-motion: reduce)');
+let RM=motionPref.matches;
+function applyMotion(){
+ RM=motionPref.matches||!!S.still;
+ document.documentElement.classList.toggle('still',RM);
+}
+motionPref.addEventListener?.('change',()=>{if(S)applyMotion()});
+function opts(){
+ const control=(id,title,active,hint,disabled=false)=>`<button class="pref" id="${id}" aria-pressed="${active}" ${disabled?'disabled':''}>
+  <span><b>${title}</b><small>${hint}</small></span><i>${active?'Sí':'No'}</i></button>`;
+ const sizes=['Normal','Grande','Muy grande'];
+ sheet(`<section class="settings">
+  <div class="plhead"><h2>Ajustes</h2><button class="x" id="x">Cerrar</button></div>
+  <h3>Tamaño de letra</h3>
+  <div class="seg" id="sizes">${sizes.map((name,i)=>`<button data-s="${i+1}" aria-label="${name}" aria-pressed="${S.size===i+1}">${name}</button>`).join('')}</div>
+  <p class="prefSample">Toca dos gemas iguales.</p>
+  ${control('snd','Sonido',S.sound,'Notas al jugar y al ganar')}
+  ${control('still','Reducir movimiento',RM,motionPref.matches?'Activado en tu dispositivo':'Acorta los efectos y la celebración',motionPref.matches)}
+  ${control('hints','Pistas automáticas',S.hints!==false,'Señala un grupo si te detienes')}
+  ${navigator.vibrate?control('vibration','Vibración',S.vibration!==false,'Al seleccionar una ayuda') : ''}
+  <p class="sub">${sample?'Estás en una prueba. Los cambios se perderán al recargar la página.':'Tu progreso se guarda en este dispositivo.'}</p>
+  ${sample?'':'<details class="startOver"><summary>Volver a empezar</summary><p>Se perderán las monedas, los niveles, los talentos y los récords de todos los juegos.</p><button class="btn ghost" id="reset">Borrar mi progreso…</button></details>'}
+ </section>`);
+ $('#x').onclick=closeSheet;
+ for(const b of document.querySelectorAll('#sizes button'))b.onclick=()=>{S.size=+b.dataset.s;applySize();save();opts()};
+ for(const [id,key] of [['snd','sound'],['still','still'],['vibration','vibration'],['hints','hints']]){
+  const el=$('#'+id);if(!el)continue;
+  el.onclick=()=>{
+   S[key]=el.getAttribute('aria-pressed')!=='true';
+   if(key==='sound'){
+    if(S.sound){if(mix)mix.gain.value=.78;chime(392)}
+    else if(mix)mix.gain.value=0;
+   }
+   if(key==='vibration')buzz(15);
+   if(key==='still')applyMotion();
+   save();el.setAttribute('aria-pressed',String(S[key]));el.querySelector('i').textContent=S[key]?'Sí':'No';
+  };
+ }
+ const reset=$('#reset');
+ if(reset)reset.onclick=()=>{
+  sheet(`<h2>¿Borrar todo tu progreso?</h2>
+   <p>Estás en el nivel ${S.lvl}. Si empiezas de cero, perderás esta partida y sus recompensas. Esta acción es permanente.</p>
+   <button class="btn green" id="keepSave">Conservar mi partida</button>
+   <button class="btn ghost" id="confirmReset">Sí, borrar la partida</button>`);
+  $('#keepSave').onclick=opts;
+  $('#confirmReset').onclick=()=>{
+   const {size,style,sound,still,vibration,hints}=S;
+   load({...fresh(),seen:true,size,style,sound,still,vibration,hints});save();closeSheet();scrollCur();
+  };
+ };
+}
+
+function onboard(){const C=[['s-g0','Toca gemas iguales','Toca un grupo de dos o más gemas del mismo color. Deben estar unidas por un lado.'],['s-bomb','Crea poderes','Con 5 gemas juntas creas dinamita, con 7 una bomba y con 9 una estrella. Toca el poder para usarlo.'],['s-brain','Entrena la mente','Toca Mente para ganar vidas y poderes con juegos de memoria, cálculo y lógica.']];
  sheet(`<div class="cover"><svg aria-hidden="true"><use href="#${styles[S.style].ic}"/></svg><h2>Mina Brillante</h2></div><div class="onb">${C.map(([i,t,d])=>`<div class="oc">${U(i)}<div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div><button class="btn green big" id="go">Entrar en la mina</button>`);$('#go').onclick=closeSheet}
 function why(){sheet(`<button class="x" id="x">Cerrar</button><h2>Cómo funciona</h2>
  <div class="res"><p><b>Juega:</b> toca 2 o más gemas iguales que se toquen. Cuantas más a la vez, mejor: con 5 sale dinamita, con 7 una bomba y con 9 una estrella. Dos poderes juntos se combinan.</p>
@@ -4505,7 +4928,7 @@ $('#mines').addEventListener('click',e=>{const n=e.target.closest('[data-l]');if
 $('#lifePill').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.click()}};
 $('#lifePill').onclick=()=>{if(S.lives<MAXL&&(!G||!G.over&&!busy))noLives(null)};
 
-function start(data){load(sample?sampleState():data);useStyle(validStyle(params.get("estilo"))?params.get("estilo"):S.style);regen();newDay();applySize();drawMap();scrollCur();
+function start(data){load(sample?sampleState():data);applyMotion();useStyle(validStyle(params.get("estilo"))?params.get("estilo"):S.style);regen();newDay();applySize();drawMap();scrollCur();
  if(sample)openSample();else if(!recoverCampaign()&&!S.seen){S.seen=true;save();onboard()}
  setInterval(hud,1000);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
  if(!sample)window.claude?.hot?.snapshot?.(stateForDisk)}

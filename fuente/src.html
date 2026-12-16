@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-style="cielo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -505,12 +505,7 @@ function newDay(){if(S.exDay!==today()){S.exDay=today();S.exDone=0}}
 const st=k=>S.stats[k]||(S.stats[k]={a:0,w:0,wh:0,ah:0});
 
 /* ---------- sound ---------- */
-let AC=null;
-function tone(f,d=.12,type='sine',v=.12,delay=0){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
-function boom(v=.3){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const n=AC.sampleRate*.4,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**2.5;const s=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=900;s.buffer=b;g.gain.value=v;s.connect(f).connect(g).connect(AC.destination);s.start()}catch(e){}}
-const popS=n=>{const base=440*2**(Math.min(n,12)/12);tone(base,.12,'triangle',.12);tone(base*1.5,.1,'sine',.06,.05)};
-const winS=()=>[523,659,784,1047].forEach((f,k)=>tone(f,.25,'triangle',.12,k*.12));
-const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+/*SONIDO*/
 
 /* ---------- HUD ---------- */
 function hud(){regen();$('#hearts').innerHTML=`<svg><use href="#${S.lives?'s-heart':'s-heart0'}"/></svg><b class="lvn">${S.lives}/${MAXL}</b>`;
@@ -591,7 +586,7 @@ function noLives(then){regen();const t=S.lifeT?Math.max(0,S.lifeT-Date.now()):0;
 
 /* ---------- board ---------- */
 let G=null,cur=null,busy=false,cell=50,PE=new Map(),hintT=0,gseq=0,gApplied=0;
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const ctx=()=>$('#fx').getContext('2d');
 /*PARTIDA*/
 async function petTopo(){if(!G||G.over||busy||G.used)return;const t=[];G.cells.forEach((c,i)=>{if(c&&c.k==='r'&&!c.boss&&!c.foe)t.push(i);else if(G.ice[i]>0&&c&&c.k==='g')t.push(i)});if(!t.length)return;
@@ -615,7 +610,7 @@ function applySnap(snap,place){const seen=new Set(),maxNew=new Array(G.W).fill(-
    if(!RM)el.animate([{transform:tr(x,y-.22,' scale(.87)'),opacity:0},{transform:tr(x,y),opacity:1}],{duration:210,delay:(y+x)*13,fill:'backwards',easing:'ease-out'});
    return
   }
-  if(y0!==y||x0!==x){const d=Math.max(1,Math.abs(y-y0)+Math.abs(x-x0)),dur=RM?120:Math.round(190+90*Math.sqrt(d)),delay=RM?0:x*16+(isNew?50:0);
+  if(!RM&&(y0!==y||x0!==x)){const d=Math.max(1,Math.abs(y-y0)+Math.abs(x-x0)),dur=RM?120:Math.round(190+90*Math.sqrt(d)),delay=RM?0:x*16+(isNew?50:0);
    el.animate([{transform:tr(x0,y0),easing:'cubic-bezier(.5,0,.85,.55)'},{transform:tr(x,y),offset:.74,easing:'ease-out'},{transform:tr(x,y,' scale(1.1,.86)'),offset:.86,easing:'ease-in-out'},{transform:tr(x,y,' scale(.97,1.04)'),offset:.94},{transform:tr(x,y)}],{duration:dur,delay,fill:'backwards'});
    end=Math.max(end,dur+delay)}});
  for(const[id,el]of PE)if(!seen.has(id)){el.remove();PE.delete(id)}
@@ -673,6 +668,15 @@ function fly(el,gid,delay,c){const g=document.querySelector(`.goal[data-g="${gid
 function setGoals(goal,delay){const s=++gseq;const g=JSON.parse(JSON.stringify(goal));setTimeout(()=>{if(G&&s>gApplied){gApplied=s;updGoals(g)}},delay)}
 let shownSc=0;
 async function play(frames){busy=true;clearHints();let combo=0,lastFly=0;
+ if(RM){
+  const main=frames.find(f=>f.fx?.type==='group');
+  if(main)popS(main.fx.size);
+  else if(frames.length)tone(392,.15,'sine',.065);
+  const attack=frames.find(f=>f.fx?.type==='boss'||f.fx?.type==='parry')?.fx;
+  if(attack)bang(attack.type==='parry'?'Cadenas evitadas':GUARDS[attack.guardian].attack);
+  applySnap(G.cells,true);drawIce();shownSc=G.score;setScore(G.score);
+  await wait(85);busy=false;return;
+ }
  for(const f of frames){const fx=f.fx||{};
   if(f.kind==='clear'){const at=fx.at??0,ax=at%G.W,ay=(at/G.W)|0,power=fx.type&&!['group','gold','merge'].includes(fx.type);let maxD=0;
    if(power){combo++;powerFx(fx)}
@@ -712,11 +716,29 @@ function updGoals(goal){goal=goal||G.goal;const chips=goalChips(goal,cur.L);
 function crackAt(i,d,delay=0){const L=$('#crackL');if(!L||d<2)return;const cls=d>=5?'c5':d>=3?'c3':'c2';const old=L.querySelector(`[data-i="${i}"]`);if(old){const od=+old.dataset.d;if(od>=d)return;old.remove()}const e=document.createElement('i');e.className='crk '+cls;e.dataset.i=i;e.dataset.d=d;e.addEventListener('animationend',()=>e.remove());e.style.cssText=`left:${(i%G.W)*cell}px;top:${((i/G.W)|0)*cell}px;width:${cell}px;height:${cell}px;animation-delay:${delay}ms`;L.appendChild(e)}
 function dmgPop(i,d,delay){const b=$('#board').getBoundingClientRect(),[cx,cy]=ctr(i);ptsPop(b.left+cx,b.top+cy-cell*.55,d>=2?'¡x'+d+'!':'-1',delay+120,'dmg'+(d>=5?' d5':d>=3?' d3':''))}
 function drawIce(a){a=a||(G&&G.ice);const L=$('#iceL');if(!a||!L)return;L.innerHTML=a.map((v,i)=>v?`<i class="icel ${v>2?'i3':v>1?'i2':''}" style="left:${(i%G.W)*cell+2}px;top:${((i/G.W)|0)*cell+2}px;width:${cell-4}px;height:${cell-4}px">${v>1?'<b>'+v+'</b>':''}</i>`:'').join('')}
-function hudPlay(delay=700){markBig();if(G){const b=G.cells.find(c=>c&&c.boss),el=b&&PE.get(b.id);if(el){el.dataset.hp=b.hp;el.dataset.cd=G.bossCycle-(G.used%G.bossCycle)}}$('#moves').textContent=G.moves;$('#movesbox').classList.toggle('low',G.moves<=5);if(delay)setGoals(G.goal,delay);else{gApplied=++gseq;updGoals()}}
+function hudPlay(delay=700){markBig();if(G){const b=G.cells.find(c=>c&&c.boss),el=b&&PE.get(b.id);if(el){el.dataset.hp=b.hp;el.dataset.cd=G.bossCycle-(G.used%G.bossCycle)}}$('#moves').textContent=G.moves;$('#movesbox').classList.toggle('low',G.moves<=5);if(delay&&!RM)setGoals(G.goal,delay);else{gApplied=++gseq;updGoals()}}
 function clearHints(){document.querySelectorAll('.pc.hint,.pc.press').forEach(e=>e.classList.remove('hint','press'))}
-function idle(){clearTimeout(hintT);clearHints();
- hintT=setTimeout(()=>{if(!G||G.over||busy||!$('#ov').hidden)return;const i=MINA.scored(G)[0]?.i??-1;if(i<0)return;
-  const cells=G.cells[i].k==='g'?MINA.group(G,i):[i];cells.forEach(j=>{const p=G.cells[j];const el=p&&PE.get(p.id);el&&el.classList.add('hint')});$('#helpline').textContent=G.guardian===2&&G.used%G.bossCycle===G.bossCycle-1?guardHelp():'Prueba con el grupo iluminado.'},7000)}
+function idle(){
+ clearTimeout(hintT);clearHints();
+ if(S.hints===false||!G||G.over)return;
+ const game=G,first=cur?.intro&&!G.used;
+ hintT=setTimeout(()=>{
+  if(!G||G!==game||G.over||busy||armed||!$('#ov').hidden)return;
+  const choice=MINA.scored(G)[0];
+  if(!choice)return;
+  const cells=choice.grp||[choice.i];
+  for(const j of cells){
+   const p=G.cells[j];
+   if(p&&!G.ice[j])PE.get(p.id)?.classList.add('hint');
+  }
+  let tip='Prueba con el grupo iluminado.';
+  if(G.guardian===2&&G.used%G.bossCycle===G.bossCycle-1)tip=guardHelp();
+  else if(!choice.grp)tip='Toca el poder iluminado para activarlo.';
+  else if(first&&G.cells[choice.i].c===0)tip=`Toca un rubí iluminado y recogerás ${cells.length} de golpe.`;
+  $('#helpline').textContent=tip;
+ },first?3300:7000);
+}
+
 setInterval(()=>{if(!G||busy||RM||$('#play').hidden||document.hidden)return;const els=[...PE.values()];const el=els[Math.floor(Math.random()*els.length)];if(!el)return;const s=document.createElement('i');s.className='glint';el.appendChild(s);setTimeout(()=>s.remove(),950)},450);
 $('#board').addEventListener('pointerdown',e=>{if(busy||!G||G.over||armed)return;const i=cellAt(e);if(i<0)return;const p=G.cells[i];if(!p)return;
  const cells=p.k==='g'?MINA.group(G,i):[i];if(cells.length<2&&p.k==='g')return;cells.forEach(j=>{const q=G.cells[j];const el=q&&PE.get(q.id);el&&el.classList.add('press')});tone(520,.04,'sine',.04)});
@@ -804,7 +826,7 @@ function finishEx(){const R=run,s=S.ex[R.id],pct=R.ok/R.n,pass=pct>.5;run=null;
  $('#ok').onclick=()=>{closeSheet();if(R.after)R.after();else if(R.resume&&G&&G.over&&!G.win)endLevel()}}
 
 /* ---------- v6: niveles sin fin, renacer, maratón, navegación, feedback ---------- */
-const APPV='3.4';
+const APPV='3.5';
 const DEP=()=>{const r=S.rb||0;return S.vd==null?r:Math.min(r,S.vd)};
 function goDepth(d){if(d===DEP())return;S.dp=S.dp||{};S.dp[DEP()]={lvl:S.lvl,stars:S.stars,best:S.best||{}};const t=S.dp[d]||{lvl:d===0?Math.max(31,(S.maxLvl||30)+1):31,stars:{},best:{}};
  S.vd=d;S.lvl=t.lvl;S.stars=t.stars;S.best=t.best;save();drawMap();window.scrollTo(0,0);setTimeout(scrollCur,50);bang(d?`Profundidad ${d}`:'Superficie')}
@@ -880,7 +902,7 @@ function chestSheet(){const dd=S.dDone===today(),wd=S.wDone===weekN(),sn=(S.stam
  $('#evWater').onclick=()=>room('agua');$('#evSky').onclick=()=>room('astro');$('#evM').onclick=maraton;const go=k=>{closeSheet();setTimeout(()=>preLevel(k),60)};
  const a=$('#evD');if(a)a.onclick=()=>go('d');const b=$('#evW');if(b)b.onclick=()=>go('w');const c=$('#evS');if(c)c.onclick=()=>go('s')}
 function moreSheet(){sheet(`<button class="x" id="x">Cerrar</button><h2>Más</h2><div class="links">
- <button class="btn" id="mShop">Tienda</button><button class="btn blue" id="mCard">Ficha del minero</button><button class="btn ghost" id="mAltar">Renacer</button><button class="btn ghost" id="mStats">Tus números</button><button class="btn ghost" id="mStyle">Cambiar aspecto</button><button class="btn ghost" id="mOpts">Ajustes</button><button class="btn ghost" id="mWork">Taller de niveles</button><button class="btn ghost" id="mWhy">Cómo funciona</button><button class="btn ghost" id="mFb">Enviar una opinión</button></div><p class="sub center">Versión ${APPV}</p>`);
+ <button class="btn" id="mShop">Tienda</button><button class="btn blue" id="mCard">Ficha del minero</button><button class="btn ghost" id="mAltar">Renacer</button><button class="btn ghost" id="mStats">Tu progreso</button><button class="btn ghost" id="mStyle">Cambiar aspecto</button><button class="btn ghost" id="mOpts">Ajustes</button><button class="btn ghost" id="mWork">Taller de niveles</button><button class="btn ghost" id="mWhy">Cómo funciona</button><button class="btn ghost" id="mFb">Enviar una opinión</button></div><p class="sub center">Versión ${APPV}</p>`);
  $('#x').onclick=closeSheet;$('#mShop').onclick=()=>shop();$('#mCard').onclick=()=>ficha();$('#mAltar').onclick=visitAltar;$('#mStats').onclick=stats;$('#mStyle').onclick=styleMenu;$('#mOpts').onclick=opts;$('#mWork').onclick=work;$('#mWhy').onclick=why;$('#mFb').onclick=()=>{closeSheet();setTimeout(feedback,250)}}
 document.addEventListener('click',e=>{const b=e.target.closest('#nav .nb');if(!b)return;const n=b.dataset.n;({tree:()=>constellation(),chest:chestSheet,mind:()=>training(),viaje:()=>travel(),more:moreSheet})[n]()});
 $('#coinPill').onclick=()=>{if(G&&!$('#play').hidden&&(busy||G.over))return;shop()};
@@ -958,7 +980,7 @@ function detail(el){const t=TREE.find(x=>x.id===skSel),r=rank(t.id),s=nodeState(
 const TOOLS={guante:{n:'Guante',ic:'s-guante',price:150,help:'Toca una pieza y después una vecina para cambiarlas.'},pico:{n:'Pico',ic:'s-pico',price:100,help:'Toca la pieza o la roca que quieres romper.'},iman:{n:'Imán',ic:'s-iman',price:300,help:'Toca una gema: las piezas de alrededor se vuelven de su color y formas un grupo enorme.'}};
 const ITEMN={dyn:'dinamita',bomb:'bomba',star:'estrella',guante:'guante',pico:'pico',iman:'imán'};
 const MEDAL=[[3,'Bronce','#d08a4e'],[6,'Plata','#cfd8e6'],[10,'Oro','#ffd23f'],[15,'Diamante','#8fe8ff']];
-const TIPS={1:'Toca 2 o más gemas iguales que se toquen. ¡Cuantas más a la vez, mejor!',3:'Rocas: se rompen al explotar gemas pegadas a ellas. Fíjate en las rocas que brillan.',4:'Pepita de oro: explota gemas a su lado o debajo para bajarla hasta el fondo.',6:'Haz un grupo de 5 o más y sale dinamita. Tócala para lanzarla.',8:'Con 7 sale una bomba y con 9 una estrella. Si dos poderes se tocan, al lanzar uno se combinan.',10:'Primer nivel difícil: usa las ayudas y las herramientas de abajo.'};
+const TIPS={1:'Recoge 12 rubíes rojos. Toca uno para recoger todo su grupo.',3:'Rompe las rocas tocando grupos de gemas a su lado.',4:'Pepita de oro: explota gemas a su lado o debajo para bajarla hasta el fondo.',6:'Haz un grupo de 5 o más y sale dinamita. Tócala para lanzarla.',8:'Con 7 sale una bomba y con 9 una estrella. Si dos poderes se tocan, al lanzar uno se combinan.',10:'Primer nivel difícil: usa las ayudas y las herramientas de abajo.'};
 function myCard(){return{n:(S.name||'Minero').slice(0,20),lv:lvlOf(),pt:S.peTotal,st:Object.values(S.stars).reduce((a,b)=>a+b,0),nv:Math.max(0,S.lvl-1),ex:GKEYS.reduce((a,k)=>a+S.ex[k].ok,0),tr:(S.tree||[]).length+S.talents.length,md:Object.fromEntries(GKEYS.map(k=>[k,Math.floor(S.ex[k].d)])),rb:S.bestStreak||0,rn:S.rb||0,mx:Math.max(S.maxLvl||0,S.lvl-1),mb:S.marBest||0}}
 const encCard=c=>'MINA1-'+btoa(unescape(encodeURIComponent(JSON.stringify(c))));
 function decCard(s){try{const m=String(s).trim().match(/MINA1-([A-Za-z0-9+/=]+)/);if(!m)return null;const c=JSON.parse(decodeURIComponent(escape(atob(m[1]))));return c&&typeof c==='object'&&c.md?c:null}catch(e){return null}}
@@ -985,11 +1007,11 @@ const toolCount=t=>(cur?.tools?.[t]||0)+(S.inv[t]||0);
 function drawTools(){const el=$('#tools');if(!el||!cur)return;el.innerHTML=(S.pet&&PETS[S.pet]?`<span class="petb" title="${PETS[S.pet].n}">${U(PETS[S.pet].ic)}</span>`:'')+Object.keys(TOOLS).map(t=>`<button class="tool ${armed===t?'on':''}" data-tool="${t}">${U(TOOLS[t].ic)}<span>${TOOLS[t].n}</span>${(cur.tools[t]||0)>0?`<b class="free">${cur.tools[t]} gratis</b>`:S.inv[t]>0?`<b>${S.inv[t]}</b>`:'<b>+</b>'}</button>`).join('')}
 function disarm(){armed=null;selCell=-1;document.querySelectorAll('.pc.sel').forEach(e=>e.classList.remove('sel'));drawTools()}
 $('#tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b||busy||!G||G.over)return;const t=b.dataset.tool;
- if(armed===t){disarm();$('#helpline').textContent='Herramienta guardada.';return}
+ if(armed===t){disarm();idle();$('#helpline').textContent='Herramienta guardada.';return}
  if(!toolCount(t)){sheet(`<h2>${TOOLS[t].n}</h2>${U(TOOLS[t].ic)}<p class="center big">${TOOLS[t].help}</p><button class="btn blue" id="ex">Gratis con un ejercicio mental</button><button class="btn" id="buy" ${S.coins<TOOLS[t].price?'disabled':''}>Comprar por ${TOOLS[t].price} monedas<small>tienes ${S.coins}</small></button><p class="sub center">En el Árbol del minero puedes conseguir uno gratis en cada nivel.</p><button class="btn ghost" id="x">Ahora no</button>`);
   $('#sheet>svg').style.cssText='width:90px;height:90px;display:block;margin:0 auto';
   $('#x').onclick=closeSheet;$('#buy').onclick=()=>{S.coins-=TOOLS[t].price;S.inv[t]++;save();closeSheet();drawTools()};$('#ex').onclick=()=>exercise('un '+TOOLS[t].n.toLowerCase(),()=>{S.inv[t]++;save()},drawTools);return}
- armed=t;selCell=-1;drawTools();$('#helpline').textContent=TOOLS[t].help});
+ clearHints();armed=t;selCell=-1;drawTools();$('#helpline').textContent=TOOLS[t].help});
 function consume(t){if(cur.tools[t]>0){cur.tools[t]--;setTimeout(()=>$('#helpline').textContent=`Usaste un ${TOOLS[t].n.toLowerCase()} gratis de este nivel.`,50)}else{S.inv[t]--;setTimeout(()=>$('#helpline').textContent=`Usaste un ${TOOLS[t].n.toLowerCase()} de tu mochila (te quedan ${S.inv[t]}).`,50)}cur.helped=true;save()}
 async function toolTap(i){const t=armed;
  if(t==='guante'){const p=G.cells[i];if(!p||p.k==='r'){$('#helpline').textContent='Las rocas no se pueden mover.';return}
@@ -1001,18 +1023,9 @@ async function toolTap(i){const t=armed;
  consume(t);disarm();if(t==='iman'){const[cx,cy]=ctr(i);add({t:'ring',x:cx,y:cy,r0:cell*1.6,r1:cell*.2,c:'#9fe8ff',w:8,dl:.04});tone(520,.15,'sine',.1);tone(780,.2,'sine',.08,.1)}await play(fr);if(t==='iman'){$('#helpline').textContent='¡Imantado! Ahora toca ese grupo grande.';(fr[0]?.fx?.area||[]).forEach(k=>{const p=G.cells[k],el=p&&PE.get(p.id);el&&el.animate([{filter:'brightness(2.2)'},{filter:'none'}],{duration:700})})}hudPlay();if(G.over){await wait(500);endLevel()}}
 
 /* ---------- info screens ---------- */
-function stats(){const rows=LEVELS.map((L,i)=>{const s=S.stats[i+1];if(!s||!s.a)return'';const tgt=L.cls==='E'?'≈100%':L.cls==='N'?'≈75%':'≈5% · 50%';
-  return`<tr><td>${i+1} <span class="badge ${L.cls}">${CLS[L.cls]}</span></td><td>${s.a}</td><td>${s.w}</td><td>${Math.round(s.w/s.a*100)}%</td><td>${tgt}</td></tr>`}).join('');
- sheet(`<button class="x" id="x">Cerrar</button><h2>Tus números</h2><p class="sub">Victorias por intento en cada nivel, comparadas con el objetivo del diseño (sin ayudas · con ayudas).</p>
-  <div class="scroll"><table><thead><tr><th>Nivel</th><th>Intentos</th><th>Ganados</th><th>Real</th><th>Objetivo</th></tr></thead><tbody>${rows||'<tr><td colspan="5">Aún no hay partidas.</td></tr>'}</tbody></table></div>
-  <h3>Ejercicios mentales</h3><div class="scroll"><table><thead><tr><th>Ejercicio</th><th>Hechos</th><th>Superados</th><th>Dificultad</th></tr></thead><tbody>${GKEYS.map(k=>`<tr><td>${GAMES[k].n}</td><td>${S.ex[k].plays}</td><td>${S.ex[k].ok}</td><td>${Math.floor(S.ex[k].d)}</td></tr>`).join('')}</tbody></table></div>`);$('#x').onclick=closeSheet}
-function opts(){sheet(`<button class="x" id="x">Cerrar</button><h2>Ajustes</h2><h3>Tamaño de la letra</h3><div class="seg" id="sizes">${[1,2,3].map(s=>`<button data-s="${s}" aria-pressed="${S.size===s}" style="font-size:${.9+.25*s}em">A</button>`).join('')}</div>
-  <h3>Sonido</h3><div class="seg"><button id="snd" aria-pressed="${S.sound}">${S.sound?'Activado':'Apagado'}</button></div>
-  <p class="sub">El progreso se guarda en este teléfono.</p><button class="btn ghost" id="reset">Borrar todo y empezar de cero</button>`);
- $('#x').onclick=closeSheet;document.querySelectorAll('#sizes button').forEach(b=>b.onclick=()=>{S.size=+b.dataset.s;applySize();save();opts()});
- $('#snd').onclick=()=>{S.sound=!S.sound;save();opts()};
- let armed=0;$('#reset').onclick=()=>{if(Date.now()-armed<5000){const sz=S.size;load({stars:{},...fresh(),size:sz,seen:true});save();closeSheet()}else{armed=Date.now();$('#reset').textContent='¿Seguro? Toca otra vez para borrar'}}}
-function onboard(){const C=[['s-g0','Toca gemas iguales','Toca 2 o más gemas del mismo color que se toquen. Cuantas más a la vez, mejor.'],['s-bomb','Crea poderes','Con 5 juntas sale dinamita, con 7 una bomba y con 9 una estrella. ¡Tócalos para explotar!'],['s-brain','Entrena la mente','Toca Mente para ganar vidas y poderes con juegos de memoria, cálculo y lógica.']];
+/*CUADERNO*/
+/*AJUSTES*/
+function onboard(){const C=[['s-g0','Toca gemas iguales','Toca un grupo de dos o más gemas del mismo color. Deben estar unidas por un lado.'],['s-bomb','Crea poderes','Con 5 gemas juntas creas dinamita, con 7 una bomba y con 9 una estrella. Toca el poder para usarlo.'],['s-brain','Entrena la mente','Toca Mente para ganar vidas y poderes con juegos de memoria, cálculo y lógica.']];
  sheet(`<div class="cover"><svg aria-hidden="true"><use href="#${styles[S.style].ic}"/></svg><h2>Mina Brillante</h2></div><div class="onb">${C.map(([i,t,d])=>`<div class="oc">${U(i)}<div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div><button class="btn green big" id="go">Entrar en la mina</button>`);$('#go').onclick=closeSheet}
 function why(){sheet(`<button class="x" id="x">Cerrar</button><h2>Cómo funciona</h2>
  <div class="res"><p><b>Juega:</b> toca 2 o más gemas iguales que se toquen. Cuantas más a la vez, mejor: con 5 sale dinamita, con 7 una bomba y con 9 una estrella. Dos poderes juntos se combinan.</p>
@@ -1043,7 +1056,7 @@ $('#mines').addEventListener('click',e=>{const n=e.target.closest('[data-l]');if
 $('#lifePill').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.click()}};
 $('#lifePill').onclick=()=>{if(S.lives<MAXL&&(!G||!G.over&&!busy))noLives(null)};
 
-function start(data){load(sample?sampleState():data);useStyle(validStyle(params.get("estilo"))?params.get("estilo"):S.style);regen();newDay();applySize();drawMap();scrollCur();
+function start(data){load(sample?sampleState():data);applyMotion();useStyle(validStyle(params.get("estilo"))?params.get("estilo"):S.style);regen();newDay();applySize();drawMap();scrollCur();
  if(sample)openSample();else if(!recoverCampaign()&&!S.seen){S.seen=true;save();onboard()}
  setInterval(hud,1000);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
  if(!sample)window.claude?.hot?.snapshot?.(stateForDisk)}

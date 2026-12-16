@@ -31,6 +31,76 @@ def gemas():
             yield poly([inner[i],inner[j],mid],c[0 if not lit and j%2 else 2 if not lit else 1])
         yield poly(inner,f'url(#cut{k})')
         yield f'<polygon points="{" ".join(inner)}" fill="none" stroke="white" stroke-width="1.6" opacity=".4"/></symbol>'
+        yield from cristal(k,points)
+
+# Colores propios del cristal: destello, cara clara, cuerpo, fondo y corte profundo.
+_CRISTALES = [
+    ('#ffe7df','#ff9491','#ff304a','#b5092a','#590827'),
+    ('#e1fcff','#83e6ff','#1a9aff','#1146c1','#071959'),
+    ('#e2fff4','#87ffd0','#1be699','#00915f','#004334'),
+    ('#fffce2','#ffec85','#ffbc24','#e16a04','#873000'),
+    ('#fdeaff','#e9b5ff','#b975ff','#7115c0','#380966')
+]
+
+# Trazados interiores de la talla, dentro de la mesa de cada piedra.
+_GRABADOS = [
+    # Un sol de ocho rayos.
+    'M50 39a11 11 0 1 1 0 22 11 11 0 0 1 0-22Z' +
+    ''.join(f'M{50+23*cos(a):.2f} {50+23*sin(a):.2f} '
+            f'L{50+15*cos(a-.22):.2f} {50+15*sin(a-.22):.2f} '
+            f'L{50+15*cos(a+.22):.2f} {50+15*sin(a+.22):.2f}Z'
+            for a in (i*pi/4 for i in range(8))),
+    # Media luna y estrella polar.
+    'M55 29A21 21 0 1 0 70 60A18 18 0 0 1 55 29ZM62 35 64.5 42 71 44 64.5 46.5 62 53 59.5 46.5 53 44 59.5 42Z',
+    # Dos hemisferios y el anillo de Saturno.
+    'M34 45A16.76 16.76 0 0 1 66 45Q50 49 34 45Z'
+    'M35 57A16.55 16.55 0 0 0 65 57Q50 59 35 57Z'
+    'M32 45C20 47 20 55 50 55S80 47 68 45C74 47 67 49.7 50 49.7S26 47 32 45Z',
+    # Estrella de cinco puntas.
+    'M50 43 54.3 54.5 66 55.5 57.3 63 60 74 50 68 40 74 42.7 63 34 55.5 45.7 54.5Z',
+    # Cometa.
+    'M35 55Q36 51 40 47L56 30 51 43 65 36 56 50 67 47 53 62A10.5 10.5 0 0 1 35 55Z'
+]
+
+def cristal(k,points):
+    """Facetas exteriores y grabado bajo la superficie. No requiere filtros SVG."""
+    ice,light,base,shade,deep=_CRISTALES[k]
+    cy=60 if k==3 else 50
+    outer=[tuple(map(float,p.split(','))) for p in points.split()]
+    def inset(p,f):
+        return f'{50+(p[0]-50)*f:.2f},{cy+(p[1]-cy)*f:.2f}'
+    def gradient(name,stops):
+        colors=''.join(f'<stop offset="{offset}" stop-color="{color}"/>' for offset,color in stops)
+        return f'<linearGradient id="{name}{k}" x1=".25" y1="0" x2=".7" y2="1">{colors}</linearGradient>'
+    yield gradient('mesa',[(0,light),(.42,base),(.88,shade),(1,base)])
+    yield gradient('hueco',[(0,deep),(.67,shade),(1,base)])
+    tilt=' transform="rotate(-28 50 50)"' if k==2 else ''
+    yield f'<path id="incision{k}" d="{_GRABADOS[k]}"{tilt}/>'
+    yield f'<symbol id="cielo-g{k}" viewBox="0 0 100 100">'
+    yield f'<polygon points="{points}" fill="{shade}" stroke="url(#metal)" stroke-width="4" stroke-linejoin="round"/>'
+    # La luz de la corona rebota en las caras opuestas.
+    inner=[inset(pt,.66) for pt in outer]
+    for j,p in enumerate(outer):
+        q=outer[j-1]
+        a,b=inset(q,.98),inset(p,.98)
+        c,d=inner[j],inner[j-1]
+        mid=inset(tuple((x+y)/2 for x,y in zip(p,q)),.81)
+        amount=(p[0]+q[0]+1.5*(p[1]+q[1]))/2
+        if amount<85: colors=[ice,light,base,light]
+        elif amount<128: colors=[light,base,shade,ice]
+        elif amount<170: colors=[shade,deep,base,light]
+        else: colors=[deep,shade,light,base]
+        for (u,v),color in zip([(a,b),(b,c),(c,d),(d,a)],colors):
+            yield f'<polygon points="{u} {v} {mid}" fill="{color}"/>'
+    face=' '.join(inner)
+    yield f'<polygon points="{face}" fill="url(#mesa{k})" stroke="{ice}" stroke-width="1.25" stroke-opacity=".6"/>'
+    # El borde inferior recibe luz, el superior queda en sombra.
+    yield f'<use href="#incision{k}" x=".8" y="2.9" fill="{ice}" opacity=".84"/>'
+    yield f'<use href="#incision{k}" fill="{deep}" opacity=".94"/>'
+    yield f'<use href="#incision{k}" y="1.45" fill="url(#hueco{k})"/>'
+    yield f'<polygon points="{face}" fill="url(#reflejoEstelar)"/></symbol>'
+
+
 def colecciones():
     """Tres juegos de fichas. Las referencias públicas s-g0…4 se mantienen."""
     formas = [
@@ -55,14 +125,9 @@ def colecciones():
         '<path d="m24 74 24-37 14 21 4-5 13 21Zm23-22-9 13 11-2 7 3Z" fill-rule="evenodd"/>',
         '<path d="M35 64Q20 36 66 23Q80 66 40 68L32 78 28 73 58 35Z"/>'
     ]
-    # Sol de ocho puntas, creciente, planeta, estrella y cometa.
-    astros = [
-        '<circle cx="50" cy="50" r="12"/><path d="M50 21v8m0 42v8M21 50h8m42 0h8M30 30l6 6m28 28 6 6M30 70l6-6m28-28 6-6" fill="none" stroke="currentColor" stroke-width="5.8" stroke-linecap="round"/>',
-        '<path d="M62 20A32 32 0 1 0 80 66A27 27 0 0 1 62 20Z"/><path d="M68 29l4 9 10 4-10 3-4 9-4-9-9-3 9-4Z"/>',
-        '<circle cx="50" cy="50" r="20"/><path d="M30 52C6 68 23 71 52 57S90 33 65 39" stroke="#085e54" fill="none" stroke-width="11"/><path d="M30 52C6 68 23 71 52 57S90 33 65 39" stroke="currentColor" fill="none" stroke-width="5"/>',
-        '<path d="M50 35 56 52 75 55 60 65 64 80 50 70 35 80 40 65 25 55 44 52Z"/>',
-        '<path d="M31 53 64 23 59 43 77 34 58 64Z"/><circle cx="44" cy="60" r="13"/><path d="M36 58q3-7 10-7" fill="none" stroke="#743da4" stroke-width="4"/>'
-    ]
+    yield ('<linearGradient id="reflejoEstelar" x1=".3" y1="0" x2=".73" y2="1">'
+           '<stop stop-color="#fff" stop-opacity=".38"/><stop offset=".39" stop-color="#fff" stop-opacity=".10"/>'
+           '<stop offset=".395" stop-color="#fff" stop-opacity="0"/></linearGradient>')
     for k,path in enumerate(formas):
         light,base,shade,ink=minerales[k]
         cy = 59 if k==3 else 50
@@ -72,12 +137,6 @@ def colecciones():
         yield f'<path d="{path}" fill="url(#tinta{k})" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>'
         yield f'<path d="{path}" fill="none" stroke="{ink}" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 {cy}) scale(.83) translate(-50 -{cy})"/>'
         yield f'<g color="{ink}" fill="{ink}">{sellos[k]}</g></symbol>'
-        yield f'<symbol id="cielo-g{k}" viewBox="0 0 100 100">'
-        yield f'<path d="{path}" fill="{shade}" stroke="url(#metal)" stroke-width="6" stroke-linejoin="round"/>'
-        yield f'<use href="#cobre-g{k}" width="100" height="100" transform="translate(50 {cy}) scale(.89) translate(-50 -{cy})"/>'
-        yield f'<path d="{path}" fill="{shade}" fill-opacity=".72" stroke="#fff3c377" stroke-width="2" transform="translate(50 {cy}) scale(.69) translate(-50 -{cy})"/>'
-        tint='#fff8e4' if k!=3 else '#fff1aa'
-        yield f'<g color="{tint}" fill="{tint}">{astros[k]}</g></symbol>'
         yield f'<symbol id="s-g{k}" viewBox="0 0 100 100">'
         for estilo in ['cobre','mapa','cielo']:
             visible = 'inline' if estilo=='cobre' else 'none'

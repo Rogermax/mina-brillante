@@ -1,5 +1,44 @@
+// Los objetivos son recomendaciones. Solo el jugador puede gastar PE.
+const GUIDES=[
+ ['Más movimientos','tiempo',['margen','aire','rescate','instante','tenacidad','eterno']],
+ ['Más gemas por jugada','prisma',['espejo','pulso','racimo','pureza','arcoiris','reguero']],
+ ['Vencer a los guardianes','cantera',['guardia','seismo','titan','acero','deshielo','dique']],
+ ['Crear más poderes','forja',['taller','fusion','yunque','radio','cruz','cometa']],
+ ['Mejores premios mentales','ingenio',['claridad','farol','viaje','biblioteca','balsamo','prodigio']],
+ ['Monedas y herramientas','fortuna',['bolsa','troquel','canje','corona','lingote','magnetita']]
+];
+function chosenTalent(){
+ const node=Talents.byId.get(S.aim);
+ return node&&!S.talents.includes(node.id)?node:null;
+}
+function talentGuide(){
+ const route=Talents.paths(S.talents),target=chosenTalent();
+ const choices=GUIDES.map(([title,branch,goals])=>{
+  const id=goals.find(key=>!S.talents.includes(key));
+  const gate=Talents.byId.get(branch),node=Talents.byId.get(id);
+  if(!node)return `<p class="center">${title} · Ruta completada</p>`;
+  const path=route(id),steps=path.list.length;
+  return `<button data-aim="${id}" aria-pressed="${target?.id===id}">
+   <i>${U(gate.icon)}</i>
+   <span><b>${title}</b><small>${node.name} · ${path.cost} PE</small>${node.desc}
+   ${steps>1?`<small>Primer paso · ${path.list[0].name} por ${path.list[0].cost} PE</small>`:''}</span>
+  </button>`;
+ }).join('');
+ sheet(`<section class="guide">
+   <div class="plhead"><h2>Rutas guiadas</h2><button class="x" id="x">Volver</button></div>
+   <p>¿Qué te gustaría mejorar? Tienes <b>${S.pe} PE</b>. Elegir una ruta no gasta puntos.</p>
+   ${target?`<button id="clearAim" class="btn ghost">Quitar objetivo · ${target.name}</button>`:''}
+   <div class="guideGoals">${choices}</div>
+  </section>`);
+ $('#x').onclick=()=>constellation();
+ if($('#clearAim'))$('#clearAim').onclick=()=>{delete S.aim;save();constellation('raiz')};
+ for(const el of document.querySelectorAll('[data-aim]')){
+  el.onclick=()=>{S.aim=el.dataset.aim;save();constellation()};
+ }
+}
+
 // Vista del árbol. Las coordenadas de mundo pertenecen al grafo, no a la pantalla.
-function constellation(startId='raiz'){
+function constellation(startId=chosenTalent()?.id||'raiz'){
  const T=Talents;
  const abort=new AbortController();
  const listen=(el,event,handler,opts={})=>el.addEventListener(event,handler,{...opts,signal:abort.signal});
@@ -16,7 +55,7 @@ function constellation(startId='raiz'){
   <div class="atMain">
    <div class="atMap">
     <div class="atBar">
-     <select id="atSchool" aria-label="Ir a una rama"><option value="-1">Seis ramas</option>${schoolOptions}</select>
+     <select id="atSchool" aria-label="Ir a una rama"><option value="-1">Seis ramas</option><option value="-2">Rutas guiadas</option>${schoolOptions}</select>
      <button id="atAll">Ver todo</button><button id="atView">Lista</button>
     </div>
     <div id="atWorld" tabindex="0" role="group" aria-label="Mapa de talentos. Usa las flechas para moverte o abre la lista para elegir por nombre.">
@@ -163,18 +202,24 @@ function constellation(startId='raiz'){
   const n=focus,learned=owned.has(n.id);
   if(n===T.core){
    info.innerHTML=`<h3>Elige tu camino</h3>
-    <p>Toca un símbolo o abre la lista. Gana puntos de esfuerzo (PE) con estrellas, trofeos y juegos mentales.</p>
-    <button class="atPrimary" id="atGuide">${S.talents.length?'Ver mi última mejora':'Explorar Prisma'}</button>`;
-   $('#atGuide').onclick=()=>select(at(S.talents.at(-1))||T.gates[0]);return;
+    <p>Toca un símbolo o abre la lista. Consigue puntos de esfuerzo (PE) con estrellas, trofeos y juegos mentales.</p>
+    <div class="atGuideRow"><button class="atPrimary" id="atGuide">Rutas guiadas</button>
+    ${chosenTalent()||S.talents.length?'<button id="atLatest">'+(chosenTalent()?'Mi objetivo':'Última mejora')+'</button>':''}</div>`;
+   $('#atGuide').onclick=()=>{dispose();talentGuide()};
+   if($('#atLatest'))$('#atLatest').onclick=()=>select(chosenTalent()||at(S.talents.at(-1)));
+   return;
   }
   const num=plan.list.length,afford=plan.cost<=S.pe;
   const cost=num>1?num+' pasos · '+plan.cost+' PE':n.cost+' PE';
   const next=plan.list[0];
   const label=confirmTo===n.id?'Confirmar · '+plan.cost+' PE':num>1?'Aprender ruta · '+plan.cost+' PE':'Aprender · '+n.cost+' PE';
   const rank=n.kind==='small'?talents()[n.effect]||0:0;
+  const aim=chosenTalent();
   let actions='';
   let target;
-  if(learned){
+  if(learned&&aim&&route(aim.id).list.some(step=>step.b===n.b)){
+   target=aim;actions='<button id="atNext" class="atPrimary">Seguir hacia '+aim.name+'</button>';
+  }else if(learned){
    const branch=n.kind==='gate'?T.groups[n.b][0].crown:n.kind==='small'?T.groups[n.b][n.ring].crown:n;
    target=!owned.has(branch.id)?branch:T.groups[n.b].find(g=>!owned.has(g.crown.id))?.crown;
    actions=target?`<button id="atNext" class="atPrimary">Ver ${target.name}</button>`:'<button class="atPrimary" id="atNext">Volver al centro</button>';
@@ -184,7 +229,7 @@ function constellation(startId='raiz'){
   else actions='<button class="atPrimary" id="atEarn">Ganar puntos en Mente</button>';
   info.innerHTML=`<div class="atName" style="--school:${hue(n.b)}">${U(n.icon)}<h3>${n.name}</h3>
    <small>${learned?'✓ Aprendido':cost}</small></div>
-   <p>${n.desc}${rank>0?' · '+rank+' de 10':''}</p>
+   <p>${aim===n?'<b>Tu objetivo · </b>':''}${n.desc}${rank>0?' · '+rank+' de 10':''}</p>
    ${toast?`<p class="atNote">${toast}</p>`:!learned&&!afford&&num===1?`<p class="atNote">Te faltan ${plan.cost-S.pe} PE.</p>`:''}
    ${actions}`;
   if($('#atNext'))$('#atNext').onclick=()=>select(target||T.core);
@@ -195,7 +240,9 @@ function constellation(startId='raiz'){
     confirmTo=n.id;toast='Se aprenderán los '+num+' talentos iluminados.';describe();return;
    }
    if(!T.learn(S,n.id))return;
-   save();winS();refresh();select(n,false,num>1?'Has aprendido la ruta completa.':'Talento aprendido.');
+   const reached=S.aim&&S.talents.includes(S.aim);
+   if(reached)delete S.aim;
+   save();winS();refresh();select(n,false,reached?'¡Objetivo conseguido!':num>1?'Has aprendido la ruta completa.':'Talento aprendido.');
    if(!RM)$('#atPe').animate([{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:380});
   };
  }
@@ -233,6 +280,7 @@ function constellation(startId='raiz'){
   }
  }
  function chooseBranch(){
+  if(picker.value==='-2'){dispose();talentGuide();return}
   if(picker.value==='-1'){setMode('map');select(T.core);return}
   const idx=+picker.value;
   select(T.gates[idx]);
