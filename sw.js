@@ -1,5 +1,5 @@
 // Una copia de la aplicación sirve a todas las apariencias y muestras.
-const CACHE='mina-3.5';
+const CACHE='mina-3.6';
 const CORE=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 const PREVIEW=['comparar.html','fuente/caverna.webp','fuente/mapa.webp','fuente/cielo.webp','fuente/panorama.webp',
  'fuente/web/tablero-cobre.png','fuente/web/tablero-mapa.png','fuente/web/tablero-cielo.png'];

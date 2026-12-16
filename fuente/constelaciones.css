@@ -51,14 +51,41 @@
 .atNode.chosen .aura{stroke-width:3;stroke-dasharray:3 3}
 .atNode.chosen .rim{fill:var(--tile);stroke:#ffedc8}
 .atNode.origin .rim{fill:#674c28;stroke:#ffe098}
-.atNode.origin .face{fill:#155060}
 .atNode.origin use{color:#eec788}
-.atNode.gate .face{fill:#112435}
 .distant .atNode text,.distant .atNode .tag,.distant .atNode .tick{display:none}
 .distant .atEdges{stroke-width:5}
 .distant .atEdges .road,.distant .atEdges .active{stroke-width:11}
 .distant .atRings{stroke-width:2}
-.distant .atNode.small .rim{fill:currentColor;opacity:.9}
+.atInset,.atEmblem,#atProgress{display:none}
+.atFiligree{fill:none;stroke:currentColor;stroke-width:1.6;opacity:.34;pointer-events:none}
+.atFiligree .sector{fill:currentColor;fill-opacity:.062}
+.atNode.origin .face{fill:url(#lapis)}
+.atNode.gate .face{fill:url(#lapis)}
+.atNode.crown .face{fill:url(#lapis)}
+.atNode.gate .rim,.atNode.crown .rim{fill:url(#metal);stroke-width:1.2}
+.atNode.gate .tag{stroke-width:1.3}
+.atNode.gate .aura,.atNode.crown .aura{stroke:currentColor;stroke-width:1;stroke-opacity:.56}
+.atNode.small:not(.acquired,.itinerary,.nearby,.chosen) use{opacity:.55}
+.distant .atNode.small .rim{fill:#0a1021;stroke-width:4;opacity:1}
+.distant .atNode.small .atInset{display:block;fill:currentColor;fill-opacity:.34}
+.distant .atNode.nearby.small .atInset{fill-opacity:1}
+.distant .atNode.nearby.small .rim{fill:#273458;stroke-width:6}
+.distant .atNode.small:is(.itinerary,.acquired) .rim{fill:url(#luzMarfil)}
+.distant .atNode.small.acquired .atInset{fill:#42230e;fill-opacity:1}
+.distant .atNode.itinerary.small .atInset{fill:#fff;fill-opacity:1}
+.distant .atNode.crown use,.distant .atNode.gate use{opacity:1}
+.distant .atNode.crown .aura,.distant .atNode.gate .aura{stroke-width:3}
+.distant .atFiligree{opacity:.55;stroke-width:3}
+.distant .atDust{opacity:.45}
+.distant .atNode.chosen .aura{stroke:#fff2c0;stroke-width:9;stroke-dasharray:none}
+.distant .atNode.itinerary .aura{stroke:#fff6d8;stroke-width:4;stroke-dasharray:none}
+.atBill{font-size:.96rem;color:var(--aText)}
+.atBill summary{color:var(--paper);min-height:44px;padding:10px 0;cursor:pointer;font-weight:bold}
+.atBill ol{margin:0;padding:0;list-style:none}
+.atBill li,.atBill div{display:flex;align-items:center;gap:8px;min-height:40px;border-top:1px solid var(--rule)}
+.atBill li svg{width:26px;height:26px}
+.atBill b{margin-left:auto;color:var(--paper);white-space:nowrap}
+.atBill div{margin-bottom:6px}
 .distant .atNode.small use,.distant .atNode.small .face{display:none}
 .distant .atNode.acquired .rim,.distant .atNode.itinerary .rim{stroke-width:7;stroke:#ffdc81}
 .atZoom{position:absolute;right:9px;bottom:9px;display:flex;gap:5px}
@@ -85,8 +112,20 @@
 #atList h3{font-size:1.2rem;margin:10px 0;color:#ffe6b8}
 @media(min-width:810px) and (min-height:520px){
  .atMain{grid-template-columns:minmax(0,1fr) min(33%,405px);grid-template-rows:1fr}
- .atDetails{border-top:none;border-left:1px solid var(--rule);max-height:none;display:flex;flex-direction:column;padding:24px 18px;gap:20px;justify-content:center}
- .atDetails:before{content:'';background:linear-gradient(transparent 46%,var(--panel)),var(--horizon) center/cover;min-height:120px;height:21vh;max-height:240px;border-radius:14px}
+ .atDetails{border-top:none;border-left:1px solid var(--rule);max-height:none;display:flex;flex-direction:column;padding:20px 16px;gap:16px;justify-content:safe center}
+ .atDetails>*{flex-shrink:0}
+ .atEmblem{position:relative;display:grid;place-items:center;min-height:88px;height:15vh;max-height:150px;isolation:isolate;border-radius:12px;overflow:hidden}
+ .atEmblem:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse,#15142abf,transparent 71%),linear-gradient(transparent 68%,var(--tile)),var(--horizon) center/cover}
+ .atEmblem svg{height:80%;max-height:112px;filter:drop-shadow(0 0 16px #f4d18e86);aspect-ratio:1/1}
+ #atProgress{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #atProgress button{position:relative;display:flex;align-items:center;gap:8px;background:linear-gradient(110deg,#090e21ad,#0b102347);border:1px solid var(--rule);padding:10px 8px;line-height:1.16;font-size:clamp(16px,1.3vw,19px);text-align:left;overflow:hidden}
+ #atProgress button:hover,#atProgress button[aria-pressed=true]{border-color:var(--ore);background:linear-gradient(110deg,#fff1,transparent)}
+ #atProgress svg{width:clamp(28px,3vw,42px);height:auto;flex:none;aspect-ratio:1}
+ #atProgress i{position:absolute;bottom:0;left:0;width:var(--mastery);height:4px;background:var(--ore)}
+ #atProgress small{display:block;color:var(--ore);font:inherit;font-size:16px;margin-top:3px}
+ #atProgress span{min-width:0}
+ #atProgress b{color:#fff8e4}
+ .atDetails:has(.atBill[open]) .atEmblem{display:none}
  .atBar{padding-top:14px}
  .atHeader{gap:14px;padding:12px 24px}
  .atName{flex-wrap:wrap}
@@ -141,3 +180,15 @@
 .guideGoals b{display:block;color:var(--ink);font-size:1.06rem}
 .guideGoals small{display:block;font-size:.93rem;margin:4px 0;font-weight:bold;color:var(--gold)}
 .guideGoals small:last-child{font-size:.91rem;margin:5px 0 0;font-weight:400;color:var(--mute)}
+
+@media(min-width:810px) and (max-width:1080px){
+ #atProgress button{padding-inline:6px;gap:6px}
+ #atProgress svg{width:24px}
+}
+@media(min-width:810px) and (max-height:810px){
+ .atEmblem{display:none}
+ .atDetails{justify-content:safe center;gap:12px}
+}
+@media(min-width:810px) and (max-height:640px){
+ #atProgress{display:none}
+}

@@ -1,7 +1,7 @@
 // Motor de progresión. No depende del DOM. Los identificadores son parte de la partida.
 const Talents=(()=>{
  const schools=[
-  {id:'prisma',name:'Prisma',color:'#6ceac7',icon:'s-g2',focus:'Recoge más gemas',start:'Cada ocho gemas de objetivo, una cuenta doble.',
+  {id:'prisma',name:'Prisma',color:'#6ceac7',icon:'em-prisma',focus:'Recoge más gemas',start:'Cada ocho gemas de objetivo, una cuenta doble.',
    small:[
     ['rubies','Rubí','s-g0','Por cada 25 rubíes de objetivo, suma uno más.'],
     ['azules','Zafiro','s-g1','Por cada 25 zafiros de objetivo, suma uno más.'],
@@ -18,7 +18,7 @@ const Talents=(()=>{
     ['pulso','Pulso de luz','s-g3','Los grupos de dos o tres suman una gema más si es un color de objetivo.'],
     ['pureza','Pureza','s-star','Cada cuatro gemas de objetivo, suma una más. Se acumula con Prisma.']
    ]},
-  {id:'cantera',name:'Cantera',color:'#ff9c79',icon:'s-pico',focus:'Rompe roca y hielo',start:'Cada grupo de cuatro o más hace un punto de daño adicional a la roca común.',
+  {id:'cantera',name:'Cantera',color:'#ff9c79',icon:'em-cantera',focus:'Rompe roca y hielo',start:'Cada grupo de cuatro o más hace un punto de daño adicional a la roca común.',
    small:[
     ['jefe','Cincel','s-boss','Acumula un 5 % de daño adicional contra jefes.'],
     ['piedra','Pedernal','s-r2','Acumula un 7 % de daño adicional contra rocas.'],
@@ -35,7 +35,7 @@ const Talents=(()=>{
     ['seismo','Fractura','s-r3','Los grupos de cinco o más quitan un punto más a las rocas y los jefes.'],
     ['titan','Titán','s-boss','Tus golpes contra jefes hacen un 50 % más de daño.']
    ]},
-  {id:'forja',name:'Forja',color:'#f9c36b',icon:'s-bomb',focus:'Combina poderes',start:'Cada poder activado contra un jefe le quita un punto más.',
+  {id:'forja',name:'Forja',color:'#f9c36b',icon:'em-forja',focus:'Combina poderes',start:'Cada poder activado contra un jefe le quita un punto más.',
    small:[
     ['chispa','Chispa','s-dynH','Gana 15 puntos de marcador al crear un poder.'],
     ['mechas','Mecha','s-dynV','La dinamita acumula un 8 % de daño adicional contra rocas y jefes.'],
@@ -52,7 +52,7 @@ const Talents=(()=>{
     ['yunque','Yunque','s-bomb','Una gema menos para crear bombas y estrellas.'],
     ['fusion','Fusión','s-star','Una gema menos para crear dinamita. Empiezas los niveles difíciles con una bomba.']
    ]},
-  {id:'tiempo',name:'Tiempo',color:'#83ceff',icon:'s-boot',focus:'Gana jugadas',start:'Empiezas cada nivel con un movimiento más.',
+  {id:'tiempo',name:'Tiempo',color:'#83ceff',icon:'em-tiempo',focus:'Gana jugadas',start:'Empiezas cada nivel con un movimiento más.',
    small:[
     ['pausa','Pausa','s-boot','Recarga un 1 % de movimiento por jugada.'],
     ['ritmo','Ritmo','s-cart','Recarga un 4 % de movimiento al tocar un grupo de cinco o más.'],
@@ -69,7 +69,7 @@ const Talents=(()=>{
     ['tenacidad','Tenacidad','s-boss','Dos movimientos extra contra los jefes.'],
     ['eterno','Reloj de arena','s-cal','Recupera un movimiento cada ocho jugadas.']
    ]},
-  {id:'fortuna',name:'Fortuna',color:'#ffda7c',icon:'s-coin',focus:'Consigue tesoros',start:'Gana un 20 % más de monedas de nivel en la mina.',
+  {id:'fortuna',name:'Fortuna',color:'#ffda7c',icon:'em-fortuna',focus:'Consigue tesoros',start:'Gana un 20 % más de monedas de nivel en la mina.',
    small:[
     ['veta','Veta','s-coin','Aumenta un 3 % las monedas de nivel.'],
     ['sobrante','Reserva','s-cart','Aumenta un 5 % las monedas por movimientos sobrantes.'],
@@ -86,7 +86,7 @@ const Talents=(()=>{
     ['corona','Corona','s-trofeo','Cada nuevo trofeo de oro da también 40 monedas.'],
     ['magnetita','Magnetita','s-iman','Un imán gratis por nivel de la mina.']
    ]},
-  {id:'ingenio',name:'Ingenio',color:'#d9a8ff',icon:'s-brain',focus:'Mejora los premios mentales',start:'Gana cinco monedas cada vez que superas un juego mental.',
+  {id:'ingenio',name:'Ingenio',color:'#d9a8ff',icon:'em-ingenio',focus:'Mejora los premios mentales',start:'Gana cinco monedas cada vez que superas un juego mental.',
    small:[
     ['memoria','Memoria','s-g2','Dos monedas más por superar Parejas o Semillero.'],
     ['calculo','Cálculo','s-coin','Dos monedas más por superar Suma exacta o El mercado.'],
@@ -114,7 +114,7 @@ const Talents=(()=>{
   if(a.near.includes(b.id))return;
   a.near.push(b.id);b.near.push(a.id);edges.push([a,b]);
  }
- const core=node('raiz',-1,0,0,'root',0,['raiz','Mina Brillante','s-cry','Elige una de las seis ramas. Siempre puedes volver al centro.']);
+ const core=node('raiz',-1,0,0,'root',0,['raiz','Mina Brillante','em-raiz','Elige una de las seis ramas. Siempre puedes volver al centro.']);
  const groups=[];
  const flowers=[[320,0],[612,0],[880,-170],[880,170],[1170,-240],[1170,240]];
  const gates=[];

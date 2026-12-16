@@ -168,7 +168,7 @@ html[data-style=cielo]{--talla-cobre:none;--talla-cielo:inline}
 .startOver button#reset{color:var(--no)}
 [data-style=mapa] .gameMenu button::after{color:#7b451c}
 [data-style=mapa] .sheet .badge.E{color:#184923}
-html.still *,html.still *:before,html.still *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+html.still *,html.still *:before,html.still *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;animation-delay:0ms!important;scroll-behavior:auto!important}
 html.still .pc.hint{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #fff09a);outline:3px solid #fff9b6;border-radius:10px}
 html.still body .bang,html.still body .bang.big{transform:translateX(-50%);animation:none!important}
 /* El cuaderno cabe en vertical incluso con letra muy grande. */

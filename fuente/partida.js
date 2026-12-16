@@ -65,6 +65,9 @@ function presentBoard(restored){
  $('#scorebox').style.visibility=k==='m'?'hidden':'';
  for(const id of ['sk1','sk2','sk3'])$('#'+id).classList.remove('on');
  $('#scorebox .sbar').style.display=starT(k)?'':'none';setScore(G.score);
+ const mine=typeof k==='number'&&mineList().find(m=>m.a<=k&&m.b>=k);
+ $('#runMine').textContent=L.bossHp?GUARDS[G.guardian].name:mine?.n||'Mina Brillante';
+ $('#runLevel').textContent=k==='m'?'Maratón':lvTitle(k);
  $('#frame').className='frame fr-'+(S.frame||'base');
  shownSc=G.score;$('#map').hidden=true;$('#play').hidden=false;window.scrollTo(0,0);
  build();applySnap(G.cells,true);hudPlay(0);drawTools();idle();
@@ -94,9 +97,18 @@ function guardHelp(){
 // clientWidth sigue siendo fiable si un tablero anterior era más ancho que el móvil.
 function boardSize(){
  const area=$('#play'),width=area.clientWidth,height=document.documentElement.clientHeight;
- const across=getComputedStyle(area).display==='grid';
- const w=across?width-Math.max(232,Math.min(335,width*.4))-16:width;
- const h=across?height-14:height-$('.hud').offsetHeight-(height<=700?190:222);
+ const style=getComputedStyle(area),across=style.display==='grid';
+ const wide=style.getPropertyValue('--wide-play').trim()==='1';
+ const hudHeight=$('.hud').offsetHeight;
+ let w=width,h=height-hudHeight-(height<=700?239:270+(S.size-1)*15);
+ if(wide){
+  area.style.setProperty('--top-bar',hudHeight+'px');
+  w=parseFloat(style.gridTemplateColumns)||width*.53;
+  h=height-hudHeight-44;
+ }else if(across){
+  w=width-Math.max(232,Math.min(335,width*.4))-16;
+  h=height-14;
+ }
  const min=Math.min(across?36:40,(w-20)/G.W);
  return Math.max(12,Math.floor(Math.min(500/G.W,(w-20)/G.W,Math.max(min,(h-20)/G.H))));
 }
@@ -109,7 +121,15 @@ function fitBoard(){
  $('#crackL').innerHTML='';
  if(selCell>=0)PE.get(G.cells[selCell]?.id)?.classList.add('sel');
 }
-window.addEventListener('resize',()=>{clearTimeout(fitTimer);fitTimer=setTimeout(fitBoard,100)});
+function scheduleFit(){
+ clearTimeout(fitTimer);
+ if(G&&!$('#play').hidden)fitTimer=setTimeout(fitBoard,100);
+}
+window.addEventListener('resize',scheduleFit);
+if(typeof ResizeObserver!=='undefined'){
+ const layoutObserver=new ResizeObserver(scheduleFit);
+ layoutObserver.observe($('#play'));layoutObserver.observe($('.hud'));
+}
 // Una sola insignia por grupo y la misma información al recorrer las casillas con teclado.
 const gemNames=['Rubí','Zafiro','Esmeralda','Topacio','Amatista'];
 const powerNames={dynH:'Dinamita horizontal',dynV:'Dinamita vertical',star:'Estrella',bomb:'Bomba'};

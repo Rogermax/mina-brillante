@@ -1,0 +1,70 @@
+<!-- Los símbolos mantienen su silueta y se leen también en los indicadores de grupo. -->
+<linearGradient id="barniz" x1="0" x2="0" y1="0" y2="1">
+ <stop stop-color="#7d0d28"/><stop offset=".18" stop-color="#f75048"/><stop offset=".31" stop-color="#ff9580"/><stop offset=".49" stop-color="#ed3942"/><stop offset=".88" stop-color="#881127"/><stop offset="1" stop-color="#e05635"/>
+</linearGradient>
+<linearGradient id="cuero" x1="0" x2=".8" y1="0" y2="1">
+ <stop stop-color="#fff5c3"/><stop offset=".25" stop-color="#c88a50"/><stop offset=".7" stop-color="#854328"/><stop offset="1" stop-color="#4e2723"/>
+</linearGradient>
+<symbol id="s-st" viewBox="0 0 100 100">
+ <path d="M50 4 64 33 96 37 73 60 79 92 50 76 21 92 27 60 4 37 36 33Z" fill="url(#metal)" stroke="#64391a" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M50 5V51L36 33 4 37 50 51 27 60 21 91 50 51V76L78 91 50 51 73 60 96 37 50 51 64 33Z" fill="#ffe998"/>
+ <path d="M50 5 50 51 36 33M4 37 36 33 50 51M21 91 27 60 50 51Z" fill="#fff3ba"/>
+ <path d="M50 51 64 33 95 37M50 51 78 91 73 60M50 51 21 91 50 76Z" fill="#ffb626"/>
+ <path d="M50 13 61 36 87 39 69 57 74 84 50 71 26 84 31 57 13 39 39 36Z" fill="none" stroke="#fff4b7" stroke-width="2.4" stroke-linejoin="round"/>
+</symbol>
+<symbol id="s-star" viewBox="0 0 100 100">
+ <path d="M50 4 64 33 96 37 73 60 79 92 50 76 21 92 27 60 4 37 36 33Z" fill="#142547" stroke="url(#luzMarfil)" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M50 8 62 35 50 51 38 35Z" fill="#ffdf72"/><path d="M50 8V51L38 35Z" fill="#fffde9"/>
+ <path d="M38 35 50 51 29 59 9 39Z" fill="#e8575f"/><path d="M38 35 50 51 9 39Z" fill="#ffac94"/>
+ <path d="M62 35 50 51 72 59 91 39Z" fill="#14c097"/><path d="M62 35 50 51 91 39Z" fill="#91ffdd"/>
+ <path d="M50 51 50 73 25 86 29 59Z" fill="#a050f3"/><path d="M50 51 25 86 29 59Z" fill="#e5b7ff"/>
+ <path d="M50 51 50 73 75 86 71 59Z" fill="#137dd7"/><path d="M50 51 50 73 75 86Z" fill="#87f3ff"/>
+ <path d="M50 24 57 43 77 44 61 55 67 72 50 62 33 72 39 55 23 44 43 43Z" fill="url(#lapis)" stroke="#fff4c9" stroke-width="3"/>
+ <path d="M50 38 54 47 64 50 54 54 50 64 46 54 36 50 46 47Z" fill="white"/>
+</symbol>
+<symbol id="s-bomb" viewBox="0 0 100 100">
+ <path d="M61 28Q63 7 82 18" fill="none" stroke="#ffe0a6" stroke-linecap="round" stroke-width="5"/>
+ <path d="M82 1 86 12 99 16 87 21 83 33 78 21 66 16 78 12Z" fill="#fff7cd" stroke="#ffb71c" stroke-width="2"/>
+ <path d="M53 15 73 24 67 36 47 29Z" fill="url(#metal)" stroke="#633918" stroke-width="3"/>
+ <circle cx="44" cy="58" r="36" fill="url(#lapis)" stroke="url(#luzMarfil)" stroke-width="4"/>
+ <path d="M9 61Q47 75 74 37L78 53Q47 88 12 73Z" fill="url(#metal)" stroke="#302844" stroke-width="2"/>
+ <path d="M18 45Q23 33 39 31M21 79Q40 96 63 81" stroke="url(#filoFrio)" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <path d="M44 41 50 55 63 61 50 67 44 82 38 67 25 61 38 55Z" fill="url(#luzMarfil)" stroke="#251731" stroke-width="2"/>
+ <path d="M44 52 51 61 44 70 37 61Z" fill="#f03753"/>
+</symbol>
+<symbol id="s-dyn" viewBox="0 0 100 100">
+ <rect x="17" y="29" width="66" height="42" rx="13" fill="url(#barniz)" stroke="url(#luzMarfil)" stroke-width="3"/>
+ <path d="M28 27H36V73H28ZM64 27H72V73H64Z" fill="url(#luzMarfil)"/>
+ <path d="M50 32 60 50 50 68 40 50Z" fill="url(#luzMarfil)" stroke="#952526" stroke-width="2"/>
+ <path d="M50 43 56 50 50 57 44 50Z" fill="#fffde3"/>
+ <path d="M1 50 14 35 14 65ZM99 50 86 35 86 65Z" fill="#ffe993" stroke="#fff5ca" stroke-width="2"/>
+</symbol>
+<symbol id="s-dynH" viewBox="0 0 100 100"><use href="#s-dyn"/></symbol>
+<symbol id="s-dynV" viewBox="0 0 100 100"><use href="#s-dyn" transform="rotate(90 50 50)"/></symbol>
+<symbol id="s-pico" viewBox="0 0 100 100">
+ <path d="M20 88 64 20" fill="none" stroke="#563422" stroke-width="17" stroke-linecap="round"/>
+ <path d="M20 88 64 20" fill="none" stroke="url(#cuero)" stroke-width="13" stroke-linecap="round"/>
+ <path d="M18 85 61 19" fill="none" stroke="#ffba72" stroke-width="3" stroke-linecap="round"/>
+ <path d="M14 79 28 88M33 51 46 61M37 45 50 55" stroke="#ecc463" stroke-width="5"/>
+ <path d="M9 34Q48-18 83 25L94 56 65 34 48 24Z" fill="#577198" stroke="#c6e7ff" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M10 33Q55-3 83 26L91 49 67 30 48 23Z" fill="url(#filoFrio)"/>
+ <path d="M55 8 71 16 60 40 42 32Z" fill="url(#metal)" stroke="#6b3b20" stroke-width="2.3"/>
+ <circle cx="56" cy="24" r="5" fill="#322136" stroke="#fff6c3" stroke-width="2"/>
+</symbol>
+<symbol id="s-cart" viewBox="0 0 100 100">
+ <path d="M3 93H97" stroke="#ac8b5a" stroke-width="4" stroke-linecap="round"/>
+ <g fill="#28273c" stroke="url(#filoFrio)" stroke-width="5"><circle cx="30" cy="81" r="11"/><circle cx="70" cy="81" r="11"/></g>
+ <path d="M15 42 26 18 42 27 55 7 65 25 79 14 87 42Z" fill="url(#luzMarfil)" stroke="#ad7122" stroke-width="3"/>
+ <path d="M30 40 55 8 47 42M59 40 78 14 72 42" fill="#ffe880"/>
+ <path d="M8 37H92L83 72H17Z" fill="url(#cuero)" stroke="#ffdc8d" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M6 38H94M17 72H83M23 39 28 71M77 39 72 71" stroke="url(#luzMarfil)" stroke-width="6"/>
+ <path d="M50 40 62 54 50 68 38 54Z" fill="#153d46" stroke="#f8ce81" stroke-width="3"/>
+ <path d="M50 45 56 54 50 63 44 54Z" fill="#8dfbe7"/>
+</symbol>
+<symbol id="s-boot" viewBox="0 0 100 100">
+ <path d="M16 11 61 9 58 47Q64 57 88 62L95 77 89 87 60 87 40 81 36 88H11L9 67 19 52Z" fill="url(#cuero)" stroke="#f0c388" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M12 67Q30 69 30 50V27H58V48L41 58V79L12 77Z" fill="#723c29"/>
+ <path d="M12 12 62 9 63 22 13 25Z M14 52 58 46 60 57 14 63Z M8 74 37 73 65 79 95 72V85L87 90 61 90 41 82 38 91H9Z" fill="url(#metal)"/>
+ <path d="M43 32 58 30M44 41 57 39M71 69Q82 66 88 72" fill="none" stroke="#fce4b8" stroke-linecap="round" stroke-width="5"/>
+ <path d="M29 47H43V61H29Z" fill="#301e2b" stroke="#ffd170" stroke-width="3"/>
+</symbol>

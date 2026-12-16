@@ -129,3 +129,11 @@ Los móviles en horizontal utilizan una segunda columna para controles. Las pant
 - **Más → Ajustes** permite elegir entre tres tamaños de texto, activar las pistas automáticas, silenciar los sonidos o reducir las animaciones. La opción de vibración solo aparece en dispositivos compatibles. La preferencia de movimiento reducido del sistema tiene prioridad. El borrado de la partida pide una segunda confirmación.
 - **Más → Tu progreso** muestra las victorias, los intentos y la dificultad que has alcanzado en cada ejercicio. Las victorias se agrupan por nivel entre todas las profundidades. **Viajar** separa los récords de cada profundidad.
 - En `fuente/tests/`, ejecuta `node observatorio.cjs 8000`, `node rutas.cjs 8000` y `node ajustes.cjs 8000` con Chrome, Playwright y el servidor de la raíz en marcha. El simulador de progresión usa semillas independientes y repetibles para el tablero y el jugador automático.
+
+## 3.6 · Mapa de talentos y vista de escritorio
+
+- El árbol muestra en oro las mejoras aprendidas. Los trazos discontinuos señalan el recorrido propuesto. **Ver los pasos** desglosa su coste y el saldo que quedará o los PE que faltan. La lista de ramas incluye el avance de cada una. En pantallas anchas también se puede cambiar de rama desde sus seis emblemas.
+- Las ilustraciones vectoriales de los emblemas están en `fuente/insignias.svg`. Las piezas de los poderes, las estrellas, el pico, las botas y la vagoneta están en `fuente/reliquias.svg`. El generador integra todo en un archivo para jugar sin red.
+- El tablero utiliza una columna lateral para los controles en escritorio. Los teléfonos bajos dejan espacio para la pista. Cambiar de tamaño conserva la partida en curso.
+- Con Playwright y el servidor de la raíz, ejecuta `node fuente/tests/atlas.cjs 8000` en Chrome o `WEBKIT=1 node fuente/tests/atlas.cjs 8000` en WebKit. Comprueba los importes, el reintegro, la pausa y las rotaciones en seis tamaños.
+- Después de compilar la web y de actualizar las capturas si cambian las fichas, ejecuta `python3 fuente/web/paquete.py ../Entregas` desde la raíz para obtener el ZIP portátil. Incluye la web, la comparativa y una guía de uso. La clave de Android y las partidas personales quedan fuera del paquete.

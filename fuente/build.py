@@ -47,7 +47,7 @@ images=':root{'+''.join(background(var, file) for var,file in [
     ('cave','caverna'),('wide','panorama'),('map','mapa'),('map-wide','mapa-ancho'),
     ('sky','cielo'),('sky-wide','cielo-ancho'),('guards','guardianes')])+'}'
 parts = {
-    '<!--PIEDRAS-->': '\n'.join([*gemas(), *colecciones()])+'\n'+open(d+'ornamentos.svg').read()+'\n'+open(d+'astros.svg').read(),
+    '<!--PIEDRAS-->': '\n'.join([*gemas(), *colecciones()])+'\n'+open(d+'ornamentos.svg').read()+'\n'+open(d+'astros.svg').read()+'\n'+open(d+'insignias.svg').read()+'\n'+open(d+'reliquias.svg').read(),
     '/*SALAS*/': open(d+'salas.js').read().split('if(typeof module')[0],
     '/*VIAJE*/': open(d+'viaje.js').read(),
     '/*SONIDO*/': open(d+'sonido.js').read(),

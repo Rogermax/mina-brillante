@@ -1,0 +1,66 @@
+<!-- Emblemas del árbol. Los metales se comparten con el resto de la mina. -->
+<linearGradient id="luzMarfil" x1=".2" x2=".68" y1="0" y2="1">
+ <stop stop-color="#fffdec"/><stop offset=".46" stop-color="#ffe4a3"/><stop offset=".55" stop-color="#b87531"/><stop offset="1" stop-color="#ffeab9"/>
+</linearGradient>
+<linearGradient id="filoFrio" x1="0" x2=".7" y1="0" y2="1">
+ <stop stop-color="#fff"/><stop offset=".4" stop-color="#e0e6ff"/><stop offset="1" stop-color="#386397"/>
+</linearGradient>
+<radialGradient id="lapis" cx=".35" cy=".2" r=".86">
+ <stop stop-color="#485689"/><stop offset=".45" stop-color="#222944"/><stop offset="1" stop-color="#080c1a"/>
+</radialGradient>
+<radialGradient id="crisol" cx=".48" cy=".8" r=".75">
+ <stop stop-color="#fffbe0"/><stop offset=".46" stop-color="#ffbc36"/><stop offset="1" stop-color="#eb5520"/>
+</radialGradient>
+<symbol id="em-raiz" viewBox="0 0 100 100">
+ <circle cx="50" cy="50" r="44" fill="url(#lapis)" stroke="url(#metal)" stroke-width="2"/>
+ <g stroke="url(#luzMarfil)" fill="none" stroke-width="3">
+  <ellipse cx="50" cy="50" rx="45" ry="17" transform="rotate(-32 50 50)"/>
+  <ellipse cx="50" cy="50" rx="45" ry="17" transform="rotate(32 50 50)"/>
+  <ellipse cx="50" cy="50" rx="17" ry="42"/>
+ </g>
+ <path d="M50 4 58 41 83 50 58 59 50 96 42 59 17 50 42 41Z" fill="#fed485" stroke="#181c36" stroke-width="3"/>
+ <path d="M50 4V50L42 41M50 96V50L58 59M17 50H50L42 59M83 50H50L58 41" fill="#fffdf0"/>
+ <circle cx="50" cy="50" r="10" fill="#b5fbfe" stroke="#825324" stroke-width="3"/>
+</symbol>
+<symbol id="em-prisma" viewBox="0 0 100 100">
+ <path d="M50 4 70 27 68 45 93 29 85 71 50 94 15 71 7 29 32 45 30 27Z" fill="#117567" stroke="url(#luzMarfil)" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M50 5 69 28 48 92 32 29Z" fill="#60f4cc"/>
+ <path d="M50 5 48 35 32 29Z" fill="#fffce1"/><path d="M48 35 69 28 49 90Z" fill="#02baab"/>
+ <path d="M9 33 32 49 48 91 23 62ZM92 33 69 49 52 89 78 63Z" fill="#4ddbba"/>
+ <path d="M9 33 31 48 23 62M92 33 68 49 78 63M49 9 47 37 42 34" fill="#e1fff2"/>
+ <path d="M31 29 48 35 69 28M31 31 36 70 50 92 64 70 69 32" stroke="#074949" fill="none" stroke-width="3"/>
+</symbol>
+<symbol id="em-cantera" viewBox="0 0 100 100">
+ <circle cx="50" cy="34" r="27" fill="url(#crisol)"/>
+ <path d="M3 78 26 32 38 49 55 15 72 49 78 41 98 78 49 95Z" fill="#95462f" stroke="#142134" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M3 78 26 32 24 65 54 16 48 77 78 41 71 72 98 78 50 94Z" fill="#ec8a53"/>
+ <path d="M26 32 13 59 24 53 30 57 34 46ZM55 15 35 48 49 41 54 50 58 39 70 46ZM78 41 69 56 79 53 89 61Z" fill="url(#filoFrio)"/>
+ <path d="M5 78 30 72 49 80 67 72 96 78 50 94Z" fill="url(#metal)"/>
+</symbol>
+<symbol id="em-forja" viewBox="0 0 100 100">
+ <path d="M50 94C9 92 3 55 21 29Q22 52 33 45C52 29 33 17 44 3Q67 17 65 42Q75 40 77 25C107 63 82 92 50 94Z" fill="url(#crisol)" stroke="#ffdda0" stroke-width="3"/>
+ <path d="M50 92Q17 84 28 53Q38 72 44 46L55 24C64 57 49 54 62 68Q78 61 74 47C93 72 72 91 50 92Z" fill="#b34221"/>
+ <path d="M50 93Q29 88 38 68L45 75 54 48 67 74Q68 89 50 93Z" fill="url(#luzMarfil)"/>
+</symbol>
+<symbol id="em-tiempo" viewBox="0 0 100 100">
+ <path d="M23 16H77Q75 39 56 50Q75 61 77 85H23Q25 61 44 50Q25 39 23 16Z" fill="#143c67" stroke="#a8e8ff" stroke-width="4"/>
+ <path d="M31 30H69L52 49V66L70 80H30L48 66V49Z" fill="url(#luzMarfil)"/>
+ <path d="M32 20Q34 34 42 38M31 77Q35 65 41 62" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+ <path d="M16 5H84L79 17H21ZM21 83H79L84 95H16Z" fill="url(#metal)" stroke="#ffdc96" stroke-width="2.5"/>
+ <path d="M17 21V79M83 21V79" stroke="url(#metal)" stroke-width="4"/>
+</symbol>
+<symbol id="em-fortuna" viewBox="0 0 100 100">
+ <circle cx="50" cy="50" r="44" fill="url(#metal)" stroke="#ffe3a1" stroke-width="3"/>
+ <circle cx="50" cy="50" r="35.5" stroke="#723111" stroke-width="3" fill="none"/>
+ <circle cx="50" cy="50" r="31" stroke="#fff1bc" stroke-width="2" fill="#834920"/>
+ <path d="M50 17 59 41 79 50 59 59 50 83 41 59 21 50 41 41Z" fill="#ffbf42"/>
+ <path d="M50 17V50L41 41M50 83V50L59 59M21 50H50L41 59M79 50H50L59 41" fill="#fff2c2"/>
+ <circle cx="50" cy="50" r="6" fill="#944611"/>
+</symbol>
+<symbol id="em-ingenio" viewBox="0 0 100 100">
+ <path d="M10 10Q23 19 30 20Q50 11 70 20Q77 19 90 10L84 52Q84 80 50 94Q16 80 16 52Z" fill="#502490" stroke="#ead6ff" stroke-width="3"/>
+ <path d="M12 14 49 35 88 14 82 41Q80 66 64 64L50 71 36 64Q20 66 18 41Z" fill="url(#luzMarfil)"/>
+ <path d="M19 30Q46 35 46 50Q24 68 19 30M81 30Q54 35 54 50Q76 68 81 30" fill="#201436"/>
+ <circle cx="34" cy="45" r="6" fill="#e9bfff"/><circle cx="66" cy="45" r="6" fill="#e9bfff"/>
+ <path d="M44 56 50 46 56 56 50 69Z" fill="#ac5427"/><path d="M33 69 50 79 67 69M39 80 50 86 61 80" fill="none" stroke="#edc6ff" stroke-width="3"/>
+</symbol>

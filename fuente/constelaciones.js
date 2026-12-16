@@ -68,7 +68,10 @@ function constellation(startId=chosenTalent()?.id||'raiz'){
     </div>
     <div id="atList" hidden></div>
    </div>
-   <div class="atDetails"><div id="atInfo" aria-live="polite"></div><div class="atFooter">
+   <div class="atDetails">
+    <div class="atEmblem" aria-hidden="true">${U('em-raiz')}</div>
+    <nav id="atProgress" aria-label="Progreso por rama"></nav>
+    <div id="atInfo" aria-live="polite"></div><div class="atFooter">
     <span id="atCount"></span><button id="atUndo">Deshacer</button><button id="atReset">Recuperar PE</button>
    </div></div>
   </div>
@@ -78,49 +81,107 @@ function constellation(startId=chosenTalent()?.id||'raiz'){
  const hue=b=>b<0?'#ffe5aa':T.schools[b].color;
  const icon=(id,r)=>`<use href="#${id}" x="${-r}" y="${-r}" width="${r*2}" height="${r*2}"/>`;
  const xy=(x,y)=>`translate(${x} ${y})`;
+ const progress=$('#atProgress');
+ const schoolNodes=T.schools.map((s,i)=>T.nodes.filter(n=>n.b===i));
+ progress.innerHTML=schoolNodes.map((nodes,i)=>{
+  const gate=T.gates[i];
+  return `<button data-branch="${i}" style="--ore:${hue(i)}">
+   ${U(gate.icon)}
+   <span><b>${gate.name}</b><small></small></span><i></i>
+  </button>`;
+ }).join('');
+ const branches=[...progress.querySelectorAll('button')];
+ progress.onclick=e=>{
+  const button=e.target.closest('button');
+  if(button){
+   picker.value=button.dataset.branch;
+   chooseBranch();
+  }
+ };
+ function updateCounts(){
+  for(const [i,nodes] of schoolNodes.entries()){
+   const button=branches[i],total=nodes.length,n=nodes.filter(t=>owned.has(t.id)).length;
+   const name=T.schools[i].name;
+   button.querySelector('small').textContent=n+' / '+total;
+   button.setAttribute('aria-label',name+', '+n+' de '+total+' talentos');
+   button.style.setProperty('--mastery',(100*n/total)+'%');
+   picker.querySelector('[value="'+i+'"]').textContent=name+' · '+n+'/'+total;
+  }
+ }
+ function showRoad(){
+  const extra=S.pe-plan.cost;
+  const items=plan.list.map(n=>`<li>${U(n.icon)}<span>${n.name}</span><b>${n.cost} PE</b></li>`).join('');
+  return `<details class="atBill">
+   <summary>Ver los ${plan.list.length} pasos</summary>
+   <ol>${items}</ol>
+   <div><span>${extra<0?'Te faltan':'Te quedarán'}</span><b>${Math.abs(extra)} PE</b></div></details>`;
+ }
  const circle=(r,cls)=>`<circle class="${cls}" r="${r}"/>`;
- const star=(r,x,y)=>`<path d="M0 -${r} Q0 0 ${r} 0 Q0 0 0 ${r} Q0 0 -${r} 0 Q0 0 0 -${r}" transform="${xy(x,y)}"/>`;
  function art(){
-  let seed=496,skyMarks='';
+  // Un trazo por tamaño de estrella evita instanciar miles de círculos al hacer zoom.
+  let seed=496,flashes='';
+  const dust=['',''];
   const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
   for(let i=0;i<1000;i++){
    const x=Math.round(rnd()*2800)-1400,y=Math.round(rnd()*2800)-1400;
-   skyMarks+=i%17===0?star(4,x,y):`<circle cx="${x}" cy="${y}" r="${i%5===0?1.5:.85}"/>`;
+   if(i%17===0)flashes+=`M${x} ${y-4}q0 4 4 4q-4 0 -4 4q0 -4 -4 -4q4 0 4 -4Z`;
+   else dust[i%5===0?0:1]+=`M${x} ${y}h.01`;
   }
-  let rings='';
+  const skyMarks=`<path d="${flashes}"/><g stroke="#fff6ce" stroke-linecap="round">
+   <path d="${dust[0]}" stroke-width="3"/><path d="${dust[1]}" stroke-width="1.7"/></g>`;
+  let rings='',filigree='';
+  for(const [i,group] of T.groups.entries()){
+   const tint=hue(i);
+   filigree+=`<g transform="rotate(${i*60})" style="color:${tint}">
+    <path d="M0 -46 Q-348 -495 -419 -1245 Q-397 -1314 0 -1340 Q397 -1314 419 -1245 Q348 -495 0 -46Z" class="sector"/>
+    <path d="M0 -205Q-191 -449 -416 -1157M0 -205Q191 -449 416 -1157M0 -488V-1320" fill="none"/>
+    <path d="M0 -1245 22 -1300 0 -1344 -22 -1300Z M0 -1200 9 -1220 0 -1240 -9 -1220Z" fill="currentColor"/>
+   </g>`;
+   for(const {crown:c} of group){
+    filigree+=`<g transform="${xy(c.x,c.y)}" style="color:${tint}">
+     <circle r="135" fill="url(#atPool)" stroke="currentColor"/>
+     <circle r="126" stroke="currentColor" stroke-dasharray="2 8"/>
+     <circle r="87" stroke="currentColor" stroke-width="2.4"/>
+    </g>`;
+   }
+  }
   for(const r of [62,110,155,182,320,463,485,612,735,754,895,1054,1190,1325,1348]){
    rings+=circle(r,'orbit');
   }
+  let ticks='';
+  const tick=(angle,a,b)=>{
+   const x=Math.cos(angle),y=Math.sin(angle);
+   return `M${(a*x).toFixed(1)} ${(a*y).toFixed(1)}L${(b*x).toFixed(1)} ${(b*y).toFixed(1)}`;
+  };
   for(const r of [163,470,740,1336]){
    const count=r<200?60:r<500?180:360;
-   for(let j=0;j<count;j++){
-    const len=j%5===0?8:3;
-    rings+=`<path d="M0 ${r}v${len}" transform="rotate(${j*360/count})"/>`;
-   }
+   for(let j=0;j<count;j++)ticks+=tick(j*2*Math.PI/count,r,r+(j%5===0?8:3));
   }
-  for(let j=0;j<12;j++){
-   rings+=`<path d="M0 50V1348" transform="rotate(${j*30})"/>`;
-  }
+  for(let j=0;j<12;j++)ticks+=tick(j*Math.PI/6,50,1348);
+  rings+=`<path d="${ticks}"/>`;
   for(const g of T.groups)for(const {crown:c} of g){
    rings+=`<g transform="${xy(c.x,c.y)}" style="color:${hue(c.b)}">${circle(133,'orbit')}${circle(80,'orbit')}${circle(54,'orbit')}<path d="M0 -76 66 38 -66 38ZM0 76 66 -38 -66 -38Z"/></g>`;
   }
-  const lines=T.edges.map(([a,b],i)=>`<path id="edge${i}" d="M${a.x} ${a.y}L${b.x} ${b.y}"/>`).join('');
+  const lines=['base','next','active','road'].map(state=>`<path class="${state}"/>`).join('');
   const marks=T.nodes.map(n=>{
    const gate=n.kind==='gate',center=n===T.core,major=n.kind==='crown';
    const r=center?38:gate?30:major?34:20;
    return `<g class="atNode ${n.kind==='root'?'origin':n.kind}" style="color:${hue(n.b)}" data-skill="${n.id}" transform="${xy(n.x,n.y)}">
     ${circle(Math.max(32,r+7),'hot')}${circle(r+5,'aura')}
     ${major||center?`<rect class="bezel" x="-${r*.78}" y="-${r*.78}" width="${r*1.56}" height="${r*1.56}" transform="rotate(45)"/>`:''}
-    ${circle(r,'rim')}${circle(r-4,'face')}${icon(n.icon,r*.69)}
+    ${circle(r,'rim')}${circle(r-4,'face')}${icon(n.icon,r*(center ? .94 : gate ? .81 : .7))}
+    ${n.kind==='small'?'<path d="M0 -12 10 0 0 12 -10 0Z" class="atInset"/>':''}
     ${gate?`<g transform="translate(0 41)"><rect x="-45" y="-11" width="90" height="23" rx="8" class="tag"/><text y="6">${n.name}</text></g>`:''}
     ${major?`<text class="atMajor" y="58">${n.name}</text>`:''}
     <path d="M-5 0 -1 4 6 -4" transform="translate(${r*.72} ${-r*.72})" class="tick"/>
    </g>`;
   }).join('');
   sky.innerHTML=`<defs>
+   <radialGradient id="atPool"><stop offset="0" stop-color="#29385f"/><stop offset=".73" stop-color="#111327"/><stop offset="1" stop-color="#030612"/></radialGradient>
    <radialGradient id="gemHalo"><stop offset="0" stop-color="#ffebae" stop-opacity=".45"/><stop offset="1" stop-color="#eaa95b" stop-opacity="0"/></radialGradient>
    <radialGradient id="atStone" cx=".35" cy=".2" r=".85"><stop stop-color="#365365"/><stop offset="1" stop-color="#07111d"/></radialGradient>
    </defs>
+   <g class="atFiligree">${filigree}</g>
    <g class="atDust">${skyMarks}</g>
    <g class="atRings">${rings}</g>
    <g class="atEdges">${lines}</g>
@@ -161,11 +222,13 @@ function constellation(startId=chosenTalent()?.id||'raiz'){
  }
  function refresh(){
   owned=new Set(['raiz',...S.talents]);route=T.paths(owned);
+  updateCounts();
   $('#atPe').textContent=S.pe+' PE';
   $('#atCount').textContent=S.talents.length+' / '+(T.nodes.length-1);
   $('#atReset').disabled=$('#atUndo').disabled=!S.talents.length;
  }
  function highlight(){
+  for(const [i,el] of branches.entries())el.setAttribute('aria-pressed',String(i===focus.b));
   const path=new Set(plan.list.map(n=>n.id));
   for(const el of sky.querySelectorAll('[data-skill]')){
    const n=at(el.dataset.skill);
@@ -175,11 +238,14 @@ function constellation(startId=chosenTalent()?.id||'raiz'){
    el.classList.toggle('chosen',n===focus);
    el.classList.toggle('itinerary',path.has(n.id));
   }
-  const links=sky.querySelector('.atEdges').children;
-  T.edges.forEach(([a,b],i)=>{
+  // Todos los enlaces con el mismo estado se dibujan en una sola capa.
+  const strokes={base:'',next:'',active:'',road:''};
+  for(const [a,b] of T.edges){
    const p=owned.has(a.id),q=owned.has(b.id);
-   links[i].setAttribute('class',p&&q?'active':(path.has(a.id)||p)&&(path.has(b.id)||q)?'road':p||q?'next':'');
-  });
+   const state=p&&q?'active':(path.has(a.id)||p)&&(path.has(b.id)||q)?'road':p||q?'next':'base';
+   strokes[state]+=`M${a.x} ${a.y}L${b.x} ${b.y}`;
+  }
+  for(const el of sky.querySelector('.atEdges').children)el.setAttribute('d',strokes[el.getAttribute('class')]);
  }
  function renderList(){
   const s=T.schools[school];
@@ -231,6 +297,7 @@ function constellation(startId=chosenTalent()?.id||'raiz'){
    <small>${learned?'✓ Aprendido':cost}</small></div>
    <p>${aim===n?'<b>Tu objetivo · </b>':''}${n.desc}${rank>0?' · '+rank+' de 10':''}</p>
    ${toast?`<p class="atNote">${toast}</p>`:!learned&&!afford&&num===1?`<p class="atNote">Te faltan ${plan.cost-S.pe} PE.</p>`:''}
+   ${num>1?showRoad():''}
    ${actions}`;
   if($('#atNext'))$('#atNext').onclick=()=>select(target||T.core);
   if($('#atStep'))$('#atStep').onclick=()=>select(next);
@@ -251,6 +318,8 @@ function constellation(startId=chosenTalent()?.id||'raiz'){
   if(n.b>=0)school=n.b;
   picker.value=n===T.core&&mode==='map'?-1:school;
   plan=route(n.id);highlight();describe();
+  const panel=$('.atDetails');
+  if(panel.scrollHeight>panel.clientHeight)panel.scrollTop=progress.offsetHeight?Math.max(0,info.getBoundingClientRect().top-panel.getBoundingClientRect().top+panel.scrollTop-10):0;
   if(mode==='list'){
    const sc=list.scrollTop,open=list.querySelector('details')?.open;
    renderList();list.querySelector('details').open=!!open;list.scrollTop=sc;

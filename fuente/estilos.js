@@ -11,7 +11,7 @@ function useStyle(k){
  document.documentElement.dataset.style=k;
  const theme=document.querySelector('meta[name=theme-color]');
  if(theme)theme.content=styles[k].meta;
- $('.brand use').setAttribute('href','#'+styles[k].ic);
+ for(const mark of document.querySelectorAll('.brand use,.runBrand use'))mark.setAttribute('href','#'+styles[k].ic);
 }
 function styleMenu(){
  if(G&&(busy||G.over))return;
