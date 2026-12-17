@@ -1,10 +1,10 @@
-// Prueba local con el mismo prefijo que Pages. VERSION_ANTERIOR puede apuntar a las webs 2.6 o 3.7 exportadas.
+// Prueba local con el mismo prefijo que Pages. VERSION_ANTERIOR puede apuntar a las webs 2.6, 3.7 o 3.8 exportadas.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const app=path.resolve(__dirname,'../..');
 let serving=process.env.VERSION_ANTERIOR||app,previousWorker=false;
-const content={'index.html':'text/html','mina.html':'text/html','sw.js':'text/javascript',
+const content={'index.html':'text/html','mina.html':'text/html','valle.html':'text/html','sw.js':'text/javascript',
  'fuente/tren/arte/cobre.webp':'image/webp','fuente/tren/arte/jardin.webp':'image/webp','fuente/tren/arte/aurora.webp':'image/webp',
  'icon-192.png':'image/png','icon-512.png':'image/png','manifest.webmanifest':'application/manifest+json'};
 const server=http.createServer((req,res)=>{
@@ -38,21 +38,23 @@ const server=http.createServer((req,res)=>{
    const state=await p.evaluate(async()=>{
     for(let i=0;i<80;i++){
      const keys=await caches.keys(),reg=await navigator.serviceWorker.getRegistration();
-     if(keys.includes('mina-3.8')&&!keys.some(k=>k==='mina-2.6'||k==='mina-3.7')&&
+     if(keys.includes('mina-3.9')&&!keys.some(k=>['mina-2.6','mina-3.7','mina-3.8'].includes(k))&&
        reg.active?.state==='activated'&&reg.active===navigator.serviceWorker.controller){
-      const cache=await caches.open('mina-3.8'),html=await cache.match('mina.html');
-      if(await cache.match('fuente/tren/arte/cobre.webp')&&(await html?.text())?.includes('window.MINA_WEB="3.8"'))return 'ready';
+      const cache=await caches.open('mina-3.9'),html=await cache.match('index.html');
+      if(await cache.match('fuente/tren/arte/cobre.webp')&&await cache.match('valle.html')&&(await html?.text())?.includes('window.MINA_WEB="3.9"'))return 'ready';
      }
      await new Promise(resolve=>setTimeout(resolve,65));
     }
     return (await caches.keys()).join(',');
    });
-   assert.equal(state,'ready','La caché de 3.8 debe contener la campaña y sus paisajes');
+   assert.equal(state,'ready','La caché de 3.9 debe contener la campaña y sus paisajes');
   };
   const checkApp=async()=>{
-   await p.waitForFunction(()=>window.MINA_WEB==='3.8');
-   assert.equal(await p.locator('.story h1').innerText(),'El puente del río');
-   assert.equal(await p.locator('#coins').innerText(),'150');
+   await p.waitForFunction(()=>window.MINA_WEB==='3.9');
+   assert.match(await p.locator('#playCurrent').innerText(),/Jugar el nivel 41/);
+   assert.equal(await p.locator('.node.cur').getAttribute('data-l'),'41');
+   const current=await p.evaluate(()=>window.__ev('S'));
+   for(const [key,v] of Object.entries(fixture))assert.deepEqual(current[key],v,key);
   };
   await p.goto(root);
   await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
@@ -60,39 +62,41 @@ const server=http.createServer((req,res)=>{
    tree:['guante1','vida1','oro1'],inv:{guante:2,pico:4,iman:3},bo:{dyn:7,bomb:2,star:5},
    name:'Partida local de prueba',sound:false,pets:{topo:true},pet:'topo',lives:6};
   const version=await p.evaluate(()=>window.MINA_WEB);
-  if(serving!==app&&version==='3.7'){
-   // Una persona que terminó el capítulo corto 3.7 debe poder continuar desde la portada.
+  if(serving!==app&&['3.7','3.8'].includes(version)){
+   if(version==='3.8')fixture.tren={built:6,wins:4,brain:3,trips:0,path:[],colors:[0,1],paint:1};
+   // Las obras del valle y el ferrocarril de una partida anterior conservan sus ventajas.
    const before=await p.evaluate(state=>{
     localStorage.setItem('mina-brillante-v1',JSON.stringify(state));
     V.dig(s,2);V.win(s,0);V.build(s,0);V.dig(s,1);V.dig(s,6);V.win(s,1);V.build(s,1);
     V.dig(s,3);V.dig(s,8);V.win(s,2);V.build(s,2);V.dig(s,7);V.color(s,'aurora');save();
     return {valley:localStorage.getItem(KEY),campaign:localStorage.getItem('mina-brillante-v1')};
    },fixture);
-   assert.equal(await p.locator('#railNav').count(),0);
+   assert.equal(await p.locator('#railNav').count(),version==='3.8'?1:0);
    // Llega la portada, pero el teléfono pierde cobertura antes de completar el paquete.
    previousWorker=true;serving=app;await p.reload();
-   await p.waitForFunction(()=>window.MINA_WEB==='3.8');
-   await c.setOffline(true);await click('#railNav');
-   assert.match(await p.locator('dialog[open]').innerText(),/Falta descargar el taller/);
+   await checkApp();
+   await c.setOffline(true);await click('#goValley');
+   await p.waitForSelector('#ov:visible .baseRoom h2');
+   assert.match(await p.locator('#sheet').innerText(),/Falta descargar el valle/);
    assert.equal(await old(),before.campaign);
    await c.setOffline(false);previousWorker=false;await p.reload();
    await checkCache();
-   assert.equal(await p.evaluate(()=>localStorage.getItem(KEY)),before.valley);
-   assert.equal(await old(),before.campaign);
-   assert.equal(await p.evaluate(()=>s.sky),'aurora');
-   assert.match(await p.locator('.story').innerText(),/Las ruedas/);
+   await checkApp();
+   assert.deepEqual(await p.evaluate(()=>window.__ev('villageState.built')),[0,1,2]);
+   assert.equal(await p.evaluate(()=>window.__ev('passOpts(3).village.pick')),1);
    await c.setOffline(true);
-   await click('.story .trainLink');
-   await p.waitForSelector('#railScreen');
-   const current=await p.evaluate(()=>window.__ev('S'));
-   for(const [key,v] of Object.entries(fixture))assert.deepEqual(current[key],v,key);
-   assert.deepEqual(current.tren,{wins:0,brain:0,built:0,path:[],trips:0,colors:[0],paint:0});
-   await click('[data-rail=play]');
-   assert.match(await p.locator('.mission').innerText(),/41/);
-   await click('.mission #x');await click('#goValley');await p.waitForSelector('.valleyStation');
+   await click('#goValley');await p.waitForSelector('#railNav');
+   assert.equal(await p.evaluate(()=>localStorage.getItem(KEY)),before.valley);
+   assert.equal(await p.evaluate(()=>s.sky),'aurora');
+   assert.match(await p.locator('.story').innerText(),/Ferrocarril del valle/i);
+   await click('#railNav');await p.waitForSelector('#railScreen');
+   await checkApp();
+   const train=await p.evaluate(()=>window.__ev('S.tren'));
+   assert.deepEqual(train,fixture.tren||{wins:0,brain:0,built:0,path:[],trips:0,colors:[0],paint:0});
+   await click('[data-rail=close]');await click('#goValley');await p.waitForSelector('#railNav');
    assert.equal(await p.evaluate(()=>localStorage.getItem(KEY)),before.valley);
    assert.deepEqual(errors,[]);
-   console.log('OK · Prólogo de 3.7, cielo y partida de nivel 41 en 3.8. Acceso al taller sin conexión.');
+   console.log('OK · Actualización de '+version+' a 3.9 con cortes de conexión, cielo, tren y nivel 41.');
    return;
   }
   if(serving!==app){
@@ -100,15 +104,18 @@ const server=http.createServer((req,res)=>{
    await p.evaluate(state=>window.__ev('load('+JSON.stringify(state)+');save()'),fixture);
    serving=app;
    console.log('La versión 2.6 ha creado la partida y su caché.');
-  }else await p.evaluate(state=>localStorage.setItem('mina-brillante-v1',JSON.stringify(state)),fixture);
-  const previous=await old();
+  }else await p.evaluate(state=>window.__ev('load('+JSON.stringify(state)+');save()'),fixture);
   await p.reload();
   await checkApp();
-  assert.equal(await old(),previous);
-  // Un dispositivo que ya tenía el juego instalado debe actualizar los dos HTML.
+  const saved=JSON.parse(await old());
+  for(const [key,v] of Object.entries(fixture))assert.deepEqual(saved[key],v,key);
   await checkCache();
   await shot('portada');
-  await click('#opinion');
+  await click('#goValley');await p.waitForSelector('.story');
+  assert.equal(await p.locator('.story h1').innerText(),'El puente del río');
+  const beforeExcavation=await old();
+  await click('#info');
+  await click('dialog [data-do=opinion]');
   await p.fill('#thought','Me gusta la mina.');
   await click('[data-do=sendThought]');
   assert.equal(await p.evaluate(()=>window.shared.text),'Mina Brillante · El valle de las estrellas\n\nMe gusta la mina.');
@@ -119,17 +126,17 @@ const server=http.createServer((req,res)=>{
   await click('dialog [data-do=play]');
   await click('.grid .gem[data-v="0"]');
   assert.equal(await p.evaluate(()=>rounds.get(0).board.moves),9);
-  assert.equal(await old(),previous);
+  assert.equal(await old(),beforeExcavation);
   await c.setOffline(true);
   await click('.campaignLink');
-  await p.waitForURL(root+'mina.html');
+  await p.waitForURL(root+'index.html');
   await p.waitForSelector('#goValley');
   const current=await p.evaluate(()=>window.__ev('S'));
   for(const [key,v] of Object.entries(fixture))assert.deepEqual(current[key],v,key);
   assert.equal(await p.locator('.node.cur').getAttribute('data-l'),'41');
   await shot('campana');
   await click('#goValley');
-  await p.waitForURL(root+'index.html');
+  await p.waitForURL(root+'valle.html');
   await click('.story [data-do=play]');
   assert.equal(await p.evaluate(()=>rounds.get(0).board.moves),9);
   await p.reload();

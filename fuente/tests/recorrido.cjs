@@ -63,7 +63,7 @@ async function journey(){
   if(win||gold){
    while(learn.length&&Talents.learn(S,learn[0]))learn.shift();
    if(wins>159)throw Error('Demasiadas partidas para pagar el tren');
-   click('[data-rail=play]');click('#go');
+   click('[data-rail=play]');if(!G)click('.mission #go');
    for(let i=0;i<150;i++){
     if(G.over){
      if(G.win)break;
@@ -74,7 +74,7 @@ async function journey(){
      await hitTile(next.i);moves++;
     }
    }
-   await until('#wonRail');click('#wonRail');wins++;
+   await until('#wonRail');click('.roadDetails summary');click('#wonRail');wins++;
    if(wins%10===0)console.log(wins+' niveles · '+moves+' jugadas · '+S.tren.built+' obras · '+S.coins+' monedas');
    continue;
   }

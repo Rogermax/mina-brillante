@@ -1,25 +1,14 @@
 /* El ferrocarril del valle */
-#gameRoutes{display:flex;gap:10px;justify-content:center;max-width:560px;margin:6px auto 0;padding-inline:12px}
-#gameRoutes>a,#gameRoutes>button,.railWin,.railPrompt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;background:linear-gradient(#292847,#1d1b37);box-shadow:inset 0 1px 0 #ffffff0f;color:#fff4d7;border:1px solid #9487b6;border-radius:22px;font-weight:700;line-height:1.13}
-#gameRoutes>*{text-decoration:none;padding:4px 14px;font-size:clamp(16px,1rem,21px)}
-#gameRoutes svg,.railWin svg{width:30px;height:30px;flex:none}
-#openTrain span{padding:3px 8px;font-size:.92em;font-variant-numeric:tabular-nums;background:#101329;color:#ffe0a2;border-radius:14px}
-#gameRoutes #openTrain.available{background:linear-gradient(#ffe49e,#d99f55);border-color:#ffe8b7;color:#28180e}
-body:has(#play:not([hidden])) #gameRoutes{display:none}
-body:has(#gameRoutes) #streakBar{top:calc(114px + env(safe-area-inset-top,0px))}
+.railWin,.railPrompt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;background:linear-gradient(#292847,#1d1b37);box-shadow:inset 0 1px 0 #ffffff0f;color:#fff4d7;border:1px solid #9487b6;border-radius:22px;font-weight:700;line-height:1.13}
+.railWin svg{width:30px;height:30px;flex:none}
 #railScreen:focus{outline:none}
-#gameRoutes a:focus-visible,#railScreen :is(button,a):focus-visible{outline:3px solid #a6ebff;outline-offset:3px}
+#railScreen :is(button,a):focus-visible{outline:3px solid #a6ebff;outline-offset:3px}
 .railWin,.railPrompt{width:100%;margin:12px auto 5px;padding:10px 12px;border-radius:13px;font-size:max(17px,.93rem);line-height:1.25;color:#ffdf9a}
 .railWin{text-align:left;gap:12px}
 .railWin span{flex:1}
 .railWin i{font:32px/1 Georgia,serif}
 .railWin small{display:block;font-size:.92em;color:#e3e3fc}
 .railPrompt{text-align:center}
-@media(max-width:365px){
- #gameRoutes{gap:6px;padding-inline:5px}
- #gameRoutes>a,#gameRoutes>button{padding-inline:7px;gap:5px;font-size:16px}
- #gameRoutes svg{width:26px;height:26px}
-}
 #ov:has(#railScreen){background:radial-gradient(ellipse at 30% 0%,#1a1739e0,#060917f5);padding:max(15px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overscroll-behavior:contain}
 #sheet:has(#railScreen){width:min(100%,560px);padding:0;border-radius:22px;border:1px solid #c1a671;box-shadow:0 20px 70px #030411cc,inset 0 0 0 4px #0f112966;background:radial-gradient(125% 80% at 20% 5%,#3b3059aa,transparent 80%),linear-gradient(148deg,#21213e,#101329);color:#f7f4ff}
 #railScreen{--paper:#ffedc8;--light:#ffda90;--slate:#cfcde7;--faint:#a498c34d;--book:Georgia,serif;padding:14px 18px 20px;font:1rem/1.32 'Atkinson Hyperlegible',Arial,sans-serif}
@@ -101,7 +90,7 @@ body:has(#gameRoutes) #streakBar{top:calc(114px + env(safe-area-inset-top,0px))}
 .rwMeter span{display:block;color:#ceefea;line-height:1.2}
 .rwTools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(hover:hover){
- #gameRoutes>*:hover,.rwPlace:not(:disabled):hover,.rwBtn:not(:disabled):hover,.railWin:hover,.rwSquare:not(:disabled):hover{filter:brightness(1.15)}
+ .rwPlace:not(:disabled):hover,.rwBtn:not(:disabled):hover,.railWin:hover,.rwSquare:not(:disabled):hover{filter:brightness(1.15)}
 }
 @media(min-width:820px){
  #sheet:has(#railScreen){width:min(100%,1080px)}

@@ -28,7 +28,7 @@ function stats(){
    <ul>${levels.slice(0,5).map(levelRow).join('')}</ul>
    ${levels.length>5?`<details><summary>Ver niveles anteriores (${levels.length-5})</summary>
    <ul>${levels.slice(5).map(levelRow).join('')}</ul></details>`:''}`:'<p>Al jugar el primer nivel verás aquí tus resultados.</p>'}
-  <button class="btn ghost" id="logTravel">Ver mis récords en Viajar</button>
+  <button class="btn ghost" id="logTravel">Ver mis récords en el mapa</button>
  </section>`);
  $('#x').onclick=closeSheet;
  $('#logTravel').onclick=()=>travel();

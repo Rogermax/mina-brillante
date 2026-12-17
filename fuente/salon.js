@@ -14,9 +14,8 @@ function gamesGallery(){
   ['evWater','mapa','Acueductos','Orienta los canales para llevar el agua.',roomProgress('agua')],
   ['evSky','cielo','Astrolabio','Retira parejas y descubre las capas.',roomProgress('astro')]
  ];
- return `<p class="roomIntro">Sin gastar vidas y a tu ritmo.</p><div class="gallery">${games.map(([id,style,title,desc,state])=>
-  `<button id="${id}" data-game-style="${style}"><span><strong>${title}</strong>${desc}${state?`<small>${state}</small>`:''}</span><i aria-hidden="true">›</i></button>`).join('')}</div>
-  <h3 class="eventHeading">Retos de la mina</h3>`;
+ return `<div class="gallery">${games.map(([id,style,title,desc,state])=>
+  `<button id="${id}" data-game-style="${style}"><span><strong>${title}</strong>${desc}${state?`<small>${state}</small>`:''}</span><i aria-hidden="true">›</i></button>`).join('')}</div>`;
 }
 function roomProgress(id){
  const r=S.rooms?.[id];
@@ -77,11 +76,11 @@ function room(id){
   const verdict=water?'El agua llega a todos los canales.':'Has retirado todas las parejas.';
   sheet(`<div class="roomWin ${id}"><div>${U(t.icon)}</div><h2>${t.name} · ${b.level}</h2></div>
     <div class="roomStars" aria-label="${stars} de 3 estrellas">${'★'.repeat(stars)}<span>${'☆'.repeat(3-stars)}</span></div>
-    <p class="center">${verdict}${sample?'':' +1 señal para el tren.'}</p><p class="center big"><b>+${pe} PE · +${coins} monedas</b></p>
+    <p class="center">${verdict}${sample||!course().train?'':' +1 señal para el tren.'}</p><p class="center big"><b>+${pe} PE · +${coins} monedas</b></p>
     <button class="btn green" id="roomNext">Jugar el nivel ${r.level}</button>
     <button class="btn ghost" id="roomBack">Otros juegos</button>
     <button class="btn ghost" id="x">Volver a la mina</button>`);
-  $('#roomNext').onclick=again;$('#roomBack').onclick=chestSheet;$('#x').onclick=closeSheet;
+  $('#roomNext').onclick=again;$('#roomBack').onclick=miniRoom;$('#x').onclick=closeSheet;
  }
  if(solved())return complete();
  save();
@@ -153,6 +152,6 @@ function room(id){
    <button class="btn blue" id="restart">Reiniciar el nivel ${b.level}</button><button class="btn ghost" id="x">Seguir jugando</button>`);
   $('#x').onclick=again;$('#restart').onclick=()=>{r.board=null;again()};
  };
- $('#x').onclick=closeSheet;$('#roomOther').onclick=chestSheet;
+ $('#x').onclick=closeSheet;$('#roomOther').onclick=miniRoom;
  repaint();
 }

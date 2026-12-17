@@ -1,11 +1,21 @@
 # Mina Brillante
 
-Puzle de gemas sin anuncios: las vidas y ayudas se ganan con ejercicios mentales.
-Pensado para jugadores mayores (texto grande, sin prisas), en español.
+Puzle de gemas sin anuncios. Las vidas y ayudas se ganan con ejercicios mentales.
+Pensado para jugadores mayores, con texto grande, sin prisas y en español.
 
-[El valle de las estrellas](https://rogermax.github.io/mina-brillante/) · [Mi tren](https://rogermax.github.io/mina-brillante/mina.html?tren=1) · [Mi partida habitual](https://rogermax.github.io/mina-brillante/mina.html)
+[Jugar a Mina Brillante](https://rogermax.github.io/mina-brillante/) · [Probar el inicio en otra partida](https://rogermax.github.io/mina-brillante/?ensayo=1) · [Practicar solo el primer nivel](https://rogermax.github.io/mina-brillante/?prueba=guia)
 
-Los tres retos del valle son el prólogo. **Tren** abre el taller desde el primer día. **Mi partida** lleva a la campaña de gemas. Cada victoria suma una vía y cada ejercicio de Mente superado, una señal. Al volver al valle después de abrir la cámara se ve el tren con las piezas ya montadas.
+La pantalla principal muestra **el nivel actual**. Al ganar se puede jugar el siguiente directamente. Las primeras cuatro partidas enseñan a recoger rubíes, combinar otros colores, romper rocas y bajar oro. Los demás lugares son opcionales.
+
+| Al superar | Se abre | Qué aporta a los niveles |
+| --- | --- | --- |
+| 2 | Mente | Parejas recomienda una vida si te falta alguna, o una bomba si tienes todas. También puedes elegir otro premio o juego. |
+| 3 | Mejoras | El primer talento sugerido añade un movimiento a cada nivel. También están el árbol completo y la tienda. |
+| 5 | Valle | El puente da un pico en niveles con rocas. El molino añade un movimiento en niveles con oro. La cúpula coloca una estrella contra los guardianes. |
+| 7 | Valle → Tren | Cada victoria aporta una vía desde el principio. Los juegos mentales dan señales. Invierte las monedas de los niveles para montar el tren y ganar mejoras permanentes. |
+| 10 | Eventos | Cada semana hay tres etapas sin perder vidas. Sus poderes, puntos y monedas se reciben en la partida principal. |
+
+En **Menú → Cómo jugar** se puede repetir la práctica y consultar los hitos. **Ver mapa** permite volver a una mina anterior. **Mente → Más juegos** reúne Mosaico, Acueductos y Astrolabio.
 
 Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o IA) se hace aquí.
 
@@ -13,10 +23,11 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 
 | Ruta | Qué es |
 |---|---|
-| `index.html`, `mina.html`, `sw.js`, `manifest.webmanifest`, `icon-*.png`, `.nojekyll` (raíz) | **Web publicada.** GitHub Pages sirve la raíz de `main`. Se generan con el script; **no editarlas a mano**. |
+| `index.html`, `valle.html`, `mina.html`, `sw.js`, `manifest.webmanifest`, `icon-*.png`, `.nojekyll` (raíz) | **Web publicada.** GitHub Pages sirve la raíz de `main`. Las genera el script. Edita las fuentes. |
+| `fuente/camino/` | Inicio, tutorial, desbloqueos, mapas semanales e ilustración de las minas. Las dos páginas comparten `avance.js`. |
 | `fuente/tren/` | Reglas de la línea, ilustraciones de las estaciones, tren en SVG, taller y puzles de vías. El valle y la campaña comparten las reglas y el dibujo. |
-| `fuente/valle/` | Capítulo de entrada. La plantilla, el arte y los puzles se compilan en `index.html` con `fuente/web/valle.py`. |
-| `fuente/src.html` | La campaña de `mina.html` contiene la interfaz, el mapa, la tienda, los retos y renacer (HTML+CSS+JS). Tiene marcadores `/*ENGINE*/`, `/*LEVELS*/`, `/*MOVES*/`, `/*EXGAMES*/` que rellena el build. |
+| `fuente/valle/` | Obras opcionales. La plantilla, el arte y los puzles se compilan en `valle.html` con `fuente/web/valle.py`. |
+| `fuente/src.html` | La campaña de `index.html` contiene la interfaz, el mapa, la tienda, los retos y renacer (HTML+CSS+JS). Tiene marcadores `/*ENGINE*/`, `/*LEVELS*/`, `/*MOVES*/`, `/*EXGAMES*/` que rellena el build. |
 | `fuente/engine.js` | Motor del tablero (gemas, poderes, hielo, cadenas, lava, jefe, daño por intensidad). Se usa en el juego y en Node para simular. |
 | `fuente/levels.js`, `moves.json`, `stars.json` | Niveles 1-30 hechos a mano, sus movimientos y umbrales de estrellas. |
 | `fuente/exgames.js` | Ejercicios mentales que sustituyen a los anuncios. |
@@ -28,17 +39,17 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 ## Construir y publicar la web
 
 ```bash
-python3 fuente/web/build_web.py 3.8      # versión que verá el jugador
+python3 fuente/web/build_web.py 3.9      # versión que verá el jugador
 git status --short
 # Revisa los cambios y añade las fuentes modificadas junto con la web generada.
-git add index.html mina.html sw.js manifest.webmanifest icon-192.png icon-512.png .nojekyll
-git commit -m "Mina Brillante 3.8" && git push origin main
+git add index.html valle.html mina.html sw.js manifest.webmanifest icon-192.png icon-512.png .nojekyll
+git commit -m "Mina Brillante 3.9" && git push origin main
 ```
 
 `build_web.py` llama a `fuente/build.py` (que junta todo en `fuente/index.html`, ignorado por git), mete las fuentes tipográficas en línea, añade PWA (manifest + `sw.js` red-primero) y escribe el resultado en la raíz. Requiere Python 3 con Pillow (`pip install pillow`).
-Tras el push, Pages tarda 1-2 minutos. Los jugadores reciben la versión nueva al abrir el juego con conexión; no hace falta reinstalar nada.
+Tras el push, Pages tarda 1-2 minutos. Los jugadores reciben la versión nueva al abrir el juego con conexión. La actualización conserva los datos del navegador.
 
-Para probar en local, ejecuta `python3 -m http.server 8000 --bind 127.0.0.1` en la raíz. Abre http://127.0.0.1:8000/ para el valle o http://127.0.0.1:8000/mina.html para la campaña. En la consola de la campaña, `window.__ev(code)` sirve para las pruebas.
+Para probar en local, ejecuta `python3 -m http.server 8000 --bind 127.0.0.1` en la raíz. Abre http://127.0.0.1:8000/ para los niveles o http://127.0.0.1:8000/valle.html para el valle. En la consola de la campaña, `window.__ev(code)` sirve para las pruebas.
 
 ## Niveles y calibrado
 
@@ -160,3 +171,12 @@ Los móviles en horizontal utilizan una segunda columna para controles. Las pant
 - La web sin conexión y el ZIP incluyen `fuente/tren/arte/{cobre,jardin,aurora}.webp`. Cada archivo contiene dos panoramas. Conserva la ruta al desplegar.
 - `node fuente/tests/ferrocarril.cjs` prueba las reglas, las pistas, el pago único y los pedidos. Con servidor local en el puerto 8000, `node fuente/tests/tren.cjs 8000` y `WEBKIT=1 node fuente/tests/tren.cjs 8000` prueban la interfaz con una partida desechable. `node fuente/tests/recorrido.cjs 8000` juega la campaña desde cero hasta la última obra sin introducir recursos. Requiere varios minutos.
 - `VERSION_ANTERIOR=/ruta/a/web-3.7 node fuente/tests/publicacion.cjs` simula un prólogo completado, un corte de conexión durante la actualización y un regreso al nivel 41.
+## 3.9 · Los niveles primero
+
+- La campaña se sirve en `index.html`. Los enlaces de la 3.8 a `mina.html` conservan parámetros y fragmento. El acceso directo al tren se abre una vez y la siguiente entrada muestra los niveles. Una partida en pausa tiene prioridad.
+- Los datos de la mina siguen en `mina-brillante-v1`. El valle sigue en `valle-de-las-estrellas-prueba-v1`. Cada página escribe solo su partida. La mina consulta las obras y el valle lee el avance del tren. Las antiguas monedas locales del valle pasan a llamarse materiales y mantienen su saldo. Se conservan las actividades ya utilizadas.
+- `?ensayo=1` usa `sessionStorage` para ambas partidas. Permite recorrer los hitos con una partida de prueba en la pestaña. **Menú → Salir de la prueba** vuelve a la partida habitual. `?prueba=guia` practica un solo tablero en memoria.
+- La Noche Polar, la Ruta del Faro y el Jardín de Cristal alternan cada lunes a medianoche local. Una ruta a medias conserva su etapa hasta la siguiente visita. La completada se reinicia cuando vuelve su mapa. El guardado del tablero permite reanudar una etapa incluso si cambia la semana. Completar las tres etapas concede una dinamita, una bomba, una estrella, 115 monedas, tres puntos de esfuerzo y tres vías.
+- `node fuente/tests/camino-modelo.cjs` comprueba la primera partida, los hitos, las obras, el calendario y 2.160 simulaciones de temporada. Los porcentajes son del simulador y sirven para ajustar las jugadas.
+- Con Playwright y el servidor local, `node fuente/tests/camino.cjs 8000` recorre los diez primeros niveles, Parejas, la primera mejora, el puente, el tren y un evento. `WEBKIT=1 ENSAYO=1 node fuente/tests/camino.cjs 8000` comprueba además el aislamiento de la partida de prueba. `node fuente/tests/portada.cjs 8000` verifica la primera victoria con animaciones, el teclado y doce tamaños de pantalla. `node fuente/tests/offline.cjs 8000` prueba la PWA sin conexión.
+- `VERSION_ANTERIOR=/ruta/a/web-3.8 node fuente/tests/publicacion.cjs` prueba también la actualización con una partida de nivel 41 y un corte de conexión. Se admiten las exportaciones 2.6 y 3.7.

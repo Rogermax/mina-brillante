@@ -7,6 +7,12 @@
   <path d="m43 40 7-9 7 9" fill="#edc989"/>
  </g>
 </symbol>
+<symbol id="nav-levels" viewBox="0 0 32 32">
+ <path d="M3 12 9 5h14l6 7-13 15L3 12Zm0 0h26M16 5l-6 7 6 15 6-15-6-7Z"/>
+</symbol>
+<symbol id="nav-valley" viewBox="0 0 32 32">
+ <path d="M2 19 11 5l5 8 4-6 10 14M3 27h26M10 27V17l6-5 6 5v10M8 19l8-7 8 7M14 27v-6h4v6"/>
+</symbol>
 <symbol id="nav-tree" viewBox="0 0 32 32">
  <path d="M16 11v9M7 22v-6h18v6M16 2l5 5-5 5-5-5zM7 22l4 4-4 4-4-4zM25 22l4 4-4 4-4-4zM16 21l3 3-3 3-3-3z"/>
 </symbol>

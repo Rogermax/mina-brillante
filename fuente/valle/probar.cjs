@@ -4,8 +4,8 @@ const {chromium,webkit}=require('playwright');
 const {pathToFileURL}=require('node:url');
 const path=require('node:path');
 const opts=new Set(process.argv.slice(2)), wk=opts.has('webkit');
-const base=opts.has('archivo')?pathToFileURL(path.resolve(__dirname,'../../index.html')).href:
- process.env.VALLE_URL||'http://127.0.0.1:8000/';
+const base=opts.has('archivo')?pathToFileURL(path.resolve(__dirname,'../../valle.html')).href:
+ (process.env.VALLE_URL||'http://127.0.0.1:8000/')+'valle.html';
 const state=()=>p.evaluate(()=>s);
 const checkShot=async (name)=>{
  if(!process.env.CAPTURAS)return;

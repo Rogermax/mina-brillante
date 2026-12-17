@@ -1,5 +1,6 @@
 // Las muestras solo viven en la pestaña. Nunca leen ni escriben la partida habitual.
 const samples={
+ guia:'Práctica del primer nivel',
  libre:'Partida de prueba',arbol:'Árbol de prueba',novato:'Primera visita',regreso:'Vuelta a la mina'
 };
 const sample=Object.prototype.hasOwnProperty.call(samples,params.get('prueba'))?params.get('prueba'):'';
@@ -27,6 +28,7 @@ function sampleSwitch(){
  return `<a class="btn ghost sampleLink" href="index.html?jefe=${trialLevel}&amp;prueba=${advanced?'novato':'regreso'}">${advanced?'Probar la primera visita':'Volver con experiencia'}</a>`;
 }
 function openSample(){
+ if(sample==='guia')return launchCampaign(1);
  document.querySelector('.hud').insertAdjacentHTML('beforeend',`<div class="sampleBar">
   <a href="comparar.html" aria-label="Volver a las propuestas">‹ Propuestas</a><span>${samples[sample]}</span></div>`);
  if(duel)return preLevel(trialLevel);

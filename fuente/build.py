@@ -45,10 +45,12 @@ def background(var, filename):
 
 images=':root{'+''.join(background(var, file) for var,file in [
     ('cave','caverna'),('wide','panorama'),('map','mapa'),('map-wide','mapa-ancho'),
-    ('sky','cielo'),('sky-wide','cielo-ancho'),('guards','guardianes')])+'}'
+    ('sky','cielo'),('sky-wide','cielo-ancho'),('guards','guardianes'),('galleries','camino/galerias')])+'}'
 parts = {
     '<!--PIEDRAS-->': '\n'.join([*gemas(), *colecciones()])+'\n'+open(d+'ornamentos.svg').read()+'\n'+open(d+'astros.svg').read()+'\n'+open(d+'insignias.svg').read()+'\n'+open(d+'reliquias.svg').read()+'\n'+open(d+'tren/icono.svg').read(),
     '/*SALAS*/': open(d+'salas.js').read().split('if(typeof module')[0],
+    '/*CAMINO*/': '\n'.join(open(d+'camino/'+nombre).read() for nombre in ('avance.js','temporadas.js','portada.js','aprender.js','eventos.js')),
+    '/*CAMINO_CSS*/': open(d+'camino/portada.css').read(),
     '/*VIAJE*/': open(d+'viaje.js').read(),
     '/*SONIDO*/': open(d+'sonido.js').read(),
     '/*CUADERNO*/': open(d+'cuaderno.js').read(),

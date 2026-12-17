@@ -22,7 +22,7 @@ function planetariumEntry(){
  if(!V.canProject(s))return `<p class="description">El astrolabio de la cámara puede proyectar las tres reliquias sobre tu valle.</p>`+
   (s.built.length<3?action('valley','Terminar las obras'):action('mine','Abrir la cámara','primary',3));
  const owned=s.stars.length>0,missing=V.planetarium-s.coins;
- if(!owned&&missing>0)return `<p class="description">Te faltan ${missing} monedas para encender el planetario. Aún hay oro bajo las rocas.</p>`+action('mine','Buscar monedas');
+ if(!owned&&missing>0)return `<p class="description">Te faltan ${missing} materiales para encender el planetario. Quedan más bajo las rocas.</p>`+action('mine','Buscar monedas');
  return action('edit',ic('em-raiz')+(owned?'Cambiar mi constelación':'Dibujar mi constelación'))+action('valley','Ver mi valle','textButton');
 }
 function atelier(){

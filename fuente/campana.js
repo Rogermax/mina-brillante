@@ -30,8 +30,11 @@ function missionGifts(k,L,po){
  if(S.pet==='dragon'&&(L.cls==='H'||L.cls==='M'))give('Dragón','bomb');
  if(S.pet==='topo')items.push(['Topo','Rompe hasta 2 obstáculos','s-topo']);
  if(S.pet==='buho')items.push(['Lechuza','Dinamita cada 6 jugadas','s-buho']);
- const normal=po.ini.length-(po.trainPowers?.length||0),extra=po.extra-(po.trainMoves||0);
- po.ini.forEach((id,i)=>items.push([i>=normal?'Tren':po.kit?'Reto':'De inicio',BOO[id].n,BOO[id].s]));
+ const fromValley=po.ini.length-(po.village?.star||0),normal=fromValley-(po.trainPowers?.length||0);
+ const extra=po.extra-(po.trainMoves||0)-(po.village?.turn||0);
+ po.ini.forEach((id,i)=>items.push([i>=fromValley?'Cúpula':i>=normal?'Tren':po.kit?'Reto':'De inicio',BOO[id].n,BOO[id].s]));
+ if(po.village?.pick)items.push(['Puente','Pico gratis','s-pico']);
+ if(po.village?.turn)items.push(['Molino','+1 mov.','s-boot']);
  if(extra)items.push([po.kit?'Reto':'Ya incluidos','+'+extra+' mov.','s-boot']);
  if(po.trainMoves)items.push(['Tren','+'+po.trainMoves+' mov.','rail-icon']);
  return {boosters,items};
@@ -53,10 +56,10 @@ function missionRecord(k,L){
  const n=goldTarget(k,L),best=S.records[goldKey(k)];
  return `<span class="missionPar">${U('s-trofeo')}${best<=n?'Oro · '+best+' jug.':'Oro en '+n+' o menos'}</span>`;
 }
-function preLevel(k){
+function preLevel(k,suggest=''){
  regen();const L=LV(k);if(!L)return;
  if(S.lives<=0)return noLives(()=>preLevel(k));
- const sel=new Set();
+ const sel=new Set(suggest&&S.bo[suggest]>0?[suggest]:[]);
  const draw=()=>{
   const po=passOpts(k),gifts=missionGifts(k,L,po),guard=po.guardian||0;
   const nm=(L.bossHp?['boss']:L.mech||[]).find(m=>MTIP[m]&&!S.seenM[m]);
@@ -121,7 +124,7 @@ async function celebrate(left){
  star.classList.add('on');
  if(!RM)star.animate([{transform:'translate(-50%,-52%) scale(1.7)'},{transform:'translate(-50%,-52%) scale(1)'}],{duration:380});
  if(!left){if(!RM)await wait(300);return}
- let skip=RM;
+ let skip=RM||cur.lesson===1;
  const button=document.createElement('button');
  button.id='collectRush';button.textContent='Recoger el bonus';
  const collect=()=>{skip=true};
@@ -148,6 +151,8 @@ async function celebrate(left){
  $('#moves').textContent='0';shownSc=G.score;setScore(G.score);
 }
 function victory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGold,prev}){
+ if(sample==='guia')return lessonWin();
+ if(!sample)return homeVictory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGold,prev});
  const campaign=typeof k==='number',points=newSt+(firstGold?2:0);
  const extra=[G.extraGems?'+'+G.extraGems+' gemas':'',G.extraDamage?'+'+G.extraDamage+' de daño':'',G.savedMoves?'+'+G.savedMoves+' mov.':''].filter(Boolean);
  const comparison=campaign&&prev>G.used?`Tu marca mejora de ${prev} a ${G.used} ${G.used===1?'jugada':'jugadas'}.`:'';

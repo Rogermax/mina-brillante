@@ -42,23 +42,23 @@ const solve=async id=>{
  }
  await page.waitForSelector('#ok');console.log(id,await page.locator('#sheet').innerText());await click('#ok');
 };
-await click('[data-l="12"]');await click('#ex');await solve('parejas');assert.equal(await ev('S.lives'),1);
+await click('#prepare');await click('#ex');await solve('parejas');assert.equal(await ev('S.lives'),1);
 await click('#x');await page.reload();assert.equal(await ev('S.lamps.length'),1);
-await click('[data-n=mind]');await click('[data-reward=star]');await solve('ruta');assert.equal(await ev('S.bo.star'),1);
+await click('[data-n=mind]');await click('#mindChoose');await click('[data-reward=star]');await solve('ruta');assert.equal(await ev('S.bo.star'),1);
 await click('[data-reward=dyn]');await solve('cambio');assert.equal(await ev('S.inv.iman'),1);assert.equal(await ev('S.trips'),1);
 await click('#dailyLink');await click('#bEx');await click('#ok');assert.equal(await ev('S.bo.star'),2);
 await ev("startLevel(12,[],false);G.over=true;G.moves=0;void endLevel()");await click('#exm');await click('[data-game=parejas]');await click('#go');await click('.exq');await click('#exm');await solve('cambio');
 assert.equal(await ev('G.moves'),5);assert.equal(await ev('G.over'),false);
 await ev("G.over=G.win=true;G.moves=0;G.used=8;void endLevel()");
 await click('#continueMap');assert.equal(await ev("S.records['0-12']"),8);
-await click('[data-n=mind]');await click('[data-game=ruta]');await click('#go');
+await click('[data-n=mind]');await click('#mindChoose');await click('[data-game=ruta]');await click('#go');
 for(let i=0;i<3;i++){await click('.routeActions .blue');await click('.routeActions .blue');await click('#nx')}
 await click('#re');await click('#x');assert.equal(await ev('S.ex.ruta.ok'),1);
 const initialPE=await ev('S.pe');
-await click('[data-n=chest]');await click('#evMo');await click('#moStart');
+await click('[data-n=mind]');await click('#moreGames');await click('#evMo');await click('#moStart');
 await click('[data-at="0"]');await click('#moUndo');assert.equal(await ev('S.mosaic.score'),0);
 await click('[data-at="0"]');await click('[data-at="3"]');await click('[data-at="6"]');
-await page.reload();await click('[data-n=chest]');await click('#evMo');assert.equal(await ev('S.mosaic.score'),90);
+await page.reload();await click('[data-n=mind]');await click('#moreGames');await click('#evMo');assert.equal(await ev('S.mosaic.score'),90);
 await ev("S.mosaic.board=Array.from({length:36},(_,i)=>(i+Math.floor(i/6))%2);S.mosaic.tray=[1,3,9];mosaic()");
 await click('#moHelp');await click('[data-game=cambio]');await click('#go');await click('.exq');
 assert(await ev('!S.mosaic.rescued'));await click('#moHelp');await click('[data-game=ruta]');await click('#x');await solve('cambio');

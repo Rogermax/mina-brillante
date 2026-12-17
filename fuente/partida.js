@@ -1,33 +1,38 @@
 // Una sola escritura incluye el inventario y el tablero que lo usó.
 // Si se cierra durante la celebración se recupera la victoria previa al reparto.
 function stateForDisk(){
- if(!G||!cur||cur.closed||typeof cur.k!=='number')return S;
+ if(!G||!cur||cur.closed||typeof cur.k!=='number'&&cur.k!=='e')return S;
  const {L,...level}=cur;
  return {...S,pending:{v:1,depth:DEP(),level,game:MINA.snapshot(G)}};
 }
 function save(){
  if(sample||cur?.settling)return;
- try{localStorage.setItem(KEY,JSON.stringify(stateForDisk()))}catch(e){}
+ try{Journey.storage().setItem(KEY,JSON.stringify(stateForDisk()))}catch(e){}
 }
 function recoverCampaign(){
  const pending=S.pending;
  delete S.pending;
  if(!pending||pending.v!==1||pending.depth!==DEP())return false;
  const level=pending.level;
- if(!level||!level.tools||!Array.isArray(level.invIds)||!Number.isInteger(level.k)||
-    level.k<1||level.k>S.lvl||level.closed||level.settling)return false;
+ if(!level||!level.tools||!Array.isArray(level.invIds)||level.closed||level.settling)return false;
+ if(level.k==='e'){
+  const t=level.season;
+  if(!Number.isSafeInteger(t?.w))return false;
+  const visit=Seasons.visit(S,t.w);
+  if(!visit.prize||visit.id!==t.id||visit.step!==t.step)return false;
+ }else if(!Number.isInteger(level.k)||level.k<1||level.k>S.lvl)return false;
  const game=MINA.resume(pending.game);
  if(!game)return false;
  G=game;
- cur={...level,L:G.L};
+ cur={...level,L:G.L,lesson:learningLevel(level.k)};
  presentBoard(true);
  if(G.over)endLevel();
  else{
-  sheet(`<h2>Nivel ${cur.k} en pausa</h2>
+  sheet(`<h2>${cur.season?eventStage(cur.season):'Nivel '+cur.k} en pausa</h2>
    <p class="center">Te quedan <b>${G.moves} movimientos</b>. Tienes ${fmt(G.score)} puntos.</p>
    <button class="btn green" id="resumeLevel">Seguir jugando</button>
    <button class="btn ghost" id="stopLevel">Salir del nivel</button>`);
-  $('#resumeLevel').onclick=()=>{closeSheet();idle()};
+  $('#resumeLevel').onclick=()=>{closeSheet();applyLesson();idle()};
   $('#stopLevel').onclick=()=>{closeSheet();pauseGame()};
  }
  return true;
@@ -35,24 +40,34 @@ function recoverCampaign(){
 function pauseGame(){
  if(busy||!G||G.over)return;
  const mar=cur.k==='m',campaign=typeof cur.k==='number'&&!sample;
+ const free=cur.lesson===1||cur.k==='e';
  sheet(`<h2>${campaign?'Nivel '+cur.k+' en pausa':'¿Salir del nivel?'}</h2>
   ${campaign?'<p class="center">Si cierras la aplicación, podrás continuar desde esta jugada.</p>':''}
   <button class="btn green" id="stay">Seguir jugando</button>
-  <button class="btn ghost" id="leave">${mar?'Terminar el maratón':'Abandonar · Pierdes una vida'}</button>`);
- $('#stay').onclick=()=>{closeSheet();idle()};
- $('#leave').onclick=()=>{closeSheet();if(mar)marEnd();else lose()};
+  <button class="btn ghost" id="leave">${mar?'Terminar el maratón':free?'Salir sin perder vidas':'Abandonar · Pierdes una vida'}</button>`);
+ $('#stay').onclick=()=>{closeSheet();applyLesson();idle()};
+ $('#leave').onclick=()=>{
+  closeSheet();
+  if(free){
+   const event=!!cur.season;
+   cur.closed=true;retBoost();save();backToMap();
+   if(event)seasonRoom();
+   else if(sample==='guia')location.assign(Journey.link('index.html'));
+  }else if(mar)marEnd();else lose();
+ };
 }
 function startLevel(k,boosters,helped,nInv=0){
  const L=k==='m'?marL(0):LV(k),po=passOpts(k);
- // La primera visita siempre ofrece dos grupos de rubíes. Los reintentos varían.
- const intro=k===1&&S.lvl===1&&!S.rb&&!S.stats[1]?.a;
+ // La primera lección y sus reintentos siempre ofrecen dos grupos de rubíes.
+ const lesson=learningLevel(k),intro=lesson===1;
  const seed=duel&&k===trialLevel?31000+k:intro?20261216:undefined;
  G=MINA.newGame(L,{
   seed,boosters:[...boosters,...po.ini],
   extraMoves:po.extra,pow:po.pow,rockMinus:po.rockMinus,bias:po.bias,up:S.up||{},
   talents:po.talents,echo:po.echo,guardian:po.guardian
  });
- cur={k,L,helped,intro,extra:0,tools:toolsPerLevel(po.talents),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};
+ cur={k,L,helped,intro,lesson,season:k==='e'?eventToken():null,extra:0,tools:toolsPerLevel(po.talents),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};
+ if(po.village?.pick)cur.tools.pico++;
  if(typeof k==='number'){
   S.seen=true;
   const history=st(k);history.a++;
@@ -67,10 +82,13 @@ function presentBoard(restored){
  for(const id of ['sk1','sk2','sk3'])$('#'+id).classList.remove('on');
  $('#scorebox .sbar').style.display=starT(k)?'':'none';setScore(G.score);
  const mine=typeof k==='number'&&mineList().find(m=>m.a<=k&&m.b>=k);
- $('#runMine').textContent=L.bossHp?GUARDS[G.guardian].name:mine?.n||'Mina Brillante';
- $('#runLevel').textContent=k==='m'?'Maratón':lvTitle(k);
+ $('#runMine').textContent=cur.season?Seasons.maps[cur.season.id].name:L.bossHp?GUARDS[G.guardian].name:mine?.n||'Mina Brillante';
+ $('#runLevel').textContent=cur.season?eventStage(cur.season):k==='m'?'Maratón':lvTitle(k);
+ $('#runLabel').textContent=cur.season?'Evento · '+eventStage(cur.season):$('#runLevel').textContent;
+ $('#play').classList.toggle('playingEvent',!!cur.season);
  $('#frame').className='frame fr-'+(S.frame||'base');
  shownSc=G.score;$('#map').hidden=true;$('#play').hidden=false;window.scrollTo(0,0);
+ applyLesson();
  build();applySnap(G.cells,true);hudPlay(0);drawTools();idle();
  $('#helpline').textContent=k==='m'?`Maratón · tramo 1 · récord ${S.marBest||0}`:tip||'Toca un grupo de gemas del mismo color.';
  if(!restored&&S.hints!==false&&tip&&!S.rb&&(L.goals.rocks||L.goals.gold))setTimeout(()=>{
@@ -82,7 +100,9 @@ function presentBoard(restored){
   const m=(L.bossHp?['boss']:L.mech).find(x=>MTIP[x]);
   if(m)$('#helpline').textContent=m==='boss'?guardHelp():MTIP[m];
  }
- $('#crackL').innerHTML='';drawIce();
+ if(cur.season)$('#helpline').textContent=L.tip||goalText(L);
+ else if(k===5&&!S.rb&&S.lvl===5&&!G.used)$('#helpline').textContent='Puedes tocar una herramienta para ver cómo se usa. Tócala otra vez para guardarla.';
+ $('#crackL').innerHTML='';drawIce();applyLesson();
  if(!restored)giftFx();
  if(S.pet==='topo'&&k!=='m'&&!cur.molePlayed&&!G.used){
   setTimeout(()=>{if(G===game&&!G.over&&!busy&&!G.used&&$('#ov').hidden)petTopo()},G.bIds.length?1200:650);
@@ -102,6 +122,7 @@ function boardSize(){
  const wide=style.getPropertyValue('--wide-play').trim()==='1';
  const hudHeight=$('.hud').offsetHeight;
  let w=width,h=height-hudHeight-(height<=700?239:270+(S.size-1)*15);
+ if(cur?.lesson&&!across)h=height-(height<=700?213:264)-(S.size-1)*26;
  if(wide){
   area.style.setProperty('--top-bar',hudHeight+'px');
   w=parseFloat(style.gridTemplateColumns)||width*.53;
@@ -118,7 +139,7 @@ function fitBoard(){
  if(!G||$('#play').hidden||cur?.settling)return;
  if(busy){fitTimer=setTimeout(fitBoard,180);return}
  if(cell===boardSize())return;
- queued=null;build();applySnap(G.cells,true);drawIce();markBig();
+ queued=null;build();applySnap(G.cells,true);drawIce();markBig();applyLesson();
  $('#crackL').innerHTML='';
  if(selCell>=0)PE.get(G.cells[selCell]?.id)?.classList.add('sel');
 }
@@ -202,6 +223,7 @@ async function hitTile(i){
  if(!G||G.over||i<0||!$('#ov').hidden)return;
  if(busy){if(!armed)bufferTap(i);return}
  if(armed){idle();return toolTap(i)}
+ if(!guideTouch(i))return;
  const saved=G.savedMoves,fr=MINA.tap(G,i);idle();
  const message=$('#helpline');
  if(!fr){
@@ -215,13 +237,14 @@ async function hitTile(i){
   tone(196,.17,'sine',.065);return;
  }
  save();
- if(cur.L.bossHp)message.textContent=guardHelp();
+ if(cur.season)message.textContent=cur.L.tip||goalText(cur.L);
+ else if(cur.L.bossHp)message.textContent=guardHelp();
  else if(cur.intro&&G.goal.g[0]>0)message.textContent=G.goal.g[0]===1?'Solo falta un rubí rojo.':'Te faltan '+G.goal.g[0]+' rubíes rojos.';
  else if(!cur.L.mech||G.used>4)message.textContent='El símbolo del grupo indica qué poder puedes crear.';
  if(G.savedMoves>saved){
   const b=$('#movesbox').getBoundingClientRect();ptsPop(b.left+b.width/2,b.bottom,'+'+(G.savedMoves-saved)+' mov.');
  }
- $('#moves').textContent=G.moves;await play(fr);hudPlay();await petOwl();
+ $('#moves').textContent=G.moves;await play(fr);hudPlay();await petOwl();applyLesson();
  const next=queued;queued=null;
  if(G.over){if(!RM)await wait(420);endLevel()}
  else if(next&&G.cells[next.i]?.id===next.id)hitTile(next.i);

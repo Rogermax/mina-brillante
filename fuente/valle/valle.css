@@ -494,3 +494,12 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
  .trainCaption b{font-size:18px}
  .trainCaption span{font-size:16px}
 }
+/* El valle siempre ofrece un regreso a la aventura. */
+.benefit b{display:block;color:var(--gold);line-height:1.35}
+.story .toLevels{margin:8px 0}
+.balance svg{filter:drop-shadow(0 1px 3px #000)}
+@media(max-width:720px){
+ header .opinionLink{display:none}
+ header .balance span{display:inline;position:static;width:auto;height:auto;clip-path:none;font-size:15px}
+}
+@media(max-width:350px){header .balance span{font-size:13px}}

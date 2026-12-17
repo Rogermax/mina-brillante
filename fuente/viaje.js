@@ -17,7 +17,7 @@ function travel(start=Math.floor((S.lvl-1)/10)){
   const depth=d=>d?'Profundidad '+d:'Superficie';
   const record=target&&S.records[goldKey(target)];
   sheet(`<section class="travel">
-   <div class="plhead"><h2>Viajar</h2><button class="x" id="x">Cerrar</button></div>
+   <div class="plhead"><h2>Mapa de niveles</h2><button class="x" id="x">Cerrar</button></div>
    <div class="travelNav">
     <button id="prevMine" aria-label="Mina anterior" ${page?'':'disabled'}>‹</button>
     <select id="jumpMine" aria-label="Elegir mina">${mines.map((m,i)=>`<option value="${i}" ${i===page?'selected':''}>${m.a}–${m.b} · ${m.n}</option>`).join('')}</select>
@@ -39,9 +39,9 @@ function travel(start=Math.floor((S.lvl-1)/10)){
    </button>`:gold===levels.length?' <p class="bestMark">¡Todos los trofeos de esta mina!</p>':
     '<p class="center sub">Vuelve con tus mejoras para batir tus récords.</p>'}
    <button id="backFrontier" class="btn green">Continuar · Nivel ${current}</button>
-   <div class="travelMore">
+   <div class="travelMore" ${S.rb||course().won>=20?'':'hidden'}>
     ${S.rb?`<select id="jumpDepth" aria-label="Cambiar profundidad">${Array.from({length:S.rb+1},(_,d)=>`<option value="${d}" ${d===DEP()?'selected':''}>${depth(d)}</option>`).join('')}</select>`:''}
-    <button id="travelAltar" class="btn ghost">Renacer ${canRebirth()?'· Disponible':S.rb?'':'· Nivel 30'}</button>
+    <button id="travelAltar" class="btn ghost" ${S.rb||course().won>=20?'':'hidden'}>Renacer ${canRebirth()?'· Disponible':S.rb?'':'· Nivel 30'}</button>
    </div>
   </section>`);
   $('#x').onclick=closeSheet;

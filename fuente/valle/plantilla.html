@@ -4,12 +4,6 @@
 <meta charset="utf-8">
 <title>El valle de las estrellas · Mina Brillante</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>
- // Los enlaces de estilos y las muestras de las versiones anteriores apuntaban a index.html.
- if(['estilo','prueba','juego'].some(key=>new URLSearchParams(location.search).has(key))){
-  location.replace('mina.html'+location.search+location.hash);
- }
-</script>
 <meta name="referrer" content="no-referrer">
 <style>
 :root{--ruin:url('@RUINA@');--renew:url('@VALLE@');--stone:url('@ROCA@');--room:url('@CAMARA@');--sky:url('@CIELO-ANCHO@');--cave:url('@PANORAMA@')}
@@ -60,9 +54,9 @@
 </defs>
 </svg>
 <header>
- <a class="campaignLink" href="mina.html" aria-label="Mi partida habitual de Mina Brillante"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-more"/></svg>Mi partida</a>
+ <a class="campaignLink" href="index.html" aria-label="Volver a los niveles de Mina Brillante"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-more"/></svg>Niveles</a>
  <button class="opinionLink" id="opinion" data-do="opinion">Opinar</button>
- <div class="balance" aria-live="polite"><svg aria-hidden="true"><use href="#s-coin"/></svg><b id="coins">150</b><span> monedas</span></div>
+ <div class="balance" aria-live="polite"><svg aria-hidden="true"><use href="#s-r3"/></svg><b id="coins">150</b><span> materiales</span></div>
  <button id="info" aria-label="Cómo jugar, opinión y opciones" data-do="info">?</button>
 </header>
 <nav id="nav" aria-label="Lugares"></nav>

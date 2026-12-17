@@ -1,15 +1,5 @@
 // El taller usa las mismas ventanas y la misma partida que los niveles de gemas.
 const railCount=(n,noun,plural=noun+'s')=>n+' '+(n===1?noun:plural);
-function trainMap(){
- const go=$('#openTrain');
- if(!go)return;
- const t=Rail.status(S);
- const badge=t.workReady?'✓':t.win?Math.min(t.r.wins,t.q.wins)+'/'+t.q.wins:t.mind?'Mente':'Monedas';
- go.innerHTML=U('rail-icon')+'Mi tren<span>'+badge+'</span>';
- go.classList.toggle('available',t.workReady);
- go.setAttribute('aria-label','Mi tren. '+(t.workReady?'Listo para continuar. ':'')+railCount(t.r.wins,'victoria')+' y '+railCount(t.r.brain,'reto')+'.');
- go.onclick=()=>openRail();
-}
 function trainPrize(){
  const {r,q,workReady}=Rail.status(S);
  const line=workReady?(q.puzzle?'Trazar la vía':q.delivery?'Completar entrega':'Ir al taller'):'Ver mi tren';
@@ -47,7 +37,7 @@ function railwaySheet(view){
   if(!button||button.disabled||!frame.contains(button)||!frame.isConnected)return;
   const n=Number(button.dataset.i);
   switch(button.dataset.rail){
-   case 'close':closeSheet();scrollCur();$('#openTrain')?.focus({preventScroll:true});return;
+   case 'close':closeSheet();scrollCur();$('#playCurrent')?.focus({preventScroll:true});return;
    case 'work':return openRail();
    case 'atlas':return railwaySheet(railAtlas());
    case 'place':return railwaySheet(railPostcard(n));
@@ -59,7 +49,7 @@ function railwaySheet(view){
     if(ok){save();hud();winS()}
     return railwaySheet(railPaint(S.tren.paint,ok));
    }
-   case 'play':closeSheet();scrollCur();preLevel(S.lvl);return;
+   case 'play':closeSheet();scrollCur();launchCampaign();return;
    case 'past':closeSheet();travel();return;
    case 'mind':closeSheet();training(undefined,true);return;
    case 'build':return assemble(n);
@@ -71,7 +61,7 @@ function railwaySheet(view){
 }
 function railTop(title,back=false){
  return `<div class="rwTop">
-  ${railAction('close','‹ Mina','back','id="x" aria-label="Volver a la mina"')}
+  ${railAction('close','‹ Niveles','back','id="x" aria-label="Volver a los niveles"')}
   <span>${title}</span>
   ${back?railAction('work','Taller','back'):railAction('atlas','Ruta','back')}
  </div>`;
@@ -145,7 +135,7 @@ function railAtlas(){
    ${railAction('work','Continuar · '+q.label)}
    ${r.built?railAction('trip','Ver mi tren en el valle','soft',`data-i="${q.z}"`):''}
    <p class="rwTip">Monta las cuatro piezas de cada estación para abrir el siguiente paisaje. Tus mejoras se conservan al renacer.</p>
-   <a class="rwText" href="index.html">Volver a mi valle</a>
+   <a class="rwText" href="${Journey.link('valle.html')}">Volver a mi valle</a>
   </div>`;
 }
 function railPostcard(z,full=false){

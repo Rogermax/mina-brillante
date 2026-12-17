@@ -157,7 +157,7 @@ function training(reward=S.lives<MAXL?'vida':'bomb',fromRail=false){
   ${gameMenu()}
   <button class="btn ghost" id="dailyLink">Cofre del día · ${S.chest===today()?'abierto':Math.min(3,S.exDone)+'/3'}</button>`);
  $('#x').onclick=fromRail?openRail:closeSheet;
- $('#dailyLink').onclick=()=>{chestSheet();$('#daily').scrollIntoView({block:'center'})};
+ $('#dailyLink').onclick=dailyPrize;
  document.querySelectorAll('[data-reward]').forEach(b=>b.onclick=()=>training(b.dataset.reward,fromRail));
  bindGames(id=>exercise(reason,()=>{
   if(reward!=='vida')giveItem(reward,1);
@@ -206,4 +206,14 @@ function awardGold(k,L,used){
   return `¡Trofeo de oro! ${used} de ${limit} jugadas. +2 puntos de esfuerzo.`;
  }
  return `${used} jugadas · Tu mejor marca es ${S.records[key]}. ${S.records[key]<=limit?'Ya tienes el oro.':'Oro en '+limit+' o menos.'}`;
+}
+function dailyPrize(){
+ sheet(`<section class="baseRoom">
+  <div class="baseTop">${levelsBack()}<h2>Cofre del día</h2></div>
+  <div class="daily" id="daily"></div>
+  <button class="roadLink" id="toMind">Volver a Mente</button>
+ </section>`);
+ $('#x').onclick=closeSheet;
+ $('#toMind').onclick=mindRoom;
+ drawDaily();
 }

@@ -93,7 +93,7 @@ function challenge(){
   board=gemBoard(r);status=`${ic('s-g0')} ${Math.max(g.goal.g[0],0)} por recoger <span>${g.moves} ${g.moves===1?'jugada':'jugadas'}</span>`;
   if(g.over&&!g.win){
    desc='Puedes ganar cinco movimientos con una suma o volver a intentarlo gratis.';
-   controls=action('again','Repetir nivel','quiet');
+   controls=action('again','Repetir prueba','quiet');
   }else if(g.used&&g.cells.some(c=>c.k==='p'))desc='Toca un poder para activarlo, o sigue recogiendo rubíes.';
  }else if(id===1){
   board=pipesBoard(r);status=`${ic('i-mill')} ${Rooms.flood(g).size} de 9 con agua`;
@@ -110,7 +110,7 @@ function challenge(){
    <div class="prize">${ic('i-'+q.icon)}<span>${q.object}</span>${amount(q.earn,true)}</div>
    <div class="buttons">${controls}
    ${id!==2||!r.study?action('help',ic('s-brain')+help+' · Mente',id===0&&g.over?'primary':'soft'):''}
-   ${action('mine','Volver a la mina','textButton')}</div>`);
+   ${action('mine','Volver a excavar','textButton')}</div>`);
 }
 function move(i){
  const r=rounds.get(selected);if(!r||page!=='reto')return;
@@ -142,7 +142,7 @@ function claim(id){
  if(!V.win(s,id))return;
  rounds.delete(id);save();
  const q=V.sites[id];page='valle';selected=id;draw();window.scrollTo(0,0);sound('win');
- modal(`<div class="medal">${ic('i-'+q.icon)}</div><p class="eyebrow">Nivel superado</p>
+ modal(`<div class="medal">${ic('i-'+q.icon)}</div><p class="eyebrow">Prueba superada</p>
   <h2 id="modalName">${q.object}</h2><p>${q.ready}</p><div class="checkRow">${amount(q.earn,true)}<span>${s.coins} en total</span></div>
   ${action('close','Ver la obra','primary')}${id===0?'':action('mine','Seguir excavando','textButton')}`);
  spark('reward');
@@ -159,7 +159,7 @@ function mind(){
  <h2 id="modalName">Suma ${sum.target}</h2>
  <p>Toca dos números que sumen ${sum.target} para ${['ganar cinco jugadas y una pista','encajar una tubería','volver a ver las cartas'][selected]}.</p>
  <div class="numbers">${sum.nums.map((n,i)=>action('digit',n,'digit',i)).join('')}</div>
- <p id="sumNote" role="status">Sin límite de tiempo</p>${action('close','Volver al nivel','quiet')}`);
+ <p id="sumNote" role="status">Sin límite de tiempo</p>${action('close','Volver a la prueba','quiet')}`);
 }
 function digit(idx){
  if(!sum||page!=='reto'||sum.id!==selected)return;

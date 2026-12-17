@@ -19,7 +19,7 @@ function opts(){
   ${control('hints','Pistas automáticas',S.hints!==false,'Señala un grupo si te detienes')}
   ${navigator.vibrate?control('vibration','Vibración',S.vibration!==false,'Al seleccionar una ayuda') : ''}
   <p class="sub">${sample?'Estás en una prueba. Los cambios se perderán al recargar la página.':'Tu progreso se guarda en este dispositivo.'}</p>
-  ${sample?'':'<details class="startOver"><summary>Volver a empezar</summary><p>Se perderán los niveles, los talentos, el tren y las monedas y los récords de la campaña. El prólogo del valle se conserva.</p><button class="btn ghost" id="reset">Borrar mi progreso…</button></details>'}
+  ${sample?'':'<details class="startOver"><summary>Volver a empezar</summary><p>Se perderán los niveles, los talentos, el tren y las monedas y los récords de la mina. Las obras del valle se conservan.</p><button class="btn ghost" id="reset">Borrar mi progreso…</button></details>'}
  </section>`);
  $('#x').onclick=closeSheet;
  for(const b of document.querySelectorAll('#sizes button'))b.onclick=()=>{S.size=+b.dataset.s;applySize();save();opts()};

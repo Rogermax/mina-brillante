@@ -10,8 +10,8 @@ await page.goto('http://127.0.0.1:'+(Number(process.argv[2])||8000)+'/mina.html'
 const ev=s=>page.evaluate(s=>__ev(s),s)
 const snap=async (name,s)=>{if(s)await ev(s);await page.waitForTimeout(360);if(process.env.CAPTURAS)await page.screenshot({path:process.env.CAPTURAS+'/'+name+'.png'})};
 const click=s=>page.locator(s).tap();
-await click('#go');await ev('S.pe=S.peTotal=95;S.sound=false');
-await click('[data-n=tree]');await snap('tree');
+await ev('S.lvl=4;S.pe=S.peTotal=95;S.sound=false;drawMap()');
+await click('[data-n=tree]');await click('#toTree');await snap('tree');
 await click('[data-skill=prisma]');await snap('gate');
 await click('#atBuy');await click('#atNext');await snap('crown');
 await click('#atBuy');await click('#atBuy');await snap('bought');assert.equal(await ev('S.pe'),85);

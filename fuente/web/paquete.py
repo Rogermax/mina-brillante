@@ -7,26 +7,28 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 FILES = (
-    "index.html", "mina.html", "comparar.html", "icon-192.png", "icon-512.png", "manifest.webmanifest", "sw.js",
+    "index.html", "mina.html", "valle.html", "comparar.html", "icon-192.png", "icon-512.png", "manifest.webmanifest", "sw.js",
     "fuente/tren/arte/cobre.webp", "fuente/tren/arte/jardin.webp", "fuente/tren/arte/aurora.webp",
     "fuente/caverna.webp", "fuente/mapa.webp", "fuente/cielo.webp", "fuente/panorama.webp",
     "fuente/web/tablero-cobre.png", "fuente/web/tablero-mapa.png", "fuente/web/tablero-cielo.png",
 )
 GUIDE = """MINA BRILLANTE
 
-Descomprime la carpeta y abre index.html para jugar al Valle de las estrellas.
-El tren conecta el valle y la campaña. Gana vías superando niveles,
-consigue señales con retos mentales y monta cada pieza con las monedas
-de la campaña. Las obras del prólogo y el cielo usan las del valle.
-Mi partida abre mina.html. Desde el mapa puedes volver al valle.
-En algunos navegadores, los archivos locales tienen guardados aislados.
-En ese caso abre Mi tren desde la campaña para ver el progreso actualizado.
+Descomprime la carpeta y abre index.html. Jugar el nivel te lleva al
+tablero de gemas. En Menú, Cómo jugar, puedes repetir la práctica.
 
-La campaña empieza en Observatorio. La paleta cambia el paisaje.
+Al superar el nivel 2 se abre Mente para ganar vidas y poderes.
+Tras el 3, Mejoras permite invertir puntos en talentos permanentes.
+Tras el 5 aparece el Valle. Usa los materiales del valle para obtener
+ventajas en niveles con rocas, pepitas de oro y guardianes.
+Tras el 7, dentro del Valle, el tren usa las vías de las victorias,
+las señales de Mente y las monedas de los niveles.
+Tras el 10 se abre Eventos con un mapa de tres etapas cada semana.
 
-En Mente puedes elegir la recompensa antes de jugar. Enciende tres
-faroles con juegos distintos para ganar un imán. En Árbol, abre Rutas
-guiadas para elegir una mejora y ver el coste de cada paso.
+Para compartir el progreso entre Valle y Niveles y conservar el juego
+sin conexión, usa la web publicada o sirve la carpeta con un servidor
+local. Algunos navegadores aíslan el guardado de cada archivo local.
+Observatorio es el aspecto inicial. Puedes cambiarlo en Menú.
 
 Abre comparar.html para explorar los otros paisajes, probar el árbol
 con 95 puntos o comparar el mismo guardián antes y después de mejorar.

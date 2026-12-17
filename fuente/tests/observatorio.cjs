@@ -22,10 +22,9 @@ const {chromium}=require('playwright');
    assert.equal(await p.locator('#incision'+i).count(),1);
    assert.equal(await p.locator(`#cielo-g${i} use[href="#incision${i}"]`).count(),3);
   }
-  await tap('#go');
-  await ev('S.sound=false;S.size=3;applySize();S.stats={1:{a:3,w:1},2:{a:4,w:2}};S.ex.parejas.plays=11;S.ex.parejas.ok=8;S.pe=52;save()');
+  await ev('S.lvl=3;drawMap();S.sound=false;S.size=3;applySize();S.stats={1:{a:3,w:1},2:{a:4,w:2}};S.ex.parejas.plays=11;S.ex.parejas.ok=8;S.pe=52;save()');
   for(const style of ['mapa','cobre','cielo']){
-   await tap('#styles');await tap(`[data-style-for="${style}"]`);
+   await tap('#homeMenu');await tap('#mStyle');await tap(`[data-style-for="${style}"]`);
    await p.reload();await check(style);assert.equal(await ev('S.pe'),52);
    await tap('[data-n=more]');await tap('#mStats');
    assert.deepEqual(await p.locator('.logbook .stats b').allTextContents(),['3','8']);
@@ -35,9 +34,9 @@ const {chromium}=require('playwright');
    assert(await p.locator('#sheet').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'El cuaderno debe caber con letra grande');
    await tap('#logTravel');await tap('#x');
   }
-  await p.goto(url+'?prueba=libre&juego=mina');await tap('#go');
-  await p.waitForSelector('.pc.hint',{timeout:5500});
-  assert.equal(await p.locator('.pc.hint').count(),9);
+  await p.goto(url+'?prueba=guia');
+  await p.waitForSelector('.pc.lessonLit',{timeout:5500});
+  assert.equal(await p.locator('.pc.lessonLit').count(),9);
   assert.match(await p.locator('#helpline').innerText(),/rubí/);
   const pos=await ev('MINA.scored(G)[0].i');
   await tap(`.tile[data-i="${pos}"]`);
@@ -45,8 +44,8 @@ const {chromium}=require('playwright');
   assert.equal(await ev('G.used'),1);
   await p.waitForFunction(()=>__ev('!busy'));
   await tap('#bQuit');await tap('#leave');
-  await tap('[data-l="1"]');await tap('#go');
-  assert.equal(await ev('cur.intro'),false);
+  await p.waitForSelector('#playCurrent');assert.equal(await ev('S.lvl'),3);
+  assert.equal(await ev('S.lives'),5);
   await p.goto(url+'?prueba=libre&estilo=mapa');await check('mapa');
   await p.goto(url);await check('cielo');assert.equal(await ev('S.pe'),52);
   assert.deepEqual(errors,[]);
