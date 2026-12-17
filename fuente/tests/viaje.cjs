@@ -8,7 +8,7 @@ const {chromium}=require('playwright');
   const ev=s=>p.evaluate(s=>__ev(s),s);
   const tap=s=>p.locator(s).tap();
   const shot=async n=>{if(process.env.CAPTURAS)await p.screenshot({path:process.env.CAPTURAS+'/'+n+'.png'})};
-  await p.goto(`http://127.0.0.1:${Number(process.argv[2])||8000}/`);await tap('#go');
+  await p.goto(`http://127.0.0.1:${Number(process.argv[2])||8000}/mina.html`);await tap('#go');
   await tap('[data-n=viaje]');assert.equal(await p.locator('[data-visit]:disabled').count(),9);
   await tap('#x');
   await ev("S.lvl=39;S.sound=false;S.rb=1;S.vd=0;S.pe=50;S.peTotal=90;S.records={'0-1':2,'0-2':20};S.stars=Object.fromEntries(Array.from({length:38},(_,k)=>[k+1,2]));useStyle('cielo');drawMap();scrollCur();save()");

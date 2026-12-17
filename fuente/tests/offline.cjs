@@ -24,7 +24,9 @@ const assert=require('node:assert/strict');
    await p.waitForSelector('.tile');
    assert.equal(await p.locator('html').getAttribute('data-style'),style);
   }
-  await p.goto(root+'?v=3.4');
+  await p.goto(root+'?v=3.7');
+  assert.equal(await p.locator('h1').innerText(),'El puente del río');
+  await p.locator('.campaignLink').tap();
   await p.locator('#go').tap();
   await p.locator('[data-n=viaje]').tap();
   await p.locator('#backFrontier').tap();
@@ -35,6 +37,7 @@ const assert=require('node:assert/strict');
    return (await (await caches.open(key)).keys()).map(q=>q.url);
   });
   assert.equal(cached.filter(x=>x.includes('index.html')).length,1);
+  assert.equal(cached.filter(x=>x.endsWith('/mina.html')).length,1);
   assert.deepEqual(errors,[]);
   console.log('OK · Comparativa y partida sin conexión, una copia del juego, otras cachés intactas.');
  }finally{await browser.close()}

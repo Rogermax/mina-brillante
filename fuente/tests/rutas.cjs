@@ -7,7 +7,7 @@ const {chromium}=require('playwright');
   const errors=[];p.on('pageerror',err=>errors.push(err.message));p.setDefaultTimeout(4500);
   const ev=s=>p.evaluate(s=>__ev(s),s);
   const tap=s=>p.locator(s).tap();
-  await p.goto(`http://127.0.0.1:${Number(process.argv[2])||8000}/`);await tap('#go');
+  await p.goto(`http://127.0.0.1:${Number(process.argv[2])||8000}/mina.html`);await tap('#go');
   await ev('S.sound=false;S.pe=S.peTotal=2;useStyle("mapa");save();drawMap()');
   await tap('[data-n=tree]');await tap('#atGuide');
   assert.equal(await p.locator('[data-aim]').count(),6);

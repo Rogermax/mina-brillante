@@ -379,6 +379,10 @@ body:has(#play:not([hidden])) .nav{display:none}
 /*ATLAS_CSS*/
 /*SALON_CSS*/
 /*CAMPANA_CSS*/
+#goValley{display:flex;align-items:center;justify-content:center;gap:.55rem;width:max-content;max-width:95%;min-height:44px;margin:6px auto 0;padding:4px 20px;font:bold 18px/1.1 'Atkinson Hyperlegible',sans-serif;color:#fff1c8;background:linear-gradient(120deg,#171735,#3c3261);box-shadow:inset 0 0 12px #fff3cc0a;border:1px solid #d5b577;border-radius:24px;text-decoration:none}
+#goValley svg{width:29px;height:29px}
+#goValley:focus-visible{outline:3px solid #ffda90;outline-offset:2px}
+body:has(#play:not([hidden])) #goValley{display:none}
 </style>
 </head>
 <body>
@@ -420,7 +424,9 @@ body:has(#play:not([hidden])) .nav{display:none}
  <div class="pill" id="lifePill" role="button" tabindex="0" ><span class="hearts" id="hearts"></span><small id="lifeT"></small></div>
  <div class="runBrand" aria-hidden="true"><svg viewBox="0 0 100 48"><use href="#orbit"/></svg>Mina Brillante</div>
  <div class="hudr"><button class="pill coinp" id="coinPill" aria-label="Tienda"><svg><use href="#s-coin"/></svg><span id="coins">0</span><i class="plus">+</i></button><button class="fbb" id="styles" title="Cambiar aspecto" aria-label="Cambiar aspecto"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18h1a2 2 0 0 0 2-2c0-1.6-2-2.2-1.3-3.8.8-1.9 4.1-.6 5.9-2.4C23.8 8.6 17.8 3 12 3Z"/><g fill="currentColor" stroke="none"><circle cx="7" cy="12" r="1.25"/><circle cx="10" cy="8" r="1.25"/><circle cx="15" cy="8" r="1.25"/></g></svg></button></div>
-</div></header>
+</div>
+ <!--ENLACE_VALLE-->
+</header>
 
 <main class="wrap">
  <section class="screen" id="map">
@@ -817,7 +823,7 @@ function finishEx(){const R=run,s=S.ex[R.id],pct=R.ok/R.n,pass=pct>.5;run=null;
  $('#ok').onclick=()=>{closeSheet();if(R.after)R.after();else if(R.resume&&G&&G.over&&!G.win)endLevel()}}
 
 /* ---------- v6: niveles sin fin, renacer, maratón, navegación, feedback ---------- */
-const APPV='3.6';
+const APPV=window.MINA_WEB||'3.7';
 const DEP=()=>{const r=S.rb||0;return S.vd==null?r:Math.min(r,S.vd)};
 function goDepth(d){if(d===DEP())return;S.dp=S.dp||{};S.dp[DEP()]={lvl:S.lvl,stars:S.stars,best:S.best||{}};const t=S.dp[d]||{lvl:d===0?Math.max(31,(S.maxLvl||30)+1):31,stars:{},best:{}};
  S.vd=d;S.lvl=t.lvl;S.stars=t.stars;S.best=t.best;save();drawMap();window.scrollTo(0,0);setTimeout(scrollCur,50);bang(d?`Profundidad ${d}`:'Superficie')}
@@ -1047,7 +1053,7 @@ $('#mines').addEventListener('click',e=>{const n=e.target.closest('[data-l]');if
 $('#lifePill').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.click()}};
 $('#lifePill').onclick=()=>{if(S.lives<MAXL&&(!G||!G.over&&!busy))noLives(null)};
 
-function start(data){load(sample?sampleState():data);applyMotion();useStyle(validStyle(params.get("estilo"))?params.get("estilo"):S.style);regen();newDay();applySize();drawMap();scrollCur();
+function start(data){if(sample)document.getElementById('goValley')?.remove();load(sample?sampleState():data);applyMotion();useStyle(validStyle(params.get("estilo"))?params.get("estilo"):S.style);regen();newDay();applySize();drawMap();scrollCur();
  if(sample)openSample();else if(!recoverCampaign()&&!S.seen){S.seen=true;save();onboard()}
  setInterval(hud,1000);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
  if(!sample)window.claude?.hot?.snapshot?.(stateForDisk)}

@@ -8,7 +8,7 @@ const {chromium}=require('playwright');
   const ev=s=>p.evaluate(s=>__ev(s),s);
   const tap=s=>p.locator(s).tap();
   const open=async()=>{await tap('[data-n=more]');await tap('#mOpts')};
-  await p.goto(`http://127.0.0.1:${Number(process.argv[2])||8000}/?estilo=mapa`);
+  await p.goto(`http://127.0.0.1:${Number(process.argv[2])||8000}/mina.html?estilo=mapa`);
   await tap('#go');await open();
   await tap('[data-s="3"]');await tap('#snd');assert(!await ev('S.sound'));
   await tap('#snd');assert(await ev('S.sound&&AC&&!!mix'));

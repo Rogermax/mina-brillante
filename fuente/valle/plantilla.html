@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El valle de las estrellas · Mina Brillante</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+ // Los enlaces de estilos y las muestras de las versiones anteriores apuntaban a index.html.
+ if(['estilo','prueba','juego'].some(key=>new URLSearchParams(location.search).has(key))){
+  location.replace('mina.html'+location.search+location.hash);
+ }
+</script>
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--ruin:url('@RUINA@');--renew:url('@VALLE@');--stone:url('@ROCA@');--room:url('@CAMARA@');--sky:url('@CIELO-ANCHO@');--cave:url('@PANORAMA@')}
+/*CSS*/
+</style>
+</head>
+<body>
+<!--MINA-->
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="i-bridge" viewBox="0 0 100 100">
+ <path d="M5 77V39Q50 22 95 39V77H76C70 36 30 36 24 77Z" fill="url(#metal)" stroke="#ffedbc" stroke-width="2"/>
+ <path d="M21 22v13M79 22v13M11 47Q50 33 89 47M6 80H26M74 80H94" fill="none" stroke="#ffe2a1" stroke-width="6" stroke-linecap="round"/>
+ <path d="M13 18 21 9 29 18 21 27ZM71 18 79 9 87 18 79 27Z" fill="#fff1bc"/>
+</symbol>
+<symbol id="i-mill" viewBox="0 0 100 100">
+ <g stroke="url(#luzMarfil)" stroke-width="6.5" fill="#122842"><circle cx="50" cy="50" r="37"/>
+ <path d="M18 18 82 82M18 82 82 18M49 4 51 96M4 49 96 51M32 9 68 91M9 32 91 68M32 91 68 9M91 32 9 68"/></g>
+ <circle cx="50" cy="50" r="12" fill="#65ccdb" stroke="#ffeab9" stroke-width="5"/>
+</symbol>
+<symbol id="i-lens" viewBox="0 0 100 100">
+ <path d="M26 94 52 47 80 94M50 54V92" stroke="url(#metal)" stroke-width="7" stroke-linejoin="round" fill="none"/>
+ <g transform="rotate(-28 50 42)"><path d="M6 35H70V50H6Z" fill="url(#metal)"/><path d="M35 29H90V55H35Z" fill="url(#luzMarfil)" stroke="#fddc97" stroke-width="3"/><path d="M31 27H40V57H31ZM74 24H85V60H74Z" fill="#c87930"/><ellipse cx="87" cy="42" rx="8" ry="18" stroke="#ffdb85" stroke-width="4" fill="url(#filoFrio)"/></g>
+</symbol>
+<symbol id="i-arch" viewBox="0 0 100 100">
+ <path d="M12 25 43 7 85 12 95 30 73 85 40 95 20 85Z" fill="url(#filoFrio)" stroke="#f3deae" stroke-width="3"/>
+ <path d="M12 25 69 29 95 30 73 85 40 95 58 41 12 25Z" fill="#5a6475"/>
+ <path d="M13 23 67 34 85 12 95 30 73 85 40 95 66 34Z" fill="url(#metal)"/>
+ <path d="M40 43 45 53 53 59 42 65 34 78 28 62 20 53 33 51Z" fill="#f3c778"/>
+</symbol>
+<symbol id="i-gear" viewBox="0 0 100 100">
+ <circle cx="50" cy="50" r="37" fill="none" stroke="#e9a057" stroke-width="15" stroke-dasharray="14 9.24"/>
+ <circle cx="50" cy="50" r="29" fill="url(#metal)" stroke="#ffe4a8" stroke-width="5"/>
+ <circle cx="50" cy="50" r="15" fill="#422538" stroke="#a76b43" stroke-width="5"/>
+</symbol>
+<symbol id="i-glass" viewBox="0 0 100 100">
+ <circle cx="50" cy="50" r="39" fill="url(#lapis)" stroke="url(#metal)" stroke-width="11"/>
+ <path d="M20 50Q28 21 54 22M50 78Q74 76 78 54" fill="none" stroke="#99e4ff" stroke-width="6" stroke-linecap="round"/>
+ <path d="M51 24 56 43 75 50 56 56 49 74 42 57 25 50 43 44Z" fill="#dbffff"/>
+</symbol>
+<symbol id="i-fossil" viewBox="0 0 100 100">
+ <path d="M43 94Q1 76 9 41Q21 3 62 10Q101 17 90 60Q77 90 47 77Q22 65 34 41Q46 24 62 36Q77 47 61 59Q48 62 48 48" fill="none" stroke="url(#metal)" stroke-width="12" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="M16 9q3 3 0 6M19 5q6 7 0 14"/></g></symbol>
+</defs>
+</svg>
+<header>
+ <a class="campaignLink" href="mina.html" aria-label="Mi partida habitual de Mina Brillante"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-more"/></svg>Mi partida</a>
+ <button class="opinionLink" id="opinion" data-do="opinion">Opinar</button>
+ <div class="balance" aria-live="polite"><svg aria-hidden="true"><use href="#s-coin"/></svg><b id="coins">150</b><span> monedas</span></div>
+ <button id="info" aria-label="Cómo jugar, opinión y opciones" data-do="info">?</button>
+</header>
+<nav id="nav" aria-label="Lugares"></nav>
+<main id="stage"></main>
+<div class="notify" id="notice" role="status" hidden></div>
+<div id="fx" aria-hidden="true"></div>
+<dialog id="dialog" aria-labelledby="modalName"></dialog>
+<script>
+'use strict';
+/*MOTORES*/
+/*JUEGO*/
+</script>
+</body>
+</html>

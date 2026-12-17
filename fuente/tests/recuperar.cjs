@@ -13,7 +13,7 @@ const {chromium}=require('playwright');
    await page.touchscreen.tap(x,y);
   };
   page.setDefaultTimeout(6400);
-  await page.goto(`http://127.0.0.1:${Number(process.argv[2])||8000}/`);await tap('#go');
+  await page.goto(`http://127.0.0.1:${Number(process.argv[2])||8000}/mina.html`);await tap('#go');
   await ev('S.lvl=10;S.sound=false;save();drawMap();scrollCur()');
   await tap('[data-l="10"]');await tap('[data-b="dyn"]');await tap('#go');
   await turn('MINA.candidates(G).find(x=>x.grp).i');

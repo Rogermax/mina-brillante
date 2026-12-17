@@ -1,6 +1,6 @@
-// Una copia de la aplicación sirve a todas las apariencias y muestras.
-const CACHE='mina-3.6';
-const CORE=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+// La entrada y la campaña funcionan también cuando no hay red.
+const CACHE='mina-3.7';
+const CORE=['index.html','mina.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 const PREVIEW=['comparar.html','fuente/caverna.webp','fuente/mapa.webp','fuente/cielo.webp','fuente/panorama.webp',
  'fuente/web/tablero-cobre.png','fuente/web/tablero-mapa.png','fuente/web/tablero-cielo.png'];
 const scope=self.registration.scope;
@@ -8,7 +8,8 @@ const known=new Set([...CORE,...PREVIEW]);
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
-  await cache.addAll(CORE);
+  // Evita conservar el HTML anterior si el navegador aún lo tiene en su caché HTTP.
+  await cache.addAll(CORE.map(key=>new Request(new URL(key,scope),{cache:'reload'})));
   await self.skipWaiting();
  })());
 });

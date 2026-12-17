@@ -8,7 +8,7 @@ const {join}=require('node:path');
   const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1.5,serviceWorkers:'block',reducedMotion:'reduce'});
   let first;
   for(const style of ['cobre','mapa','cielo']){
-   await p.goto(`http://127.0.0.1:${Number(process.argv[2])||8000}/index.html?prueba=libre&estilo=${style}&juego=mina`);
+   await p.goto(`http://127.0.0.1:${Number(process.argv[2])||8000}/mina.html?prueba=libre&estilo=${style}&juego=mina`);
    await p.locator('#go').tap();
    await p.locator('#board').waitFor();
    const cells=await p.evaluate(()=>__ev('G.cells.map(c=>c?.c)'));

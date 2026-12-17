@@ -9,7 +9,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   const ev=s=>page.evaluate(s=>window.__ev(s),s);
   const tap=s=>page.locator(s).tap();
   const tile=i=>tap(`#roomBoard [data-pos="${i}"]`);
-  await page.goto(`http://127.0.0.1:${Number(process.argv[2])||8000}/?estilo=mapa`);
+  await page.goto(`http://127.0.0.1:${Number(process.argv[2])||8000}/mina.html?estilo=mapa`);
   await ev('S.seen=true;S.sound=false;closeSheet();save()');
   await tap('[data-n=chest]');await tap('#evWater');
   const errorsInWater='S.rooms.agua.board.pipes.flatMap((p,i)=>S.rooms.agua.board.goal[i]!==p?[i]:[])';

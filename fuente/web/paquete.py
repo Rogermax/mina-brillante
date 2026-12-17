@@ -7,14 +7,17 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 FILES = (
-    "index.html", "comparar.html", "icon-192.png", "icon-512.png", "manifest.webmanifest", "sw.js",
+    "index.html", "mina.html", "comparar.html", "icon-192.png", "icon-512.png", "manifest.webmanifest", "sw.js",
     "fuente/caverna.webp", "fuente/mapa.webp", "fuente/cielo.webp", "fuente/panorama.webp",
     "fuente/web/tablero-cobre.png", "fuente/web/tablero-mapa.png", "fuente/web/tablero-cielo.png",
 )
 GUIDE = """MINA BRILLANTE
 
-Descomprime la carpeta y abre index.html para jugar. La primera partida
-empieza en Observatorio. La paleta de la barra superior cambia de paisaje.
+Descomprime la carpeta y abre index.html para jugar al Valle de las estrellas.
+Mi partida abre mina.html, con los niveles de la campaña. Cada modo guarda
+sus propias monedas y avances. Pulsa El valle en el mapa para volver.
+
+La campaña empieza en Observatorio. La paleta cambia el paisaje.
 
 En Mente puedes elegir la recompensa antes de jugar. Enciende tres
 faroles con juegos distintos para ganar un imán. En Árbol, abre Rutas

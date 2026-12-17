@@ -8,7 +8,7 @@ const {chromium}=require('playwright');
   const errors=[];p.on('pageerror',err=>errors.push(err.message));p.setDefaultTimeout(5000);
   const ev=s=>p.evaluate(s=>__ev(s),s);
   const tap=s=>p.locator(s).tap();
-  const url=`http://127.0.0.1:${Number(process.argv[2])||8000}/`;
+  const url=`http://127.0.0.1:${Number(process.argv[2])||8000}/mina.html`;
   await p.goto(url);
   const check=async k=>{
    assert.deepEqual(await ev('[S.style,document.documentElement.dataset.style]'),[k,k]);

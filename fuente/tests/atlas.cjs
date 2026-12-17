@@ -6,7 +6,7 @@ const assert=require('node:assert/strict');
  try{
   const p=await browser.newPage({viewport:{width:1360,height:850},isMobile:true,hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce'});
   const errors=[];p.setDefaultTimeout(7500);p.on('pageerror',err=>errors.push(err.message));
-  const root='http://127.0.0.1:'+(Number(process.argv[2])||8000)+'/index.html';
+  const root='http://127.0.0.1:'+(Number(process.argv[2])||8000)+'/mina.html';
   const tap=s=>p.locator(s).first().tap();
   const ev=s=>p.evaluate(s=>window.__ev(s),s);
   const shot=async n=>{if(process.env.CAPTURAS)await p.screenshot({path:process.env.CAPTURAS+'/'+n+'.png',animations:'disabled'})};

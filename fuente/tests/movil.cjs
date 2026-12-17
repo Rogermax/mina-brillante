@@ -5,7 +5,7 @@ try{
 const page=await browser.newPage({viewport:{width:360,height:740},isMobile:true,hasTouch:true,serviceWorkers:'block'});
 const errors=[];page.on('pageerror',e=>{errors.push(e);console.log(e)});
 page.setDefaultTimeout(4500);
-const url='http://127.0.0.1:'+(Number(process.argv[2])||8000)+'/';
+const url='http://127.0.0.1:'+(Number(process.argv[2])||8000)+'/mina.html';
 await page.goto(url);
 const ev=s=>page.evaluate(s=>window.__ev(s),s);
 const click=s=>page.locator(s).click();

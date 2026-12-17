@@ -3,7 +3,9 @@
 Puzle de gemas sin anuncios: las vidas y ayudas se ganan con ejercicios mentales.
 Pensado para jugadores mayores (texto grande, sin prisas), en español.
 
-**Jugar:** https://rogermax.github.io/mina-brillante/
+[El valle de las estrellas](https://rogermax.github.io/mina-brillante/) · [Mi partida habitual](https://rogermax.github.io/mina-brillante/mina.html)
+
+La dirección de siempre abre el valle. **Mi partida** lleva a la campaña de gemas. En su mapa, **Volver al valle** devuelve al capítulo nuevo. Cada modo tiene sus propias monedas.
 
 Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o IA) se hace aquí.
 
@@ -11,8 +13,9 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 
 | Ruta | Qué es |
 |---|---|
-| `index.html`, `sw.js`, `manifest.webmanifest`, `icon-*.png`, `.nojekyll` (raíz) | **Web publicada.** GitHub Pages sirve la raíz de `main`. Se generan con el script; **no editarlas a mano**. |
-| `fuente/src.html` | Interfaz, mapa, tienda, retos, renacer… (HTML+CSS+JS). Tiene marcadores `/*ENGINE*/`, `/*LEVELS*/`, `/*MOVES*/`, `/*EXGAMES*/` que rellena el build. |
+| `index.html`, `mina.html`, `sw.js`, `manifest.webmanifest`, `icon-*.png`, `.nojekyll` (raíz) | **Web publicada.** GitHub Pages sirve la raíz de `main`. Se generan con el script; **no editarlas a mano**. |
+| `fuente/valle/` | Capítulo de entrada. La plantilla, el arte y los puzles se compilan en `index.html` con `fuente/web/valle.py`. |
+| `fuente/src.html` | La campaña de `mina.html` contiene la interfaz, el mapa, la tienda, los retos y renacer (HTML+CSS+JS). Tiene marcadores `/*ENGINE*/`, `/*LEVELS*/`, `/*MOVES*/`, `/*EXGAMES*/` que rellena el build. |
 | `fuente/engine.js` | Motor del tablero (gemas, poderes, hielo, cadenas, lava, jefe, daño por intensidad). Se usa en el juego y en Node para simular. |
 | `fuente/levels.js`, `moves.json`, `stars.json` | Niveles 1-30 hechos a mano, sus movimientos y umbrales de estrellas. |
 | `fuente/exgames.js` | Ejercicios mentales que sustituyen a los anuncios. |
@@ -24,14 +27,17 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 ## Construir y publicar la web
 
 ```bash
-python3 fuente/web/build_web.py 2.7      # 2.7 = nombre de versión que verá el jugador
-git add -A && git commit -m "Mina Brillante 2.7: ..." && git push origin main
+python3 fuente/web/build_web.py 3.7      # versión que verá el jugador
+git status --short
+# Revisa los cambios y añade las fuentes modificadas junto con la web generada.
+git add index.html mina.html sw.js manifest.webmanifest icon-192.png icon-512.png .nojekyll
+git commit -m "Mina Brillante 3.7" && git push origin main
 ```
 
 `build_web.py` llama a `fuente/build.py` (que junta todo en `fuente/index.html`, ignorado por git), mete las fuentes tipográficas en línea, añade PWA (manifest + `sw.js` red-primero) y escribe el resultado en la raíz. Requiere Python 3 con Pillow (`pip install pillow`).
 Tras el push, Pages tarda 1-2 minutos. Los jugadores reciben la versión nueva al abrir el juego con conexión; no hace falta reinstalar nada.
 
-Para probar en local: `python3 -m http.server` en la raíz y abrir http://localhost:8000/ (en consola, `window.__ev(code)` sirve para pruebas).
+Para probar en local, ejecuta `python3 -m http.server 8000 --bind 127.0.0.1` en la raíz. Abre http://127.0.0.1:8000/ para el valle o http://127.0.0.1:8000/mina.html para la campaña. En la consola de la campaña, `window.__ev(code)` sirve para las pruebas.
 
 ## Niveles y calibrado
 
@@ -137,3 +143,10 @@ Los móviles en horizontal utilizan una segunda columna para controles. Las pant
 - El tablero utiliza una columna lateral para los controles en escritorio. Los teléfonos bajos dejan espacio para la pista. Cambiar de tamaño conserva la partida en curso.
 - Con Playwright y el servidor de la raíz, ejecuta `node fuente/tests/atlas.cjs 8000` en Chrome o `WEBKIT=1 node fuente/tests/atlas.cjs 8000` en WebKit. Comprueba los importes, el reintegro, la pausa y las rotaciones en seis tamaños.
 - Después de compilar la web y de actualizar las capturas si cambian las fichas, ejecuta `python3 fuente/web/paquete.py ../Entregas` desde la raíz para obtener el ZIP portátil. Incluye la web, la comparativa y una guía de uso. La clave de Android y las partidas personales quedan fuera del paquete.
+## 3.7 · El valle de las estrellas
+
+- **El valle** incluye la pared excavable, tres niveles, las obras y el planetario. El botón **Opinar** permite compartir un texto a través de una aplicación elegida por el jugador o copiarlo. En horizontal y en algunas pantallas estrechas también está disponible desde **?**. La opinión del valle no se envía al repositorio.
+- **Mi partida** abre `mina.html`. La campaña conserva la clave `mina-brillante-v1` de la web 2.6, el árbol de oficios y la migración antigua de Android. El capítulo usa exclusivamente `valle-de-las-estrellas-prueba-v1`. Reiniciar el valle deja intactos los niveles, el inventario y los talentos de la campaña. El servidor local, el HTML portátil y GitHub Pages guardan en orígenes diferentes.
+- La PWA almacena las dos páginas. También se incluyen en el ZIP portátil. Los enlaces antiguos de estilo o prueba en la portada se abren en `mina.html` con sus parámetros.
+- `node fuente/valle/pruebas.cjs` comprueba las rutas y los saldos. Con Playwright disponible, `node fuente/valle/probar.cjs archivo mini` verifica el capítulo portátil. Con el servidor de la raíz en el puerto 8000, `node fuente/valle/probar.cjs webkit` prueba el capítulo en WebKit y `node fuente/tests/offline.cjs 8000` verifica la navegación sin conexión.
+- `node fuente/tests/publicacion.cjs` usa un servidor temporal con el prefijo de Pages. Para reproducir la actualización desde la 2.6, pasa en `VERSION_ANTERIOR` una carpeta con su web completa. La prueba simula compartir sin enviar mensajes ni tocar partidas reales.

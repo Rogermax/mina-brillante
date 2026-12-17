@@ -6,7 +6,7 @@ try{
 const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
 const err=[];page.on('pageerror',e=>{err.push(e);console.log('error',e)});
 page.setDefaultTimeout(3000);
-await page.goto('http://127.0.0.1:'+(Number(process.argv[2])||8000)+'/');
+await page.goto('http://127.0.0.1:'+(Number(process.argv[2])||8000)+'/mina.html');
 const ev=s=>page.evaluate(s=>__ev(s),s)
 const snap=async (name,s)=>{if(s)await ev(s);await page.waitForTimeout(360);if(process.env.CAPTURAS)await page.screenshot({path:process.env.CAPTURAS+'/'+name+'.png'})};
 const click=s=>page.locator(s).tap();
