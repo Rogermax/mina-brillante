@@ -8,14 +8,19 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[2]
 FILES = (
     "index.html", "mina.html", "comparar.html", "icon-192.png", "icon-512.png", "manifest.webmanifest", "sw.js",
+    "fuente/tren/arte/cobre.webp", "fuente/tren/arte/jardin.webp", "fuente/tren/arte/aurora.webp",
     "fuente/caverna.webp", "fuente/mapa.webp", "fuente/cielo.webp", "fuente/panorama.webp",
     "fuente/web/tablero-cobre.png", "fuente/web/tablero-mapa.png", "fuente/web/tablero-cielo.png",
 )
 GUIDE = """MINA BRILLANTE
 
 Descomprime la carpeta y abre index.html para jugar al Valle de las estrellas.
-Mi partida abre mina.html, con los niveles de la campaña. Cada modo guarda
-sus propias monedas y avances. Pulsa El valle en el mapa para volver.
+El tren conecta el valle y la campaña. Gana vías superando niveles,
+consigue señales con retos mentales y monta cada pieza con las monedas
+de la campaña. Las obras del prólogo y el cielo usan las del valle.
+Mi partida abre mina.html. Desde el mapa puedes volver al valle.
+En algunos navegadores, los archivos locales tienen guardados aislados.
+En ese caso abre Mi tren desde la campaña para ver el progreso actualizado.
 
 La campaña empieza en Observatorio. La paleta cambia el paisaje.
 

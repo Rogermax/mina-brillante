@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.MINA_WEB="3.7";try{var K="mina-brillante-v1";if(!localStorage.getItem(K)&&window.Android&&Android.legacySave){var v=Android.legacySave();if(v)localStorage.setItem(K,v)}}catch(e){}if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){});}</script>
+<script>window.MINA_WEB="3.8";try{var K="mina-brillante-v1";if(!localStorage.getItem(K)&&window.Android&&Android.legacySave){var v=Android.legacySave();if(v)localStorage.setItem(K,v)}}catch(e){}if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){if(reg.active&&!reg.installing&&!(await caches.match("mina.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();}).catch(function(){});}</script>
 
 <meta name="claude:search" content="Juego de puzles de gemas en una mina: se tocan grupos de gemas del mismo color para hacerlas estallar, crear dinamita, bombas y estrellas, romper rocas y bajar pepitas de oro en un número limitado de movimientos. Sin anuncios: las vidas, los movimientos extra y los potenciadores se ganan con ejercicios mentales cortos de memoria, velocidad, cálculo, lenguaje y atención. Estilo oscuro de mina con gemas brillantes, mapa de niveles, expediciones mentales y un taller para crear niveles calibrados. Parecido a los juegos de combinar tres o de explotar bloques.">
 <style>@font-face {
@@ -1394,10 +1394,232 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
  #play #tools .tool svg{width:40px;height:40px}
 }
 
-#goValley{display:flex;align-items:center;justify-content:center;gap:.55rem;width:max-content;max-width:95%;min-height:44px;margin:6px auto 0;padding:4px 20px;font:bold 18px/1.1 'Atkinson Hyperlegible',sans-serif;color:#fff1c8;background:linear-gradient(120deg,#171735,#3c3261);box-shadow:inset 0 0 12px #fff3cc0a;border:1px solid #d5b577;border-radius:24px;text-decoration:none}
-#goValley svg{width:29px;height:29px}
-#goValley:focus-visible{outline:3px solid #ffda90;outline-offset:2px}
-body:has(#play:not([hidden])) #goValley{display:none}
+/* Dos panoramas por archivo, cada uno a escala 3:1. */
+.rwZone0,.rwZone1{--rwArt:url('fuente/tren/arte/cobre.webp')}
+.rwZone2,.rwZone3{--rwArt:url('fuente/tren/arte/jardin.webp')}
+.rwZone4,.rwZone5{--rwArt:url('fuente/tren/arte/aurora.webp')}
+.rwZone0,.rwZone2,.rwZone4{--rwY:0%}
+.rwZone1,.rwZone3,.rwZone5{--rwY:100%}
+.rwPainting{position:absolute;inset:0;background:var(--rwArt) center var(--rwY)/auto 202% no-repeat}
+.rwScene,.rwPhoto{position:relative;overflow:hidden;isolation:isolate;border-radius:14px;background:#0e1020}
+.rwScene{aspect-ratio:1.83;box-shadow:0 0 0 1px #f5ca858f,0 10px 24px #07091480}
+.rwScene>.rwPainting{bottom:15%}
+.rwScene:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 46%,#10102145 60%,#0b1021 86%,#1a1725);box-shadow:inset 0 0 28px #08091577}
+.rwScene:after{content:"";position:absolute;z-index:4;inset:0;box-shadow:inset 0 0 0 1px #ffedc536,inset 0 -7px 12px #08050f7d;border-radius:inherit}
+.rwTrack{position:absolute;inset:93% 0 0;z-index:2;border-top:2px solid #e6c594;background:linear-gradient(#382c24 0 10%,#a28c78 11% 22%,transparent 23%),repeating-linear-gradient(90deg,transparent 0 4%,#685140 4% 8%),#292231;box-shadow:0 0 9px #080812}
+.rwMachine{position:absolute;bottom:7%;left:3.5%;width:93%;z-index:3;filter:drop-shadow(1px 3px 3px #01061399)}
+.rwScene.solo .rwMachine{width:73%;left:13.5%}
+.rwScene.convoy .rwMachine{width:98%;left:1%}
+.steamTrain{display:block;transform:translateY(4.2%);width:100%;height:auto;overflow:visible}
+.steamTrain .blueprint{filter:grayscale(.85) sepia(.24) hue-rotate(148deg) brightness(1.75);opacity:.34}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still) .arrive .rwMachine{animation:rollIn 1.24s cubic-bezier(.15,.43,.34,1) both}
+ html:not(.still) .arrive .bogie{transform-box:fill-box;transform-origin:center;animation:rotateBogie 1.24s cubic-bezier(.15,.43,.34,1) both}
+ html:not(.still) .fitted .smoke{transform-box:fill-box;transform-origin:center;animation:railSteam 3.6s calc(-1.2s * var(--j)) infinite ease-out}
+}
+@keyframes rollIn{from{transform:translateX(-104%)}to{transform:none}}
+@keyframes rotateBogie{from{transform:rotate(-720deg)}to{transform:none}}
+@keyframes railSteam{0%{opacity:0;transform:translateY(4px) scale(.5)}20%{opacity:.6}100%{opacity:0;transform:translate(-145px,-125px) scale(3.6)}}
+
+/* El ferrocarril del valle */
+#gameRoutes{display:flex;gap:10px;justify-content:center;max-width:560px;margin:6px auto 0;padding-inline:12px}
+#gameRoutes>a,#gameRoutes>button,.railWin,.railPrompt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;background:linear-gradient(#292847,#1d1b37);box-shadow:inset 0 1px 0 #ffffff0f;color:#fff4d7;border:1px solid #9487b6;border-radius:22px;font-weight:700;line-height:1.13}
+#gameRoutes>*{text-decoration:none;padding:4px 14px;font-size:clamp(16px,1rem,21px)}
+#gameRoutes svg,.railWin svg{width:30px;height:30px;flex:none}
+#openTrain span{padding:3px 8px;font-size:.92em;font-variant-numeric:tabular-nums;background:#101329;color:#ffe0a2;border-radius:14px}
+#gameRoutes #openTrain.available{background:linear-gradient(#ffe49e,#d99f55);border-color:#ffe8b7;color:#28180e}
+body:has(#play:not([hidden])) #gameRoutes{display:none}
+body:has(#gameRoutes) #streakBar{top:calc(114px + env(safe-area-inset-top,0px))}
+#railScreen:focus{outline:none}
+#gameRoutes a:focus-visible,#railScreen :is(button,a):focus-visible{outline:3px solid #a6ebff;outline-offset:3px}
+.railWin,.railPrompt{width:100%;margin:12px auto 5px;padding:10px 12px;border-radius:13px;font-size:max(17px,.93rem);line-height:1.25;color:#ffdf9a}
+.railWin{text-align:left;gap:12px}
+.railWin span{flex:1}
+.railWin i{font:32px/1 Georgia,serif}
+.railWin small{display:block;font-size:.92em;color:#e3e3fc}
+.railPrompt{text-align:center}
+@media(max-width:365px){
+ #gameRoutes{gap:6px;padding-inline:5px}
+ #gameRoutes>a,#gameRoutes>button{padding-inline:7px;gap:5px;font-size:16px}
+ #gameRoutes svg{width:26px;height:26px}
+}
+#ov:has(#railScreen){background:radial-gradient(ellipse at 30% 0%,#1a1739e0,#060917f5);padding:max(15px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overscroll-behavior:contain}
+#sheet:has(#railScreen){width:min(100%,560px);padding:0;border-radius:22px;border:1px solid #c1a671;box-shadow:0 20px 70px #030411cc,inset 0 0 0 4px #0f112966;background:radial-gradient(125% 80% at 20% 5%,#3b3059aa,transparent 80%),linear-gradient(148deg,#21213e,#101329);color:#f7f4ff}
+#railScreen{--paper:#ffedc8;--light:#ffda90;--slate:#cfcde7;--faint:#a498c34d;--book:Georgia,serif;padding:14px 18px 20px;font:1rem/1.32 'Atkinson Hyperlegible',Arial,sans-serif}
+.rwTop{display:grid;align-items:center;grid-template-columns:1fr auto 1fr;gap:5px;padding-bottom:13px;line-height:1.1}
+.rwTop>span{font-size:clamp(17px,1.08rem,24px);text-align:center;color:var(--paper);font-weight:bold}
+.rwBtn,.rwPlace{border:0;display:block;width:100%;cursor:pointer;color:inherit;padding:0;background:none;font-weight:700;line-height:1.18}
+.rwBtn{margin:10px 0 0;border-radius:13px;padding:9px 13px;min-height:51px;font-size:1.06rem}
+.rwBtn.primary{color:#2c1a0e;background:linear-gradient(#ffedbf,#e7b164);border:1px solid #ffe6a9;border-bottom:3px solid #a26d40;box-shadow:inset 0 0 0 2px #f4cb8080,0 5px 16px #0b081b7a}
+.rwBtn.soft,.rwBtn.back{border:1px solid #a998cd88;background:#2c2d50;color:#fff6e2}
+.rwBtn.back{margin:0;border-radius:23px;width:auto;justify-self:start;min-width:72px;min-height:44px;padding:6px 13px;font-size:clamp(16px,.96rem,20px)}
+.rwTop .back:last-child{justify-self:end}
+.rwBtn.light,.rwText{display:flex;align-items:center;justify-content:center;min-height:44px;color:#ffe0a8;margin:2px 0;padding:6px;font-size:1rem;background:none;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffe0a861}
+.rwBtn:disabled{opacity:.55;cursor:default}
+.rwBtn:active:not(:disabled),.rwPlace:active:not(:disabled){filter:brightness(.86)}
+#railScreen :is(h2,h3){font:normal clamp(27px,1.78rem,42px)/1.07 var(--book);letter-spacing:-.025em;text-shadow:0 2px 5px #0b091c80;color:var(--paper);margin:5px 0 0;text-align:left;text-wrap:balance}
+.rwOver,.rwLocation span{color:var(--light);text-transform:uppercase;letter-spacing:.085em;font-size:max(.82rem,14px);line-height:1.2;font-weight:700}
+.rwLocation{padding:14px 0 15px;text-align:center}
+#railScreen .rwLocation h2{text-align:center;margin:3px 0 0}
+.rwStages{display:flex;max-width:220px;gap:6px;margin:12px auto 0}
+.rwStages i{flex:1;height:5px;border-radius:5px;background:#5d5a82}
+.rwStages .made{background:linear-gradient(to right,#dcab62,#ffe6ac);box-shadow:0 0 5px #ffcf8366}
+.rwStages .now{box-shadow:0 0 0 1px #e6be77;background:#725540}
+#railScreen p{margin:10px 0;text-wrap:pretty}
+.rwDesc{color:#f3f0ff;line-height:1.32}
+.rwTip,.rwStock,.rwWallet,.rwReward{font-size:max(.92rem,16px);color:var(--slate);line-height:1.26}
+.rwTip,.rwStock{text-align:center}
+.rwNeeds{border-block:1px solid var(--faint);padding:5px 0;margin:13px 0}
+.rwRow{display:grid;grid-template-columns:29px auto 1fr auto;align-items:center;gap:8px;min-height:37px}
+.rwRow svg,.rwWallet svg{width:28px;height:28px}
+.rwRow b{font-variant-numeric:tabular-nums;color:#ffdda0;font-size:.96em}
+.rwRow em{display:block;height:7px;background:#484568;border-radius:10px;width:78%;margin:auto}
+.rwRow i{display:block;height:100%;border-radius:inherit;background:#f5c46f}
+.rwRow.has b{color:#9feccc}
+.rwRow.has i{background:#75d2b1}
+.rwReward,.rwWallet,.rwNotice{display:flex;align-items:center;gap:10px}
+.rwReward,.rwNotice{margin:15px 0;padding:12px 14px;background:linear-gradient(120deg,#302b46,#222239);border-radius:14px;box-shadow:inset 0 0 0 1px #bc956b6b;color:#f5eede}
+.rwReward svg{width:42px;height:42px;flex:none}
+.rwReward b,.rwNotice{display:block;font-weight:bold;color:var(--light)}
+.rwWallet{gap:6px;justify-content:center;color:var(--light);font-weight:bold}
+.rwWallet span{font-weight:400;color:#eeebff}
+.rwStock{margin-top:5px}
+/* Cuaderno de viajes */
+.rwAtlas{margin:auto;max-width:900px}
+.rwBrief{text-align:center;color:#e5e0f6;font-size:1rem}
+.rwPlaces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:17px auto}
+.rwPlace{display:flex;flex-direction:column;text-align:left;background:#12142d;border:1px solid #82779f99;border-radius:14px;overflow:hidden}
+.rwPlace.current{border-color:var(--light);box-shadow:0 0 0 1px var(--light),0 0 17px #e6be7033}
+.rwPlace:disabled{cursor:default}
+.rwPlace:disabled .rwPainting{filter:saturate(.6) brightness(.53)}
+.rwPhoto{display:block;width:100%;aspect-ratio:1.75;border-radius:0}
+.rwPhoto svg{width:36px;height:36px;position:absolute;inset:0;margin:auto;filter:drop-shadow(0 3px 4px #000b)}
+.rwPlace>span:last-child{padding:10px;display:grid;gap:4px}
+.rwPlace b{color:var(--paper);font:normal max(19px,1.1rem)/1.07 var(--book)}
+.rwPlace small{display:block;color:var(--slate);font-size:max(15px,.84rem);font-weight:400}
+.rwPlace.current small{color:var(--light)}
+.rwAtlas .rwBtn{max-width:480px;margin:auto}
+.rwText{font-weight:bold}
+/* Desvíos y trazado */
+#switchGrid{margin:auto;display:grid;grid-template-columns:repeat(var(--cells),minmax(0,1fr));grid-template-rows:repeat(var(--cells),minmax(0,1fr));width:100%;max-width:445px;aspect-ratio:1;overflow:hidden;background:#2c3457;border:4px solid #18152a;border-radius:16px;box-shadow:0 0 0 1px #ecc478bd,0 8px 18px #090a1b99}
+.rwSquare,.rwRock{position:relative;display:grid;place-items:center;aspect-ratio:1;width:100%;height:100%;margin:0;line-height:1;border:0;padding:0;background:linear-gradient(145deg,#424769,#242942);box-shadow:inset 0 0 0 1px #a5a7c54d;touch-action:manipulation}
+.rwSquare svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linejoin:round;stroke-linecap:butt}
+.rwSleeper{stroke:#5a3623;stroke-width:46;stroke-dasharray:11 14}
+.rwSteel{stroke:#ffda8b;stroke-width:31}
+.rwBed{stroke:#433342;stroke-width:16}
+.rwSquare .terminus,.rwSquare .point,.rwSquare i{display:flex;align-items:center;justify-content:center;position:absolute;border-radius:50%}
+.rwSquare i{width:10%;height:10%;background:#c9cce0}
+.rwSquare.adj{background:linear-gradient(140deg,#236069,#26505c);box-shadow:inset 0 0 0 2px #9eefd7}
+.rwSquare.adj i{width:23%;height:23%;border:2px solid #bdffe9;background:#123b40}
+.rwSquare.laid{background:#242536}
+.rwSquare.laid i{display:none}
+.rwSquare.rwHead{background:#66513d;box-shadow:inset 0 0 0 3px #ffd884}
+.rwSquare .terminus,.rwSquare .point{width:61%;height:61%;color:#351e0c;background:linear-gradient(#fff2c2,#efbd67);border:2px solid #e6ab55;box-shadow:0 0 0 3px #241622,0 3px 8px #0007;font-size:clamp(20px,1.3rem,31px);font-weight:700}
+.rwSquare .point{width:38%;height:38%;background:#fffad9}
+.rwRock{background:#14162a}
+.rwRock svg{width:73%;height:73%;opacity:.85}
+#railScreen .rwSquare:focus-visible{outline-offset:-5px}
+.rwMeter{background:#12142d;border-radius:12px;text-align:center;padding:11px 8px}
+.rwMeter b{display:block;color:var(--light)}
+.rwMeter span{display:block;color:#ceefea;line-height:1.2}
+.rwTools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(hover:hover){
+ #gameRoutes>*:hover,.rwPlace:not(:disabled):hover,.rwBtn:not(:disabled):hover,.railWin:hover,.rwSquare:not(:disabled):hover{filter:brightness(1.15)}
+}
+@media(min-width:820px){
+ #sheet:has(#railScreen){width:min(100%,1080px)}
+ #railScreen{padding:18px clamp(20px,2.4vw,36px) 28px}
+ .rwLayout{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(320px,1fr);align-items:center;gap:clamp(22px,3vw,46px)}
+ .rwLeft:has(.rwScene){position:relative}
+ .rwLeft:has(.rwScene) .rwLocation{padding-top:22px}
+ .rwLeft:has(.rwScene) .rwLocation h2{font-size:clamp(32px,3vw,49px)}
+ .rwRight{border-left:1px solid var(--faint);padding:10px 0 10px clamp(20px,2.7vw,40px)}
+ .rwSwitch{grid-template-columns:1.1fr 1fr}
+ .rwPlaces{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+ .rwPhoto{aspect-ratio:2.44}
+ .rwPlace>span:last-child{padding:12px 16px}
+ .rwPlace b{font-size:max(24px,1.25rem)}
+ .rwTop{border-bottom:1px solid var(--faint);margin:0 0 22px}
+ .rwTop>span{font-size:1.25rem}
+ .rwTop .rwBtn.back{min-width:90px}
+}
+@media(max-width:819px){
+ #railScreen{padding:12px 14px 18px}
+ .rwLocation{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:2px 6px;padding:13px 0 12px;border-bottom:1px solid var(--faint);margin-bottom:13px}
+ #railScreen .rwLocation h2{grid-column:1/-1;text-align:left;font-size:clamp(25px,1.56rem,37px)}
+ .rwStages{grid-row:1;grid-column:2;width:98px;margin:0}
+ .rwScene{aspect-ratio:2.05}
+ .rwLeft:not(:has(.rwLocation)){margin-bottom:18px}
+ .rwNeeds{margin:10px 0}
+ .rwRow{min-height:34px}
+ #railScreen h3{font-size:clamp(25px,1.56rem,37px)}
+ .rwTop{padding-bottom:10px}
+ .rwBtn{margin-top:8px}
+ .rwDesc{line-height:1.25}
+ .rwReward{margin-block:12px}
+ .rwTools .rwBtn{font-size:1rem;padding-inline:5px}
+ .rwBrief{font-size:max(.92rem,16px)}
+}
+@media(max-width:550px){
+ #ov:has(#railScreen){padding:max(7px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+ #sheet:has(#railScreen){border-radius:18px}
+ .rwPlaces{gap:9px}
+ .rwPlace>span:last-child{padding:8px}
+ .rwTop .rwBtn.back{font-size:17px;padding-inline:9px;min-width:64px}
+ .rwTop>span{font-size:18px}
+ .rwWallet{flex-wrap:wrap}
+}
+@media(max-width:365px),(max-width:819px) and (max-height:700px){
+ #railScreen{padding:8px 10px 13px}
+ .rwScene{aspect-ratio:2.33}
+ .rwOver,.rwLocation span{letter-spacing:.055em}
+ .rwTop{padding-bottom:7px}
+ .rwLocation{margin-bottom:9px;padding-block:9px}
+ .rwLocation .rwStages{width:80px}
+ .rwRow{min-height:32px;gap:5px}
+ #railScreen p{margin-block:7px}
+ .rwReward{padding:10px}
+ .rwNeeds{padding-block:3px;margin:7px 0}
+ .rwBtn{min-height:48px}
+ .rwTop .rwBtn.back{min-height:44px}
+ .rwBtn.light{min-height:44px}
+ .rwWallet{font-size:max(15px,.84rem);gap:4px}
+ .rwWallet svg{width:23px}
+ .rwPlace b{font-size:18px}
+}
+@media(min-width:560px) and (max-height:530px) and (orientation:landscape){
+ #sheet:has(#railScreen){width:min(100%,940px)}
+ .rwLayout{display:grid;grid-template-columns:.94fr 1.06fr;gap:18px;align-items:start}
+ .rwRight{padding:0;border-left:0}
+ .rwLayout .rwLeft{position:sticky;top:6px}
+ .rwScene{aspect-ratio:1.7}
+ #switchGrid{max-width:max(228px,78dvh)}
+ .rwPlaces{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .rwPhoto{aspect-ratio:2.5}
+ .rwTop{margin-bottom:8px;padding-bottom:6px}
+}
+
+.rwRide{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:12px auto 0;color:var(--light)}
+.rwRide .rwBtn{min-height:46px;margin:0;font-size:clamp(16px,1rem,21px);padding:7px 4px}
+.rwRide b{font-size:max(16px,.96rem)}
+.rwAtlas .rwBtn.soft{margin:9px auto 0}
+@media(max-width:365px){.rwRide{gap:7px}}
+
+.railWin.available{background:linear-gradient(112deg,#493541,#302439);border-color:#e7ba75;box-shadow:inset 0 0 0 2px #ce92541c}
+.railWin.available small{color:#fff3d4}
+@media(min-width:560px) and (max-width:710px) and (max-height:530px) and (orientation:landscape){
+ .rwRide{gap:4px}
+ .rwRide .rwBtn{font-size:16px;padding-inline:1px}
+ .rwRide b{font-size:16px}
+}
+.rwFinishes{display:grid;gap:8px;margin:12px auto}
+.rwFinishes button{display:flex;gap:10px;align-items:center;text-align:left;background:#181930;border:1px solid #8781ac9c;color:#f8f1ff;min-height:53px;padding:8px 10px;border-radius:12px;line-height:1.13}
+.rwFinishes button[aria-pressed=true]{border-color:#ffdb90;box-shadow:inset 0 0 0 1px #ffdb90;background:#36314f}
+.rwFinishes i{display:block;width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px #fde9b8,inset 0 0 7px #130a1b66;flex:none}
+.rwFinishes span{margin-left:auto;display:flex;align-items:center;color:#ffdf9a;font-size:max(.94rem,16px);white-space:nowrap;gap:4px;flex:none}
+.rwFinishes svg{width:26px;height:26px}
+@media(max-width:365px){.rwFinishes button{padding-inline:7px;gap:7px}.rwFinishes i{width:29px;height:29px}}
+
 </style>
 </head>
 <body>
@@ -2100,6 +2322,17 @@ body:has(#play:not([hidden])) #goValley{display:none}
  <path d="M29 47H43V61H29Z" fill="#301e2b" stroke="#ffd170" stroke-width="3"/>
 </symbol>
 
+<symbol id="rail-icon" viewBox="0 0 100 100">
+ <g stroke="#ffd484" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M37 67 18 92m45-25 19 25M32 84h36" fill="none"/>
+ <rect x="35" y="5" width="30" height="14" rx="4" fill="#844823"/>
+ <rect x="18" y="14" width="64" height="56" rx="14" fill="#162844"/>
+ <path d="M26 41V28Q26 23 32 23H68Q74 23 74 28V41Z" fill="#89dcf3" stroke-width="3"/><path d="M50 23V41" stroke="#382323"/>
+ <circle cx="34" cy="55" r="6" fill="#fff5c3"/><circle cx="66" cy="55" r="6" fill="#fff5c3"/>
+ <path d="M23 70H77L85 78H15Z" fill="#af513b"/>
+ </g>
+</symbol>
+
  </defs>
 </svg>
 
@@ -2109,7 +2342,7 @@ body:has(#play:not([hidden])) #goValley{display:none}
  <div class="runBrand" aria-hidden="true"><svg viewBox="0 0 100 48"><use href="#orbit"/></svg>Mina Brillante</div>
  <div class="hudr"><button class="pill coinp" id="coinPill" aria-label="Tienda"><svg><use href="#s-coin"/></svg><span id="coins">0</span><i class="plus">+</i></button><button class="fbb" id="styles" title="Cambiar aspecto" aria-label="Cambiar aspecto"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18h1a2 2 0 0 0 2-2c0-1.6-2-2.2-1.3-3.8.8-1.9 4.1-.6 5.9-2.4C23.8 8.6 17.8 3 12 3Z"/><g fill="currentColor" stroke="none"><circle cx="7" cy="12" r="1.25"/><circle cx="10" cy="8" r="1.25"/><circle cx="15" cy="8" r="1.25"/></g></svg></button></div>
 </div>
- <a id="goValley" href="index.html"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#em-raiz"/></svg>Volver al valle</a>
+ <div id="gameRoutes"><a id="goValley" href="index.html"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#em-raiz"/></svg>El valle</a><button type="button" id="openTrain">Mi tren</button></div>
 </header>
 
 <main class="wrap">
@@ -2773,25 +3006,26 @@ function lanterns(){
  return `<div class="lanterns"><div>${[0,1,2].map(i=>`<span class="${S.lamps[i]?'lit':''}">${U('s-lamp')}</span>`).join('')}</div>
  <div><b>Expedición ${S.trips+1} · ${S.lamps.length}/3</b><br>Tres juegos distintos te dan un imán.</div></div>`;
 }
-function training(reward=S.lives<MAXL?'vida':'bomb'){
+function training(reward=S.lives<MAXL?'vida':'bomb',fromRail=false){
  regen();newDay();
  if(reward==='vida'&&S.lives>=MAXL)reward='bomb';
  const items={vida:{s:'s-heart',n:'Vida'},...BOO};
  const reason='una '+items[reward].n.toLowerCase();
  sheet(`<button class="x" id="x">Cerrar</button><h2 class="mindTitle">Mente</h2>
+  ${fromRail?'<div class="railPrompt">Completa un reto para ganar una señal para el tren y el premio que elijas.</div>':''}
   ${lanterns()}
   <h3 class="mindSub">¿Qué quieres ganar?</h3>
   <div class="rewards">${Object.entries(items).map(([id,it])=>`<button data-reward="${id}" aria-pressed="${id===reward}" ${id==='vida'&&S.lives>=MAXL?'disabled':''}>${U(it.s)}<span>${it.n}<small>${id==='vida'?S.lives+'/'+MAXL:'× '+S.bo[id]}</small></span></button>`).join('')}</div>
   <h3 class="mindSub">Elige un juego</h3>
   ${gameMenu()}
   <button class="btn ghost" id="dailyLink">Cofre del día · ${S.chest===today()?'abierto':Math.min(3,S.exDone)+'/3'}</button>`);
- $('#x').onclick=closeSheet;
+ $('#x').onclick=fromRail?openRail:closeSheet;
  $('#dailyLink').onclick=()=>{chestSheet();$('#daily').scrollIntoView({block:'center'})};
- document.querySelectorAll('[data-reward]').forEach(b=>b.onclick=()=>training(b.dataset.reward));
+ document.querySelectorAll('[data-reward]').forEach(b=>b.onclick=()=>training(b.dataset.reward,fromRail));
  bindGames(id=>exercise(reason,()=>{
   if(reward!=='vida')giveItem(reward,1);
   else return grantLife();
- },()=>training(reward),false,id,true));
+ },()=>training(reward,fromRail),false,id,fromRail?'rail':true));
 }
 function grantLife(){
  regen();
@@ -2887,7 +3121,7 @@ function mosaic(){
    <div class="moExample">${[1,2,3,4,5,1].map(i=>U('s-g'+(i-1))).join('')}</div>
    <p class="big">Completa filas o columnas de seis gemas. Puedes mezclar colores.</p>
    <p>Elige una pieza y toca un punto del tablero. La parte marcada de la pieza irá justo ahí. Mantén el dedo para ver cómo encaja y suelta para colocarla.</p>
-   <p>Si completas varias líneas a la vez, ganas más puntos. Cada cinco líneas ganas un punto de esfuerzo para el Árbol.</p>
+   <p>Si completas varias líneas a la vez, ganas más puntos. Cada cinco líneas ganas un punto de esfuerzo para el Árbol y una señal para el tren.</p>
    <button class="btn green" id="moStart">Jugar sin gastar vidas</button>`);
   $('#x').onclick=closeSheet;
   $('#moStart').onclick=()=>{S.mosaicKnown=true;save();mosaic()};
@@ -2945,7 +3179,7 @@ function mosaic(){
    const total=S.mosaicLines||0;
    S.mosaicLines=total+n;
    const pe=Math.floor((total+n)/5)-Math.floor(total/5);
-   if(pe)addPE(pe);
+   if(pe){addPE(pe);railwayEarn('brain',pe)}
    save();mosaic();
    if(n){
     winS();
@@ -2957,7 +3191,7 @@ function mosaic(){
        {duration:520});
      });
     }
-    $('#moHint').textContent=`${n===1?'¡Una línea!':'¡'+n+' líneas!'} +${next.score-m.score} puntos${pe?' · +1 PE':''}`;
+    $('#moHint').textContent=`${n===1?'¡Una línea!':'¡'+n+' líneas!'} +${next.score-m.score} puntos${pe?(sample?' · +1 PE':' · +1 PE y una señal para el tren'):''}`;
    }else tone(490);
   });
  }
@@ -3930,11 +4164,11 @@ function room(id){
   if(r.board!==b)return;
   const stars=Rooms.rating(id,b),coins=10+stars*5,pe=stars;
   r.stars+=stars;r.level++;r.board=null;
-  addPE(pe);S.coins+=coins;save();hud();winS();
+  addPE(pe);S.coins+=coins;railwayEarn('brain');save();hud();winS();
   const verdict=water?'El agua llega a todos los canales.':'Has retirado todas las parejas.';
   sheet(`<div class="roomWin ${id}"><div>${U(t.icon)}</div><h2>${t.name} · ${b.level}</h2></div>
     <div class="roomStars" aria-label="${stars} de 3 estrellas">${'★'.repeat(stars)}<span>${'☆'.repeat(3-stars)}</span></div>
-    <p class="center">${verdict}</p><p class="center big"><b>+${pe} PE · +${coins} monedas</b></p>
+    <p class="center">${verdict}${sample?'':' +1 señal para el tren.'}</p><p class="center big"><b>+${pe} PE · +${coins} monedas</b></p>
     <button class="btn green" id="roomNext">Jugar el nivel ${r.level}</button>
     <button class="btn ghost" id="roomBack">Otros juegos</button>
     <button class="btn ghost" id="x">Volver a la mina</button>`);
@@ -4052,6 +4286,595 @@ function openSample(){
  if(Object.prototype.hasOwnProperty.call(routes,name))routes[name]();
 }
 
+// El saldo, las cargas del tren y la partida pertenecen al mismo guardado de campaña.
+const Rail=(()=>{
+ const zones=[
+  {name:'Taller del valle',small:'Taller',cargo:'La locomotora',gift:'Un movimiento más en cada nivel de la campaña.',icon:'s-boot',
+   tale:'La vieja locomotora lleva años parada. Al colocar el farol, el tren volverá a cruzar el río.',
+   after:'El eco de la caldera vuelve a oírse en el valle. Al caer la tarde, el farol se refleja en el río bajo el puente.',
+   pieces:[
+    ['Las ruedas','Un juego de ruedas de acero para sacar la máquina del taller.',1,0,30],
+    ['La caldera','La cámara de cobre convierte el agua del molino en vapor.',1,0,40],
+    ['La cabina','Una palanca junto a la ventana permite invertir la marcha.',2,1,65],
+    ['El farol','La lente de la cúpula iluminará el primer viaje nocturno.',2,1,80]
+   ]},
+  {name:'Cañón de Cobre',small:'Cañón',cargo:'La vagoneta',gift:'Diez monedas más por cada victoria de la campaña.',icon:'s-coin',
+   tale:'El puente de piedra sigue en pie. En la otra orilla, la fundición espera su primera carga de mineral.',
+   after:'El primer cargamento ha llegado a la otra orilla. Con el cobre del cañón han forjado una campana para el taller.',
+   pieces:[
+    ['Ejes reforzados','Soportan el peso del mineral en las curvas del cañón.',2,0,75],
+    ['Tolva de hierro','Una caja de planchas remachadas para el cobre de la cantera.',3,1,100],
+    ['Freno de montaña','Las zapatas de madera permiten bajar la pendiente sin embalarse.',3,1,115],
+    ['Carga de cobre','Lleva las primeras piedras de cobre a la fundición.',4,1,145]
+   ]},
+  {name:'Lago de Cristal',small:'Lago',cargo:'La cisterna',gift:'Un punto de esfuerzo adicional por cada ejercicio de Mente superado.',icon:'s-brain',
+   tale:'La corriente del lago mueve una vieja estación de bombeo. Sus cristales iluminan las galerías más profundas.',
+   after:'Los cristales iluminan la estación de bombeo. La cisterna lleva agua del lago a las terrazas de la montaña.',
+   pieces:[
+    ['El bastidor','Una plataforma de hierro para transportar el agua del lago.',4,1,135],
+    ['Depósito de cristal','Monta el gran depósito con sus aros de bronce.',4,1,145],
+    ['Bomba de agua','Un sistema de válvulas aprovecha la corriente subterránea.',4,1,155],
+    ['Agua luminosa','Llena el depósito para regar los jardines de la montaña.',5,1,180]
+   ]},
+  {name:'Jardines del Alba',small:'Jardines',cargo:'El invernadero',gift:'Una bomba al empezar los niveles que vuelvas a jugar.',icon:'s-bomb',
+   tale:'Los canales de mármol aún funcionan. Una jardinera ha reservado las últimas semillas de la flor del alba.',
+   after:'Han florecido los últimos semilleros. Las flores viajan bajo los arcos de vidrio hasta el puerto.',
+   pieces:[
+    ['Banco de cultivo','Recupera las mesas de roble que sostenían los semilleros.',5,1,165],
+    ['Arcos del jardín','Los arcos de bronce aguantarán el viaje por la cordillera.',5,1,185],
+    ['Techo de vidrio','Los paneles dejan pasar la luz y guardan el calor.',6,1,205],
+    ['Flores del alba','Lleva un jardín entero hasta el puerto.',6,1,225]
+   ]},
+  {name:'Puerto del Farol',small:'Puerto',cargo:'El correo',gift:'Una dinamita al empezar cada combate contra un guardián de la campaña.',icon:'s-dynH',
+   tale:'El farero guarda sacos de cartas de los pueblos de la costa. Hace un invierno que no llega correo a la cumbre.',
+   after:'Una familia del faro acaba de recibir su primera carta de la cumbre. El correo vuelve a cruzar la cordillera.',
+   pieces:[
+    ['Muelles del coche','Los paquetes frágiles necesitan una buena suspensión.',6,1,215],
+    ['Furgón de correo','Un vagón de roble pintado del mismo rojo que el faro.',7,1,235],
+    ['Buzones de latón','Cada casillero lleva el sello de una aldea de la sierra.',7,1,260],
+    ['Las cartas del norte','Recoge los últimos sobres antes de subir al puerto de montaña.',8,2,290]
+   ]},
+  {name:'Cumbre Boreal',small:'Cumbre',cargo:'El observatorio',gift:'Dos movimientos más en la campaña. Se suman al que ganaste en el taller.',icon:'em-raiz',
+   tale:'Las cartas traen el dibujo de un cielo antiguo. Hay que alinear un telescopio móvil antes de la próxima aurora.',
+   after:'Desde el telescopio del tren se ve una estrella justo encima del taller. El camino de vuelta ya está iluminado.',
+   pieces:[
+    ['La plataforma','Una base de hierro mantiene el instrumento a nivel.',8,1,285],
+    ['Cúpula de plata','Las dos mitades se abren a la luz de la aurora.',8,1,310],
+    ['Telescopio polar','Une los anillos del telescopio y calibra su movimiento.',9,2,335],
+    ['La estrella del norte','Orienta el último vagón y abre la línea de las seis estaciones.',10,2,380]
+   ]}
+ ];
+ const projects=zones.flatMap((area,z)=>area.pieces.map(([label,desc,wins,brain,price],part)=>
+  ({z,part,label,desc,wins,brain,price,puzzle:part===3})));
+ const total=projects.length;
+ const sum=k=>projects.reduce((n,q)=>n+q[k],0);
+ const integer=(n,max=1000000000)=>Number.isSafeInteger(n)&&n>=0?Math.min(n,max):0;
+ const paints=[
+  {name:'Verde de taller',price:0,hull:'41686a 1f5961 123646 102438 0b1528 30494f',rim:'fff2b6 cb9143 75451f f2cc7f 985923 552e22',trim:'ca5a43 97382c 63202c 41192a 6e3031'},
+  {name:'Rojo imperial',price:260,hull:'ed8c5a ae2330 871a2b 661027 390f1f 9c3e36',rim:'fff4bd e59f45 863d21 ffd380 ae6226 612a1c',trim:'68777b 243540 102332 09152a 4f5562'},
+  {name:'Azul de luna',price:680,hull:'7caff8 335ab0 233a84 182359 101834 384b82',rim:'f8fffb b8d5fa 4f6689 fff8d8 7ca3ce 354b62',trim:'79e5eb 379aaf 245b80 1b3754 305574'},
+  {name:'Marfil y oro',price:1250,hull:'fffdf2 fce6b8 eec693 b78368 79545a e3b78a',rim:'ffffe1 e9b543 9f542a fdeca2 dc9430 824322',trim:'409192 1b665f 134848 102237 256261'}
+ ];
+ function load(data){
+  const colors=paints.map((_,i)=>i).filter(i=>!i||Array.isArray(data?.colors)&&data.colors.includes(i));
+  const paint=colors.includes(data?.paint)?data.paint:0;
+  return {paint,colors,built:integer(data?.built,total),wins:integer(data?.wins),brain:integer(data?.brain),
+   trips:integer(data?.trips),path:Array.isArray(data?.path)?data.path.slice(0,25):[]};
+ }
+ const init=S=>S.tren||(S.tren=load());
+ function repaint(S,id){
+  const r=init(S);
+  if(r.built<4||!Number.isInteger(id)||!paints[id]||id===r.paint)return false;
+  if(!r.colors.includes(id)){
+   const price=paints[id].price;
+   if(!Number.isSafeInteger(S.coins)||S.coins<price)return false;
+   S.coins-=price;r.colors.push(id);
+  }
+  r.paint=id;
+  return true;
+ }
+ function earn(S,kind,n=1){
+  if(!['wins','brain'].includes(kind))return;
+  const r=init(S);r[kind]=integer(r[kind]+integer(n));
+ }
+ // Cuando la línea ya está terminada, cada entrega recorre un trayecto diferente.
+ function job(r){
+  if(r.built<total)return projects[r.built];
+  const z=(1+r.trips*5+Math.floor(r.trips/6)*2)%6;
+  return {z,part:3,delivery:true,label:'Servicio '+(r.trips+1),desc:[
+   'Trae herramientas de vuelta al taller.','Lleva otra carga a la fundición.',
+   'La bomba del lago vuelve a tener agua para el valle.','Entrega las flores que han brotado en el invernadero.',
+   'Un velero acaba de traer correo.','El observatorio necesita placas para fotografiar el cielo.'
+  ][z],wins:3+(r.trips*3)%5,brain:1+(r.trips%3===2?1:0),price:0,puzzle:r.trips%3===2,
+  reward:60+10*z,power:['dyn','bomb','star'][r.trips%3]};
+ }
+ const opened=r=>Math.min(zones.length,1+Math.floor(r.built/4));
+ const finished=r=>Math.floor((r?.built||0)/4);
+ function status(S){
+  const r=S.tren||load(),q=job(r);
+  const win=Math.max(0,q.wins-r.wins),mind=Math.max(0,q.brain-r.brain),gold=Math.max(0,q.price-S.coins);
+  const workReady=win+mind+gold===0;
+  return {r,q,win,mind,gold,workReady,id:r.built+r.trips};
+ }
+ function complete(S,id){
+  const {q,r,workReady,id:current}=status(S);
+  if(current!==id||!workReady||q.puzzle&&!solved(board(r),r.path))return false;
+  S.coins-=q.price;
+  r.wins-=q.wins;r.brain-=q.brain;r.path=[];
+  if(q.delivery){
+   r.trips++;S.coins+=q.reward;S.bo[q.power]=(S.bo[q.power]||0)+1;
+  }else r.built++;
+  return true;
+ }
+ function gear(S,k,L,opts){
+  if(typeof k!=='number')return opts;
+  const n=finished(S.tren);
+  if(!n)return opts;
+  opts.trainMoves=n===6?3:1;
+  opts.extra+=opts.trainMoves;
+  opts.trainPowers=[];
+  if(n>=4&&k<S.lvl)opts.trainPowers.push('bomb');
+  if(n>=5&&L.bossHp)opts.trainPowers.push('dyn');
+  opts.ini.push(...opts.trainPowers);
+  return opts;
+ }
+ // Los trazados corresponden a problemas de camino sin cruces. Se admite cualquier solución.
+ const plans=[
+  [3,[6,3,0,1,4,5,2]],
+  [4,[12,8,4,0,1,5,9,10,6,7,3]],
+  [4,[0,4,8,12,13,9,10,14,15,11,7,3,2,6]],
+  [5,[15,20,21,22,17,16,11,10,5,0,1,2,7,8,3,4,9,14,13,18,19]],
+  [5,[22,21,20,15,10,5,0,1,6,11,12,7,2,3,4,9,14,19,24,23,18,13]],
+  [5,[16,15,20,21,22,23,24,19,14,9,4,3,8,13,18,17,12,11,10,5,0,1,2,7,6]]
+ ];
+ function board(r){
+  const plan=r.built<total?job(r).z:2+Math.floor(r.trips/3)%4;
+  const [n,original]=plans[plan];
+  let route=original.slice();
+  if(r.built===total){
+   const series=Math.floor(r.trips/12);
+   if(series%2)route.reverse();
+   for(let i=0;i<1+series%4;i++)route=route.map(p=>(p%n)*n+(n-1-Math.floor(p/n)));
+  }
+  return {n,route,start:route[0],end:route[route.length-1]};
+ }
+ const neighbor=(n,a,b)=>Math.abs(a%n-b%n)+Math.abs(Math.floor(a/n)-Math.floor(b/n))===1;
+ function valid(b,path){
+  return Array.isArray(path)&&path[0]===b.start&&new Set(path).size===path.length&&
+   path.every((v,i)=>b.route.includes(v)&&(!i||neighbor(b.n,path[i-1],v))&&(v!==b.end||i===b.route.length-1));
+ }
+ const solved=(b,path)=>path?.length===b.route.length&&valid(b,path);
+ function railPath(r){
+  const b=board(r);
+  if(!valid(b,r.path))r.path=[b.start];
+  return b;
+ }
+ function tap(r,i){
+  const b=railPath(r),p=r.path;
+  if(p.includes(i)){r.path=p.slice(0,p.indexOf(i)+1);return 'undo'}
+  if(!b.route.includes(i)||!neighbor(b.n,p[p.length-1],i))return 'neighbor';
+  if(i===b.end&&p.length+1!==b.route.length)return 'early';
+  p.push(i);return 'move';
+ }
+ function hint(r){
+  const b=railPath(r),p=r.path;
+  if(solved(b,p))return false;
+  // Una pista respeta cualquier solución. Si ya hay un callejón sin salida,
+  // conserva hasta la última casilla desde la que todavía se pueda llegar al 2.
+  let route=b.route,keep=1;
+  while(keep<p.length&&p[keep]===route[keep])keep++;
+  if(keep<p.length){
+   const links=new Map(b.route.map(i=>[i,b.route.filter(j=>neighbor(b.n,i,j))]));
+   const path=[b.start],used=new Set(path);
+   function search(last,same){
+    if(last===b.end){
+     if(path.length===b.route.length&&same>keep){keep=same;route=path.slice()}
+     return;
+    }
+    const i=path.length;
+    for(const next of links.get(last)){
+     if(used.has(next)||next===b.end&&i+1!==b.route.length)continue;
+     const prefix=i===same&&p[i]===next?same+1:same;
+     if(prefix<=keep&&i+1>prefix)continue;
+     used.add(next);path.push(next);search(next,prefix);
+     path.pop();used.delete(next);
+     if(keep===p.length)return;
+    }
+   }
+   search(b.start,1);
+  }
+  r.path=route.slice(0,keep+1);
+  return true;
+ }
+ return {zones,projects,total,sum,paints,repaint,load,earn,job,finished,opened,status,complete,gear,board,solved,valid,railPath,tap,hint};
+})();
+if(typeof module!=='undefined')module.exports=Rail;
+
+// Elevación lateral. La máquina comparte los ejes con los cinco coches del valle.
+function trainPainting(r,z,{arriving=false,compact=false}={}){
+ const area=Rail.zones[z],cars=compact?Math.max(0,Math.ceil(r.built/4)-1):z?1:0;
+ const stage=Math.max(0,Math.min(4,r.built-z*4));
+ const label=compact?'Mi tren. '+r.built+' de '+Rail.total+' piezas.':area.cargo+'. '+stage+' de 4 piezas.';
+ return `<div class="rwScene rwZone${z} ${arriving?'arrive':''} ${!cars?'solo':compact?'convoy':''}" role="img" aria-label="${area.name}. ${label}">
+  <div class="rwPainting"></div>
+  <div class="rwTrack"></div><div class="rwMachine">${trainDrawing(r,z,compact,cars)}</div>
+ </div>`;
+}
+function trainDrawing(r,z,compact,line){
+ const step=Math.min(4,Math.max(0,r.built-z*4));
+ const engine=Math.min(4,r.built);
+ const grad=(name,colors,across=false)=>`<linearGradient id="l${name}" x2="${across?1:0}" y2="${across?0:1}">${colors.split(' ').map((color,i,a)=>`<stop offset="${i/(a.length-1)}" stop-color="#${color}"/>`).join('')}</linearGradient>`;
+ const metal='url(#lBrass)',iron='url(#lIron)',deep='url(#lGreen)',glass='url(#lWindow)',ruby='url(#lRuby)';
+ const finish=Rail.paints[r.paint]||Rail.paints[0];
+ const defs=grad('Brass',finish.rim)+grad('Iron','c4d6e0 637088 253041 0b1425 455169 14202f')+
+  grad('Green',finish.hull)+grad('Window','fff8b7 ffb647 aa6029')+
+  grad('Ruby',finish.trim)+grad('Water','99fff6 53bada 26748e 113e6b 2d6091')+grad('Gold','ecb35a ffebac a96e36 743d20 fbc064',true);
+ const rect=(x,y,w,h,fill,stroke='#0c1521',radius=2,sw=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radius}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+ const dot=(x,y,rad,fill,stroke='none',sw=1.6)=>`<circle cx="${x}" cy="${y}" r="${rad}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+ const repeat=(n,cb)=>Array.from({length:n},(_,i)=>cb(i)).join('');
+ const wheel=(cx,rad)=>`<g transform="translate(${cx} ${219-rad})"><g class="bogie">
+   ${dot(0,0,rad,'#0e1221','#10121c',4)}${dot(0,0,rad-2,'#12182a',iron,5)}${dot(0,0,rad-6,'#151326','#e2a958',2)}
+   ${repeat(8,i=>`<path transform="rotate(${22.5*i})" d="M0 -${rad-6}V${rad-6}" stroke="#b25638" stroke-width="3.8"/><path transform="rotate(${22.5*i})" d="M1 -${rad-6}V${rad-6}" stroke="#f4975b" stroke-width="1"/>`)}
+   ${dot(0,0,rad*.28,metal,'#b9713b',2)}${dot(0,0,rad*.14,iron,'#ffe19a')}
+   </g></g>`;
+ const star=(x,y,scale)=>`<g transform="translate(${x} ${y}) scale(${scale})"><path d="M0-16 4-5 12-9 7-2 17 2 6 5 9 12 1 7-3 17-5 6-14 9-9 2-17-2-6-5-8-12-2-8Z" fill="#ffe698"/><circle r="4" fill="#fffada"/></g>`;
+ const pinLine=(n,x,y,gap)=>repeat(n,i=>dot(x+gap*i,y,2,'#e4b46a','#312032',1));
+ const plaque=`<g>${rect(5,140,555,25,iron,'#101521',3,4)}${rect(14,142,540,9,ruby,'#d99849',1,1)}${pinLine(19,22,157,29)}
+    ${rect(1,151,27,17,metal)}${rect(526,153,49,10,iron)}
+    <path d="M513 162H555L586 214H533Z" fill="${iron}" stroke="#151a22" stroke-width="4"/>
+    ${repeat(5,i=>`<path d="M${517+i*8} 166l${19+2*i} 43" stroke="#dc9851" stroke-width="3"/>`)}
+    ${rect(531,209,59,7,metal)}
+  </g>`;
+ const wheels=`${[72,161,250,339].map(x=>wheel(x,42)).join('')}${wheel(426,28)}${wheel(493,28)}
+   <path d="M72 186H339L394 170H457" stroke="#0a1120" stroke-width="12" stroke-linejoin="round" fill="none"/>
+   <path d="M72 186H339L394 170H457" stroke="#c6a072" stroke-width="7" stroke-linejoin="round" fill="none"/>
+   ${[72,161,250,339].map(x=>dot(x,186,6,iron,'#fed287')).join('')}
+   ${rect(412,155,102,24,iron,'#c59047',8,3)}${pinLine(5,422,161,20)}`;
+ const boiler=`${rect(172,79,340,64,deep,'#08101d',25,5)}
+    ${rect(158,82,45,58,iron,'#162336',8)}${rect(426,79,87,64,iron,'#121322',16)}
+    ${[200,264,331,395,428,491].map(x=>rect(x,78,9,65,metal,'#492321',3,1)).join('')}
+    <path d="M179 121H477M205 89H421" fill="none" stroke="#edb65f" stroke-width="3"/>
+    <path d="M212 135H393L404 127H502" stroke="#9e532a" stroke-width="6" fill="none"/>
+    <path d="M212 133H393L404 125H502" stroke="#ffe199" stroke-width="2" fill="none"/>
+    ${[223,350].map(x=>rect(x,50,38,28,metal,'#1c1c23',11)+rect(x-6,70,50,9,metal)).join('')}
+    ${rect(294,62,20,16,metal)}${dot(304,53,13,iron,'#ffc66d',3)}${star(304,53,.57)}
+    ${rect(288,95,90,25,'#143744','#cf944f',12,2)}${star(332,105,.57)}${pinLine(2,300,107,64)}`;
+ const cab=`${rect(29,36,140,108,deep,'#141422',4,4)}${rect(38,42,121,90,'#112635','#d39953',2)}
+    ${[49,109].map(x=>`<path d="M${x} 94V67a19 17 0 0 1 38 0V94Z" fill="${glass}" stroke="#efc775" stroke-width="3"/>
+       <path d="M${x+19} 50V94M${x} 73h38" stroke="#633326" stroke-width="2"/>`).join('')}
+    ${rect(34,102,132,34,ruby,'#e6b963')}${star(100,118,.8)}${pinLine(3,44,119,13)}${pinLine(3,126,119,13)}
+    <path d="M14 39Q27 8 103 10T183 39Z" fill="${deep}" stroke="#0a1124" stroke-width="4"/>
+    ${rect(14,33,170,7,metal,'#784a2a')}${rect(21,92,9,51,metal)}
+    ${rect(180,42,8,36,metal)}${rect(174,35,18,8,metal)}`;
+ const lamp=`<path d="M447 79H484L478 39 495 20H435L453 40Z" fill="${iron}" stroke="#151923" stroke-width="4"/>
+   ${rect(430,11,70,12,metal,'#58371f',4)}${rect(449,41,33,8,metal)}${rect(440,69,53,11,metal)}
+   ${rect(496,91,36,41,metal,'#273045',12)}${rect(518,86,17,48,glass,'#eec776',8)}
+   <path d="M536 89L642 50V160L536 130Z" fill="#ffda7c" opacity=".18"/>
+   ${dot(525,110,24,'#ffe9a4aa')}${dot(525,109,14,'#fffada')}
+   ${repeat(3,i=>`<circle class="smoke" style="--j:${i}" cx="466" cy="7" r="13" fill="#c6deea" opacity="0"/>`)}`;
+ const ghost=(visible,part)=>`<g class="${visible?'fitted':'blueprint'}">${part}</g>`;
+ const machine=`${plaque}${ghost(engine>=1,wheels)}${ghost(engine>=2,boiler)}${ghost(engine>=3,cab)}${ghost(engine>=4,lamp)}`;
+ function wagon(zone,stage){
+  const base=`${rect(0,143,284,18,iron,'#17202a',3)}${rect(0,145,284,5,metal)}${rect(274,150,28,9,metal)}
+    ${[39,105,182,248].map(x=>wheel(x,30)).join('')}${rect(13,164,258,16,iron)}${pinLine(13,23,171,20)}`;
+  const body=[
+   '',
+   `<path d="M8 82H271L250 144H30Z" fill="${ruby}" stroke="#d6b179" stroke-width="4"/>${pinLine(16,25,91,15)}`,
+   rect(20,50,244,96,'url(#lWater)','#42273a',45,5)+rect(115,34,41,15,metal),
+   rect(13,107,255,37,deep,'#cc9955',4)+rect(20,93,241,16,metal),
+   rect(12,55,257,90,ruby,'#e1ac68',5,4)+rect(11,101,255,6,metal),
+   rect(12,95,257,49,deep,'#dcac66',9)+rect(27,87,223,13,metal)
+  ][zone];
+  const roof=[
+   '',
+   repeat(6,i=>rect(32+i*43,80,7,61,iron,'#d6a25f',2,1))+rect(2,77,275,9,metal),
+   [59,107,159,209].map(x=>rect(x,48,10,98,metal)).join('')+rect(101,25,74,13,metal),
+   `<path d="M22 94V71Q140 -49 257 71V94Z" fill="#bde3ed" fill-opacity=".72" stroke="#ffdc8a" stroke-width="5"/>${repeat(7,i=>rect(37+i*34,Math.abs(3-i)*13+20,5,73-Math.abs(3-i)*13,metal,'#714d27',1,1))}`,
+   rect(2,40,277,19,iron,'#d9b677',10,3)+repeat(6,i=>rect(24+i*41,64,27,30,glass,'#f9d374',5)),
+   `<path d="M43 87A97 78 0 0 1 237 87Z" fill="${metal}" stroke="#704726" stroke-width="4"/>
+    <path d="M140 10Q91 19 88 87M140 10Q200 20 195 87M140 10V87" fill="none" stroke="#825124" stroke-width="4"/>`
+  ][zone];
+  const load=[
+   '',
+   repeat(10,i=>`<path d="M${12+i*24} 75l10 -${16+i%4*7} 19 -8 16 24 -7 ${i%4*7}Z" fill="${i%2?'#b1633c':'#d99b58'}" stroke="#40231f" stroke-width="3"/>`),
+   dot(140,97,26,deep,'#f6d78e',4)+star(140,97,1.24),
+   repeat(10,i=>dot(36+i*23,80-i%3*12,15,'#36745c','#214d48')+dot(36+i*23,72-i%3*12,8,i%2?'#ffd666':'#ec6563')),
+   `${rect(108,105,66,34,'#f8e6ab','#553025')}<path d="m109 106 31 22 33-22" fill="none" stroke="#6b3027" stroke-width="3"/>${dot(141,126,6,ruby)}`,
+   `<g transform="rotate(-20 180 55)">${rect(132,41,126,29,deep,'#e7bb72',4,4)}${rect(224,34,32,42,metal)}${rect(249,35,10,40,'#8bd9fd')}</g>${star(138,121,1)}`
+  ][zone];
+  return ghost(stage>=1,base)+ghost(stage>=2,body)+ghost(stage>=3,roof)+ghost(stage>=4,load);
+ }
+ const cars=repeat(line,i=>`<g transform="translate(${(line-i-1)*300} 0)">${wagon(compact?i+1:z,compact?Math.min(4,r.built-4*(i+1)):step)}</g>`);
+ return `<svg class="steamTrain" aria-hidden="true" viewBox="-4 -9 ${610+line*300} 238">
+   <defs>${defs}</defs>${cars}<g transform="translate(${line*300} 0)">${machine}</g></svg>`;
+}
+
+// El taller usa las mismas ventanas y la misma partida que los niveles de gemas.
+const railCount=(n,noun,plural=noun+'s')=>n+' '+(n===1?noun:plural);
+function trainMap(){
+ const go=$('#openTrain');
+ if(!go)return;
+ const t=Rail.status(S);
+ const badge=t.workReady?'✓':t.win?Math.min(t.r.wins,t.q.wins)+'/'+t.q.wins:t.mind?'Mente':'Monedas';
+ go.innerHTML=U('rail-icon')+'Mi tren<span>'+badge+'</span>';
+ go.classList.toggle('available',t.workReady);
+ go.setAttribute('aria-label','Mi tren. '+(t.workReady?'Listo para continuar. ':'')+railCount(t.r.wins,'victoria')+' y '+railCount(t.r.brain,'reto')+'.');
+ go.onclick=()=>openRail();
+}
+function trainPrize(){
+ const {r,q,workReady}=Rail.status(S);
+ const line=workReady?(q.puzzle?'Trazar la vía':q.delivery?'Completar entrega':'Ir al taller'):'Ver mi tren';
+ const progress=r.wins>q.wins?railCount(r.wins,'vía')+' en reserva':
+  q.wins===1?'Victoria conseguida':r.wins+' de '+railCount(q.wins,'victoria');
+ return `<button id="wonRail" class="railWin ${workReady?'available':''}">${U('rail-icon')}
+  <span><b>+1 vía · ${q.label}</b><small>${progress} · ${line}</small></span><i>›</i></button>`;
+}
+function railAction(action,label,tone='primary',more=''){
+ return `<button type="button" class="rwBtn ${tone}" data-rail="${action}" ${more}>${label}</button>`;
+}
+const railwayEarn=(k,n=1)=>{if(!sample)Rail.earn(S,k,n)};
+function openRail(){
+ if(sample||!$('#play').hidden)return;
+ railwaySheet(railWorkshop());
+}
+function railwaySheet(view){
+ sheet(`<section id="railScreen">${view}</section>`);
+ const frame=$('#railScreen');
+ frame.setAttribute('role','dialog');
+ frame.setAttribute('aria-modal','true');
+ frame.setAttribute('aria-label',frame.querySelector('.rwTop span').textContent);
+ frame.tabIndex=-1;
+ frame.focus({preventScroll:true});
+ frame.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();frame.querySelector('[data-rail=close]').click()}
+  else if(e.key==='Tab'){
+   const buttons=frame.querySelectorAll('button:not(:disabled),a[href]'),first=buttons[0],last=buttons[buttons.length-1];
+   if(e.shiftKey&&(e.target===first||e.target===frame)){e.preventDefault();last.focus()}
+   else if(!e.shiftKey&&e.target===last){e.preventDefault();first.focus()}
+  }
+ });
+ frame.addEventListener('click',e=>{
+  const button=e.target.closest('button[data-rail]');
+  if(!button||button.disabled||!frame.contains(button)||!frame.isConnected)return;
+  const n=Number(button.dataset.i);
+  switch(button.dataset.rail){
+   case 'close':closeSheet();scrollCur();$('#openTrain')?.focus({preventScroll:true});return;
+   case 'work':return openRail();
+   case 'atlas':return railwaySheet(railAtlas());
+   case 'place':return railwaySheet(railPostcard(n));
+   case 'trip':return railwaySheet(railPostcard(n,true));
+   case 'paint':return railwaySheet(railPaint(S.tren.paint));
+   case 'preview':return railwaySheet(railPaint(n));
+   case 'apply':{
+    const ok=Rail.repaint(S,n);
+    if(ok){save();hud();winS()}
+    return railwaySheet(railPaint(S.tren.paint,ok));
+   }
+   case 'play':closeSheet();scrollCur();preLevel(S.lvl);return;
+   case 'past':closeSheet();travel();return;
+   case 'mind':closeSheet();training(undefined,true);return;
+   case 'build':return assemble(n);
+   case 'route':return openSwitchboard();
+   case 'square':return switchboardAction('square',n);
+   case 'undo':case 'restart':case 'hint':return switchboardAction(button.dataset.rail);
+  }
+ });
+}
+function railTop(title,back=false){
+ return `<div class="rwTop">
+  ${railAction('close','‹ Mina','back','id="x" aria-label="Volver a la mina"')}
+  <span>${title}</span>
+  ${back?railAction('work','Taller','back'):railAction('atlas','Ruta','back')}
+ </div>`;
+}
+const railArt=(z,opts)=>trainPainting(S.tren,z,opts);
+function railRow(icon,word,have,need){
+ if(!need)return '';
+ const ok=have>=need;
+ return `<div class="rwRow ${ok?'has':''}">${U(icon)}<span>${word}</span>
+  <em><i style="width:${Math.min(have,need)/need*100}%"></i></em>
+  <b>${Math.min(have,need)} / ${need}${ok?' ✓':''}</b></div>`;
+}
+function railWorkshop(){
+ const t=Rail.status(S),{q,r,win,mind,gold,workReady,id}=t,area=Rail.zones[q.z];
+ const ready=workReady&&(!q.puzzle||Rail.solved(Rail.board(r),r.path));
+ const stock=`<div class="rwWallet">${U('s-coin')}${fmt(S.coins)} <span>monedas de la campaña</span></div>`;
+ let actions='',tip='';
+ if(ready){
+  actions=railAction('build',q.delivery?'Entregar el pedido':'Montar por '+q.price+' monedas','primary',`data-i="${id}"`);
+  tip=q.delivery?'Recibirás '+q.reward+' monedas y '+BOO[q.power].n.toLowerCase()+'.':'Se usarán las victorias y los retos indicados. Guardas el resto.';
+ }else if(workReady){
+  actions=railAction('route',q.delivery?'Abrir el desvío':'Trazar la vía');
+  tip='Une las estaciones para terminar este tramo.';
+ }else{
+  if(win||gold)actions=railAction('play','Jugar el nivel '+S.lvl);
+  if(mind)actions+=railAction('mind','Ganar una señal · Mente',actions?'soft':'primary');
+  if((win||gold)&&S.lvl>1)actions+=railAction('past','Repetir un nivel anterior','light');
+  tip=win?'Cada victoria te da una vía. También cuentan los niveles repetidos.':gold?(gold===1?'Falta una moneda':'Faltan '+railCount(gold,'moneda'))+'. Sigue jugando para conseguirlas.':'Supera un juego de Mente. También sirven Acueductos y Astrolabio.';
+ }
+ const cargo=`<div class="rwStock">En reserva · ${railCount(r.wins,'vía')} y ${railCount(r.brain,'señal','señales')}</div>`;
+ return `${railTop('Ferrocarril')}
+  <div class="rwLayout">
+   <div class="rwLeft">${railArt(q.z)}
+    <div class="rwLocation">
+      <span>${q.delivery?'Línea completa':'Estación '+(q.z+1)+' de 6'}</span>
+      <h2>${area.name}</h2>
+      ${q.delivery?'':`<div class="rwStages" aria-label="${q.part} de 4 piezas">
+        ${area.pieces.map((piece,i)=>`<i class="${i<q.part?'made':i===q.part?'now':''}"></i>`).join('')}</div>`}
+    </div>
+   </div>
+   <div class="rwRight">
+    <div class="rwOver">${q.delivery?'Flete · '+area.cargo:area.cargo+' · Pieza '+(q.part+1)+' de 4'}</div>
+    <h3>${q.label}</h3><p class="rwDesc">${q.desc}</p>
+    <div class="rwNeeds">
+     ${railRow('rail-icon','Victorias',r.wins,q.wins)}
+     ${railRow('s-brain','Señales',r.brain,q.brain)}
+     ${railRow('s-coin','Monedas',S.coins,q.price)}
+    </div>
+    ${actions}<p class="rwTip">${tip}</p>
+    ${q.delivery?'':`<div class="rwReward">${U(area.icon)}<span><b>Al terminar esta estación</b>${area.gift}</span></div>`}
+    ${stock}${cargo}
+    ${r.built>=4?railAction('paint','Pintar mi tren','light'):''}
+   </div>
+  </div>`;
+}
+function railAtlas(){
+ const {r,q}=Rail.status(S);
+ return `${railTop('Las seis estaciones',true)}
+  <div class="rwAtlas">
+   <p class="rwBrief">${r.built} de ${Rail.total} obras${r.trips?' · '+railCount(r.trips,'servicio'):''} · ${railCount(r.wins,'vía')} en reserva</p>
+   <div class="rwPlaces">
+    ${Rail.zones.map((area,z)=>{
+     const open=z<Rail.opened(r),complete=z<Rail.finished(r),next=q.z===z;
+     const state=complete?'Ventaja activa':open?Math.max(0,r.built-z*4)+' de 4 piezas':'Tras la estación '+z;
+     return `<button class="rwPlace rwZone${z} ${next?'current':''}" data-rail="place" data-i="${z}" ${open?'':'disabled'}>
+       <span class="rwPhoto"><span class="rwPainting"></span>${!open?U('s-lock'):''}</span>
+       <span><b>${area.name}</b><small>${state}</small></span>
+     </button>`;
+    }).join('')}
+   </div>
+   ${railAction('work','Continuar · '+q.label)}
+   ${r.built?railAction('trip','Ver mi tren en el valle','soft',`data-i="${q.z}"`):''}
+   <p class="rwTip">Monta las cuatro piezas de cada estación para abrir el siguiente paisaje. Tus mejoras se conservan al renacer.</p>
+   <a class="rwText" href="index.html">Volver a mi valle</a>
+  </div>`;
+}
+function railPostcard(z,full=false){
+ if(!Number.isInteger(z)||z<0||z>=Rail.opened(S.tren))return openRail();
+ const area=Rail.zones[z],finished=z<Rail.finished(S.tren);
+ const r=S.tren,max=Rail.opened(r),action=full?'trip':'place';
+ const step=(toward,label)=>railAction(action,label,'soft',`data-i="${toward}" ${toward<0||toward>=max?'disabled':''}`);
+ const tour=max>1?`<div class="rwRide">${step(z-1,'‹ Anterior')}<b>${z+1} / ${max}</b>${step(z+1,'Siguiente ›')}</div>`:'';
+ const toggle=r.built>4?railAction(full?'place':'trip',full?(z?'Ver el vagón':'Ver la locomotora'):'Ver el tren entero','light',`data-i="${z}"`):'';
+ return `${railTop(full?'Mi tren':'Cuaderno de viaje',true)}
+  <div class="rwLayout"><div class="rwLeft">${railArt(z,{arriving:full||finished,compact:full})}${tour}${toggle}</div>
+   <div class="rwRight"><div class="rwOver">Estación ${z+1} de 6</div><h2>${area.name}</h2>
+    <p class="rwDesc">${finished?area.after:area.tale}</p>
+    <div class="rwReward">${U(area.icon)}<span><b>${finished?'Ventaja activa':'Al completar la estación'}</b>${area.gift}</span></div>
+    ${railAction('work','Volver al taller')}
+    ${full&&r.built>=4?railAction('paint','Pintar mi tren','soft'):''}
+    ${railAction('atlas','Ver todas las estaciones','light')}
+   </div>
+  </div>`;
+}
+function railPaint(id,saved=false){
+ const r=S.tren,finish=Rail.paints[id];
+ if(!finish||r.built<4)return railWorkshop();
+ const active=id===r.paint,owned=r.colors.includes(id),missing=finish.price-S.coins;
+ const action=active?railAction('work','Volver al taller'):
+  !owned&&missing>0?railAction('work','Volver al taller'):
+  railAction('apply',owned?'Usar este acabado':'Comprar por '+fmt(finish.price)+' monedas','primary',`data-i="${id}"`);
+ const note=active?'Este es el acabado de tu tren. Puedes probar otros sin gastar monedas.':
+  owned?'Ya tienes esta pintura. Puedes volver a usarla cuando quieras.':missing>0?
+   'Necesitas '+railCount(missing,'moneda')+' más de la campaña.':'Se pagará con las monedas de la campaña. Podrás alternar tus pinturas gratis.';
+ return `${railTop('Pintura',true)}
+  <div class="rwLayout">
+   <div class="rwLeft">${trainPainting({...r,paint:id},0,{arriving:saved})}
+    <div class="rwLocation"><span role="status">${saved?'Pintura aplicada':active?'En uso':'Vista previa'}</span><h2>${finish.name}</h2></div>
+   </div>
+   <div class="rwRight">
+    <div class="rwOver">Pinturas de la locomotora</div>
+    <div class="rwFinishes">${Rail.paints.map((paint,i)=>`<button type="button" data-rail="preview" data-i="${i}" aria-pressed="${i===id}">
+     <i style="background:linear-gradient(155deg,#${paint.hull.split(' ')[0]},#${paint.hull.split(' ')[2]} 60%,#${paint.rim.split(' ')[1]} 61% 72%,#${paint.trim.split(' ')[2]} 73%)"></i>
+     <b>${paint.name}</b><span>${i===r.paint?'En uso':r.colors.includes(i)?'Tuya':fmt(paint.price)+' '+U('s-coin')}</span></button>`).join('')}</div>
+    <div class="rwWallet">${U('s-coin')}${fmt(S.coins)} <span>monedas de la campaña</span></div>
+    <p class="rwTip">${note}</p>${action}
+    ${active?railAction('trip','Ver mi tren en el valle','light',`data-i="${Rail.job(r).z}"`):''}
+   </div>
+  </div>`;
+}
+function assemble(id){
+ const {q}=Rail.status(S);
+ if(!Rail.complete(S,id))return openRail();
+ save();hud();winS();
+ const r=S.tren,area=Rail.zones[q.z],last=r.built===Rail.total;
+ const next=Rail.job(r);
+ const arrived=!q.delivery&&q.part===3;
+ const headline=q.delivery?'Entrega completada':arrived?area.cargo+' en marcha':q.label;
+ const text=q.delivery?'Has recibido '+q.reward+' monedas y '+BOO[q.power].n.toLowerCase()+'.':
+   arrived?area.gift:'Has montado '+(q.part+1)+' de las cuatro piezas de esta estación.';
+ railwaySheet(`${railTop('Ferrocarril',true)}
+  <div class="rwLayout">
+   <div class="rwLeft">${railArt(q.z,{arriving:true,compact:last&&!q.delivery})}</div>
+   <div class="rwRight">
+    <div class="rwOver">${arrived?'Estación completada':area.name}</div>
+    <h2>${last&&!q.delivery?'¡Línea completa!':headline}</h2><p class="rwDesc" role="status">${text}</p>
+    ${arrived?`<p class="rwNotice">${last?'Las seis estaciones están unidas. Ahora puedes aceptar pedidos de toda la línea.':'Próxima estación · '+Rail.zones[next.z].name}</p>`:''}
+    ${railAction('work',arrived&&!last?'Viajar a la siguiente estación':last?'Ver el siguiente pedido':'Siguiente · '+next.label)}
+    ${railAction('atlas','Ver mi ruta','light')}
+   </div>
+  </div>`);
+}
+
+function openSwitchboard(){
+ const {r,q,workReady}=Rail.status(S);
+ if(!workReady||!q.puzzle)return openRail();
+ const b=Rail.railPath(r);
+ railwaySheet(`${railTop('Trazado de vías',true)}
+  <div class="rwLayout rwSwitch">
+   <div class="rwLeft"><div id="switchGrid" style="--cells:${b.n}" role="group" aria-label="Vías de ${b.n} por ${b.n}"></div></div>
+   <div class="rwRight">
+    <div class="rwOver">${Rail.zones[q.z].name}</div>
+    <h3>Une las estaciones</h3>
+    <p class="rwDesc">Sal del 1 y llega al 2 pasando una vez por cada casilla libre. Puedes girar, pero no ir en diagonal.</p>
+    <div class="rwMeter"><b id="trackMeter"></b><span id="trackNote" role="status"></span></div>
+    <div id="trackComplete"></div>
+    <div class="rwTools">${railAction('undo','Deshacer','soft')}${railAction('hint','Pista','soft')}</div>
+    ${railAction('restart','Borrar trazado','light')}
+   </div>
+  </div>`);
+ paintSwitchboard('');
+}
+function paintSwitchboard(message){
+ const {r,q,id}=Rail.status(S),b=Rail.board(r),p=r.path,last=p[p.length-1],done=Rail.solved(b,p);
+ const active=document.activeElement,focus=active?.matches(':focus-visible')?active.dataset.i:null;
+ const endpoint=d=>d===1?'100 50':d===-1?'0 50':d===b.n?'50 100':'50 0';
+ const squares=Array.from({length:b.n*b.n},(_,i)=>{
+  const at=p.indexOf(i),isWall=!b.route.includes(i);
+  if(isWall)return `<span class="rwRock" role="img" aria-label="Roca">${U('s-r3')}</span>`;
+  const station=i===b.start?1:i===b.end?2:0;
+  let d='';
+  if(at>=0){
+   const start=at>0?endpoint(p[at-1]-i):'50 50';
+   const stop=at<p.length-1?endpoint(p[at+1]-i):'50 50';
+   if(start!==stop)d='M'+start+(at&&at<p.length-1?'Q50 50 ':'L')+stop;
+  }
+  const adjacent=at===-1&&Math.abs(i%b.n-last%b.n)+Math.abs(Math.floor(i/b.n)-Math.floor(last/b.n))===1;
+  const name=`Fila ${1+Math.floor(i/b.n)}, columna ${1+i%b.n}. ${station?'Estación '+station:i===last?'Tu posición':at!==-1?'Deshacer hasta aquí':adjacent?'Avanzar':'Libre'}`;
+  return `<button data-rail="square" data-i="${i}" aria-label="${name}" class="rwSquare ${at<0?'':'laid'} ${adjacent&&!done?'adj':''} ${i===last?'rwHead':''}">
+   ${d?`<svg viewBox="0 0 100 100" aria-hidden="true"><path class="rwSleeper" d="${d}"/><path class="rwSteel" d="${d}"/><path class="rwBed" d="${d}"/></svg>`:''}
+   ${station?`<b class="terminus">${station}</b>`:i===last?'<b class="point"></b>':'<i></i>'}
+  </button>`;
+ });
+ $('#switchGrid').innerHTML=squares.join('');
+ if(focus!=null)$('#switchGrid [data-i="'+focus+'"]')?.focus({preventScroll:true});
+ $('#trackMeter').textContent=`${p.length} de ${b.route.length} casillas`;
+ $('#trackNote').textContent=done?'¡La vía está lista!':message||'Toca una casilla iluminada.';
+ $('#trackComplete').innerHTML=done?railAction('build',q.delivery?'Entregar el pedido':'Terminar por '+q.price+' monedas','primary',`data-i="${id}"`):'';
+ $('[data-rail=undo]').disabled=p.length===1;
+ $('[data-rail=hint]').disabled=done;
+}
+function switchboardAction(a,n){
+ const r=S.tren;
+ let message='';
+ if(a==='square'){
+  const status=Rail.tap(r,n);
+  if(status==='early')message='El 2 es el final. Aún hay casillas vacías.';
+  if(status==='neighbor')message='Toca una casilla junto a la última, sin diagonales.';
+  if(status==='move')tone(450,0.07);
+ }else if(a==='undo'&&r.path.length>1)r.path.pop();
+ else if(a==='restart')r.path=[Rail.board(r).start];
+ else if(a==='hint'){
+  const old=r.path.slice();
+  if(Rail.hint(r))message=r.path.length>old.length?'He colocado un tramo de vía.':'He corregido el desvío y colocado un tramo.';
+ }
+ if(!message&&!Rail.solved(Rail.board(r),r.path)){
+  const b=Rail.board(r),i=r.path[r.path.length-1];
+  if(!b.route.some(j=>!r.path.includes(j)&&Rail.valid(b,[...r.path,j])))message='No hay salida. Deshaz un paso o pide una pista.';
+ }
+ save();paintSwitchboard(message);
+}
+
 // La posición vertical recorta una de las tres ilustraciones del atlas.
 const GUARDS=[
  {name:'Centinela de cobre',attack:'Caen rocas',action:'Rocas',tip:'Deja caer dos rocas. Rompe los grupos a su lado para abrir paso.'},
@@ -4084,8 +4907,10 @@ function missionGifts(k,L,po){
  if(S.pet==='dragon'&&(L.cls==='H'||L.cls==='M'))give('Dragón','bomb');
  if(S.pet==='topo')items.push(['Topo','Rompe hasta 2 obstáculos','s-topo']);
  if(S.pet==='buho')items.push(['Lechuza','Dinamita cada 6 jugadas','s-buho']);
- for(const id of po.ini)items.push([po.kit?'Reto':'De inicio',BOO[id].n,BOO[id].s]);
- if(po.extra)items.push([po.kit?'Reto':'Ya incluidos','+'+po.extra+' mov.','s-boot']);
+ const normal=po.ini.length-(po.trainPowers?.length||0),extra=po.extra-(po.trainMoves||0);
+ po.ini.forEach((id,i)=>items.push([i>=normal?'Tren':po.kit?'Reto':'De inicio',BOO[id].n,BOO[id].s]));
+ if(extra)items.push([po.kit?'Reto':'Ya incluidos','+'+extra+' mov.','s-boot']);
+ if(po.trainMoves)items.push(['Tren','+'+po.trainMoves+' mov.','rail-icon']);
  return {boosters,items};
 }
 function missionNumbers(k,L){
@@ -4218,6 +5043,7 @@ function victory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGold,pr
     <div><b>+${fmt(base+rush)}</b>Monedas</div>
     ${points?`<div><b>+${points}</b>PE</div>`:`<div><b>${S.streak}</b>Racha</div>`}
    </div>
+   ${!sample&&(campaign||EVK.includes(k))?trainPrize():''}
    ${comparison?`<div class="bestMark">${comparison}</div>`:''}
    ${campaign?`<div class="goldGoal">${U('s-trofeo')}${firstGold?'Nuevo trofeo de oro':won?'Oro conseguido':'Oro en '+par+' jugadas o menos'}${firstGold?' · +2 PE incluidos':!comparison&&!firstGold&&prev!=null?' · Mejor marca '+S.records[goldKey(k)]:''}</div>`:''}
    ${evTxt?`<div class="tip">${evTxt}</div>`:''}
@@ -4233,6 +5059,7 @@ function victory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGold,pr
    <button class="btn ${next?'ghost':'green'}" id="continueMap">Volver al mapa</button>
   </section>`);
  $('#continueMap').onclick=backToMap;
+ if($('#wonRail'))$('#wonRail').onclick=()=>{backToMap();openRail()};
  if(next)$('#nextLevel').onclick=()=>{backToMap();preLevel(k+1)};
  $(first?'#firstTalent':'#winTree').onclick=()=>{backToMap();constellation()};
  $('#trainWin').onclick=()=>{backToMap();training('bomb')};
@@ -4321,6 +5148,7 @@ function load(data){let d=data&&data.stars?data:null;if(!d)try{const raw=localSt
  for(const k of GKEYS)S.ex[k]=Object.assign({d:1,plays:0,ok:0,hist:[]},S.ex[k]);
  if(!d||d.pe===undefined){S.peTotal=Object.values(S.stars).reduce((a,b)=>a+b,0)+2*GKEYS.reduce((a,k)=>a+S.ex[k].ok,0);S.pe=S.peTotal}
  S.talents=Array.isArray(S.talents)?[...new Set(S.talents)].filter(id=>id!=='raiz'&&Talents.byId.has(id)):[];
+ S.tren=Rail.load(S.tren);
  S.tree=S.tree||[];S.rt=S.rt||{};S.rp=S.rp||0;S.rb=S.rb||0;S.inv=Object.assign({guante:0,pico:0,iman:0},S.inv);S.pets=S.pets||{};S.frames=S.frames||{};S.up=S.up||{};S.seenM=S.seenM||{};setMax()}
 function regen(){if(S.lives>=MAXL){S.lifeT=0;return}if(!S.lifeT)S.lifeT=Date.now()+REGEN;while(S.lives<MAXL&&Date.now()>=S.lifeT){S.lives++;S.lifeT+=REGEN}if(S.lives>=MAXL)S.lifeT=0}
 function newDay(){if(S.exDay!==today()){S.exDay=today();S.exDone=0}}
@@ -4397,7 +5225,7 @@ function hud(){regen();$('#hearts').innerHTML=`<svg><use href="#${S.lives?'s-hea
 function streakBar(){const need=has('racha')?2:3,n=S.streak||0;let el=$('#streakBar');if(!el){el=document.createElement('div');el.id='streakBar';el.className='streakbar';$('#map').prepend(el)}
  if(!n){el.hidden=true;return}el.hidden=false;
  el.innerHTML=`${U('s-dynH')}<span><b>Racha ${n}</b> · ${n>=need?'dinamita gratis al empezar':`${need-n} más y dinamita gratis`}</span>`}
-function drawMap(){streakBar();
+function drawMap(){streakBar();trainMap();
  $('#mines').innerHTML=(S.rb?`<div class="depthb">${U('s-alma')}<span><b>${DEP()?`Profundidad ${DEP()}`:'Superficie'}</b> · ${DEP()?DEP()*300+300+' m bajo tierra':'la mina de siempre'}</span></div><div class="depthsel">${Array.from({length:S.rb+1},(_,d)=>`<button class="dsb ${d===DEP()?'on':''}" data-d="${d}">${d?`Prof. ${d}`:'Superficie'}</button>`).join('')}</div>${DEP()<S.rb?'<p class="center sub" style="margin:4px 0 0">Vuelves con todo tu poder: bate tus récords. Para renacer otra vez, baja a tu profundidad más honda.</p>':''}`:'')+mineList().map((m,mi)=>{const n=m.b-m.a+1,SP=132,H=n*SP+70;
   const pts=[];for(let i=0;i<n;i++)pts.push([routePoint(i,mi),40+i*SP+SP/2-20]);
   const lastDone=Math.min(n,Math.max(0,S.lvl-m.a));
@@ -4525,6 +5353,7 @@ function startLevel(k,boosters,helped,nInv=0){
  });
  cur={k,L,helped,intro,extra:0,tools:toolsPerLevel(po.talents),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};
  if(typeof k==='number'){
+  S.seen=true;
   const history=st(k);history.a++;
   if(helped)history.ah++;
  }
@@ -4870,12 +5699,13 @@ async function endLevel(){
   const k=cur.k,dbl=1,hm=cur.L.cls==='M'?3:cur.L.cls==='H'?2.5:1,levelCoins=Math.round((12+8*stars)*hm*(1+.25*rank('oro'))*(1+.5*rr('r_oro'))*dbl);
   const firstGold=typeof k==='number'&&G.used<=goldTarget(k,cur.L)&&!(S.records[goldKey(k)]<=goldTarget(k,cur.L));
   const award=Talents.earnings(a,levelCoins,rush,cur.L,stars,k<S.lvl,firstGold);
-  const base=award.base;rush=award.rush;S.coins+=base+rush;S.streak++;S.bestStreak=Math.max(S.bestStreak||0,S.streak);const newSt=typeof k==='number'?Math.max(0,stars-(S.stars[k]||0)):0;addPE(newSt*dbl);
+  const base=award.base+(typeof k==='number'&&Rail.finished(S.tren)>=2?10:0);rush=award.rush;S.coins+=base+rush;S.streak++;S.bestStreak=Math.max(S.bestStreak||0,S.streak);const newSt=typeof k==='number'?Math.max(0,stars-(S.stars[k]||0)):0;addPE(newSt*dbl);
   const prev=S.records[goldKey(k)];awardGold(k,cur.L,G.used);
   let evTxt='';if(k==='d'&&S.dDone!==today()){S.dDone=today();S.rp=(S.rp||0)+1;S.coins+=50;S.stamps=(S.stamps||0)+1;evTxt='Reto del día superado: +1 alma, +50 monedas y un sello.';if(S.stamps%7===0){S.frames=S.frames||{};if(!S.frames.campeon){S.frames.campeon=1;evTxt+=' ¡7 sellos! Desbloqueas el marco de campeón (en la Tienda).'}else{S.coins+=300;evTxt+=' ¡7 sellos! +300 monedas.'}}}
   if(k==='w'&&S.wDone!==weekN()){S.wDone=weekN();S.rp=(S.rp||0)+2;S.coins+=300;S.troph=(S.troph||0)+1;evTxt='¡Jefe semanal derrotado! +2 almas, +300 monedas y un trofeo.'}
   if(k==='s'){if((S.sec||0)<10){S.sec=(S.sec||0)+1;S.rp=(S.rp||0)+1;S.coins+=60;evTxt=`Mina secreta: +1 alma y +60 monedas (${S.sec} de 10).`}else{S.coins+=30}}
   if(typeof k==='number'){const s=st(k);s.w++;if(cur.helped||cur.extra)s.wh++;S.stars[k]=Math.max(S.stars[k]||0,stars);if(k===S.lvl)S.lvl=k+1}
+  if(typeof k==='number'||EVK.includes(k))railwayEarn('wins');
   cur.settling=false;cur.closed=true;save();hud();
   victory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGold,prev});
  }
@@ -4915,11 +5745,13 @@ function finishEx(){const R=run,s=S.ex[R.id],pct=R.ok/R.n,pass=pct>.5;run=null;
  s.d=R.d;s.plays++;if(pass)s.ok++;s.hist.push({t:today(),p:Math.round(pct*100)});if(s.hist.length>40)s.hist.shift();
  let trip='',pe=2+rank('sabio');
  if(pass){
-  newDay();S.exDone++;
+  newDay();S.exDone++;railwayEarn('brain');
+  if(Rail.finished(S.tren)>=3)pe++;
   const lit=!S.lamps.includes(R.id),complete=lit&&S.lamps.length===2;
   const bonus=Talents.mental(talents(),R.id,pct===1,complete,lit);
   pe+=bonus.pe;addPE(pe);S.coins+=bonus.coins;
   trip=markTrial(R.id);
+  if(!sample)trip+=' +1 señal para el tren.';
   if(bonus.coins)trip+=' +'+bonus.coins+' monedas.';
   if(bonus.bomb){S.bo.bomb++;trip+=' +1 bomba.'}
   if(bonus.star){S.bo.star++;trip+=' +1 estrella.'}
@@ -4928,13 +5760,13 @@ function finishEx(){const R=run,s=S.ex[R.id],pct=R.ok/R.n,pass=pct>.5;run=null;
  save();hud();
  const d1=Math.floor(R.d),d0=Math.floor(R.d0);
  sheet(`<h2>${pass?'¡Conseguido!':R.ok>=R.n/2-1?'¡Casi!':'Esta vez no'}</h2><div class="res"><p>Aciertos: <b>${R.ok} de ${R.n}</b></p><p>${pass?`Ganas ${R.reason} y ${pe} puntos de esfuerzo.</p><p>${trip}`:'Hacía falta acertar más de la mitad. Puedes probar con otro ejercicio.'}</p><p class="sub">${d1>d0?`Subes a dificultad ${d1} en ${GAMES[R.id].n}.`:d1<d0?`El próximo será algo más fácil.`:''}</p></div>
-  ${pass?`<button class="btn green" id="ok">${R.fromHub?'Volver a Mente':'Seguir'}</button>${R.fromHub?'<button class="btn ghost" id="toMap">Ir al mapa</button>':''}`:`<button class="btn blue" id="re">Probar otro ejercicio</button><button class="btn ghost" id="ok">Dejarlo</button>`}`);
+  ${pass?`<button class="btn green" id="ok">${R.fromHub==='rail'?'Volver al tren':R.fromHub?'Volver a Mente':'Seguir'}</button>${R.fromHub?'<button class="btn ghost" id="toMap">Ir al mapa</button>':''}`:`<button class="btn blue" id="re">Probar otro ejercicio</button><button class="btn ghost" id="ok">Dejarlo</button>`}`);
  if($('#toMap'))$('#toMap').onclick=closeSheet;
  if(!pass)$('#re').onclick=()=>R.fromHub?R.after():exercise(R.reason,R.onPass,R.after,R.resume);
- $('#ok').onclick=()=>{closeSheet();if(R.after)R.after();else if(R.resume&&G&&G.over&&!G.win)endLevel()}}
+ $('#ok').onclick=()=>{closeSheet();if(pass&&R.fromHub==='rail')openRail();else if(R.after)R.after();else if(R.resume&&G&&G.over&&!G.win)endLevel()}}
 
 /* ---------- v6: niveles sin fin, renacer, maratón, navegación, feedback ---------- */
-const APPV=window.MINA_WEB||'3.7';
+const APPV=window.MINA_WEB||'3.8';
 const DEP=()=>{const r=S.rb||0;return S.vd==null?r:Math.min(r,S.vd)};
 function goDepth(d){if(d===DEP())return;S.dp=S.dp||{};S.dp[DEP()]={lvl:S.lvl,stars:S.stars,best:S.best||{}};const t=S.dp[d]||{lvl:d===0?Math.max(31,(S.maxLvl||30)+1):31,stars:{},best:{}};
  S.vd=d;S.lvl=t.lvl;S.stars=t.stars;S.best=t.best;save();drawMap();window.scrollTo(0,0);setTimeout(scrollCur,50);bang(d?`Profundidad ${d}`:'Superficie')}
@@ -4966,7 +5798,7 @@ const RBREQ=()=>30;
 const canRebirth=()=>DEP()===(S.rb||0)&&S.lvl>RBREQ();
 function passOpts(k){if(EVK.includes(k)){const d=(LV(k)||{}).d||0;return{pow:[5,7,9],rockMinus:0,bias:0,extra:Math.min(d,3),ini:d>=1?['dyn']:[],kit:true}}const p=rr('r_pow'),ini=['dyn','bomb','star'].slice(0,rr('r_ini'));
  const base={pow:[p>=1?4:5,p>=2?6:7,p>=3?8:9],rockMinus:rr('r_roca'),bias:.08*rr('r_suerte'),extra:k==='t'?0:rank('botas')+rr('r_mov'),ini};
- return typeof k==='number'?Talents.campaign(S,k,DEP(),LV(k),base):base}
+ return typeof k==='number'?Rail.gear(S,k,LV(k),Talents.campaign(S,k,DEP(),LV(k),base)):base}
 function altar(){const req=RBREQ(),ok=canRebirth(),gain=8+Math.max(0,Math.floor((S.lvl-1-req)/5)),A=n=>`${n} ${n===1?'alma':'almas'}`;
  const row=t=>{const r=rr(t.id),c=t.cost[r],can=r<t.max&&S.rp>=c;return`<div class="rnode ${r?'has':''}"><span class="orb">${U(t.ic)}</span><div class="rtx"><b>${t.n} <small>${r}/${t.max}</small></b><small>${t.e(r)}${r<t.max?` → <b>${t.e(r+1)}</b>`:''}</small></div>${r<t.max?`<button class="btn ${can?'':'ghost'} rbuy" data-r="${t.id}" ${can?'':'disabled'}>${c} ${U('s-alma')}</button>`:'<em class="mx">Máx.</em>'}</div>`};
  const pr=Math.min(1,(S.lvl-1)/req);
@@ -4974,7 +5806,7 @@ function altar(){const req=RBREQ(),ok=canRebirth(),gain=8+Math.max(0,Math.floor(
   <div class="rbhead"><span class="lvbadge rb">${S.rb||0}</span><div style="flex:1"><b>${S.rb?`Renacido ${S.rb} ${S.rb>1?'veces':'vez'}`:'Aún no has renacido'}</b><div class="xp rbx"><i style="width:${pr*100}%"></i></div><small class="sub" style="margin:0;display:block">${DEP()<(S.rb||0)?'Estás en una mina anterior: baja a tu profundidad más honda para renacer.':ok?'¡Ya puedes renacer!':`Nivel ${S.lvl-1} de ${req} para poder bajar más hondo`}</small></div><div class="pts alm"><b>${S.rp||0}</b><small>${(S.rp||0)===1?'alma':'almas'}</small></div></div>
   ${ok?`<div class="rbbox ok"><p><b>¡Puedes renacer!</b> Bajas a la profundidad ${(S.rb||0)+1}: una mina nueva, con niveles, mecánicas y jefes distintos. Ganas <b>${A(gain)}</b> y las pasivas son para siempre.</p><button class="btn" id="reb">Renacer ahora</button></div>`:''}
   <h3 class="center" style="margin:10px 0 6px">Pasivas para siempre</h3><div class="rlist">${RTREE.map(row).join('')}</div>
-  <div class="rbbox"><p class="sub" style="margin:0">Al renacer no repites nada: bajas a una mina más profunda con niveles nuevos, más mecánicas (hielo, lava, cadenas, camaleones) y jefes más duros. Conservas el árbol, las herramientas, las monedas y las mascotas. Las almas compran pasivas para no atascarte allí abajo. También dan almas el maratón, los retos y la mina secreta.</p></div>`);
+  <div class="rbbox"><p class="sub" style="margin:0">Al renacer no repites nada: bajas a una mina más profunda con niveles nuevos, más mecánicas (hielo, lava, cadenas, camaleones) y jefes más duros. Conservas el árbol, el tren, las herramientas, las monedas y las mascotas. Las almas compran pasivas para no atascarte allí abajo. También dan almas el maratón, los retos y la mina secreta.</p></div>`);
  $('#x').onclick=closeSheet;
  document.querySelectorAll('.rbuy').forEach(b=>b.onclick=()=>{const t=RTREE.find(x=>x.id===b.dataset.r),r=rr(t.id);if(r>=t.max||S.rp<t.cost[r])return;S.rp-=t.cost[r];S.rt[t.id]=r+1;save();winS();bang('¡'+t.n+'!');const sc=$('#ov').scrollTop;altar();$('#ov').scrollTop=sc});
  const b=$('#reb');if(b)b.onclick=()=>{sheet(`<h2>¿Renacer?</h2><p class="center big">Bajas a la profundidad ${(S.rb||0)+1}: niveles nuevos desde el 1, con mecánicas y jefes distintos.</p><p class="center">Conservas: árbol, herramientas, monedas, ayudas y ejercicios.<br>Ganas: <b>${A(gain)}</b>.</p><button class="btn" id="yes">Sí, renacer</button><button class="btn ghost" id="no">Todavía no</button>`);
@@ -4986,11 +5818,11 @@ function maraton(){regen();if(S.lives<=0)return noLives(maraton);
  sheet(`<button class="x" id="x">Cerrar</button><h2>Maratón</h2><p class="center big">Tramos sin fin, cada uno más difícil. Si te sobran movimientos, te llevas hasta 5 al siguiente tramo. Cada 5 tramos, un poder de regalo; cada 10, un alma para renacer.</p>
   <div class="res"><p>Tu récord: <b>${S.marBest||0} tramos</b></p><p class="sub" style="margin:0">Aquí se nota de verdad tu nivel, tus habilidades y tus pasivas.</p></div>
   <button class="btn green" id="go">¡Empezar maratón!</button>`);$('#x').onclick=closeSheet;$('#go').onclick=()=>{closeSheet();startLevel('m',[],false)}}
-function marNext(){const t=++cur.mar.t,left=Math.min(5,G.moves),L=marL(t),po=passOpts('m');S.coins+=8;let gift='';if(t%5===0){const b=pick(['dyn','bomb','star']);giveItem(b,1);gift=` · +1 ${ITEMN[b]}`}if(t%10===0){S.rp=(S.rp||0)+1;gift+=' · +1 alma'}
+function marNext(){railwayEarn('wins');const t=++cur.mar.t,left=Math.min(5,G.moves),L=marL(t),po=passOpts('m');S.coins+=8;let gift='';if(t%5===0){const b=pick(['dyn','bomb','star']);giveItem(b,1);gift=` · +1 ${ITEMN[b]}`}if(t%10===0){S.rp=(S.rp||0)+1;gift+=' · +1 alma'}
  G=MINA.newGame(L,{boosters:po.ini,pow:po.pow,rockMinus:po.rockMinus,bias:po.bias});G.moves=left+L.moves;cur.L=L;lastGoal=null;armed=null;selCell=-1;
  build();applySnap(G.cells,true);hudPlay(0);$('#crackL').innerHTML='';drawIce();idle();$('#helpline').textContent=`Maratón · tramo ${t+1} · récord ${S.marBest||0}`;bang(`¡Tramo ${t+1}!${gift}`,'big');save();hud()}
 function marEnd(){const t=cur.mar.t;if(!t&&!cur.mar.paid){S.coins+=10;cur.mar.paid=true}const rec=t>(S.marBest||0),pe=rec?t-(S.marBest||0):0;if(rec){S.marBest=t;addPE(pe)}save();
- sheet(`<h2>${rec?'¡Nuevo récord!':'Fin del maratón'}</h2><div class="res"><p>Tramos superados: <b>${t}</b></p><p>Récord: <b>${S.marBest||0}</b></p>${pe?`<p>Puntos de esfuerzo: <b>+${pe}</b></p>`:''}<p>Monedas ganadas: <b>${t?t*8:10}</b></p></div>
+ sheet(`<h2>${rec?'¡Nuevo récord!':'Fin del maratón'}</h2><div class="res"><p>Tramos superados: <b>${t}</b></p><p>Récord: <b>${S.marBest||0}</b></p>${t&&!sample?`<p>+${railCount(t,'vía')} para el tren</p>`:''}${pe?`<p>Puntos de esfuerzo: <b>+${pe}</b></p>`:''}<p>Monedas ganadas: <b>${t?t*8:10}</b></p></div>
   ${cur.mar.extra?'':`<button class="btn blue" id="exm">+5 movimientos y sigue<small>con un ejercicio mental · solo una vez por maratón</small></button>`}<button class="btn" id="end">Terminar</button>`);
  const e=$('#exm');if(e)e.onclick=()=>exercise('5 movimientos más',()=>{cur.mar.extra=1;MINA.addMoves(G,5);hudPlay();idle()},null,true);
  $('#end').onclick=()=>{closeSheet();backToMap()}}
@@ -5188,7 +6020,7 @@ function opts(){
   ${control('hints','Pistas automáticas',S.hints!==false,'Señala un grupo si te detienes')}
   ${navigator.vibrate?control('vibration','Vibración',S.vibration!==false,'Al seleccionar una ayuda') : ''}
   <p class="sub">${sample?'Estás en una prueba. Los cambios se perderán al recargar la página.':'Tu progreso se guarda en este dispositivo.'}</p>
-  ${sample?'':'<details class="startOver"><summary>Volver a empezar</summary><p>Se perderán las monedas, los niveles, los talentos y los récords de todos los juegos.</p><button class="btn ghost" id="reset">Borrar mi progreso…</button></details>'}
+  ${sample?'':'<details class="startOver"><summary>Volver a empezar</summary><p>Se perderán los niveles, los talentos, el tren y las monedas y los récords de la campaña. El prólogo del valle se conserva.</p><button class="btn ghost" id="reset">Borrar mi progreso…</button></details>'}
  </section>`);
  $('#x').onclick=closeSheet;
  for(const b of document.querySelectorAll('#sizes button'))b.onclick=()=>{S.size=+b.dataset.s;applySize();save();opts()};
@@ -5228,6 +6060,7 @@ function why(){sheet(`<button class="x" id="x">Cerrar</button><h2>Cómo funciona
  <p>En el Árbol, cada talento te ayuda a avanzar. Los PE son puntos de esfuerzo. Puedes recuperarlos para cambiar de ruta. En Oficios están las habilidades que ya conoces.</p><p>Al repetir una mina, aprovechas todo lo aprendido. Cuanto más lejos hayas llegado, más fácil te resultará volver a superar sus niveles.</p></div>
  <p>En Juegos puedes jugar a Mosaico, Acueductos y Astrolabio sin gastar vidas. Si necesitas ayuda, consíguela con un ejercicio.</p>
  <p class="sub">En Mente, cada juego ajusta su dificultad. Supera tres juegos distintos para ganar un imán. Los faroles se guardan aunque cambie el día.</p>
+ <p>En Mi tren, cada victoria aporta una vía. Cada ejercicio de Mente superado añade una señal. Usa las monedas de la campaña en el taller para montar piezas. Las mejoras del tren se conservan al renacer.</p>
  <p>En Viajar puedes saltar a otra mina, repetir cualquier nivel desbloqueado o entrar en Renacer.</p>
  <p class="sub">El trofeo de oro es opcional. Completa el nivel en el número de jugadas indicado para ganar dos puntos de esfuerzo extra la primera vez. Puedes usar poderes y herramientas.</p>`);$('#x').onclick=closeSheet}
 function work(){const base=S.custom||LEVELS[Math.min(S.lvl,LEVELS.length)-1];const txt=JSON.stringify({cls:base.cls,colors:base.colors,goals:base.goals,map:base.map,moves:base.moves},null,1);
@@ -5250,8 +6083,13 @@ $('#mines').addEventListener('click',e=>{const n=e.target.closest('[data-l]');if
 $('#lifePill').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.click()}};
 $('#lifePill').onclick=()=>{if(S.lives<MAXL&&(!G||!G.over&&!busy))noLives(null)};
 
-function start(data){if(sample)document.getElementById('goValley')?.remove();load(sample?sampleState():data);applyMotion();useStyle(validStyle(params.get("estilo"))?params.get("estilo"):S.style);regen();newDay();applySize();drawMap();scrollCur();
- if(sample)openSample();else if(!recoverCampaign()&&!S.seen){S.seen=true;save();onboard()}
+function start(data){if(sample)document.getElementById('gameRoutes')?.remove();load(sample?sampleState():data);applyMotion();useStyle(validStyle(params.get("estilo"))?params.get("estilo"):S.style);regen();newDay();applySize();drawMap();scrollCur();
+ if(sample)openSample();
+ else if(!recoverCampaign()){
+  if(params.get('tren')==='viaje'&&S.tren.built)railwaySheet(railPostcard(Rail.job(S.tren).z,true));
+  else if(['1','viaje'].includes(params.get('tren')))openRail();
+  else if(!S.seen){S.seen=true;save();onboard()}
+ }
  setInterval(hud,1000);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
  if(!sample)window.claude?.hot?.snapshot?.(stateForDisk)}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

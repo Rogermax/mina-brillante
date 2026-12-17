@@ -143,25 +143,26 @@ function lanterns(){
  return `<div class="lanterns"><div>${[0,1,2].map(i=>`<span class="${S.lamps[i]?'lit':''}">${U('s-lamp')}</span>`).join('')}</div>
  <div><b>Expedición ${S.trips+1} · ${S.lamps.length}/3</b><br>Tres juegos distintos te dan un imán.</div></div>`;
 }
-function training(reward=S.lives<MAXL?'vida':'bomb'){
+function training(reward=S.lives<MAXL?'vida':'bomb',fromRail=false){
  regen();newDay();
  if(reward==='vida'&&S.lives>=MAXL)reward='bomb';
  const items={vida:{s:'s-heart',n:'Vida'},...BOO};
  const reason='una '+items[reward].n.toLowerCase();
  sheet(`<button class="x" id="x">Cerrar</button><h2 class="mindTitle">Mente</h2>
+  ${fromRail?'<div class="railPrompt">Completa un reto para ganar una señal para el tren y el premio que elijas.</div>':''}
   ${lanterns()}
   <h3 class="mindSub">¿Qué quieres ganar?</h3>
   <div class="rewards">${Object.entries(items).map(([id,it])=>`<button data-reward="${id}" aria-pressed="${id===reward}" ${id==='vida'&&S.lives>=MAXL?'disabled':''}>${U(it.s)}<span>${it.n}<small>${id==='vida'?S.lives+'/'+MAXL:'× '+S.bo[id]}</small></span></button>`).join('')}</div>
   <h3 class="mindSub">Elige un juego</h3>
   ${gameMenu()}
   <button class="btn ghost" id="dailyLink">Cofre del día · ${S.chest===today()?'abierto':Math.min(3,S.exDone)+'/3'}</button>`);
- $('#x').onclick=closeSheet;
+ $('#x').onclick=fromRail?openRail:closeSheet;
  $('#dailyLink').onclick=()=>{chestSheet();$('#daily').scrollIntoView({block:'center'})};
- document.querySelectorAll('[data-reward]').forEach(b=>b.onclick=()=>training(b.dataset.reward));
+ document.querySelectorAll('[data-reward]').forEach(b=>b.onclick=()=>training(b.dataset.reward,fromRail));
  bindGames(id=>exercise(reason,()=>{
   if(reward!=='vida')giveItem(reward,1);
   else return grantLife();
- },()=>training(reward),false,id,true));
+ },()=>training(reward,fromRail),false,id,fromRail?'rail':true));
 }
 function grantLife(){
  regen();

@@ -3,9 +3,9 @@
 Puzle de gemas sin anuncios: las vidas y ayudas se ganan con ejercicios mentales.
 Pensado para jugadores mayores (texto grande, sin prisas), en español.
 
-[El valle de las estrellas](https://rogermax.github.io/mina-brillante/) · [Mi partida habitual](https://rogermax.github.io/mina-brillante/mina.html)
+[El valle de las estrellas](https://rogermax.github.io/mina-brillante/) · [Mi tren](https://rogermax.github.io/mina-brillante/mina.html?tren=1) · [Mi partida habitual](https://rogermax.github.io/mina-brillante/mina.html)
 
-La dirección de siempre abre el valle. **Mi partida** lleva a la campaña de gemas. En su mapa, **Volver al valle** devuelve al capítulo nuevo. Cada modo tiene sus propias monedas.
+Los tres retos del valle son el prólogo. **Tren** abre el taller desde el primer día. **Mi partida** lleva a la campaña de gemas. Cada victoria suma una vía y cada ejercicio de Mente superado, una señal. Al volver al valle después de abrir la cámara se ve el tren con las piezas ya montadas.
 
 Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o IA) se hace aquí.
 
@@ -14,6 +14,7 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 | Ruta | Qué es |
 |---|---|
 | `index.html`, `mina.html`, `sw.js`, `manifest.webmanifest`, `icon-*.png`, `.nojekyll` (raíz) | **Web publicada.** GitHub Pages sirve la raíz de `main`. Se generan con el script; **no editarlas a mano**. |
+| `fuente/tren/` | Reglas de la línea, ilustraciones de las estaciones, tren en SVG, taller y puzles de vías. El valle y la campaña comparten las reglas y el dibujo. |
 | `fuente/valle/` | Capítulo de entrada. La plantilla, el arte y los puzles se compilan en `index.html` con `fuente/web/valle.py`. |
 | `fuente/src.html` | La campaña de `mina.html` contiene la interfaz, el mapa, la tienda, los retos y renacer (HTML+CSS+JS). Tiene marcadores `/*ENGINE*/`, `/*LEVELS*/`, `/*MOVES*/`, `/*EXGAMES*/` que rellena el build. |
 | `fuente/engine.js` | Motor del tablero (gemas, poderes, hielo, cadenas, lava, jefe, daño por intensidad). Se usa en el juego y en Node para simular. |
@@ -27,11 +28,11 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 ## Construir y publicar la web
 
 ```bash
-python3 fuente/web/build_web.py 3.7      # versión que verá el jugador
+python3 fuente/web/build_web.py 3.8      # versión que verá el jugador
 git status --short
 # Revisa los cambios y añade las fuentes modificadas junto con la web generada.
 git add index.html mina.html sw.js manifest.webmanifest icon-192.png icon-512.png .nojekyll
-git commit -m "Mina Brillante 3.7" && git push origin main
+git commit -m "Mina Brillante 3.8" && git push origin main
 ```
 
 `build_web.py` llama a `fuente/build.py` (que junta todo en `fuente/index.html`, ignorado por git), mete las fuentes tipográficas en línea, añade PWA (manifest + `sw.js` red-primero) y escribe el resultado en la raíz. Requiere Python 3 con Pillow (`pip install pillow`).
@@ -150,3 +151,12 @@ Los móviles en horizontal utilizan una segunda columna para controles. Las pant
 - La PWA almacena las dos páginas. También se incluyen en el ZIP portátil. Los enlaces antiguos de estilo o prueba en la portada se abren en `mina.html` con sus parámetros.
 - `node fuente/valle/pruebas.cjs` comprueba las rutas y los saldos. Con Playwright disponible, `node fuente/valle/probar.cjs archivo mini` verifica el capítulo portátil. Con el servidor de la raíz en el puerto 8000, `node fuente/valle/probar.cjs webkit` prueba el capítulo en WebKit y `node fuente/tests/offline.cjs 8000` verifica la navegación sin conexión.
 - `node fuente/tests/publicacion.cjs` usa un servidor temporal con el prefijo de Pages. Para reproducir la actualización desde la 2.6, pasa en `VERSION_ANTERIOR` una carpeta con su web completa. La prueba simula compartir sin enviar mensajes ni tocar partidas reales.
+## 3.8 · El ferrocarril del valle
+
+- El taller comprende 24 obras en seis estaciones. Se empieza con una victoria y 30 monedas. Completar la línea requiere 120 victorias, 24 señales, 4.355 monedas y seis trazados. A continuación hay pedidos de transporte que dan monedas y poderes.
+- Las victorias nuevas cuentan desde la actualización, también al repetir un nivel o superar un evento o un tramo de maratón. El taller guarda el excedente entre obras. Los juegos de Mente dan una señal además del premio elegido. Acueductos y Astrolabio dan una por tablero completado, y Mosaico una cada cinco líneas. Las pruebas de la comparativa no afectan a la partida.
+- El tren forma parte de `mina-brillante-v1` en la propiedad `tren`. La campaña guarda en la misma escritura las piezas, las victorias, las señales, el trazado en curso y el dinero. Los pagos se descuentan al confirmar el montaje. El prólogo solo consulta ese guardado y conserva sus monedas en `valle-de-las-estrellas-prueba-v1`. Reiniciar el prólogo conserva el tren.
+- **Ruta** muestra las estaciones y sus ventajas permanentes. **Ver mi tren** permite recorrer los paisajes abiertos con todos los vagones montados. Tras montar la locomotora, **Pintar mi tren** permite probar acabados antes de pagar. Cambiar entre acabados comprados es gratuito. Si hay una partida de gemas pendiente, su recuperación tiene prioridad sobre el acceso directo al taller.
+- La web sin conexión y el ZIP incluyen `fuente/tren/arte/{cobre,jardin,aurora}.webp`. Cada archivo contiene dos panoramas. Conserva la ruta al desplegar.
+- `node fuente/tests/ferrocarril.cjs` prueba las reglas, las pistas, el pago único y los pedidos. Con servidor local en el puerto 8000, `node fuente/tests/tren.cjs 8000` y `WEBKIT=1 node fuente/tests/tren.cjs 8000` prueban la interfaz con una partida desechable. `node fuente/tests/recorrido.cjs 8000` juega la campaña desde cero hasta la última obra sin introducir recursos. Requiere varios minutos.
+- `VERSION_ANTERIOR=/ruta/a/web-3.7 node fuente/tests/publicacion.cjs` simula un prólogo completado, un corte de conexión durante la actualización y un regreso al nivel 41.

@@ -73,11 +73,11 @@ function room(id){
   if(r.board!==b)return;
   const stars=Rooms.rating(id,b),coins=10+stars*5,pe=stars;
   r.stars+=stars;r.level++;r.board=null;
-  addPE(pe);S.coins+=coins;save();hud();winS();
+  addPE(pe);S.coins+=coins;railwayEarn('brain');save();hud();winS();
   const verdict=water?'El agua llega a todos los canales.':'Has retirado todas las parejas.';
   sheet(`<div class="roomWin ${id}"><div>${U(t.icon)}</div><h2>${t.name} · ${b.level}</h2></div>
     <div class="roomStars" aria-label="${stars} de 3 estrellas">${'★'.repeat(stars)}<span>${'☆'.repeat(3-stars)}</span></div>
-    <p class="center">${verdict}</p><p class="center big"><b>+${pe} PE · +${coins} monedas</b></p>
+    <p class="center">${verdict}${sample?'':' +1 señal para el tren.'}</p><p class="center big"><b>+${pe} PE · +${coins} monedas</b></p>
     <button class="btn green" id="roomNext">Jugar el nivel ${r.level}</button>
     <button class="btn ghost" id="roomBack">Otros juegos</button>
     <button class="btn ghost" id="x">Volver a la mina</button>`);

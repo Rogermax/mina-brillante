@@ -379,10 +379,7 @@ body:has(#play:not([hidden])) .nav{display:none}
 /*ATLAS_CSS*/
 /*SALON_CSS*/
 /*CAMPANA_CSS*/
-#goValley{display:flex;align-items:center;justify-content:center;gap:.55rem;width:max-content;max-width:95%;min-height:44px;margin:6px auto 0;padding:4px 20px;font:bold 18px/1.1 'Atkinson Hyperlegible',sans-serif;color:#fff1c8;background:linear-gradient(120deg,#171735,#3c3261);box-shadow:inset 0 0 12px #fff3cc0a;border:1px solid #d5b577;border-radius:24px;text-decoration:none}
-#goValley svg{width:29px;height:29px}
-#goValley:focus-visible{outline:3px solid #ffda90;outline-offset:2px}
-body:has(#play:not([hidden])) #goValley{display:none}
+/*TREN_CSS*/
 </style>
 </head>
 <body>
@@ -475,6 +472,7 @@ LEVELS.forEach((L,i)=>{if(MOVES[i])L.moves=MOVES[i]});
 /*SALAS*/
 /*SALON*/
 /*MUESTRA*/
+/*FERROCARRIL*/
 /*CAMPANA*/
 /*VIAJE*/
 GAMES.vel.rounds=4;GAMES.mem.rounds=4;GAMES.calc.rounds=4;GAMES.pal.rounds=4;GAMES.tinta.rounds=6;
@@ -496,6 +494,7 @@ function load(data){let d=data&&data.stars?data:null;if(!d)try{const raw=localSt
  for(const k of GKEYS)S.ex[k]=Object.assign({d:1,plays:0,ok:0,hist:[]},S.ex[k]);
  if(!d||d.pe===undefined){S.peTotal=Object.values(S.stars).reduce((a,b)=>a+b,0)+2*GKEYS.reduce((a,k)=>a+S.ex[k].ok,0);S.pe=S.peTotal}
  S.talents=Array.isArray(S.talents)?[...new Set(S.talents)].filter(id=>id!=='raiz'&&Talents.byId.has(id)):[];
+ S.tren=Rail.load(S.tren);
  S.tree=S.tree||[];S.rt=S.rt||{};S.rp=S.rp||0;S.rb=S.rb||0;S.inv=Object.assign({guante:0,pico:0,iman:0},S.inv);S.pets=S.pets||{};S.frames=S.frames||{};S.up=S.up||{};S.seenM=S.seenM||{};setMax()}
 function regen(){if(S.lives>=MAXL){S.lifeT=0;return}if(!S.lifeT)S.lifeT=Date.now()+REGEN;while(S.lives<MAXL&&Date.now()>=S.lifeT){S.lives++;S.lifeT+=REGEN}if(S.lives>=MAXL)S.lifeT=0}
 function newDay(){if(S.exDay!==today()){S.exDay=today();S.exDone=0}}
@@ -513,7 +512,7 @@ function hud(){regen();$('#hearts').innerHTML=`<svg><use href="#${S.lives?'s-hea
 function streakBar(){const need=has('racha')?2:3,n=S.streak||0;let el=$('#streakBar');if(!el){el=document.createElement('div');el.id='streakBar';el.className='streakbar';$('#map').prepend(el)}
  if(!n){el.hidden=true;return}el.hidden=false;
  el.innerHTML=`${U('s-dynH')}<span><b>Racha ${n}</b> · ${n>=need?'dinamita gratis al empezar':`${need-n} más y dinamita gratis`}</span>`}
-function drawMap(){streakBar();
+function drawMap(){streakBar();trainMap();
  $('#mines').innerHTML=(S.rb?`<div class="depthb">${U('s-alma')}<span><b>${DEP()?`Profundidad ${DEP()}`:'Superficie'}</b> · ${DEP()?DEP()*300+300+' m bajo tierra':'la mina de siempre'}</span></div><div class="depthsel">${Array.from({length:S.rb+1},(_,d)=>`<button class="dsb ${d===DEP()?'on':''}" data-d="${d}">${d?`Prof. ${d}`:'Superficie'}</button>`).join('')}</div>${DEP()<S.rb?'<p class="center sub" style="margin:4px 0 0">Vuelves con todo tu poder: bate tus récords. Para renacer otra vez, baja a tu profundidad más honda.</p>':''}`:'')+mineList().map((m,mi)=>{const n=m.b-m.a+1,SP=132,H=n*SP+70;
   const pts=[];for(let i=0;i<n;i++)pts.push([routePoint(i,mi),40+i*SP+SP/2-20]);
   const lastDone=Math.min(n,Math.max(0,S.lvl-m.a));
@@ -759,12 +758,13 @@ async function endLevel(){
   const k=cur.k,dbl=1,hm=cur.L.cls==='M'?3:cur.L.cls==='H'?2.5:1,levelCoins=Math.round((12+8*stars)*hm*(1+.25*rank('oro'))*(1+.5*rr('r_oro'))*dbl);
   const firstGold=typeof k==='number'&&G.used<=goldTarget(k,cur.L)&&!(S.records[goldKey(k)]<=goldTarget(k,cur.L));
   const award=Talents.earnings(a,levelCoins,rush,cur.L,stars,k<S.lvl,firstGold);
-  const base=award.base;rush=award.rush;S.coins+=base+rush;S.streak++;S.bestStreak=Math.max(S.bestStreak||0,S.streak);const newSt=typeof k==='number'?Math.max(0,stars-(S.stars[k]||0)):0;addPE(newSt*dbl);
+  const base=award.base+(typeof k==='number'&&Rail.finished(S.tren)>=2?10:0);rush=award.rush;S.coins+=base+rush;S.streak++;S.bestStreak=Math.max(S.bestStreak||0,S.streak);const newSt=typeof k==='number'?Math.max(0,stars-(S.stars[k]||0)):0;addPE(newSt*dbl);
   const prev=S.records[goldKey(k)];awardGold(k,cur.L,G.used);
   let evTxt='';if(k==='d'&&S.dDone!==today()){S.dDone=today();S.rp=(S.rp||0)+1;S.coins+=50;S.stamps=(S.stamps||0)+1;evTxt='Reto del día superado: +1 alma, +50 monedas y un sello.';if(S.stamps%7===0){S.frames=S.frames||{};if(!S.frames.campeon){S.frames.campeon=1;evTxt+=' ¡7 sellos! Desbloqueas el marco de campeón (en la Tienda).'}else{S.coins+=300;evTxt+=' ¡7 sellos! +300 monedas.'}}}
   if(k==='w'&&S.wDone!==weekN()){S.wDone=weekN();S.rp=(S.rp||0)+2;S.coins+=300;S.troph=(S.troph||0)+1;evTxt='¡Jefe semanal derrotado! +2 almas, +300 monedas y un trofeo.'}
   if(k==='s'){if((S.sec||0)<10){S.sec=(S.sec||0)+1;S.rp=(S.rp||0)+1;S.coins+=60;evTxt=`Mina secreta: +1 alma y +60 monedas (${S.sec} de 10).`}else{S.coins+=30}}
   if(typeof k==='number'){const s=st(k);s.w++;if(cur.helped||cur.extra)s.wh++;S.stars[k]=Math.max(S.stars[k]||0,stars);if(k===S.lvl)S.lvl=k+1}
+  if(typeof k==='number'||EVK.includes(k))railwayEarn('wins');
   cur.settling=false;cur.closed=true;save();hud();
   victory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGold,prev});
  }
@@ -804,11 +804,13 @@ function finishEx(){const R=run,s=S.ex[R.id],pct=R.ok/R.n,pass=pct>.5;run=null;
  s.d=R.d;s.plays++;if(pass)s.ok++;s.hist.push({t:today(),p:Math.round(pct*100)});if(s.hist.length>40)s.hist.shift();
  let trip='',pe=2+rank('sabio');
  if(pass){
-  newDay();S.exDone++;
+  newDay();S.exDone++;railwayEarn('brain');
+  if(Rail.finished(S.tren)>=3)pe++;
   const lit=!S.lamps.includes(R.id),complete=lit&&S.lamps.length===2;
   const bonus=Talents.mental(talents(),R.id,pct===1,complete,lit);
   pe+=bonus.pe;addPE(pe);S.coins+=bonus.coins;
   trip=markTrial(R.id);
+  if(!sample)trip+=' +1 señal para el tren.';
   if(bonus.coins)trip+=' +'+bonus.coins+' monedas.';
   if(bonus.bomb){S.bo.bomb++;trip+=' +1 bomba.'}
   if(bonus.star){S.bo.star++;trip+=' +1 estrella.'}
@@ -817,13 +819,13 @@ function finishEx(){const R=run,s=S.ex[R.id],pct=R.ok/R.n,pass=pct>.5;run=null;
  save();hud();
  const d1=Math.floor(R.d),d0=Math.floor(R.d0);
  sheet(`<h2>${pass?'¡Conseguido!':R.ok>=R.n/2-1?'¡Casi!':'Esta vez no'}</h2><div class="res"><p>Aciertos: <b>${R.ok} de ${R.n}</b></p><p>${pass?`Ganas ${R.reason} y ${pe} puntos de esfuerzo.</p><p>${trip}`:'Hacía falta acertar más de la mitad. Puedes probar con otro ejercicio.'}</p><p class="sub">${d1>d0?`Subes a dificultad ${d1} en ${GAMES[R.id].n}.`:d1<d0?`El próximo será algo más fácil.`:''}</p></div>
-  ${pass?`<button class="btn green" id="ok">${R.fromHub?'Volver a Mente':'Seguir'}</button>${R.fromHub?'<button class="btn ghost" id="toMap">Ir al mapa</button>':''}`:`<button class="btn blue" id="re">Probar otro ejercicio</button><button class="btn ghost" id="ok">Dejarlo</button>`}`);
+  ${pass?`<button class="btn green" id="ok">${R.fromHub==='rail'?'Volver al tren':R.fromHub?'Volver a Mente':'Seguir'}</button>${R.fromHub?'<button class="btn ghost" id="toMap">Ir al mapa</button>':''}`:`<button class="btn blue" id="re">Probar otro ejercicio</button><button class="btn ghost" id="ok">Dejarlo</button>`}`);
  if($('#toMap'))$('#toMap').onclick=closeSheet;
  if(!pass)$('#re').onclick=()=>R.fromHub?R.after():exercise(R.reason,R.onPass,R.after,R.resume);
- $('#ok').onclick=()=>{closeSheet();if(R.after)R.after();else if(R.resume&&G&&G.over&&!G.win)endLevel()}}
+ $('#ok').onclick=()=>{closeSheet();if(pass&&R.fromHub==='rail')openRail();else if(R.after)R.after();else if(R.resume&&G&&G.over&&!G.win)endLevel()}}
 
 /* ---------- v6: niveles sin fin, renacer, maratón, navegación, feedback ---------- */
-const APPV=window.MINA_WEB||'3.7';
+const APPV=window.MINA_WEB||'3.8';
 const DEP=()=>{const r=S.rb||0;return S.vd==null?r:Math.min(r,S.vd)};
 function goDepth(d){if(d===DEP())return;S.dp=S.dp||{};S.dp[DEP()]={lvl:S.lvl,stars:S.stars,best:S.best||{}};const t=S.dp[d]||{lvl:d===0?Math.max(31,(S.maxLvl||30)+1):31,stars:{},best:{}};
  S.vd=d;S.lvl=t.lvl;S.stars=t.stars;S.best=t.best;save();drawMap();window.scrollTo(0,0);setTimeout(scrollCur,50);bang(d?`Profundidad ${d}`:'Superficie')}
@@ -855,7 +857,7 @@ const RBREQ=()=>30;
 const canRebirth=()=>DEP()===(S.rb||0)&&S.lvl>RBREQ();
 function passOpts(k){if(EVK.includes(k)){const d=(LV(k)||{}).d||0;return{pow:[5,7,9],rockMinus:0,bias:0,extra:Math.min(d,3),ini:d>=1?['dyn']:[],kit:true}}const p=rr('r_pow'),ini=['dyn','bomb','star'].slice(0,rr('r_ini'));
  const base={pow:[p>=1?4:5,p>=2?6:7,p>=3?8:9],rockMinus:rr('r_roca'),bias:.08*rr('r_suerte'),extra:k==='t'?0:rank('botas')+rr('r_mov'),ini};
- return typeof k==='number'?Talents.campaign(S,k,DEP(),LV(k),base):base}
+ return typeof k==='number'?Rail.gear(S,k,LV(k),Talents.campaign(S,k,DEP(),LV(k),base)):base}
 function altar(){const req=RBREQ(),ok=canRebirth(),gain=8+Math.max(0,Math.floor((S.lvl-1-req)/5)),A=n=>`${n} ${n===1?'alma':'almas'}`;
  const row=t=>{const r=rr(t.id),c=t.cost[r],can=r<t.max&&S.rp>=c;return`<div class="rnode ${r?'has':''}"><span class="orb">${U(t.ic)}</span><div class="rtx"><b>${t.n} <small>${r}/${t.max}</small></b><small>${t.e(r)}${r<t.max?` → <b>${t.e(r+1)}</b>`:''}</small></div>${r<t.max?`<button class="btn ${can?'':'ghost'} rbuy" data-r="${t.id}" ${can?'':'disabled'}>${c} ${U('s-alma')}</button>`:'<em class="mx">Máx.</em>'}</div>`};
  const pr=Math.min(1,(S.lvl-1)/req);
@@ -863,7 +865,7 @@ function altar(){const req=RBREQ(),ok=canRebirth(),gain=8+Math.max(0,Math.floor(
   <div class="rbhead"><span class="lvbadge rb">${S.rb||0}</span><div style="flex:1"><b>${S.rb?`Renacido ${S.rb} ${S.rb>1?'veces':'vez'}`:'Aún no has renacido'}</b><div class="xp rbx"><i style="width:${pr*100}%"></i></div><small class="sub" style="margin:0;display:block">${DEP()<(S.rb||0)?'Estás en una mina anterior: baja a tu profundidad más honda para renacer.':ok?'¡Ya puedes renacer!':`Nivel ${S.lvl-1} de ${req} para poder bajar más hondo`}</small></div><div class="pts alm"><b>${S.rp||0}</b><small>${(S.rp||0)===1?'alma':'almas'}</small></div></div>
   ${ok?`<div class="rbbox ok"><p><b>¡Puedes renacer!</b> Bajas a la profundidad ${(S.rb||0)+1}: una mina nueva, con niveles, mecánicas y jefes distintos. Ganas <b>${A(gain)}</b> y las pasivas son para siempre.</p><button class="btn" id="reb">Renacer ahora</button></div>`:''}
   <h3 class="center" style="margin:10px 0 6px">Pasivas para siempre</h3><div class="rlist">${RTREE.map(row).join('')}</div>
-  <div class="rbbox"><p class="sub" style="margin:0">Al renacer no repites nada: bajas a una mina más profunda con niveles nuevos, más mecánicas (hielo, lava, cadenas, camaleones) y jefes más duros. Conservas el árbol, las herramientas, las monedas y las mascotas. Las almas compran pasivas para no atascarte allí abajo. También dan almas el maratón, los retos y la mina secreta.</p></div>`);
+  <div class="rbbox"><p class="sub" style="margin:0">Al renacer no repites nada: bajas a una mina más profunda con niveles nuevos, más mecánicas (hielo, lava, cadenas, camaleones) y jefes más duros. Conservas el árbol, el tren, las herramientas, las monedas y las mascotas. Las almas compran pasivas para no atascarte allí abajo. También dan almas el maratón, los retos y la mina secreta.</p></div>`);
  $('#x').onclick=closeSheet;
  document.querySelectorAll('.rbuy').forEach(b=>b.onclick=()=>{const t=RTREE.find(x=>x.id===b.dataset.r),r=rr(t.id);if(r>=t.max||S.rp<t.cost[r])return;S.rp-=t.cost[r];S.rt[t.id]=r+1;save();winS();bang('¡'+t.n+'!');const sc=$('#ov').scrollTop;altar();$('#ov').scrollTop=sc});
  const b=$('#reb');if(b)b.onclick=()=>{sheet(`<h2>¿Renacer?</h2><p class="center big">Bajas a la profundidad ${(S.rb||0)+1}: niveles nuevos desde el 1, con mecánicas y jefes distintos.</p><p class="center">Conservas: árbol, herramientas, monedas, ayudas y ejercicios.<br>Ganas: <b>${A(gain)}</b>.</p><button class="btn" id="yes">Sí, renacer</button><button class="btn ghost" id="no">Todavía no</button>`);
@@ -875,11 +877,11 @@ function maraton(){regen();if(S.lives<=0)return noLives(maraton);
  sheet(`<button class="x" id="x">Cerrar</button><h2>Maratón</h2><p class="center big">Tramos sin fin, cada uno más difícil. Si te sobran movimientos, te llevas hasta 5 al siguiente tramo. Cada 5 tramos, un poder de regalo; cada 10, un alma para renacer.</p>
   <div class="res"><p>Tu récord: <b>${S.marBest||0} tramos</b></p><p class="sub" style="margin:0">Aquí se nota de verdad tu nivel, tus habilidades y tus pasivas.</p></div>
   <button class="btn green" id="go">¡Empezar maratón!</button>`);$('#x').onclick=closeSheet;$('#go').onclick=()=>{closeSheet();startLevel('m',[],false)}}
-function marNext(){const t=++cur.mar.t,left=Math.min(5,G.moves),L=marL(t),po=passOpts('m');S.coins+=8;let gift='';if(t%5===0){const b=pick(['dyn','bomb','star']);giveItem(b,1);gift=` · +1 ${ITEMN[b]}`}if(t%10===0){S.rp=(S.rp||0)+1;gift+=' · +1 alma'}
+function marNext(){railwayEarn('wins');const t=++cur.mar.t,left=Math.min(5,G.moves),L=marL(t),po=passOpts('m');S.coins+=8;let gift='';if(t%5===0){const b=pick(['dyn','bomb','star']);giveItem(b,1);gift=` · +1 ${ITEMN[b]}`}if(t%10===0){S.rp=(S.rp||0)+1;gift+=' · +1 alma'}
  G=MINA.newGame(L,{boosters:po.ini,pow:po.pow,rockMinus:po.rockMinus,bias:po.bias});G.moves=left+L.moves;cur.L=L;lastGoal=null;armed=null;selCell=-1;
  build();applySnap(G.cells,true);hudPlay(0);$('#crackL').innerHTML='';drawIce();idle();$('#helpline').textContent=`Maratón · tramo ${t+1} · récord ${S.marBest||0}`;bang(`¡Tramo ${t+1}!${gift}`,'big');save();hud()}
 function marEnd(){const t=cur.mar.t;if(!t&&!cur.mar.paid){S.coins+=10;cur.mar.paid=true}const rec=t>(S.marBest||0),pe=rec?t-(S.marBest||0):0;if(rec){S.marBest=t;addPE(pe)}save();
- sheet(`<h2>${rec?'¡Nuevo récord!':'Fin del maratón'}</h2><div class="res"><p>Tramos superados: <b>${t}</b></p><p>Récord: <b>${S.marBest||0}</b></p>${pe?`<p>Puntos de esfuerzo: <b>+${pe}</b></p>`:''}<p>Monedas ganadas: <b>${t?t*8:10}</b></p></div>
+ sheet(`<h2>${rec?'¡Nuevo récord!':'Fin del maratón'}</h2><div class="res"><p>Tramos superados: <b>${t}</b></p><p>Récord: <b>${S.marBest||0}</b></p>${t&&!sample?`<p>+${railCount(t,'vía')} para el tren</p>`:''}${pe?`<p>Puntos de esfuerzo: <b>+${pe}</b></p>`:''}<p>Monedas ganadas: <b>${t?t*8:10}</b></p></div>
   ${cur.mar.extra?'':`<button class="btn blue" id="exm">+5 movimientos y sigue<small>con un ejercicio mental · solo una vez por maratón</small></button>`}<button class="btn" id="end">Terminar</button>`);
  const e=$('#exm');if(e)e.onclick=()=>exercise('5 movimientos más',()=>{cur.mar.extra=1;MINA.addMoves(G,5);hudPlay();idle()},null,true);
  $('#end').onclick=()=>{closeSheet();backToMap()}}
@@ -1031,6 +1033,7 @@ function why(){sheet(`<button class="x" id="x">Cerrar</button><h2>Cómo funciona
  <p>En el Árbol, cada talento te ayuda a avanzar. Los PE son puntos de esfuerzo. Puedes recuperarlos para cambiar de ruta. En Oficios están las habilidades que ya conoces.</p><p>Al repetir una mina, aprovechas todo lo aprendido. Cuanto más lejos hayas llegado, más fácil te resultará volver a superar sus niveles.</p></div>
  <p>En Juegos puedes jugar a Mosaico, Acueductos y Astrolabio sin gastar vidas. Si necesitas ayuda, consíguela con un ejercicio.</p>
  <p class="sub">En Mente, cada juego ajusta su dificultad. Supera tres juegos distintos para ganar un imán. Los faroles se guardan aunque cambie el día.</p>
+ <p>En Mi tren, cada victoria aporta una vía. Cada ejercicio de Mente superado añade una señal. Usa las monedas de la campaña en el taller para montar piezas. Las mejoras del tren se conservan al renacer.</p>
  <p>En Viajar puedes saltar a otra mina, repetir cualquier nivel desbloqueado o entrar en Renacer.</p>
  <p class="sub">El trofeo de oro es opcional. Completa el nivel en el número de jugadas indicado para ganar dos puntos de esfuerzo extra la primera vez. Puedes usar poderes y herramientas.</p>`);$('#x').onclick=closeSheet}
 function work(){const base=S.custom||LEVELS[Math.min(S.lvl,LEVELS.length)-1];const txt=JSON.stringify({cls:base.cls,colors:base.colors,goals:base.goals,map:base.map,moves:base.moves},null,1);
@@ -1053,8 +1056,13 @@ $('#mines').addEventListener('click',e=>{const n=e.target.closest('[data-l]');if
 $('#lifePill').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.click()}};
 $('#lifePill').onclick=()=>{if(S.lives<MAXL&&(!G||!G.over&&!busy))noLives(null)};
 
-function start(data){if(sample)document.getElementById('goValley')?.remove();load(sample?sampleState():data);applyMotion();useStyle(validStyle(params.get("estilo"))?params.get("estilo"):S.style);regen();newDay();applySize();drawMap();scrollCur();
- if(sample)openSample();else if(!recoverCampaign()&&!S.seen){S.seen=true;save();onboard()}
+function start(data){if(sample)document.getElementById('gameRoutes')?.remove();load(sample?sampleState():data);applyMotion();useStyle(validStyle(params.get("estilo"))?params.get("estilo"):S.style);regen();newDay();applySize();drawMap();scrollCur();
+ if(sample)openSample();
+ else if(!recoverCampaign()){
+  if(params.get('tren')==='viaje'&&S.tren.built)railwaySheet(railPostcard(Rail.job(S.tren).z,true));
+  else if(['1','viaje'].includes(params.get('tren')))openRail();
+  else if(!S.seen){S.seen=true;save();onboard()}
+ }
  setInterval(hud,1000);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
  if(!sample)window.claude?.hot?.snapshot?.(stateForDisk)}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

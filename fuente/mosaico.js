@@ -48,7 +48,7 @@ function mosaic(){
    <div class="moExample">${[1,2,3,4,5,1].map(i=>U('s-g'+(i-1))).join('')}</div>
    <p class="big">Completa filas o columnas de seis gemas. Puedes mezclar colores.</p>
    <p>Elige una pieza y toca un punto del tablero. La parte marcada de la pieza irá justo ahí. Mantén el dedo para ver cómo encaja y suelta para colocarla.</p>
-   <p>Si completas varias líneas a la vez, ganas más puntos. Cada cinco líneas ganas un punto de esfuerzo para el Árbol.</p>
+   <p>Si completas varias líneas a la vez, ganas más puntos. Cada cinco líneas ganas un punto de esfuerzo para el Árbol y una señal para el tren.</p>
    <button class="btn green" id="moStart">Jugar sin gastar vidas</button>`);
   $('#x').onclick=closeSheet;
   $('#moStart').onclick=()=>{S.mosaicKnown=true;save();mosaic()};
@@ -106,7 +106,7 @@ function mosaic(){
    const total=S.mosaicLines||0;
    S.mosaicLines=total+n;
    const pe=Math.floor((total+n)/5)-Math.floor(total/5);
-   if(pe)addPE(pe);
+   if(pe){addPE(pe);railwayEarn('brain',pe)}
    save();mosaic();
    if(n){
     winS();
@@ -118,7 +118,7 @@ function mosaic(){
        {duration:520});
      });
     }
-    $('#moHint').textContent=`${n===1?'¡Una línea!':'¡'+n+' líneas!'} +${next.score-m.score} puntos${pe?' · +1 PE':''}`;
+    $('#moHint').textContent=`${n===1?'¡Una línea!':'¡'+n+' líneas!'} +${next.score-m.score} puntos${pe?(sample?' · +1 PE':' · +1 PE y una señal para el tren'):''}`;
    }else tone(490);
   });
  }

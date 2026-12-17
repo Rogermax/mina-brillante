@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.MINA_WEB="3.7";if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){});}</script>
+<script>window.MINA_WEB="3.8";if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){if(reg.active&&!reg.installing&&!(await caches.match("mina.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();}).catch(function(){});}</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>
@@ -36,6 +36,33 @@
   src: url(data:font/woff2;base64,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) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+/* Dos panoramas por archivo, cada uno a escala 3:1. */
+.rwZone0,.rwZone1{--rwArt:url('fuente/tren/arte/cobre.webp')}
+.rwZone2,.rwZone3{--rwArt:url('fuente/tren/arte/jardin.webp')}
+.rwZone4,.rwZone5{--rwArt:url('fuente/tren/arte/aurora.webp')}
+.rwZone0,.rwZone2,.rwZone4{--rwY:0%}
+.rwZone1,.rwZone3,.rwZone5{--rwY:100%}
+.rwPainting{position:absolute;inset:0;background:var(--rwArt) center var(--rwY)/auto 202% no-repeat}
+.rwScene,.rwPhoto{position:relative;overflow:hidden;isolation:isolate;border-radius:14px;background:#0e1020}
+.rwScene{aspect-ratio:1.83;box-shadow:0 0 0 1px #f5ca858f,0 10px 24px #07091480}
+.rwScene>.rwPainting{bottom:15%}
+.rwScene:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 46%,#10102145 60%,#0b1021 86%,#1a1725);box-shadow:inset 0 0 28px #08091577}
+.rwScene:after{content:"";position:absolute;z-index:4;inset:0;box-shadow:inset 0 0 0 1px #ffedc536,inset 0 -7px 12px #08050f7d;border-radius:inherit}
+.rwTrack{position:absolute;inset:93% 0 0;z-index:2;border-top:2px solid #e6c594;background:linear-gradient(#382c24 0 10%,#a28c78 11% 22%,transparent 23%),repeating-linear-gradient(90deg,transparent 0 4%,#685140 4% 8%),#292231;box-shadow:0 0 9px #080812}
+.rwMachine{position:absolute;bottom:7%;left:3.5%;width:93%;z-index:3;filter:drop-shadow(1px 3px 3px #01061399)}
+.rwScene.solo .rwMachine{width:73%;left:13.5%}
+.rwScene.convoy .rwMachine{width:98%;left:1%}
+.steamTrain{display:block;transform:translateY(4.2%);width:100%;height:auto;overflow:visible}
+.steamTrain .blueprint{filter:grayscale(.85) sepia(.24) hue-rotate(148deg) brightness(1.75);opacity:.34}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still) .arrive .rwMachine{animation:rollIn 1.24s cubic-bezier(.15,.43,.34,1) both}
+ html:not(.still) .arrive .bogie{transform-box:fill-box;transform-origin:center;animation:rotateBogie 1.24s cubic-bezier(.15,.43,.34,1) both}
+ html:not(.still) .fitted .smoke{transform-box:fill-box;transform-origin:center;animation:railSteam 3.6s calc(-1.2s * var(--j)) infinite ease-out}
+}
+@keyframes rollIn{from{transform:translateX(-104%)}to{transform:none}}
+@keyframes rotateBogie{from{transform:rotate(-720deg)}to{transform:none}}
+@keyframes railSteam{0%{opacity:0;transform:translateY(4px) scale(.5)}20%{opacity:.6}100%{opacity:0;transform:translate(-145px,-125px) scale(3.6)}}
 
 :root{
  --talla-cobre:none;--talla-cielo:inline;--paper:#fff1d2;--text:#f7f3ff;--muted:#c5c6e1;--gold:#ffda90;
@@ -478,6 +505,60 @@ button.primary:disabled,.traceTools .quiet:disabled{opacity:.62;filter:saturate(
  .tab{padding-inline:3px}
  .scene.game0,.scene.game1{aspect-ratio:1.04}
  .pin.hot[data-v="0"]{left:37%!important}
+}
+/* El ferrocarril enlaza el prólogo con los niveles de la campaña. */
+.tab,.trainLink{text-decoration:none;touch-action:manipulation}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.trainLink.quiet{color:var(--text)}
+.tab{white-space:nowrap}
+#railNav .icon{filter:none}
+.valleyStation{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2.86;border-radius:12px;margin:17px 0 0;background:#191829 var(--postcard) center var(--edge)/auto 202% no-repeat;box-shadow:0 0 0 1px #e6ca8d88}
+.valleyStation>div{position:absolute;inset:auto 0 0;display:flex;align-items:baseline;gap:8px;justify-content:space-between;padding:32px 12px 9px;background:linear-gradient(transparent,#090b1df2 76%);color:var(--paper);line-height:1.13}
+.valleyStation b{font-size:20px;text-shadow:0 1px 5px #000}
+.valleyStation span{color:var(--gold);font-size:16px;text-align:right}
+.valleyStation+.description{margin-bottom:12px}
+@media(min-width:831px) and (max-width:1180px){
+ nav{gap:4px}
+ .tab{font-size:17px;gap:5px;padding-inline:8px}
+ .tab .icon{width:28px;height:28px}
+}
+@media(min-width:831px) and (max-width:1050px){
+ .tab{flex-direction:column;gap:2px;min-width:76px;padding-inline:7px}
+}
+@media(max-width:830px){
+ .valleyStation{margin:12px auto 0;max-width:450px}
+ .valleyStation+.description{margin-block:12px}
+}
+@media(max-width:410px){
+ .valleyStation b{font-size:18px}
+ .valleyStation>div{padding-inline:9px}
+}
+@media(max-width:365px){
+ .tab{font-size:14px}
+ .valleyStation span{font-size:15px}
+}
+@media(min-width:540px) and (max-height:520px) and (orientation:landscape){
+ nav{gap:3px}
+ .tab{min-width:63px;font-size:15px;gap:2px;padding:0 3px;flex-direction:column;flex:auto}
+ .tab .icon{width:24px;height:24px}
+}
+@media(min-width:540px) and (max-width:630px) and (max-height:520px) and (orientation:landscape){
+ nav{gap:1px;left:48%}
+ .tab{font-size:14px;padding:0 1px;min-width:58px}
+}
+
+.trainWindow{display:block;position:relative;text-decoration:none;color:var(--paper);margin:14px auto 0;border-radius:14px;max-width:480px;touch-action:manipulation}
+.trainWindow .rwScene{aspect-ratio:2.46}
+.trainWindow .solo .rwMachine{width:63%;left:18.5%}
+.trainWindow>span{display:flex;align-items:center;gap:5px;position:absolute;z-index:5;inset:7px auto auto 7px;background:#0f1126e8;border:1px solid #dcb973a6;border-radius:18px;font-size:15px;line-height:1;font-weight:bold;padding:5px 10px 5px 6px}
+.trainWindow .icon{width:22px;height:22px}
+.trainCaption{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;line-height:1.15}
+.trainCaption b{color:var(--paper);font-size:max(19px,1.08rem)}
+.trainCaption span{color:var(--gold);font-size:17px;text-align:right}
+.trainCaption+.description{margin-block:10px}
+@media(max-width:365px){
+ .trainCaption b{font-size:18px}
+ .trainCaption span{font-size:16px}
 }
 
 </style>
@@ -1182,6 +1263,17 @@ button.primary:disabled,.traceTools .quiet:disabled{opacity:.62;filter:saturate(
  <path d="M29 47H43V61H29Z" fill="#301e2b" stroke="#ffd170" stroke-width="3"/>
 </symbol>
 
+<symbol id="rail-icon" viewBox="0 0 100 100">
+ <g stroke="#ffd484" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M37 67 18 92m45-25 19 25M32 84h36" fill="none"/>
+ <rect x="35" y="5" width="30" height="14" rx="4" fill="#844823"/>
+ <rect x="18" y="14" width="64" height="56" rx="14" fill="#162844"/>
+ <path d="M26 41V28Q26 23 32 23H68Q74 23 74 28V41Z" fill="#89dcf3" stroke-width="3"/><path d="M50 23V41" stroke="#382323"/>
+ <circle cx="34" cy="55" r="6" fill="#fff5c3"/><circle cx="66" cy="55" r="6" fill="#fff5c3"/>
+ <path d="M23 70H77L85 78H15Z" fill="#af513b"/>
+ </g>
+</symbol>
+
  </defs>
 </svg>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -1700,6 +1792,309 @@ const Rooms=(()=>{
  return {water,rotate,undoWater,flood,helpWater,turn,rotations,stars,opens,pairs,match,undoStars,helpStars,rating};
 })();
 
+// El saldo, las cargas del tren y la partida pertenecen al mismo guardado de campaña.
+const Rail=(()=>{
+ const zones=[
+  {name:'Taller del valle',small:'Taller',cargo:'La locomotora',gift:'Un movimiento más en cada nivel de la campaña.',icon:'s-boot',
+   tale:'La vieja locomotora lleva años parada. Al colocar el farol, el tren volverá a cruzar el río.',
+   after:'El eco de la caldera vuelve a oírse en el valle. Al caer la tarde, el farol se refleja en el río bajo el puente.',
+   pieces:[
+    ['Las ruedas','Un juego de ruedas de acero para sacar la máquina del taller.',1,0,30],
+    ['La caldera','La cámara de cobre convierte el agua del molino en vapor.',1,0,40],
+    ['La cabina','Una palanca junto a la ventana permite invertir la marcha.',2,1,65],
+    ['El farol','La lente de la cúpula iluminará el primer viaje nocturno.',2,1,80]
+   ]},
+  {name:'Cañón de Cobre',small:'Cañón',cargo:'La vagoneta',gift:'Diez monedas más por cada victoria de la campaña.',icon:'s-coin',
+   tale:'El puente de piedra sigue en pie. En la otra orilla, la fundición espera su primera carga de mineral.',
+   after:'El primer cargamento ha llegado a la otra orilla. Con el cobre del cañón han forjado una campana para el taller.',
+   pieces:[
+    ['Ejes reforzados','Soportan el peso del mineral en las curvas del cañón.',2,0,75],
+    ['Tolva de hierro','Una caja de planchas remachadas para el cobre de la cantera.',3,1,100],
+    ['Freno de montaña','Las zapatas de madera permiten bajar la pendiente sin embalarse.',3,1,115],
+    ['Carga de cobre','Lleva las primeras piedras de cobre a la fundición.',4,1,145]
+   ]},
+  {name:'Lago de Cristal',small:'Lago',cargo:'La cisterna',gift:'Un punto de esfuerzo adicional por cada ejercicio de Mente superado.',icon:'s-brain',
+   tale:'La corriente del lago mueve una vieja estación de bombeo. Sus cristales iluminan las galerías más profundas.',
+   after:'Los cristales iluminan la estación de bombeo. La cisterna lleva agua del lago a las terrazas de la montaña.',
+   pieces:[
+    ['El bastidor','Una plataforma de hierro para transportar el agua del lago.',4,1,135],
+    ['Depósito de cristal','Monta el gran depósito con sus aros de bronce.',4,1,145],
+    ['Bomba de agua','Un sistema de válvulas aprovecha la corriente subterránea.',4,1,155],
+    ['Agua luminosa','Llena el depósito para regar los jardines de la montaña.',5,1,180]
+   ]},
+  {name:'Jardines del Alba',small:'Jardines',cargo:'El invernadero',gift:'Una bomba al empezar los niveles que vuelvas a jugar.',icon:'s-bomb',
+   tale:'Los canales de mármol aún funcionan. Una jardinera ha reservado las últimas semillas de la flor del alba.',
+   after:'Han florecido los últimos semilleros. Las flores viajan bajo los arcos de vidrio hasta el puerto.',
+   pieces:[
+    ['Banco de cultivo','Recupera las mesas de roble que sostenían los semilleros.',5,1,165],
+    ['Arcos del jardín','Los arcos de bronce aguantarán el viaje por la cordillera.',5,1,185],
+    ['Techo de vidrio','Los paneles dejan pasar la luz y guardan el calor.',6,1,205],
+    ['Flores del alba','Lleva un jardín entero hasta el puerto.',6,1,225]
+   ]},
+  {name:'Puerto del Farol',small:'Puerto',cargo:'El correo',gift:'Una dinamita al empezar cada combate contra un guardián de la campaña.',icon:'s-dynH',
+   tale:'El farero guarda sacos de cartas de los pueblos de la costa. Hace un invierno que no llega correo a la cumbre.',
+   after:'Una familia del faro acaba de recibir su primera carta de la cumbre. El correo vuelve a cruzar la cordillera.',
+   pieces:[
+    ['Muelles del coche','Los paquetes frágiles necesitan una buena suspensión.',6,1,215],
+    ['Furgón de correo','Un vagón de roble pintado del mismo rojo que el faro.',7,1,235],
+    ['Buzones de latón','Cada casillero lleva el sello de una aldea de la sierra.',7,1,260],
+    ['Las cartas del norte','Recoge los últimos sobres antes de subir al puerto de montaña.',8,2,290]
+   ]},
+  {name:'Cumbre Boreal',small:'Cumbre',cargo:'El observatorio',gift:'Dos movimientos más en la campaña. Se suman al que ganaste en el taller.',icon:'em-raiz',
+   tale:'Las cartas traen el dibujo de un cielo antiguo. Hay que alinear un telescopio móvil antes de la próxima aurora.',
+   after:'Desde el telescopio del tren se ve una estrella justo encima del taller. El camino de vuelta ya está iluminado.',
+   pieces:[
+    ['La plataforma','Una base de hierro mantiene el instrumento a nivel.',8,1,285],
+    ['Cúpula de plata','Las dos mitades se abren a la luz de la aurora.',8,1,310],
+    ['Telescopio polar','Une los anillos del telescopio y calibra su movimiento.',9,2,335],
+    ['La estrella del norte','Orienta el último vagón y abre la línea de las seis estaciones.',10,2,380]
+   ]}
+ ];
+ const projects=zones.flatMap((area,z)=>area.pieces.map(([label,desc,wins,brain,price],part)=>
+  ({z,part,label,desc,wins,brain,price,puzzle:part===3})));
+ const total=projects.length;
+ const sum=k=>projects.reduce((n,q)=>n+q[k],0);
+ const integer=(n,max=1000000000)=>Number.isSafeInteger(n)&&n>=0?Math.min(n,max):0;
+ const paints=[
+  {name:'Verde de taller',price:0,hull:'41686a 1f5961 123646 102438 0b1528 30494f',rim:'fff2b6 cb9143 75451f f2cc7f 985923 552e22',trim:'ca5a43 97382c 63202c 41192a 6e3031'},
+  {name:'Rojo imperial',price:260,hull:'ed8c5a ae2330 871a2b 661027 390f1f 9c3e36',rim:'fff4bd e59f45 863d21 ffd380 ae6226 612a1c',trim:'68777b 243540 102332 09152a 4f5562'},
+  {name:'Azul de luna',price:680,hull:'7caff8 335ab0 233a84 182359 101834 384b82',rim:'f8fffb b8d5fa 4f6689 fff8d8 7ca3ce 354b62',trim:'79e5eb 379aaf 245b80 1b3754 305574'},
+  {name:'Marfil y oro',price:1250,hull:'fffdf2 fce6b8 eec693 b78368 79545a e3b78a',rim:'ffffe1 e9b543 9f542a fdeca2 dc9430 824322',trim:'409192 1b665f 134848 102237 256261'}
+ ];
+ function load(data){
+  const colors=paints.map((_,i)=>i).filter(i=>!i||Array.isArray(data?.colors)&&data.colors.includes(i));
+  const paint=colors.includes(data?.paint)?data.paint:0;
+  return {paint,colors,built:integer(data?.built,total),wins:integer(data?.wins),brain:integer(data?.brain),
+   trips:integer(data?.trips),path:Array.isArray(data?.path)?data.path.slice(0,25):[]};
+ }
+ const init=S=>S.tren||(S.tren=load());
+ function repaint(S,id){
+  const r=init(S);
+  if(r.built<4||!Number.isInteger(id)||!paints[id]||id===r.paint)return false;
+  if(!r.colors.includes(id)){
+   const price=paints[id].price;
+   if(!Number.isSafeInteger(S.coins)||S.coins<price)return false;
+   S.coins-=price;r.colors.push(id);
+  }
+  r.paint=id;
+  return true;
+ }
+ function earn(S,kind,n=1){
+  if(!['wins','brain'].includes(kind))return;
+  const r=init(S);r[kind]=integer(r[kind]+integer(n));
+ }
+ // Cuando la línea ya está terminada, cada entrega recorre un trayecto diferente.
+ function job(r){
+  if(r.built<total)return projects[r.built];
+  const z=(1+r.trips*5+Math.floor(r.trips/6)*2)%6;
+  return {z,part:3,delivery:true,label:'Servicio '+(r.trips+1),desc:[
+   'Trae herramientas de vuelta al taller.','Lleva otra carga a la fundición.',
+   'La bomba del lago vuelve a tener agua para el valle.','Entrega las flores que han brotado en el invernadero.',
+   'Un velero acaba de traer correo.','El observatorio necesita placas para fotografiar el cielo.'
+  ][z],wins:3+(r.trips*3)%5,brain:1+(r.trips%3===2?1:0),price:0,puzzle:r.trips%3===2,
+  reward:60+10*z,power:['dyn','bomb','star'][r.trips%3]};
+ }
+ const opened=r=>Math.min(zones.length,1+Math.floor(r.built/4));
+ const finished=r=>Math.floor((r?.built||0)/4);
+ function status(S){
+  const r=S.tren||load(),q=job(r);
+  const win=Math.max(0,q.wins-r.wins),mind=Math.max(0,q.brain-r.brain),gold=Math.max(0,q.price-S.coins);
+  const workReady=win+mind+gold===0;
+  return {r,q,win,mind,gold,workReady,id:r.built+r.trips};
+ }
+ function complete(S,id){
+  const {q,r,workReady,id:current}=status(S);
+  if(current!==id||!workReady||q.puzzle&&!solved(board(r),r.path))return false;
+  S.coins-=q.price;
+  r.wins-=q.wins;r.brain-=q.brain;r.path=[];
+  if(q.delivery){
+   r.trips++;S.coins+=q.reward;S.bo[q.power]=(S.bo[q.power]||0)+1;
+  }else r.built++;
+  return true;
+ }
+ function gear(S,k,L,opts){
+  if(typeof k!=='number')return opts;
+  const n=finished(S.tren);
+  if(!n)return opts;
+  opts.trainMoves=n===6?3:1;
+  opts.extra+=opts.trainMoves;
+  opts.trainPowers=[];
+  if(n>=4&&k<S.lvl)opts.trainPowers.push('bomb');
+  if(n>=5&&L.bossHp)opts.trainPowers.push('dyn');
+  opts.ini.push(...opts.trainPowers);
+  return opts;
+ }
+ // Los trazados corresponden a problemas de camino sin cruces. Se admite cualquier solución.
+ const plans=[
+  [3,[6,3,0,1,4,5,2]],
+  [4,[12,8,4,0,1,5,9,10,6,7,3]],
+  [4,[0,4,8,12,13,9,10,14,15,11,7,3,2,6]],
+  [5,[15,20,21,22,17,16,11,10,5,0,1,2,7,8,3,4,9,14,13,18,19]],
+  [5,[22,21,20,15,10,5,0,1,6,11,12,7,2,3,4,9,14,19,24,23,18,13]],
+  [5,[16,15,20,21,22,23,24,19,14,9,4,3,8,13,18,17,12,11,10,5,0,1,2,7,6]]
+ ];
+ function board(r){
+  const plan=r.built<total?job(r).z:2+Math.floor(r.trips/3)%4;
+  const [n,original]=plans[plan];
+  let route=original.slice();
+  if(r.built===total){
+   const series=Math.floor(r.trips/12);
+   if(series%2)route.reverse();
+   for(let i=0;i<1+series%4;i++)route=route.map(p=>(p%n)*n+(n-1-Math.floor(p/n)));
+  }
+  return {n,route,start:route[0],end:route[route.length-1]};
+ }
+ const neighbor=(n,a,b)=>Math.abs(a%n-b%n)+Math.abs(Math.floor(a/n)-Math.floor(b/n))===1;
+ function valid(b,path){
+  return Array.isArray(path)&&path[0]===b.start&&new Set(path).size===path.length&&
+   path.every((v,i)=>b.route.includes(v)&&(!i||neighbor(b.n,path[i-1],v))&&(v!==b.end||i===b.route.length-1));
+ }
+ const solved=(b,path)=>path?.length===b.route.length&&valid(b,path);
+ function railPath(r){
+  const b=board(r);
+  if(!valid(b,r.path))r.path=[b.start];
+  return b;
+ }
+ function tap(r,i){
+  const b=railPath(r),p=r.path;
+  if(p.includes(i)){r.path=p.slice(0,p.indexOf(i)+1);return 'undo'}
+  if(!b.route.includes(i)||!neighbor(b.n,p[p.length-1],i))return 'neighbor';
+  if(i===b.end&&p.length+1!==b.route.length)return 'early';
+  p.push(i);return 'move';
+ }
+ function hint(r){
+  const b=railPath(r),p=r.path;
+  if(solved(b,p))return false;
+  // Una pista respeta cualquier solución. Si ya hay un callejón sin salida,
+  // conserva hasta la última casilla desde la que todavía se pueda llegar al 2.
+  let route=b.route,keep=1;
+  while(keep<p.length&&p[keep]===route[keep])keep++;
+  if(keep<p.length){
+   const links=new Map(b.route.map(i=>[i,b.route.filter(j=>neighbor(b.n,i,j))]));
+   const path=[b.start],used=new Set(path);
+   function search(last,same){
+    if(last===b.end){
+     if(path.length===b.route.length&&same>keep){keep=same;route=path.slice()}
+     return;
+    }
+    const i=path.length;
+    for(const next of links.get(last)){
+     if(used.has(next)||next===b.end&&i+1!==b.route.length)continue;
+     const prefix=i===same&&p[i]===next?same+1:same;
+     if(prefix<=keep&&i+1>prefix)continue;
+     used.add(next);path.push(next);search(next,prefix);
+     path.pop();used.delete(next);
+     if(keep===p.length)return;
+    }
+   }
+   search(b.start,1);
+  }
+  r.path=route.slice(0,keep+1);
+  return true;
+ }
+ return {zones,projects,total,sum,paints,repaint,load,earn,job,finished,opened,status,complete,gear,board,solved,valid,railPath,tap,hint};
+})();
+if(typeof module!=='undefined')module.exports=Rail;
+
+// Elevación lateral. La máquina comparte los ejes con los cinco coches del valle.
+function trainPainting(r,z,{arriving=false,compact=false}={}){
+ const area=Rail.zones[z],cars=compact?Math.max(0,Math.ceil(r.built/4)-1):z?1:0;
+ const stage=Math.max(0,Math.min(4,r.built-z*4));
+ const label=compact?'Mi tren. '+r.built+' de '+Rail.total+' piezas.':area.cargo+'. '+stage+' de 4 piezas.';
+ return `<div class="rwScene rwZone${z} ${arriving?'arrive':''} ${!cars?'solo':compact?'convoy':''}" role="img" aria-label="${area.name}. ${label}">
+  <div class="rwPainting"></div>
+  <div class="rwTrack"></div><div class="rwMachine">${trainDrawing(r,z,compact,cars)}</div>
+ </div>`;
+}
+function trainDrawing(r,z,compact,line){
+ const step=Math.min(4,Math.max(0,r.built-z*4));
+ const engine=Math.min(4,r.built);
+ const grad=(name,colors,across=false)=>`<linearGradient id="l${name}" x2="${across?1:0}" y2="${across?0:1}">${colors.split(' ').map((color,i,a)=>`<stop offset="${i/(a.length-1)}" stop-color="#${color}"/>`).join('')}</linearGradient>`;
+ const metal='url(#lBrass)',iron='url(#lIron)',deep='url(#lGreen)',glass='url(#lWindow)',ruby='url(#lRuby)';
+ const finish=Rail.paints[r.paint]||Rail.paints[0];
+ const defs=grad('Brass',finish.rim)+grad('Iron','c4d6e0 637088 253041 0b1425 455169 14202f')+
+  grad('Green',finish.hull)+grad('Window','fff8b7 ffb647 aa6029')+
+  grad('Ruby',finish.trim)+grad('Water','99fff6 53bada 26748e 113e6b 2d6091')+grad('Gold','ecb35a ffebac a96e36 743d20 fbc064',true);
+ const rect=(x,y,w,h,fill,stroke='#0c1521',radius=2,sw=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radius}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+ const dot=(x,y,rad,fill,stroke='none',sw=1.6)=>`<circle cx="${x}" cy="${y}" r="${rad}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+ const repeat=(n,cb)=>Array.from({length:n},(_,i)=>cb(i)).join('');
+ const wheel=(cx,rad)=>`<g transform="translate(${cx} ${219-rad})"><g class="bogie">
+   ${dot(0,0,rad,'#0e1221','#10121c',4)}${dot(0,0,rad-2,'#12182a',iron,5)}${dot(0,0,rad-6,'#151326','#e2a958',2)}
+   ${repeat(8,i=>`<path transform="rotate(${22.5*i})" d="M0 -${rad-6}V${rad-6}" stroke="#b25638" stroke-width="3.8"/><path transform="rotate(${22.5*i})" d="M1 -${rad-6}V${rad-6}" stroke="#f4975b" stroke-width="1"/>`)}
+   ${dot(0,0,rad*.28,metal,'#b9713b',2)}${dot(0,0,rad*.14,iron,'#ffe19a')}
+   </g></g>`;
+ const star=(x,y,scale)=>`<g transform="translate(${x} ${y}) scale(${scale})"><path d="M0-16 4-5 12-9 7-2 17 2 6 5 9 12 1 7-3 17-5 6-14 9-9 2-17-2-6-5-8-12-2-8Z" fill="#ffe698"/><circle r="4" fill="#fffada"/></g>`;
+ const pinLine=(n,x,y,gap)=>repeat(n,i=>dot(x+gap*i,y,2,'#e4b46a','#312032',1));
+ const plaque=`<g>${rect(5,140,555,25,iron,'#101521',3,4)}${rect(14,142,540,9,ruby,'#d99849',1,1)}${pinLine(19,22,157,29)}
+    ${rect(1,151,27,17,metal)}${rect(526,153,49,10,iron)}
+    <path d="M513 162H555L586 214H533Z" fill="${iron}" stroke="#151a22" stroke-width="4"/>
+    ${repeat(5,i=>`<path d="M${517+i*8} 166l${19+2*i} 43" stroke="#dc9851" stroke-width="3"/>`)}
+    ${rect(531,209,59,7,metal)}
+  </g>`;
+ const wheels=`${[72,161,250,339].map(x=>wheel(x,42)).join('')}${wheel(426,28)}${wheel(493,28)}
+   <path d="M72 186H339L394 170H457" stroke="#0a1120" stroke-width="12" stroke-linejoin="round" fill="none"/>
+   <path d="M72 186H339L394 170H457" stroke="#c6a072" stroke-width="7" stroke-linejoin="round" fill="none"/>
+   ${[72,161,250,339].map(x=>dot(x,186,6,iron,'#fed287')).join('')}
+   ${rect(412,155,102,24,iron,'#c59047',8,3)}${pinLine(5,422,161,20)}`;
+ const boiler=`${rect(172,79,340,64,deep,'#08101d',25,5)}
+    ${rect(158,82,45,58,iron,'#162336',8)}${rect(426,79,87,64,iron,'#121322',16)}
+    ${[200,264,331,395,428,491].map(x=>rect(x,78,9,65,metal,'#492321',3,1)).join('')}
+    <path d="M179 121H477M205 89H421" fill="none" stroke="#edb65f" stroke-width="3"/>
+    <path d="M212 135H393L404 127H502" stroke="#9e532a" stroke-width="6" fill="none"/>
+    <path d="M212 133H393L404 125H502" stroke="#ffe199" stroke-width="2" fill="none"/>
+    ${[223,350].map(x=>rect(x,50,38,28,metal,'#1c1c23',11)+rect(x-6,70,50,9,metal)).join('')}
+    ${rect(294,62,20,16,metal)}${dot(304,53,13,iron,'#ffc66d',3)}${star(304,53,.57)}
+    ${rect(288,95,90,25,'#143744','#cf944f',12,2)}${star(332,105,.57)}${pinLine(2,300,107,64)}`;
+ const cab=`${rect(29,36,140,108,deep,'#141422',4,4)}${rect(38,42,121,90,'#112635','#d39953',2)}
+    ${[49,109].map(x=>`<path d="M${x} 94V67a19 17 0 0 1 38 0V94Z" fill="${glass}" stroke="#efc775" stroke-width="3"/>
+       <path d="M${x+19} 50V94M${x} 73h38" stroke="#633326" stroke-width="2"/>`).join('')}
+    ${rect(34,102,132,34,ruby,'#e6b963')}${star(100,118,.8)}${pinLine(3,44,119,13)}${pinLine(3,126,119,13)}
+    <path d="M14 39Q27 8 103 10T183 39Z" fill="${deep}" stroke="#0a1124" stroke-width="4"/>
+    ${rect(14,33,170,7,metal,'#784a2a')}${rect(21,92,9,51,metal)}
+    ${rect(180,42,8,36,metal)}${rect(174,35,18,8,metal)}`;
+ const lamp=`<path d="M447 79H484L478 39 495 20H435L453 40Z" fill="${iron}" stroke="#151923" stroke-width="4"/>
+   ${rect(430,11,70,12,metal,'#58371f',4)}${rect(449,41,33,8,metal)}${rect(440,69,53,11,metal)}
+   ${rect(496,91,36,41,metal,'#273045',12)}${rect(518,86,17,48,glass,'#eec776',8)}
+   <path d="M536 89L642 50V160L536 130Z" fill="#ffda7c" opacity=".18"/>
+   ${dot(525,110,24,'#ffe9a4aa')}${dot(525,109,14,'#fffada')}
+   ${repeat(3,i=>`<circle class="smoke" style="--j:${i}" cx="466" cy="7" r="13" fill="#c6deea" opacity="0"/>`)}`;
+ const ghost=(visible,part)=>`<g class="${visible?'fitted':'blueprint'}">${part}</g>`;
+ const machine=`${plaque}${ghost(engine>=1,wheels)}${ghost(engine>=2,boiler)}${ghost(engine>=3,cab)}${ghost(engine>=4,lamp)}`;
+ function wagon(zone,stage){
+  const base=`${rect(0,143,284,18,iron,'#17202a',3)}${rect(0,145,284,5,metal)}${rect(274,150,28,9,metal)}
+    ${[39,105,182,248].map(x=>wheel(x,30)).join('')}${rect(13,164,258,16,iron)}${pinLine(13,23,171,20)}`;
+  const body=[
+   '',
+   `<path d="M8 82H271L250 144H30Z" fill="${ruby}" stroke="#d6b179" stroke-width="4"/>${pinLine(16,25,91,15)}`,
+   rect(20,50,244,96,'url(#lWater)','#42273a',45,5)+rect(115,34,41,15,metal),
+   rect(13,107,255,37,deep,'#cc9955',4)+rect(20,93,241,16,metal),
+   rect(12,55,257,90,ruby,'#e1ac68',5,4)+rect(11,101,255,6,metal),
+   rect(12,95,257,49,deep,'#dcac66',9)+rect(27,87,223,13,metal)
+  ][zone];
+  const roof=[
+   '',
+   repeat(6,i=>rect(32+i*43,80,7,61,iron,'#d6a25f',2,1))+rect(2,77,275,9,metal),
+   [59,107,159,209].map(x=>rect(x,48,10,98,metal)).join('')+rect(101,25,74,13,metal),
+   `<path d="M22 94V71Q140 -49 257 71V94Z" fill="#bde3ed" fill-opacity=".72" stroke="#ffdc8a" stroke-width="5"/>${repeat(7,i=>rect(37+i*34,Math.abs(3-i)*13+20,5,73-Math.abs(3-i)*13,metal,'#714d27',1,1))}`,
+   rect(2,40,277,19,iron,'#d9b677',10,3)+repeat(6,i=>rect(24+i*41,64,27,30,glass,'#f9d374',5)),
+   `<path d="M43 87A97 78 0 0 1 237 87Z" fill="${metal}" stroke="#704726" stroke-width="4"/>
+    <path d="M140 10Q91 19 88 87M140 10Q200 20 195 87M140 10V87" fill="none" stroke="#825124" stroke-width="4"/>`
+  ][zone];
+  const load=[
+   '',
+   repeat(10,i=>`<path d="M${12+i*24} 75l10 -${16+i%4*7} 19 -8 16 24 -7 ${i%4*7}Z" fill="${i%2?'#b1633c':'#d99b58'}" stroke="#40231f" stroke-width="3"/>`),
+   dot(140,97,26,deep,'#f6d78e',4)+star(140,97,1.24),
+   repeat(10,i=>dot(36+i*23,80-i%3*12,15,'#36745c','#214d48')+dot(36+i*23,72-i%3*12,8,i%2?'#ffd666':'#ec6563')),
+   `${rect(108,105,66,34,'#f8e6ab','#553025')}<path d="m109 106 31 22 33-22" fill="none" stroke="#6b3027" stroke-width="3"/>${dot(141,126,6,ruby)}`,
+   `<g transform="rotate(-20 180 55)">${rect(132,41,126,29,deep,'#e7bb72',4,4)}${rect(224,34,32,42,metal)}${rect(249,35,10,40,'#8bd9fd')}</g>${star(138,121,1)}`
+  ][zone];
+  return ghost(stage>=1,base)+ghost(stage>=2,body)+ghost(stage>=3,roof)+ghost(stage>=4,load);
+ }
+ const cars=repeat(line,i=>`<g transform="translate(${(line-i-1)*300} 0)">${wagon(compact?i+1:z,compact?Math.min(4,r.built-4*(i+1)):step)}</g>`);
+ return `<svg class="steamTrain" aria-hidden="true" viewBox="-4 -9 ${610+line*300} 238">
+   <defs>${defs}</defs>${cars}<g transform="translate(${line*300} 0)">${machine}</g></svg>`;
+}
+
 // Capítulo de prueba. No conoce ni lee las partidas de Mina Brillante.
 const Valley=(()=>{
  const sites=[
@@ -2070,7 +2465,7 @@ function trace(n){
 }
 function project(){
  if(page!=='estrellas'||!V.project(s,ink))return;
- save();jump('valle',3);sound('build');
+ save();jump('valle',3,true);sound('build');
  spark('build',$('.signature'));
  note('Tu constelación brilla sobre el valle');
 }
@@ -2115,6 +2510,7 @@ async function shareThought(copy){
 
 const $=selector=>document.querySelector(selector);
 const V=Valley,KEY='valle-de-las-estrellas-prueba-v1';
+const campaignKey='mina-brillante-v1',trainURL='mina.html?tren=1';
 const ic=(id,clazz='')=>`<svg class="icon ${clazz}" aria-hidden="true" viewBox="0 0 100 100"><use href="#${id}"/></svg>`;
 const action=(act,label,cls='primary',v='',attr='')=>`<button class="${cls}" data-do="${act}" data-v="${v}" ${attr}>${label}</button>`;
 const amount=(n,plus=false)=>`<span class="amount">${ic('s-coin')}${plus?'+':''}${n}<span class="sr"> monedas</span></span>`;
@@ -2126,7 +2522,7 @@ try{
  loadRounds(s,kept?.rounds);
  if(rounds.has(kept?.playing))playing=kept.playing;
 }catch(e){storeOK=false}
-let page='valle',selected=playing??V.next(s),compare=false,lastBuild=-1,bare=false;
+let page='valle',skyView=false,selected=playing??V.next(s),compare=false,lastBuild=-1,bare=false;
 const done=i=>s.built.includes(i),won=i=>s.won.includes(i),dug=i=>s.dug.includes(i);
 const countRelics=()=>V.finds.filter(f=>dug(f.spot)).length;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({...s,rounds:packRounds(),playing:rounds.has(selected)?selected:null}));storeOK=true}catch(e){storeOK=false}};
@@ -2175,15 +2571,17 @@ function modal(markup){
 function hideModal(){$('#dialog').close();sum=null}
 function info(){
  modal(`<p class="eyebrow">Mina Brillante · ${window.MINA_WEB}</p><h2 id="modalName">El valle de las estrellas</h2>
-  <div class="explain"><p>${ic('s-pico')}<span><b>Excava</b>Toca una veta dorada en la mina. Hay tres niveles bajo la roca.</span></p>
+  <div class="explain"><p>${ic('s-pico')}<span><b>Excava</b>Toca una veta dorada en la mina. El prólogo tiene tres niveles bajo la roca.</span></p>
   <p>${ic('s-coin')}<span><b>Construye</b>Cada nivel entrega una pieza única y monedas. Úsalas en el valle para restaurar el paisaje.</span></p>
-  <p>${ic('s-brain')}<span><b>Gana ayudas</b>Un cálculo corto te da pistas y movimientos. No hay reloj ni se pierden vidas.</span></p></div>
-  <p class="small">${storeOK?'El valle se guarda en este navegador.':'El valle solo se conserva en esta pestaña.'} Tiene sus propias monedas. En «Mi partida» están tus niveles y tu saldo habitual.</p>
+  <p>${ic('s-brain')}<span><b>Gana ayudas</b>Un cálculo corto te da pistas y movimientos. No hay reloj ni se pierden vidas en el valle.</span></p>
+  <p>${ic('rail-icon')}<span><b>Viaja en tren</b>Gana niveles de la campaña para conseguir vías y supera juegos de Mente para conseguir señales. El taller tiene 24 obras en seis estaciones.</span></p></div>
+  <p class="small">${storeOK?'El valle se guarda en este navegador.':'El valle solo se conserva en esta pestaña.'} Las monedas del valle sirven para sus obras y el cielo. Para el tren usarás las monedas de «Mi partida».</p>
   ${action('close','Seguir jugando')}
   ${action('opinion','Dar mi opinión','quiet')}
   <div class="settingButtons">${action('sound',ic('i-sound')+'Sonido '+(s.sound?'sí':'no'),'quiet','',`aria-pressed="${s.sound}"`)}${action('askReset','Reiniciar valle','quiet')}</div>`);
 }
-function jump(target,id){
+function jump(target,id,sky=false){
+ skyView=sky;
  page=target;lastBuild=-1;compare=false;bare=false;
  if(Number.isInteger(id))selected=id;
  else if(page==='valle'&&V.next(s)!==3&&done(selected))selected=V.next(s);
@@ -2248,17 +2646,52 @@ function priceRow(q){
  <span class="${won(q.id)?'got':''}">${ic('i-'+q.icon)}${q.object}${won(q.id)?ic('i-check'):''}</span>
  <span>${amount(q.price)}</span></div>`;
 }
+// Solo la campaña modifica su saldo y su tren. El valle muestra el estado al regresar.
+function trainStatus(){
+ let data;
+ try{data=JSON.parse(localStorage.getItem(campaignKey))}catch(e){}
+ const coins=Number.isSafeInteger(data?.coins)&&data.coins>=0?data.coins:150;
+ return Rail.status({tren:Rail.load(data?.tren),coins});
+}
+const trainButton=(label='Ir al taller',tone='primary')=>`<a class="trainLink ${tone}" href="${trainURL}">${ic('rail-icon')}${label}</a>`;
+function trainCard(){
+ const {r,q,win,gold,mind,workReady}=trainStatus(),station=Rail.zones[q.z];
+ const ready=workReady&&(!q.puzzle||Rail.solved(Rail.board(r),r.path));
+ const picture=['cobre','jardin','aurora'][Math.floor(q.z/2)];
+ const status=win?q.wins===1?'Falta una victoria':`${r.wins} de ${q.wins} victorias`:
+  mind?'Te falta '+(mind===1?'una señal':mind+' señales'):gold?(gold===1?'Falta una moneda':'Faltan '+gold+' monedas'):ready?'Todo listo':'Vías por trazar';
+ const verb=ready?(q.delivery?'Entregar el pedido':'Montar la pieza'):workReady?'Trazar la vía':
+  !r.built?'Construir mi tren':q.delivery?'Ver el pedido':'Continuar mi tren';
+ return `<div class="chapter"><p class="eyebrow">${q.delivery?'Línea completa':'Ferrocarril del valle'}</p><b>${r.built} / ${Rail.total}</b></div>
+  <div class="rail" role="img" aria-label="${r.built} de ${Rail.total} obras terminadas">${Rail.zones.map((_,z)=>`<i style="background:linear-gradient(to right,#ffe19a ${25*Math.max(0,Math.min(4,r.built-z*4))}%,#5e557a 0)"></i>`).join('')}</div>
+  <h1>${station.name}</h1>
+  ${r.built?`<a class="trainWindow" href="mina.html?tren=viaje" aria-label="Ver todo mi tren y visitar las estaciones">
+   ${trainPainting(r,q.z,{compact:true})}
+   <span>${ic('i-eye')}Ver mi tren</span>
+   </a><div class="trainCaption"><b>${q.label}</b><span>${status}</span></div>`:
+  `<div class="valleyStation" style="--postcard:url('fuente/tren/arte/${picture}.webp');--edge:${q.z%2?'100%':'0%'}">
+   <div><b>${q.label}</b><span>${status}</span></div>
+  </div>`}
+  <p class="description">${!r.built&&!r.wins?'Has restaurado el valle. Gana un nivel de la campaña para montar las ruedas del tren.':
+   win?'Gana vías con cada victoria, también si repites niveles.':
+   mind?'Consigue señales superando ejercicios de Mente en la campaña.':
+   gold?'Gana monedas en la campaña para pagar esta pieza.':q.delivery?q.desc:ready?'Tienes todo lo necesario para añadir una pieza al tren.':'Conecta las dos estaciones para terminar este tramo.'}</p>
+  ${trainButton(verb)}
+  ${action('site','Personalizar el cielo','quiet',3)}`;
+}
 function summary(){
- return `<div class="chapter"><p class="eyebrow">Valle de las estrellas</p><b>${s.built.length} / 3</b></div>
+ return `<div class="chapter"><p class="eyebrow">Prólogo · El valle</p><b>${s.built.length} / 3</b></div>
  <div class="rail" role="img" aria-label="${s.built.length} de 3 obras terminadas">${[0,1,2].map(i=>`<i class="${s.built.length>i?'lit':''}"></i>`).join('')}</div>`;
 }
 function telescopeFinish(){
  if(!dug(7))return `<h1>La puerta celeste</h1><p class="description">La lente señala una estrella en el corazón de la mina. La perforadora ya tiene fuerza para abrirla.</p>
-  ${action('mine',ic('em-raiz')+'Buscar la cámara','primary',3)}`;
+  ${action('mine',ic('em-raiz')+'Buscar la cámara','primary',3)}
+  ${trainButton('Ver el ferrocarril','quiet')}`;
  return `<h1>Tu propio cielo</h1>
  <p class="description">${s.stars.length?'Tu constelación brilla junto a la luna. Elige el cielo que la acompañará.':countRelics()===3?'Las tres reliquias encajan en el planetario. Ya puedes dibujar en el cielo.':'Elige un cielo para el valle. Con las tres reliquias podrás dibujar una constelación.'}</p>
  <div class="choice">${V.skies.map(k=>action('sky',ic(k.icon)+`<span><b>${k.name}</b></span>`+(s.sky===k.id?ic('i-check'):s.skies.includes(k.id)?'Usar':amount(k.price)),'option',k.id,`aria-pressed="${s.sky===k.id}" ${!s.skies.includes(k.id)&&s.coins<k.price?'disabled':''}`)).join('')}</div>
- ${countRelics()<3?action('mine','Seguir buscando reliquias','quiet'):action('book',s.stars.length?'Ver mi colección':'Visitar el planetario',s.stars.length?'quiet':'primary')}`;
+ ${countRelics()<3?action('mine','Seguir buscando reliquias','quiet'):action('book',s.stars.length?'Ver mi colección':'Visitar el planetario',s.stars.length?'quiet':'primary')}
+ ${trainButton('Ir a mi tren','quiet')}`;
 }
 function home(){
  let html=summary();
@@ -2266,7 +2699,8 @@ function home(){
   if(!bare)html+=`<h1>El primer día</h1>
   <p class="description">La vieja mina era la única luz en la ladera.</p>${action('marks','Volver al valle')}`;
  }else if(selected===3){
-  html+=telescopeFinish();
+  if(dug(7)&&!skyView)html=trainCard();
+  else html+=telescopeFinish();
  }else{
   const q=V.sites[selected],blocked=selected!==0&&!done(0);
   html+=`<h1>${q.name}</h1>`;
@@ -2284,7 +2718,7 @@ function home(){
     dug(q.spot)?action('play',ic('s-pico')+(rounds.has(q.id)?'Continuar el nivel':'Jugar el nivel'),'primary',q.id):action('mine',ic('s-pico')+'Bajar a la mina','primary',q.id)}`;
    if(done(0)&&s.built.length<2)html+=action('site','Ver '+(selected===1?'el observatorio':'el molino'),'textButton',selected===1?2:1);
   }
-  if(dug(7)&&done(selected))html+=action('mine','Explorar la mina','textButton');
+  if(dug(7)&&done(selected))html+=trainButton('Ir a mi tren','quiet')+action('mine','Explorar la mina','textButton');
  }
  return frame(valleyPicture(),html);
 }
@@ -2368,7 +2802,8 @@ function wall(){
  ${btn}
  ${q&&done(0)&&s.built.length<2?action('mine',q.id===1?'Ir hacia la cúpula':'Ir hacia el molino','textButton',q.id===1?2:1):''}
  ${V.canProject(s)&&!s.stars.length&&s.coins>=V.planetarium?action('book','Visitar el planetario',btn?'quiet':'primary'):''}
- ${dug(7)?action('site','Cambiar el cielo de mi valle',btn||V.canProject(s)&&!s.stars.length?'quiet':'primary',3):''}`;
+ ${dug(7)&&!btn?trainButton('Continuar en el tren'):''}
+ ${dug(7)?action('site','Cambiar el cielo de mi valle','quiet',3):''}`;
  return frame(scene,info);
 }
 function pick(i,el){
@@ -2385,9 +2820,10 @@ function pick(i,el){
  if(i===7){
   sound('build');selected=3;
   modal(`<div class="chamberTitle"></div><p class="eyebrow">Cámara secreta</p>
-  <h2 id="modalName">El astrolabio</h2><p>El disco vuelve a girar. Con él puedes elegir cómo iluminar el cielo de tu valle.</p>
+  <h2 id="modalName">El astrolabio</h2><p>Has terminado el prólogo. El astrolabio señala el viejo taller. Allí te esperan seis estaciones y un tren por construir.</p>
   <div class="checkRow">${amount(80,true)}<span>${s.coins} en total</span></div>
-  ${action('site','Elegir mi cielo','primary',3)}${action('close','Seguir excavando','textButton')}`);
+  ${trainButton('Construir mi tren')}
+  ${action('site','Elegir mi cielo','quiet',3)}${action('close','Seguir excavando','textButton')}`);
   return;
  }
  if(q){
@@ -2417,7 +2853,8 @@ function draw(){
  document.body.dataset.page=page;
  document.body.classList.toggle('viewing',page==='valle'&&bare);
  $('#coins').textContent=s.coins;
- $('#nav').innerHTML=[['valley','Mi valle','i-bridge','valle'],['mine','La mina','s-pico','mina'],['book','Colección','em-raiz','libro']].map(([a,label,img,p])=>action(a,ic(img)+label,'tab','',`aria-pressed="${page===p||page==='reto'&&p==='mina'||page==='estrellas'&&p==='libro'}"`)).join('');
+ $('#nav').innerHTML=[['valley','Mi valle','i-bridge','valle'],['mine','Excavar','s-pico','mina'],['book','Colección','em-raiz','libro']].map(([a,label,img,p])=>action(a,ic(img)+label,'tab','',`aria-pressed="${page===p||page==='reto'&&p==='mina'||page==='estrellas'&&p==='libro'}"`)).join('')+
+  `<a class="tab" id="railNav" href="${trainURL}">${ic('rail-icon')}Tren</a>`;
  $('#stage').innerHTML=page==='valle'?home():page==='mina'?wall():page==='libro'?book():page==='estrellas'?atelier():challenge();
  if(wasKey&&!$('#dialog').open){
   const prev=[...document.querySelectorAll('button[data-do]')].find(el=>!el.disabled&&el.dataset.do===wasKey&&el.dataset.v===focus.dataset.v);
@@ -2447,7 +2884,7 @@ document.addEventListener('click',e=>{
     ${action('close','Conservar el valle')}${action('reset','Reiniciar el valle','quiet')}`);break;
   case 'reset':{const on=s.sound;s=V.create();s.sound=on;rounds.clear();save();jump('valle',0);break}
   case 'valley':jump('valle',V.next(s));break;
-  case 'site':jump('valle',n);break;
+  case 'site':jump('valle',n,n===3&&dug(7));break;
   case 'mine':jump('mina',n);break;
   case 'book':jump('libro');break;
   case 'build':restoreSite(n);break;
@@ -2472,6 +2909,26 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!$('#dialog').open&&(bare||compare)){bare=compare=false;draw()}
 });
+// Al perder la conexión mientras se instala una versión, la campaña anterior puede
+// seguir disponible aunque todavía no haya llegado su nuevo taller.
+document.addEventListener('click',async e=>{
+ const link=e.target.closest('a.trainLink,#railNav,.trainWindow');
+ if(!link||navigator.onLine||location.protocol==='file:'||!navigator.serviceWorker?.controller)return;
+ e.preventDefault();
+ try{
+  const cacheName='mina-'+window.MINA_WEB;
+  const ready=await caches.match('mina.html',{cacheName});
+  if(ready){location.assign(link.href);return}
+ }catch(e){}
+ modal(`<h2 id="modalName">Falta descargar el taller</h2>
+  <p>Abre el valle con conexión para terminar la actualización del tren. Mientras tanto puedes seguir jugando en «Mi partida».</p>
+  ${action('close','Volver al valle')}`);
+});
+function refreshTrain(){
+ if(page==='valle'&&selected===3&&dug(7)&&!skyView&&!$('#dialog').open)draw();
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)refreshTrain()});
+window.addEventListener('storage',e=>{if(e.key===campaignKey)refreshTrain()});
 $('#dialog').addEventListener('close',()=>{if(!$('#dialog').open)sum=null});
 draw();
 

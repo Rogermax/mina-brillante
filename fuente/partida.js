@@ -54,6 +54,7 @@ function startLevel(k,boosters,helped,nInv=0){
  });
  cur={k,L,helped,intro,extra:0,tools:toolsPerLevel(po.talents),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};
  if(typeof k==='number'){
+  S.seen=true;
   const history=st(k);history.a++;
   if(helped)history.ah++;
  }

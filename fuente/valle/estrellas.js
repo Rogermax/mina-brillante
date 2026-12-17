@@ -54,7 +54,7 @@ function trace(n){
 }
 function project(){
  if(page!=='estrellas'||!V.project(s,ink))return;
- save();jump('valle',3);sound('build');
+ save();jump('valle',3,true);sound('build');
  spark('build',$('.signature'));
  note('Tu constelación brilla sobre el valle');
 }

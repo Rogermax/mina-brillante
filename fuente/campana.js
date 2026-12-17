@@ -30,8 +30,10 @@ function missionGifts(k,L,po){
  if(S.pet==='dragon'&&(L.cls==='H'||L.cls==='M'))give('Dragón','bomb');
  if(S.pet==='topo')items.push(['Topo','Rompe hasta 2 obstáculos','s-topo']);
  if(S.pet==='buho')items.push(['Lechuza','Dinamita cada 6 jugadas','s-buho']);
- for(const id of po.ini)items.push([po.kit?'Reto':'De inicio',BOO[id].n,BOO[id].s]);
- if(po.extra)items.push([po.kit?'Reto':'Ya incluidos','+'+po.extra+' mov.','s-boot']);
+ const normal=po.ini.length-(po.trainPowers?.length||0),extra=po.extra-(po.trainMoves||0);
+ po.ini.forEach((id,i)=>items.push([i>=normal?'Tren':po.kit?'Reto':'De inicio',BOO[id].n,BOO[id].s]));
+ if(extra)items.push([po.kit?'Reto':'Ya incluidos','+'+extra+' mov.','s-boot']);
+ if(po.trainMoves)items.push(['Tren','+'+po.trainMoves+' mov.','rail-icon']);
  return {boosters,items};
 }
 function missionNumbers(k,L){
@@ -164,6 +166,7 @@ function victory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGold,pr
     <div><b>+${fmt(base+rush)}</b>Monedas</div>
     ${points?`<div><b>+${points}</b>PE</div>`:`<div><b>${S.streak}</b>Racha</div>`}
    </div>
+   ${!sample&&(campaign||EVK.includes(k))?trainPrize():''}
    ${comparison?`<div class="bestMark">${comparison}</div>`:''}
    ${campaign?`<div class="goldGoal">${U('s-trofeo')}${firstGold?'Nuevo trofeo de oro':won?'Oro conseguido':'Oro en '+par+' jugadas o menos'}${firstGold?' · +2 PE incluidos':!comparison&&!firstGold&&prev!=null?' · Mejor marca '+S.records[goldKey(k)]:''}</div>`:''}
    ${evTxt?`<div class="tip">${evTxt}</div>`:''}
@@ -179,6 +182,7 @@ function victory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGold,pr
    <button class="btn ${next?'ghost':'green'}" id="continueMap">Volver al mapa</button>
   </section>`);
  $('#continueMap').onclick=backToMap;
+ if($('#wonRail'))$('#wonRail').onclick=()=>{backToMap();openRail()};
  if(next)$('#nextLevel').onclick=()=>{backToMap();preLevel(k+1)};
  $(first?'#firstTalent':'#winTree').onclick=()=>{backToMap();constellation()};
  $('#trainWin').onclick=()=>{backToMap();training('bomb')};

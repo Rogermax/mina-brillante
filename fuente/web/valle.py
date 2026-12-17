@@ -24,9 +24,9 @@ def pagina(campana, fuentes):
     juego = "\n".join(leer(VALLE / nombre) for nombre in (
         "viaje.js", "retos.js", "estrellas.js", "opinion.js", "valle.js"
     ))
-    html = html.replace("/*CSS*/", tipos + "\n" + leer(VALLE / "valle.css"))
+    html = html.replace("/*CSS*/", tipos + "\n" + leer(FUENTE / "tren/paisaje.css") + "\n" + leer(VALLE / "valle.css"))
     html = html.replace("<!--MINA-->", simbolos)
-    html = html.replace("/*MOTORES*/", motores).replace("/*JUEGO*/", juego)
+    html = html.replace("/*MOTORES*/", motores + "\n" + leer(FUENTE / "tren/linea.js") + "\n" + leer(FUENTE / "tren/maquina.js")).replace("/*JUEGO*/", juego)
     for nombre in ("ruina", "valle", "roca", "camara", "cielo-ancho", "panorama"):
         carpeta = FUENTE if nombre in ("cielo-ancho", "panorama") else VALLE / "arte"
         datos = base64.b64encode((carpeta / (nombre + ".webp")).read_bytes()).decode("ascii")

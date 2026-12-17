@@ -1,0 +1,10 @@
+<symbol id="rail-icon" viewBox="0 0 100 100">
+ <g stroke="#ffd484" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M37 67 18 92m45-25 19 25M32 84h36" fill="none"/>
+ <rect x="35" y="5" width="30" height="14" rx="4" fill="#844823"/>
+ <rect x="18" y="14" width="64" height="56" rx="14" fill="#162844"/>
+ <path d="M26 41V28Q26 23 32 23H68Q74 23 74 28V41Z" fill="#89dcf3" stroke-width="3"/><path d="M50 23V41" stroke="#382323"/>
+ <circle cx="34" cy="55" r="6" fill="#fff5c3"/><circle cx="66" cy="55" r="6" fill="#fff5c3"/>
+ <path d="M23 70H77L85 78H15Z" fill="#af513b"/>
+ </g>
+</symbol>

@@ -15,7 +15,11 @@ def aplicacion(html, campana=False):
           '<link rel="icon" href="icon-192.png">\n<link rel="apple-touch-icon" href="icon-192.png">\n'
           '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">\n'
           '<script>window.MINA_WEB="'+VN+'";'+migracion+
-          'if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){});}'
+          # La comprobación de actualización automática puede aplazarse al arrancar con una versión anterior.
+          'if("serviceWorker" in navigator&&location.protocol!=="file:"){'
+          'navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){'
+          'if(reg.active&&!reg.installing&&!(await caches.match("mina.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();'
+          '}).catch(function(){});}'
           '</script>\n')
     return html.replace('</title>','</title>\n'+head,1)
 
@@ -23,7 +27,8 @@ def aplicacion(html, campana=False):
 inicio = aplicacion(valle.pagina(s,f))
 campana = aplicacion(s, campana=True).replace(
     '<!--ENLACE_VALLE-->',
-    '<a id="goValley" href="index.html"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#em-raiz"/></svg>Volver al valle</a>')
+    '<div id="gameRoutes"><a id="goValley" href="index.html"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#em-raiz"/></svg>El valle</a>'
+    '<button type="button" id="openTrain">Mi tren</button></div>')
 open(D+'mina.html','w',encoding='utf-8').write(campana)
 open(D+'index.html','w',encoding='utf-8').write(inicio)
 open(D+'manifest.webmanifest','w').write('''{"name":"Mina Brillante","short_name":"Mina Brillante","lang":"es","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#0c1028","theme_color":"#0c1028","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}''')

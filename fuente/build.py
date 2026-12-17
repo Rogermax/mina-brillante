@@ -47,13 +47,15 @@ images=':root{'+''.join(background(var, file) for var,file in [
     ('cave','caverna'),('wide','panorama'),('map','mapa'),('map-wide','mapa-ancho'),
     ('sky','cielo'),('sky-wide','cielo-ancho'),('guards','guardianes')])+'}'
 parts = {
-    '<!--PIEDRAS-->': '\n'.join([*gemas(), *colecciones()])+'\n'+open(d+'ornamentos.svg').read()+'\n'+open(d+'astros.svg').read()+'\n'+open(d+'insignias.svg').read()+'\n'+open(d+'reliquias.svg').read(),
+    '<!--PIEDRAS-->': '\n'.join([*gemas(), *colecciones()])+'\n'+open(d+'ornamentos.svg').read()+'\n'+open(d+'astros.svg').read()+'\n'+open(d+'insignias.svg').read()+'\n'+open(d+'reliquias.svg').read()+'\n'+open(d+'tren/icono.svg').read(),
     '/*SALAS*/': open(d+'salas.js').read().split('if(typeof module')[0],
     '/*VIAJE*/': open(d+'viaje.js').read(),
     '/*SONIDO*/': open(d+'sonido.js').read(),
     '/*CUADERNO*/': open(d+'cuaderno.js').read(),
     '/*AJUSTES*/': open(d+'ajustes.js').read(),
     '/*PARTIDA*/': open(d+'partida.js').read(),
+    '/*FERROCARRIL*/': '\n'.join(open(d+'tren/'+nombre).read() for nombre in ('linea.js','maquina.js','taller.js')),
+    '/*TREN_CSS*/': open(d+'tren/paisaje.css').read()+'\n'+open(d+'tren/estacion.css').read(),
     '/*CAMPANA*/': open(d+'campana.js').read(),
     '/*CAMPANA_CSS*/': open(d+'campana.css').read(),
     '/*MUESTRA*/': open(d+'muestra.js').read(),
