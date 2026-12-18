@@ -5,7 +5,8 @@ const GUARDS=[
  {name:'León dorado',attack:'Dos gemas encadenadas',action:'Cadenas',tip:'Encadena dos gemas. Usa un poder justo en su turno para impedirlo.'}
 ];
 function guardAdvice(n,cycle){
- return `Golpea al guardián con grupos a su lado o con poderes. Cada ${cycle} jugadas ${GUARDS[n].tip.charAt(0).toLowerCase()+GUARDS[n].tip.slice(1)}`;
+ if(n===0)return `Toca grupos junto al guardián. Con cinco gemas haces doble daño. Cada ${cycle} jugadas caen rocas.`;
+ return `Ataca con grupos a su lado. Cada ${cycle} jugadas ${GUARDS[n].tip.charAt(0).toLowerCase()+GUARDS[n].tip.slice(1)}`;
 }
 function guardCover(n,hp){
  return `<div class="guardCover guard${n}"><span>${GUARDS[n].name}</span><small>${hp} de vida</small></div>`;
@@ -20,6 +21,7 @@ function guardChip(hp){
 function missionGifts(k,L,po){
  const items=[],boosters=[];
  const give=(source,id)=>{
+  if(!powerOpen(id)||learningLevel(k)===5)return;
   boosters.push(id);items.push([source,BOO[id].n,BOO[id].s]);
  };
  if(S.streak>=(has('racha')?2:3))give('Racha','dyn');
@@ -29,7 +31,7 @@ function missionGifts(k,L,po){
  for(const id in tools)if(tools[id])items.push(['Herramientas',tools[id]+' × '+TOOLS[id].n,TOOLS[id].ic]);
  if(S.pet==='dragon'&&(L.cls==='H'||L.cls==='M'))give('Dragón','bomb');
  if(S.pet==='topo')items.push(['Topo','Rompe hasta 2 obstáculos','s-topo']);
- if(S.pet==='buho')items.push(['Lechuza','Dinamita cada 6 jugadas','s-buho']);
+ if(S.pet==='buho'&&powerOpen('dyn'))items.push(['Lechuza','Cohete cada 6 jugadas','s-buho']);
  const fromValley=po.ini.length-(po.village?.star||0),normal=fromValley-(po.trainPowers?.length||0);
  const extra=po.extra-(po.trainMoves||0)-(po.village?.turn||0);
  po.ini.forEach((id,i)=>items.push([i>=fromValley?'Cúpula':i>=normal?'Tren':po.kit?'Reto':'De inicio',BOO[id].n,BOO[id].s]));
@@ -57,38 +59,52 @@ function missionRecord(k,L){
  return `<span class="missionPar">${U('s-trofeo')}${best<=n?'Oro · '+best+' jug.':'Oro en '+n+' o menos'}</span>`;
 }
 function preLevel(k,suggest=''){
+ if(typeof k==='number'&&(!Number.isInteger(k)||k<1||k>S.lvl))return;
  regen();const L=LV(k);if(!L)return;
  if(S.lives<=0)return noLives(()=>preLevel(k));
- const sel=new Set(suggest&&S.bo[suggest]>0?[suggest]:[]);
+ const powers=availablePowers();
+ const sel=new Set(suggest&&powers.includes(suggest)&&S.bo[suggest]>0?[suggest]:[]);
  const draw=()=>{
   const po=passOpts(k),gifts=missionGifts(k,L,po),guard=po.guardian||0;
+  const canBrowse=typeof k==='number'&&!duel&&S.lvl>1;
+  const recommend=L.bossHp&&!sample&&course().tree&&nextTalent(k);
   const nm=(L.bossHp?['boss']:L.mech||[]).find(m=>MTIP[m]&&!S.seenM[m]);
   const goal={g:{...L.goals.gems},r:L.map.join('').replace(/[^123]/g,'').length,n:L.goals.gold||0};
   const chips=goalChips(goal,L).filter(([,n,id])=>id!=='b');
   const tip=L.bossHp?guardAdvice(guard,po.talents?.guardia?4:3):nm?MTIP[nm]:TIPS[k]&&!S.rb?TIPS[k]:'';
   const desc=L.bossHp?'':goalText(L);
-  const cta=id=>sel.has(id)?'Elegida':S.bo[id]?'Tienes '+S.bo[id]:'Ganar';
+  const cta=id=>sel.has(id)?(id==='dyn'?'Elegido':'Elegida'):S.bo[id]?'Tienes '+S.bo[id]:'Ganar';
   sheet(`<section class="mission">
-    <div class="plhead"><h2>${lvTitle(k)}</h2><span class="badge ${L.cls}">${CLS[L.cls]}</span><button class="x" id="x">Cerrar</button></div>
+    <div class="plhead">
+     ${canBrowse?`<button class="levelArrow" id="levelPrev" aria-label="Nivel anterior" ${k<=1?'disabled':''}>‹</button>`:''}
+     <h2>${lvTitle(k)}</h2>
+     ${canBrowse?`<button class="levelArrow" id="levelNext" aria-label="Nivel siguiente" ${k>=S.lvl?'disabled':''}>›</button>`:''}
+     <span class="badge ${L.cls}">${CLS[L.cls]}</span><button class="x" id="x">Cerrar</button></div>
     ${duel&&k===trialLevel?`<div class="sampleTag">${samples[sample]} · ${sample==='regreso'?'63 PE invertidos':'Sin talentos'}</div>`:''}
     ${L.bossHp?guardCover(guard,L.bossHp):''}
     ${chips.length?`<div class="goalrow plgoals">${chips.map(([s,n])=>`<div class="goal">${U(s)}${n}</div>`).join('')}</div>`:''}
     ${desc?`<p class="missionText">${desc}</p>`:''}
     <div class="missionNumbers"><b>${L.moves+po.extra} movimientos</b>${missionRecord(k,L)}</div>
     ${tip?`<div class="tip pltip">${tip}</div>`:''}
+    ${recommend?`<button id="beforeBoss" class="roadDiscovery">${attention()}<span><b>Tienes ${S.pe} ${S.pe===1?'punto':'puntos'} para mejorar</b><small>Ver ${recommend.name} antes del combate</small></span><i aria-hidden="true">›</i></button>`:''}
     ${gainRow(gifts.items)}
-    <div class="gearLabel"><b>Mochila</b><span>Ayudas opcionales</span></div>
-    <div class="boost plboost">${Object.entries(BOO).map(([id,t])=>
-     `<button class="bo ${sel.has(id)?'on':''}" data-b="${id}" aria-pressed="${sel.has(id)}">${U(t.s)}${t.n}<span class="n">${cta(id)}</span></button>`).join('')}</div>
+    ${powers.length?`<div class="gearLabel"><b>Mochila</b><span>Ayudas opcionales</span></div>
+    <div class="boost plboost" style="--power-count:${powers.length}">${powers.map(id=>[id,BOO[id]]).map(([id,t])=>
+     `<button class="bo ${sel.has(id)?'on':''}" data-b="${id}" aria-pressed="${sel.has(id)}">${U(t.s)}${t.n}<span class="n">${cta(id)}</span></button>`).join('')}</div>`:''}
     ${missionNumbers(k,L)}
     <div class="missionPlay"><button class="btn green" id="go">Jugar</button></div>
     ${k===trialLevel?sampleSwitch():''}</section>`);
   $('#x').onclick=closeSheet;
+  if(recommend)$('#beforeBoss').onclick=()=>upgradeRoom(draw,k);
+  if(canBrowse){
+   $('#levelPrev').onclick=()=>preLevel(k-1);
+   $('#levelNext').onclick=()=>preLevel(k+1);
+  }
   document.querySelectorAll('.mission .bo').forEach(el=>el.onclick=()=>{
    const b=el.dataset.b;
    if(sel.has(b))sel.delete(b);
    else if(S.bo[b]>0){sel.add(b);buzz(15)}
-   else return exercise(`una ${BOO[b].n.toLowerCase()}`,()=>{S.bo[b]++;sel.add(b);save()},draw);
+   else return exercise(article(b),()=>{S.bo[b]++;sel.add(b);save()},draw);
    el.classList.toggle('on',sel.has(b));el.setAttribute('aria-pressed',String(sel.has(b)));el.querySelector('.n').textContent=cta(b);
   });
   $('#go').onclick=()=>{
@@ -124,7 +140,7 @@ async function celebrate(left){
  star.classList.add('on');
  if(!RM)star.animate([{transform:'translate(-50%,-52%) scale(1.7)'},{transform:'translate(-50%,-52%) scale(1)'}],{duration:380});
  if(!left){if(!RM)await wait(300);return}
- let skip=RM||cur.lesson===1;
+ let skip=RM||cur.lesson<=4&&cur.lesson>0;
  const button=document.createElement('button');
  button.id='collectRush';button.textContent='Recoger el bonus';
  const collect=()=>{skip=true};

@@ -1,50 +1,67 @@
-// Las pistas del nivel 1 se calculan sobre el tablero real, incluso después de reanudarlo.
+// Se presenta una idea por jugada. Al repetir un nivel vuelven los controles normales.
 function learningLevel(k){
- return typeof k==='number'&&k<=4&&k===S.lvl&&!S.rb&&(!sample||sample==='guia')?k:0;
+ return typeof k==='number'&&(k<=5||k===11||k===21)&&k===S.lvl&&!S.rb&&(!sample||sample==='guia'||sample==='forja')&&!S.seenM['practica'+k]?k:0;
 }
 function applyLesson(){
- const n=cur?.lesson||0;
- $('#play').dataset.lesson=n;
- $('#play').classList.toggle('learning',n>=1&&n<=4);
- if(!n||!G||busy||armed)return;
+ const n=cur?.lesson||0,el=$('#play');
+ el.dataset.lesson=n;
+ el.classList.toggle('learning',n>=1&&n<=5);
+ el.classList.toggle('firstTouch',n===1&&G.used===0);
+ el.classList.toggle('lessonPick',!!cur?.lessonPick);
+ el.classList.toggle('lessonAim',n===5&&!!G?.talents.rumbo);
+ if(!G||busy)return;
+ const guide=Lessons.demos[n],cells=n&&!cur.freeMode&&!armed?Lessons.target(MINA,G,n):[];
+ const light=cells.length&&(S.hints!==false||n===1&&!G.used);
+ for(const [i,p] of G.cells.entries()){
+  if(!p)continue;
+  const piece=PE.get(p.id);
+  piece?.classList.toggle('lessonLit',!!light&&cells.includes(i));
+  piece?.classList.toggle('lessonDim',!!light&&!cells.includes(i));
+ }
+ if(!n||cur.freeMode||armed)return;
+ const tip=$('#helpline');
  if(G.over){
-  if(G.win)$('#helpline').textContent='¡Objetivo conseguido!';
+  if(G.win)tip.textContent='¡Objetivo conseguido!';
   return;
  }
  if(n===1){
-  const count=G.goal.g[0],root=S.hints!==false;
-  const red=MINA.scored(G).find(x=>x.grp&&G.cells[x.i]?.c===0);
-  const target=red||MINA.scored(G)[0];
-  const cells=target?.grp||(target?[target.i]:[]);
-  for(const [i,p] of G.cells.entries()){
-   if(!p)continue;
-   PE.get(p.id)?.classList.toggle('lessonLit',root&&cells.includes(i));
-   PE.get(p.id)?.classList.toggle('lessonDim',root&&!cells.includes(i));
-  }
-  let tip='Toca un grupo de dos o más rubíes juntos.';
-  if(root&&red){
-   tip=!G.used?'Toca un rubí iluminado. Recogerás los '+cells.length+' juntos.':
-    (count===1?'¡Solo falta uno!':'¡Bien! Quedan '+count+'.')+' Toca el otro grupo rojo.';
-  }else if(!red&&target)tip=target.grp?'Toca otro grupo para juntar los rubíes.':'Toca el poder para seguir recogiendo rubíes.';
-  $('#helpline').textContent=tip;
+  if(!G.used)tip.textContent=light?'Dos iguales forman un grupo. Toca un rubí iluminado.':'Toca dos o más rubíes juntos.';
+  else if(!cells.length)tip.textContent='Toca otro color para juntar los rubíes.';
+  else if(G.used===1)tip.textContent='¡Bien! Busca otro grupo de dos o más rubíes.';
+  else tip.textContent=G.goal.g[0]===1?'¡Solo falta un rubí! Toca otro grupo rojo.':'Toca otro grupo de rubíes juntos.';
  }else if(n===2){
-  const special=G.cells.find(c=>c?.k==='p');
-  const power=special?.p==='star'?'la estrella':special?.p==='bomb'?'la bomba':'la dinamita';
-  $('#helpline').textContent=special?'Toca '+power+' para recoger más gemas.':
-    !G.used?'Toca dos o más azules juntas. Haz lo mismo con las verdes.':
-    !G.goal.g[1]?'¡Ya están las azules! Busca ahora grupos verdes.':
-    !G.goal.g[2]?'¡Ya están las verdes! Busca ahora grupos azules.':
-    'Si tocas un grupo de cinco gemas iguales, creas dinamita.';
+  tip.textContent=!G.used?'Recoge 10 azules y 10 verdes. Cada toque gasta un movimiento.':
+   !G.goal.g[1]?'¡Ya están las azules! Busca grupos verdes.':
+   !G.goal.g[2]?'¡Ya están las verdes! Busca grupos azules.':
+   'Se unen por los lados, también hacia arriba y abajo.';
+ }else if(n===3){
+  tip.textContent=!G.used?'Toca un grupo junto a una roca para romperla.':
+   G.goal.r===1?'¡Una roca más! Toca un grupo a su lado.':
+   G.used===1&&toolCount('pico')?'El pico rompe una roca sin gastar movimientos.':
+   'Toca un grupo al lado de las rocas que quedan.';
  }
- else if(n===3)$('#helpline').textContent=G.goal.r===1?'¡Una roca más! Toca un grupo a su lado.':'Toca un grupo junto a una roca para romperla.';
- else if(n===4)$('#helpline').textContent='Toca grupos debajo de la pepita para bajarla hasta el fondo.';
+ else if(n===4)tip.textContent='Toca grupos debajo del oro para que baje.';
+ else if(guide?.item){
+  if(!G.used&&cells.length){
+   const kind=MINA.powerFor(G,cells),name=kind?.startsWith('dyn')?'dyn':kind;
+   tip.textContent='Toca el grupo de '+guide.group+' para crear '+article(name)+'.';
+  }else if(cells.length){
+   const kind=G.cells[cells[0]].p;
+   tip.textContent=kind==='dynV'?'Toca el cohete para limpiar la columna.':
+    kind==='dynH'?Lessons.demos[5].action:kind==='bomb'?Lessons.demos[11].action:Lessons.demos[21].action;
+  }
+  else if(n===5)tip.textContent='Con cinco o más gemas iguales creas un cohete.';
+  else if(n===11)tip.textContent='Con siete o más gemas juntas creas una bomba.';
+  else tip.textContent='Con nueve o más gemas juntas creas una estrella.';
+ }
 }
 function guideTouch(i){
- if(cur?.lesson!==1||G.used||S.hints===false||armed||!G.cells[i])return true;
- const p=G.cells[i];
- if(p.k==='g'&&p.c===0&&MINA.group(G,i).length>=2)return true;
- if(!MINA.candidates(G).some(a=>a.grp&&G.cells[a.i]?.c===0))return true;
- $('#helpline').textContent='Prueba con uno de los rubíes rojos que brillan.';
+ if(!cur?.lesson||cur.freeMode||G.used||armed||!G.cells[i]||S.hints===false&&cur.lesson!==1)return true;
+ const n=cur.lesson;
+ if(n!==1&&!Lessons.demos[n]?.item)return true;
+ const target=Lessons.target(MINA,G,n);
+ if(!target.length||target.includes(i))return true;
+ $('#helpline').textContent=n===1?'Toca un rubí del grupo iluminado.':'Toca una gema del grupo iluminado.';
  return false;
 }
 function helpLevels(){
@@ -52,7 +69,7 @@ function helpLevels(){
   <div class="baseTop">${levelsBack()}<h2>Cómo jugar</h2></div>
   <div class="learnList">
    <p>${U('s-g0')}<span><b>Avanza por la mina</b>Toca un grupo de dos o más gemas iguales. Cumple el objetivo de arriba antes de agotar los movimientos.</span></p>
-   <p>${U('s-bomb')}<span><b>Crea poderes</b>Con cinco gemas juntas haces dinamita, con siete una bomba y con nueve una estrella. Toca el poder para activarlo.</span></p>
+   <p>${U('s-bomb')}<span><b>Crea poderes</b>El cohete se abre tras el nivel 4. La bomba y la estrella se ganan al vencer a los guardianes de los niveles 10 y 20.</span></p>
    <p>${U('s-brain')}<span><b>Gana ayudas</b>Los ejercicios de Mente dan vidas, movimientos y poderes. Puedes jugar sin prisas.</span></p>
   </div>
   <a class="roadSecondary" href="${Journey.link('index.html?prueba=guia')}">Practicar el primer nivel</a>
@@ -67,7 +84,7 @@ function milestonesSheet(){
  sheet(`<section class="baseRoom">
   <div class="baseTop">${levelsBack()}<h2>Tu camino</h2></div>
   <p>Tu objetivo es superar el nivel ${S.lvl}. Estas actividades son opcionales y te dan ventajas para los niveles.</p>
-  <div class="learnList">${Journey.milestones.map(m=>`<p>${U(m.icon)}<span><b>${m.title} · ${a[m.id]?'Disponible':'Tras el nivel '+m.at}</b>${m.text}</span></p>`).join('')}</div>
+  <div class="learnList">${[...Journey.milestones,...Journey.powerSteps].sort((a,b)=>a.at-b.at).map(m=>`<p>${U(m.icon)}<span><b>${m.title} · ${a[m.id]||availablePowers().includes(m.id)?'Disponible':'Tras el nivel '+m.at}</b>${m.text}</span></p>`).join('')}</div>
   <button id="nowLevel" class="roadPlay">${actionText(S.lvl)}</button>
  </section>`);
  $('#x').onclick=closeSheet;$('#nowLevel').onclick=()=>launchCampaign();

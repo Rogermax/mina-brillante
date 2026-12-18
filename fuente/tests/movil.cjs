@@ -9,7 +9,7 @@ const url='http://127.0.0.1:'+(Number(process.argv[2])||8000)+'/mina.html';
 await page.goto(url);
 const ev=s=>page.evaluate(s=>window.__ev(s),s);
 const click=s=>page.locator(s).click();
-await ev("load({lvl:12,stars:{1:2},pe:57,peTotal:81,seen:true,lives:0,sound:false,bo:{bomb:2},ex:{mem:{d:6}}});save()");
+await ev("load({lvl:21,stars:{1:2},pe:57,peTotal:81,seen:true,lives:0,sound:false,bo:{bomb:2},ex:{mem:{d:6}}});save()");
 await page.reload();
 assert.equal(await ev('S.ex.mem.d'),6);
 assert.equal(await ev('S.pe'),57);

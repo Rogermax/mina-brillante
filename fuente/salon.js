@@ -68,12 +68,37 @@ function room(id){
  let selected=-1;
  const again=()=>room(id);
  const solved=()=>water?Rooms.flood(b).size===b.pipes.length:b.pieces.every(v=>v<0);
- function complete(){
+ function complete(board){
+  // Cobro único e inmediato. Cerrar la pestaña durante la celebración
+  // no repite los puntos ni obliga a resolver de nuevo el tablero.
   if(r.board!==b)return;
   const stars=Rooms.rating(id,b),coins=10+stars*5,pe=stars;
   r.stars+=stars;r.level++;r.board=null;
   addPE(pe);S.coins+=coins;railwayEarn('brain');save();hud();winS();
   const verdict=water?'El agua llega a todos los canales.':'Has retirado todas las parejas.';
+  if(board){
+   const salon=board.closest('.salon');
+   salon.querySelectorAll('button').forEach(button=>button.disabled=true);
+   board.classList.add('finished');
+   const message=$('#roomMessage');
+   message.textContent=verdict;
+   const ribbon=document.createElement('div');
+   ribbon.className='miniSuccess';ribbon.setAttribute('role','status');
+   ribbon.textContent='¡Nivel superado!';
+   board.parentElement.appendChild(ribbon);
+   if(!RM&&water){
+    for(const channel of board.children){
+     const n=+channel.dataset.pos;
+     const dist=Math.abs(n%b.n-b.spring%b.n)+Math.abs(Math.floor(n/b.n)-Math.floor(b.spring/b.n));
+     channel.animate([{filter:'brightness(1)'},{filter:'brightness(1.26)'},{filter:'brightness(1)'}],{duration:400,delay:140+dist*55});
+    }
+   }
+   setTimeout(()=>{
+    if(!board.isConnected||$('#ov').hidden)return;
+    showReward();
+   },RM?1350:1970);
+  }else showReward();
+  function showReward(){
   sheet(`<div class="roomWin ${id}"><div>${U(t.icon)}</div><h2>${t.name} · ${b.level}</h2></div>
     <div class="roomStars" aria-label="${stars} de 3 estrellas">${'★'.repeat(stars)}<span>${'☆'.repeat(3-stars)}</span></div>
     <p class="center">${verdict}${sample||!course().train?'':' +1 señal para el tren.'}</p><p class="center big"><b>+${pe} PE · +${coins} monedas</b></p>
@@ -81,8 +106,8 @@ function room(id){
     <button class="btn ghost" id="roomBack">Otros juegos</button>
     <button class="btn ghost" id="x">Volver a la mina</button>`);
   $('#roomNext').onclick=again;$('#roomBack').onclick=miniRoom;$('#x').onclick=closeSheet;
+  }
  }
- if(solved())return complete();
  save();
  sheet(`<div class="salon ${id}">
    <div class="salonHead"><div><small>Nivel ${b.level} · ${r.stars} ★</small><h2>${t.name}</h2></div><button class="x" id="x">Cerrar</button></div>
@@ -100,16 +125,17 @@ function room(id){
  const board=$('#roomBoard');
  function repaint(msg='',focus=-1){
   if(r.board!==b||!board.isConnected)return;
-  if(solved())return complete();
+  const final=solved();
   const wet=water?Rooms.flood(b):null,n=water?wet.size:b.pieces.filter(v=>v>=0).length/2;
   const pairs=!water&&Rooms.pairs(b).length;
   board.innerHTML=water?drawWater(b,wet):drawSky(b,selected);
   $('#roomUndo').disabled=b.history.length===0;
   $('#roomMeter').innerHTML=water?`<b>${n} de ${b.pipes.length} con agua</b><span>${(b.used||0)+b.history.length} giros</span>`:
-    `<b>${n} ${n===1?'pareja':'parejas'}</b><span>${pairs?'Hay jugada':'Sin jugadas'}</span>`;
+    `<b>${n} ${n===1?'pareja':'parejas'}</b><span>${final?'Completado':pairs?'Hay jugada':'Sin jugadas'}</span>`;
   $('#roomMessage').textContent=water?msg||(b.hints?'Las piezas reparadas quedan fijas.':`Para 3 estrellas, ${b.par} giros o menos sin ayuda.`):
     !pairs?'No hay pareja libre. Deshaz la última o pide ayuda.':msg||(selected>=0?`Busca otra ficha de ${ASTROS[b.pieces[selected]][0].toLowerCase()}.`:
       b.guide?'Prueba con las dos fichas marcadas.':b.hints||b.undos?'Retira todas las parejas.':'Para 3 estrellas, juega sin deshacer ni pedir ayuda.');
+  if(final)return complete(board);
   if(focus>=0)board.querySelector(`[data-pos="${focus}"]:enabled`)?.focus({preventScroll:true});
   save();
  }
@@ -130,8 +156,19 @@ function room(id){
   }
   if(selected===i){selected=-1;repaint('',focus);return}
   if(selected>=0&&Rooms.match(b,selected,i)){
+   const last=solved(),pair=[board.querySelector(`[data-pos="${selected}"]`),button];
    selected=-1;tone(523,.22);tone(784,.27,'sine',.065,.09);
-   repaint('',focus===-1?-1:Rooms.opens(b)[0]);return;
+   repaint('',focus===-1?-1:Rooms.opens(b)[0]);
+   // Conserva una copia visual de las dos fichas mientras se descubre la capa inferior.
+   for(const el of pair){
+    const ghost=el.querySelector('span');
+    el.removeAttribute('data-pos');el.className='matchedTile';
+    el.inert=true;el.setAttribute('aria-hidden','true');el.setAttribute('aria-pressed','true');
+    board.appendChild(el);
+    if(!RM)ghost.animate([{filter:'brightness(1.1)'},{filter:'brightness(1.5)',transform:'scale(1.06)',offset:.42},{opacity:0,transform:'scale(.64)'}],{duration:last?580:290,easing:'ease-out',fill:'forwards'});
+    setTimeout(()=>el.remove(),last?580:290);
+   }
+   return;
   }
   const msg=selected>=0?'Son distintos. Has cambiado de ficha.':'';
   selected=i;tone(392,.11,'sine',.07);repaint(msg,focus);

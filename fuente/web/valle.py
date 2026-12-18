@@ -24,7 +24,7 @@ def pagina(campana, fuentes):
     juego = "\n".join(leer(VALLE / nombre) for nombre in (
         "viaje.js", "retos.js", "estrellas.js", "opinion.js", "valle.js"
     ))
-    html = html.replace("/*CSS*/", tipos + "\n" + leer(FUENTE / "tren/paisaje.css") + "\n" + leer(VALLE / "valle.css"))
+    html = html.replace("/*CSS*/", tipos + "\n" + leer(FUENTE / "tren/paisaje.css") + "\n" + leer(VALLE / "valle.css") + "\n" + leer(FUENTE / "camino/celebrar.css"))
     html = html.replace("<!--MINA-->", simbolos)
     html = html.replace("/*MOTORES*/", motores + "\n" + leer(FUENTE / "camino/avance.js") + "\n" + leer(FUENTE / "tren/linea.js") + "\n" + leer(FUENTE / "tren/maquina.js")).replace("/*JUEGO*/", juego)
     for nombre in ("ruina", "valle", "roca", "camara", "cielo-ancho", "panorama"):

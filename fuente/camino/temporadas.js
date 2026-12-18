@@ -1,5 +1,6 @@
 // Una excursión de tres etapas por semana local. Una ruta a medias espera a su regreso.
 const Seasons=(()=>{
+ const journey=typeof Journey!=='undefined'?Journey:require('./avance');
  // Cada mapa profundiza en una sola regla durante tres tableros exclusivos.
  const stage=(name,colors,moves,goals,pattern,tip)=>({
   name,level:{cls:'N',colors,moves,goals,map:pattern.split('/'),tip}
@@ -34,7 +35,10 @@ const Seasons=(()=>{
   const id=index(w),map=maps[id],last=s.seasons?.[id];
   const saved=Number.isInteger(last?.step)&&last.step>=0&&last.step<=3?last.step:0;
   const step=saved===3&&last.week<w?0:saved;
-  return {id,w,step,map,prize:prizes[step]};
+  let prize=prizes[step];
+  // Hasta el segundo guardián, la tercera etapa paga el mejor poder utilizable.
+  if(prize)prize={...prize,item:journey.reward(s,prize.item)};
+  return {id,w,step,map,prize};
  }
  function level({map,step}){return map.stages[step]?.level}
  function claim(s,token){
@@ -43,7 +47,9 @@ const Seasons=(()=>{
   if(!prize||token.id!==id||token.step!==step||s.seasons?.[id]?.week>w)return;
   s.seasons ||= {};
   s.seasons[id]={step:step+1,week:w};
-  s.coins+=prize.coins;s.bo[prize.item]=(s.bo[prize.item]||0)+1;
+  s.coins+=prize.coins;
+  const bag=prize.item==='pico'?(s.inv??={}):s.bo;
+  bag[prize.item]=(bag[prize.item]||0)+1;
   return prize;
  }
  return {maps,prizes,week,index,visit,level,claim};

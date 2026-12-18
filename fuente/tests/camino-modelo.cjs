@@ -3,11 +3,13 @@
 const assert=require('node:assert/strict');
 const M=require('../engine'),levels=require('../levels'),moves=require('../moves.json');
 const J=require('../camino/avance'),E=require('../camino/temporadas');
+const Lessons=require('../camino/inicio');
 const land=J.village(null);
 const play=lvl=>({lvl,coins:0,bo:{dyn:0,bomb:0,star:0}});
-for(let i=1;i<=12;i++){
+for(let i=1;i<=22;i++){
  const a=J.progress(play(i),land);
- assert.deepEqual(J.milestones.filter(t=>a[t.id]).map(t=>t.at),[2,3,5,7,10].filter(n=>n<i));
+ assert.deepEqual(J.milestones.filter(t=>a[t.id]).map(t=>t.at),[2,3,5,7,12].filter(n=>n<i));
+ assert.deepEqual(J.powers(play(i)),['dyn','bomb','star'].slice(0,i<=4?0:i<=10?1:i<=20?2:3));
 }
 for(const s of [{lvl:1,maxLvl:40},{lvl:1,rb:1}])assert(J.milestones.every(t=>J.progress(s,land)[t.id]));
 assert(J.progress({lvl:1,talents:['tiempo']},land).tree);
@@ -22,15 +24,23 @@ assert.deepEqual(J.benefits(town,levels[3]),{pick:0,turn:1,star:0});
 assert.deepEqual(J.benefits(town,{goals:{rocks:true,gold:1},bossHp:50}),{pick:1,turn:1,star:1});
 // La partida guiada se puede terminar tocando cualquier rubí marcado, sin ayuda.
 const L1={...levels[0],moves:moves[0]};
-const initial=M.newGame(L1,{seed:20261216});
-const red=g=>M.scored(g).find(x=>x.grp&&g.cells[x.i].c===0)?.grp;
-assert.equal(red(initial).length,9);
-for(const i of red(initial)){
- const turn=M.resume(structuredClone(M.snapshot(initial)));M.tap(turn,i);
- assert.equal(turn.goal.g[0],3);assert(red(turn)?.length>=3);
- for(const j of red(turn)){
-  const end=M.resume(structuredClone(M.snapshot(turn)));M.tap(end,j);assert(end.win);
+const initial=M.newGame(L1,{powerTier:0,...Lessons.setup(M,L1,1,{powerTier:0})});
+function checkGuide(g,step){
+ const group=Lessons.target(M,g,1);
+ assert.equal(group.length,[2,4,4,3][step]);
+ for(const i of group){
+  const turn=M.resume(structuredClone(M.snapshot(g)));M.tap(turn,i);
+  assert(!turn.cells.some(p=>p?.k==='p'));
+  assert.equal(turn.goal.g[0],[10,6,2,0][step]);
+  if(step<3)checkGuide(turn,step+1);
+  else assert(turn.win);
  }
+}
+checkGuide(initial,0);
+for(const [lvl,expected] of [[4,['pico','pico','pico']],[5,['dyn','dyn','dyn']],[13,['dyn','bomb','bomb']]]){
+ const s=play(lvl);
+ for(const id of expected)assert.equal(E.claim(s,E.visit(s,2000)).item,id);
+ if(lvl===4)assert.equal(s.inv.pico,3);
 }
 // Cambio de semana local, ruta interrumpida, un único cobro por etapa y rotación.
 for(const monday of [new Date(2026,2,30),new Date(2026,9,26),new Date(2027,0,4)]){
@@ -38,7 +48,7 @@ for(const monday of [new Date(2026,2,30),new Date(2026,9,26),new Date(2027,0,4)]
  assert.equal(E.week(monday)-E.week(sun),1);
 }
 for(let w=2000;w<2003;w++){
- const s=play(11),v=E.visit(s,w);
+ const s=play(21),v=E.visit(s,w);
  assert.equal(v.step,0);
  assert.equal(E.claim(s,{...v,step:2}),undefined);
  assert.equal(E.claim(s,v).item,'dyn');
@@ -50,7 +60,7 @@ for(let w=2000;w<2003;w++){
  assert.equal(E.claim(s,E.visit(s,w+3)).item,'star');
  assert.equal(E.visit(s,w+3).step,3);assert.equal(E.visit(s,w+6).step,0);
  assert.equal(E.claim(s,E.visit(s,w+3)),undefined);
- assert.deepEqual([s.coins,s.bo,s.lvl],[115,{dyn:1,bomb:1,star:1},11]);
+ assert.deepEqual([s.coins,s.bo,s.lvl],[115,{dyn:1,bomb:1,star:1},21]);
 }
 // El simulador elige un buen grupo en el 60 % de las jugadas y varía el resto.
 const distinct=new Set();

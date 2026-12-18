@@ -64,6 +64,8 @@ for(let id=0;id<24;id++){
  assert.deepEqual(s.tren.path,[]);
 }
 checkPowers();
+assert.equal(Rail.status({...s,lvl:3}).q.power,'pico');
+s.lvl=21;
 const destinations=new Set(),perks=new Set();
 for(let i=0;i<96;i++){
  const {q,id}=Rail.status(s);

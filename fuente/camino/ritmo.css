@@ -1,0 +1,208 @@
+/* Guía tranquila. Cambiar una pista no debe mover el tablero. */
+#play #bQuit{display:flex;align-items:center;justify-content:center;gap:4px;justify-self:end;min-height:44px;width:auto;min-width:44px;border:1px solid var(--line);border-radius:14px;color:var(--ink);background:var(--card);box-shadow:none}
+#play #bQuit svg{height:20px;width:20px}
+#play.learning .top #bQuit{font-size:17px;font-weight:400;background:transparent;border-color:transparent;color:var(--mute)}
+#play.learning[data-lesson="1"] .top #movesbox{display:none}
+#play.learning[data-lesson="1"] .top{grid-template-columns:1fr auto auto;gap:4px}
+#play.learning[data-lesson="1"] .top #bQuit{grid-area:1/3}
+#play.learning[data-lesson="1"] .top #goals{grid-area:1/2}
+#play.firstTouch #goals{visibility:hidden}
+#play.learning[data-lesson="1"] .top #goals:before{content:none}
+#play.learning[data-lesson="1"] .top #goals .goal{min-width:79px;justify-content:center}
+#play.learning[data-lesson="1"] .top #goals .goal svg{width:32px;height:32px}
+#play #board .lessonDim{opacity:.59;filter:saturate(.67)}
+#play #board .lessonLit:before{border-radius:29%;box-shadow:0 0 9px #ffe4a8,inset 0 0 8px #fff7b260}
+#play.learning[data-lesson="1"] #board .lessonLit:before{border-radius:35%}
+#play #helpline{min-height:3lh;align-content:center;text-wrap:pretty;line-height:1.22}
+#play.learning #helpline{min-height:calc(3lh + 18px);padding-block:8px;line-height:1.17}
+#play.learning[data-lesson="1"] #helpline{min-height:calc(2lh + 24px)}
+#play.learning #tools{order:4;grid-area:4/2;align-self:center}
+#play.lessonPick #tools>:not([data-tool=pico]),#play.lessonAim #tools>:not(#adjustPower){display:none!important}
+#play.learning #tools .tool{width:126px}
+#play #tools .hintTool{box-shadow:0 0 0 2px var(--gold),0 0 14px #ffe08975}
+#play #tools:has(#adjustPower) .petb{display:none}
+#play #tools:has(#adjustPower) .tool{font-size:clamp(15px,3.8vw,18px)}
+#play.learning:is([data-lesson="2"],[data-lesson="5"]) .top #goals:before{content:none}
+#play.learning .top #goals:has(.goal.done:not(.goldCounter)):before{content:none}
+#play.learning .top #goals:has(.goal.done:not(.goldCounter)) .goal.done{color:var(--ok)}
+/* En vertical todas las alturas se suman, sin márgenes que colapsen.
+   Con tres objetivos hay que dar prioridad a las gemas y las rocas. */
+@media(orientation:portrait),(max-width:559px),(min-height:611px) and (max-width:849px){
+ #play:not(.learning,[hidden]){display:flex;flex-direction:column;padding-bottom:max(4px,env(safe-area-inset-bottom))}
+ #play:not(.learning) #frame{margin-block:0}
+ #play:not(.learning) #tools{margin-bottom:0}
+ #play:not(.learning) #helpline{margin-bottom:0}
+ #play .top #goals:has(.goal:nth-child(4)) .goldCounter{display:none}
+}
+@media(orientation:portrait) and (max-height:740px){
+ #play:not(.learning) .top{margin-block:4px;gap:5px}
+ #play:not(.learning) #helpline{font-size:clamp(17px,4.7vw,19px);min-height:calc(3lh + 1px);line-height:1.13}
+ #play:not(.learning) #tools{margin-top:11px}
+}
+#play .top .movesbox,#goals .goal{font-variant-numeric:tabular-nums}
+#play .top .movesbox{min-width:72px}
+#play .top .goals .goal:not(.guardChip,.goldCounter){min-width:68px}
+#play .top .goals .goal.done span{color:var(--ok)}
+#play #goals .guardChip>div{min-width:88px}
+#play #goals .guardChip small{min-width:65px}
+@media(max-width:359px), (max-height:430px){
+ #play .top #bQuit span{display:none}
+ #play .top #bQuit{padding-inline:6px}
+ #play #tools:has(#adjustPower) .tool{font-size:14px}
+ #play #tools:has(#adjustPower) .tool b.free{font-size:13px;padding:0 4px}
+ #play .top .goals .goal:not(.guardChip,.goldCounter){min-width:52px}
+ #play #goals .guardChip>div{min-width:70px}
+ #play.learning #helpline{font-size:17px;line-height:1.12}
+}
+@media(min-width:850px) and (min-height:560px){
+ #play #helpline{min-height:4lh}
+ #play.learning #helpline{min-height:calc(3lh + 24px)}
+ #play.learning .top{min-width:0}
+}
+@media(max-height:700px) and (orientation:portrait){
+ #play #helpline{margin-block:5px 0}
+ #play.learning .top .runTitle small{display:none}
+ #play.learning .top{margin-bottom:5px}
+ #play.learning #helpline{margin:0 0 7px;line-height:1.16;font-size:17px}
+ #play.learning #tools{margin-top:5px}
+ #play.learning #tools :is(.tool[data-tool=pico],#adjustPower){min-height:48px;display:flex;flex-direction:row;align-items:center}
+ #play .tool{min-height:60px}
+}
+@media(min-width:560px) and (orientation:landscape) and (max-height:610px){
+ #play.learning #tools{grid-area:3/2;margin-top:3px}
+ #play.learning #tools .tool{min-height:48px;flex-direction:row}
+ #play.learning[data-lesson="1"] #goals{min-width:60px}
+ #play.learning[data-lesson="1"] .top #goals .goal{min-width:58px}
+ #play #helpline{min-height:4lh}
+}
+/* Las mismas opciones están disponibles por toque, teclado y lector de pantalla. */
+.modeOptions{display:flex;align-items:stretch;gap:9px}
+.modeOptions button,.levelArrow{display:grid;place-items:center;flex:1;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:8px 2px;font:inherit;font-weight:bold}
+.modeOptions button svg{width:43px;height:43px}
+.modeOptions button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:#d8aa5421}
+.powerPanel p{color:var(--mute);margin:9px 0 20px}
+.powerPanel h3{margin:12px auto}
+#nav .nb[data-n=tree],#atProgress button{position:relative}
+.canLearn,#atProgress .hasPoint:after{font:800 17px/1 'Atkinson Hyperlegible',sans-serif;display:inline-grid;flex:none;place-items:center;background:linear-gradient(145deg,#fff1ad,#f8aa4d);color:#4d2106;border-radius:50%;width:23px;height:23px;box-shadow:0 0 0 2px #22192c,0 1px 5px #0e0b1c88}
+.canLearn:before{content:'!'}
+#atSuggest:not([disabled]){color:#ffe59c;border-color:#ffc674}
+#atSuggest .canLearn{width:17px;height:17px;margin-right:4px;font-size:14px}
+#atList button .readyCost{color:#ffe59c}
+@media(max-width:375px){
+ #atSuggest{font-size:15px;padding-inline:6px}
+}
+
+#nav .nb .canLearn{position:absolute;top:3px;left:calc(50% + 6px)}
+#atProgress .hasPoint:after{content:'!';position:absolute;right:5px;top:4px;height:17px;width:17px;font-size:14px}
+.atNode.affordable:not(.chosen,.itinerary) .aura{stroke:#ffcf77;stroke-width:2;stroke-opacity:1}
+.recommend{color:var(--gold);font-size:.98rem;margin-bottom:8px}
+.mission .plhead{align-items:center;margin-bottom:12px}
+.mission .plhead .levelArrow{flex:none;padding:0;font:normal 33px/1 var(--book);height:44px;width:44px}
+.levelArrow:disabled{opacity:.32;cursor:default}
+.mission .plhead h2{white-space:nowrap;min-width:85px;text-align:center}
+.mission .plhead:has(.levelArrow) .badge{margin-inline:6px}
+.mission .plhead .x{min-height:44px}
+.mission .plboost{grid-template-columns:repeat(var(--power-count),minmax(0,1fr))}
+.mission .plboost[style*="count:1"] .bo{flex-direction:row;align-items:center;justify-content:center;gap:12px;display:flex}
+.mission .plboost[style*="count:1"] .bo svg{margin:0}
+.mission .plboost[style*="count:1"] .bo .n{margin:0}
+.mission #beforeBoss{width:100%;margin:12px auto;grid-template-columns:30px 1fr 16px}
+#beforeBoss i.canLearn{color:#4d2106;font-size:20px}
+#beforeBoss b{font-size:1rem}
+#beforeBoss small{font-size:.96rem}
+.foundPower{grid-template-columns:53px 1fr;cursor:default}
+@media(max-width:475px){
+ .mission .plhead:has(.levelArrow) .badge{display:none}
+ .mission .plhead:has(.levelArrow) h2{font-size:clamp(20px,5.7vw,26px)}
+}
+@media(max-width:365px){
+ .mission .plhead{gap:4px}
+ .mission .plhead h2{min-width:72px}
+}
+.travel select,.atlas #atSchool{
+ appearance:none;-webkit-appearance:none;padding-right:37px;padding-left:12px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23f6d79a' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-size:14px;background-position:right 13px center
+}
+[data-style=mapa] .travel select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23365157' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E")}
+.shop.supplies{grid-template-columns:repeat(var(--supply),minmax(0,1fr))}
+.shop .it:not(.wide){display:flex;flex-direction:column;align-items:center;padding:9px 5px 6px}
+.shop .it:not(.wide)>button,.shop .it:not(.wide)>.mx{margin-top:auto}
+.shop .it:not(.wide) small{line-height:1.19}
+.shop.supplies[style*="supply:1"] .it{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:7px;padding:8px}
+.shop.supplies[style*="supply:1"] button{min-width:76px}
+.shop.supplies[style*="supply:1"] small{margin:0}
+.rewards[style]{grid-template-columns:repeat(var(--count),minmax(0,1fr))}
+@media(max-width:380px){
+ .shop.supplies[style*="supply:1"] .it>svg{width:34px;height:34px}
+ .shop.supplies[style*="supply:1"] .it{gap:4px}
+ .shop.supplies[style*="supply:1"] .it>button{padding-inline:4px;min-width:60px}
+}
+/* Espacio reservado. Las cartas, casillas, avisos y controles mantienen sus coordenadas. */
+#sheet:has(#stage){max-width:500px;margin-block:clamp(0px,calc((100svh - 660px)*.40),180px) auto}
+#sheet:has(#stage) .prog{display:flex;align-items:center;text-align:left;line-height:1.16;font-size:clamp(16px,4.6vw,1.08rem)}
+#stage{clear:both;gap:12px}
+#stage .q{align-content:center;line-height:1.16;font-size:clamp(19px,5.6vw,1.35rem);min-height:2lh;max-width:100%;margin:0 auto}
+#stage[data-game-id=parejas] .q{min-height:1.32lh;margin:7px auto}
+#stage[data-game-id=calc] .q,#stage[data-game-id=reloj] .q{min-height:4lh}
+#stage .opts{align-self:stretch}
+#stage .opt{overflow-wrap:anywhere;line-height:1.15;font-size:clamp(18px,4.6vw,1.24rem)}
+#stage .word{max-width:100%;overflow-wrap:anywhere}
+#stage .puzzle{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+#stage .puzzle button{width:100%;min-width:0;min-height:0;position:relative;line-height:1;overflow:hidden}
+#stage .puzzle svg{display:block;width:88%;height:88%;position:absolute;inset:6%}
+#stage .puzzle .covered svg{width:62%;height:62%;inset:19%;opacity:.9}
+#stage .puzzle .covered{background:radial-gradient(circle at 50% 32%,#3b416d,#181d3e);border:1px solid #dfbe7e;box-shadow:inset 0 0 0 4px #181d3e,inset 0 0 0 5px #d2ad715e,0 3px 4px #0005}
+#stage .puzzle .matched{background:linear-gradient(155deg,#d9f6d8,#91d9bd);border-color:#69d5a5}
+#stage .puzzle .matched:after{position:absolute;right:3px;bottom:3px;content:'✓';font:700 16px/1.2 sans-serif;color:#f6fff8;background:#185945;border-radius:50%;width:21px;height:21px}
+#stage .memorySet{max-width:min(100%,380px,calc(46svh * var(--cols) / var(--rows)))}
+#stage .memoryFooter{height:66px;display:grid;align-items:center;width:100%}
+#stage .memoryFooter .btn{margin:0}
+#stage .memoryFooter [hidden]{display:none}
+#stage .memoryCount{display:flex;justify-content:space-evenly;align-items:center;gap:8px;text-align:center;line-height:1.23;font-size:clamp(16px,4.6vw,1rem)}
+.memoryCount span{display:grid;flex:1}
+.memoryCount b{color:var(--gold);font-size:1.18em}
+#stage .sum{min-height:2lh;max-width:100%;line-height:1.2;align-content:center}
+#stage .pots,#stage .vis{max-width:min(100%,max(238px,44svh))}
+#stage .pot{min-width:0;min-height:0;width:100%}
+#stage .rule{min-height:3lh;align-content:center}
+#stage .routeActions button{font-size:clamp(16px,4.3vw,1rem);min-height:54px;padding-inline:4px}
+#fb{min-height:2.4em;font-size:clamp(19px,5.2vw,1.22rem);margin-top:8px;line-height:1.2}
+#fb.ok{color:var(--ok);font-weight:bold}
+#moHint{min-height:3lh;align-content:center}
+#sheet:has(.mo){margin-block:clamp(0px,calc((100svh - 738px)*.40),136px) auto}
+#sheet:has(.salon){margin-block:clamp(0px,calc((100svh - 710px)*.41),120px) auto}
+.roomMessage{min-height:2lh}
+.roomFrame{position:relative}
+#roomBoard .matchedTile{position:absolute;width:calc(100% / var(--cols));height:calc(100% / var(--rows));pointer-events:none;z-index:10!important}
+.matchedTile span{position:absolute;inset:2% 2.5% 4%;display:grid;place-items:center;padding:9%;color:var(--tone);fill:currentColor;border-radius:16%;border:2px solid #ffe4a8;background:radial-gradient(ellipse at 38% 30%,#604283,#1b1b41 75%);box-shadow:0 0 14px #ffd471}
+@media(max-height:700px){
+ #stage{gap:7px}
+ #stage .memoryFooter{height:54px}
+ #stage .memoryFooter .btn{min-height:48px}
+ #stage .puzzle.memorySet{max-width:min(100%,315px,calc(45svh * var(--cols) / var(--rows)))}
+ #stage .puzzle.route,#stage .puzzle.tokens{max-width:min(100%,48svh)}
+}
+#board .contactRay{position:absolute;height:6px;border-radius:20px;z-index:9;transform-origin:0 50%;background:linear-gradient(90deg,transparent,var(--ray),#fff);box-shadow:0 0 9px var(--ray);pointer-events:none}
+#board #fx{z-index:8}
+#board .tile.softHit{box-shadow:inset 0 0 0 3px #ffd06b}
+/* La opción «Columna» y el consejo del guardián caben con la letra grande. */
+.modeOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.modeOptions:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.modeOptions button{font-size:clamp(16px,4.7vw,1.08rem);min-width:0;gap:4px;line-height:1.13}
+.powerPanel .plhead h2{font-size:clamp(22px,6.6vw,1.6rem)}
+.powerPanel p{line-height:1.2}
+@media(max-height:740px),(max-width:365px){
+ .powerPanel .plhead{align-items:center;gap:5px;margin-bottom:0}
+ .powerPanel .plhead h2{font-size:clamp(20px,5.6vw,25px)}
+ .powerPanel .plhead #x{padding-inline:7px;font-size:17px}
+ .powerPanel h3{margin:8px 0;font-size:clamp(19px,5.7vw,23px)}
+ .powerPanel .modeOptions button{padding:4px 0}
+ .powerPanel .modeOptions button svg{width:34px;height:34px}
+ .powerPanel p{font-size:clamp(16px,4.6vw,20px);margin:7px auto 10px}
+ .powerPanel #setPower{font-size:clamp(19px,5.6vw,23px);min-height:50px}
+ .mission #beforeBoss{padding:9px 7px;gap:5px;grid-template-columns:24px 1fr 14px}
+ .mission #beforeBoss b,.mission #beforeBoss small{font-size:clamp(17px,4.8vw,20px)}
+ .mission .pltip{font-size:clamp(17px,4.6vw,20px);line-height:1.2}
+ .mission .missionNumbers :is(b,.missionPar){font-size:clamp(17px,4.7vw,20px)}
+}

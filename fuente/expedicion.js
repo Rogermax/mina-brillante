@@ -8,29 +8,41 @@ function parejas(st,d,done){
  const deck=shuffle([...ids,...ids]);
  let first=null,left=n,errors=d<4?3:d<9?2:1,locked=true;
  st.innerHTML=`<p class="q">Recuerda las parejas</p>
-  <div class="puzzle" style="--cols:${n===3?3:4}">${deck.map((id,i)=>`<button disabled aria-label="${nombres[id]}">${U(figuras[id])}</button>`).join('')}</div>
-  <button class="btn green">Ocultar y jugar</button>`;
- const cards=[...st.querySelectorAll('.puzzle button')],q=st.querySelector('.q');
- const hide=i=>{const b=cards[i];b.innerHTML='?';b.className='covered';b.disabled=false;b.ariaLabel='Carta '+(i+1)};
- const show=i=>{const b=cards[i];b.innerHTML=U(figuras[deck[i]]);b.className='';b.disabled=true;b.ariaLabel=nombres[deck[i]]};
- const status=()=>q.textContent=`Parejas ${n-left}/${n} · Fallos permitidos ${errors}`;
+  <div class="puzzle memorySet" style="--cols:${n===3?3:4};--rows:${n===3?2:n/2}">${deck.map(id=>`<button disabled aria-label="${nombres[id]}">${U(figuras[id])}</button>`).join('')}</div>
+  <div class="memoryFooter"><button class="btn green">Ocultar y jugar</button>
+   <div class="memoryCount" role="status" hidden></div></div>`;
+ const cards=[...st.querySelectorAll('.puzzle button')],q=st.querySelector('.q'),meter=st.querySelector('.memoryCount');
+ const flip=(i,up)=>{
+  const b=cards[i];
+  b.innerHTML=up?U(figuras[deck[i]]):U('em-raiz');
+  b.className=up?'open':'covered';
+  b.disabled=up;
+  b.ariaLabel=up?nombres[deck[i]]:'Carta '+(i+1);
+  if(!RM)b.animate([{transform:'perspective(520px) rotateY(-80deg)'},{transform:'perspective(520px) rotateY(0deg)'}],{duration:225,easing:'ease-out'});
+ };
+ const status=()=>{
+  q.textContent=left?'Busca dos iguales':'¡Todas las parejas!';
+  meter.innerHTML=`<span>Parejas <b>${n-left} / ${n}</b></span><span>${errors?'Fallos libres':'Sin fallos libres'} ${errors?' <b>'+errors+'</b>':''}</span>`;
+ };
  st.querySelector('.btn').onclick=e=>{
-  e.currentTarget.remove();cards.forEach((b,i)=>hide(i));status();locked=false;
+  e.currentTarget.hidden=true;meter.hidden=false;
+  cards.forEach((b,i)=>flip(i,false));status();locked=false;
  };
  cards.forEach((b,i)=>b.onclick=()=>{
   if(locked||b.disabled)return;
-  show(i);
+  flip(i,true);
   if(first===null){first=i;return}
   const a=first;first=null;
   if(deck[a]===deck[i]){
    cards[a].className=b.className='matched';left--;status();tone(780);
+   if(!RM)for(const card of [cards[a],b])card.animate([{filter:'brightness(1)'},{filter:'brightness(1.35)'},{filter:'brightness(1)'}],{delay:160,duration:280});
    if(!left){locked=true;done(true)}
   }else if(!errors){
-   locked=true;cards.forEach((c,j)=>{if(!c.disabled)show(j)});
+   locked=true;cards.forEach((c,j)=>{if(!c.disabled)flip(j,true)});
    cards[a].className=b.className='miss';done(false,'Estas dos eran distintas. Mira dónde estaban sus parejas.');
   }else{
    locked=true;errors--;q.textContent='Son distintas';
-   setTimeout(()=>{hide(a);hide(i);status();locked=false},1300);
+   setTimeout(()=>{if(!st.isConnected)return;flip(a,false);flip(i,false);status();locked=false},1300);
   }
  });
 }
@@ -55,7 +67,7 @@ function cambio(st,d,done){
  bs.forEach((b,i)=>b.onclick=()=>{const v=values[i];if(!chosen.delete(v))chosen.add(v);update()});
  update();
  check.onclick=()=>{
-  check.remove();bs.forEach(b=>b.disabled=true);
+  check.disabled=true;bs.forEach(b=>b.disabled=true);
   const sum=[...chosen].reduce((s,v)=>s+v,0);
   done(sum===target,`Suman ${sum}. Una solución es ${solution.join(' + ')} = ${target}.`);
  };
@@ -108,7 +120,7 @@ function ruta(st,d,done){
    b.innerHTML=id?U(id):walk.includes(i)?'•':'';
   });
   if(pos===exit&&found===gems.length){
-   st.querySelector('.routeActions').remove();done(true);
+   undo.disabled=help.disabled=true;done(true);
   }else if(!left)q.textContent='Sin pasos. Prueba a deshacer.';
   else if(pos===exit)q.textContent=`Faltan gemas · Pasos ${left}`;
  };
@@ -116,7 +128,7 @@ function ruta(st,d,done){
  undo.onclick=()=>{walk.pop();draw()};
  help.onclick=()=>{
   if(help.dataset.confirm!=='yes'){help.dataset.confirm='yes';help.textContent='¿Saltar ronda?';return}
-  st.querySelector('.routeActions').remove();
+  undo.disabled=help.disabled=true;
   cells.forEach((b,i)=>{b.disabled=true;b.innerHTML=path.map((j,k)=>j===i?k:'').filter(k=>k!=='').join('·');b.className=path.includes(i)?'visited':'rock'});
   q.textContent='Del 0 al '+(path.length-1);
   done(false,'Los números indican el orden de los pasos.');
@@ -143,16 +155,18 @@ function lanterns(){
  return `<div class="lanterns"><div>${[0,1,2].map(i=>`<span class="${S.lamps[i]?'lit':''}">${U('s-lamp')}</span>`).join('')}</div>
  <div><b>Expedición ${S.trips+1} · ${S.lamps.length}/3</b><br>Tres juegos distintos te dan un imán.</div></div>`;
 }
-function training(reward=S.lives<MAXL?'vida':'bomb',fromRail=false){
+function training(reward=mindPrize(),fromRail=false){
  regen();newDay();
- if(reward==='vida'&&S.lives>=MAXL)reward='bomb';
- const items={vida:{s:'s-heart',n:'Vida'},...BOO};
- const reason='una '+items[reward].n.toLowerCase();
+ const pool=availablePowers();
+ const items={vida:{s:'s-heart',n:'Vida'},...Object.fromEntries(pool.map(id=>[id,BOO[id]]))};
+ if(!pool.length)items.pico={s:'s-pico',n:'Pico'};
+ if(!items[reward]||reward==='vida'&&S.lives>=MAXL)reward=mindPrize();
+ const reason=article(reward);
  sheet(`<button class="x" id="x">Cerrar</button><h2 class="mindTitle">Mente</h2>
   ${fromRail?'<div class="railPrompt">Completa un reto para ganar una señal para el tren y el premio que elijas.</div>':''}
   ${lanterns()}
   <h3 class="mindSub">¿Qué quieres ganar?</h3>
-  <div class="rewards">${Object.entries(items).map(([id,it])=>`<button data-reward="${id}" aria-pressed="${id===reward}" ${id==='vida'&&S.lives>=MAXL?'disabled':''}>${U(it.s)}<span>${it.n}<small>${id==='vida'?S.lives+'/'+MAXL:'× '+S.bo[id]}</small></span></button>`).join('')}</div>
+  <div class="rewards" style="--count:${Object.keys(items).length}">${Object.entries(items).map(([id,it])=>`<button data-reward="${id}" aria-pressed="${id===reward}" ${id==='vida'&&S.lives>=MAXL?'disabled':''}>${U(it.s)}<span>${it.n}<small>${id==='vida'?S.lives+'/'+MAXL:'× '+(S.bo[id]??S.inv[id])}</small></span></button>`).join('')}</div>
   <h3 class="mindSub">Elige un juego</h3>
   ${gameMenu()}
   <button class="btn ghost" id="dailyLink">Cofre del día · ${S.chest===today()?'abierto':Math.min(3,S.exDone)+'/3'}</button>`);
@@ -166,7 +180,7 @@ function training(reward=S.lives<MAXL?'vida':'bomb',fromRail=false){
 }
 function grantLife(){
  regen();
- if(S.lives>=MAXL){giveItem('bomb',1);return 'una bomba porque ya tienes todas las vidas'}
+ if(S.lives>=MAXL){const alt=mindPrize();giveItem(alt,1);return article(alt)+' porque ya tienes todas las vidas'}
  const gain=talents().balsamo&&S.lives+2<=MAXL?2:1;
  S.lives+=gain;regen();
  if(gain===2)return 'dos vidas';

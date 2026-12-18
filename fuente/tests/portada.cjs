@@ -14,7 +14,7 @@ const root=process.env.VALLE_URL||'http://127.0.0.1:'+(Number(process.argv[2])||
   await p.goto(root+'?ensayo=1',{timeout:45000});
   await tap('#homeMenu');await tap('#mWhy');
   await tap('#learnExtras');
-  assert.equal(await p.locator('.learnList p').count(),5);
+  assert.equal(await p.locator('.learnList p').count(),8);
   assert(await p.locator('main').evaluate(el=>el.inert));
   await p.keyboard.press('Escape');
   assert(await p.locator('#ov').isHidden());
@@ -22,7 +22,7 @@ const root=process.env.VALLE_URL||'http://127.0.0.1:'+(Number(process.argv[2])||
   await p.keyboard.press('Enter');
   await p.waitForSelector('.lessonLit');
   await p.keyboard.press('Escape');await p.waitForSelector('#stay');await p.keyboard.press('Escape');
-  for(const n of [9,5]){
+  for(const n of [2,4,4,3]){
    assert.equal(await p.locator('.lessonLit').count(),n);
    const id=await ev('G.cells.findIndex(q=>q&&PE.get(q.id)?.classList.contains("lessonLit"))');
    await tap('.tile[data-i="'+id+'"]');

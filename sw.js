@@ -1,5 +1,5 @@
 // La entrada y la campaña funcionan también cuando no hay red.
-const CACHE='mina-3.9';
+const CACHE='mina-4.0';
 const CORE=['index.html','mina.html','valle.html','manifest.webmanifest','icon-192.png','icon-512.png',
  'fuente/tren/arte/cobre.webp','fuente/tren/arte/jardin.webp','fuente/tren/arte/aurora.webp'];
 const PREVIEW=['comparar.html','fuente/caverna.webp','fuente/mapa.webp','fuente/cielo.webp','fuente/panorama.webp',

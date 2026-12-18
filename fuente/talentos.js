@@ -38,23 +38,23 @@ const Talents=(()=>{
   {id:'forja',name:'Forja',color:'#f9c36b',icon:'em-forja',focus:'Combina poderes',start:'Cada poder activado contra un jefe le quita un punto más.',
    small:[
     ['chispa','Chispa','s-dynH','Gana 15 puntos de marcador al crear un poder.'],
-    ['mechas','Mecha','s-dynV','La dinamita acumula un 8 % de daño adicional contra rocas y jefes.'],
+    ['mechas','Mecha','s-dynV','El cohete acumula un 8 % de daño adicional contra rocas y jefes.'],
     ['honda','Onda','s-bomb','Las bombas acumulan un 8 % de daño adicional contra rocas y jefes.'],
     ['destello','Destello','s-star','Las estrellas acumulan un 7 % de daño adicional contra rocas y jefes.'],
     ['dupla','Dúo','s-sello','Gana 30 puntos de marcador por poder vecino que se combine.'],
     ['residuo','Ceniza','s-cry','Los poderes acumulan un 3 % de gemas extra en los objetivos.']
    ],
    crowns:[
-    ['taller','Taller','s-dynH','Empieza los niveles de la mina con una dinamita adicional.'],
+    ['taller','Taller','s-dynH','Empieza los niveles de la mina con un cohete adicional.'],
     ['radio','Gran onda','s-bomb','Las bombas alcanzan también las casillas a tres pasos del centro.'],
-    ['cruz','Cruce','s-dynV','La dinamita también alcanza las dos casillas contiguas del otro eje.'],
+    ['cruz','Cruce','s-dynV','El cohete también alcanza las dos casillas contiguas del otro eje.'],
     ['cometa','Cometa','s-star','Al combinar dos poderes, recoge un 50 % más de gemas de objetivo.'],
     ['yunque','Yunque','s-bomb','Una gema menos para crear bombas y estrellas.'],
-    ['fusion','Fusión','s-star','Una gema menos para crear dinamita. Empiezas los niveles difíciles con una bomba.']
+    ['fusion','Fusión','s-star','Una gema menos para crear cohetes. Empiezas los niveles difíciles con una bomba.']
    ]},
   {id:'tiempo',name:'Tiempo',color:'#83ceff',icon:'em-tiempo',focus:'Gana jugadas',start:'Empiezas cada nivel con un movimiento más.',
    small:[
-    ['pausa','Pausa','s-boot','Recarga un 1 % de movimiento por jugada.'],
+    ['pausa','Respiro','s-boot','Recarga un 1 % de movimiento por jugada.'],
     ['ritmo','Ritmo','s-cart','Recarga un 4 % de movimiento al tocar un grupo de cinco o más.'],
     ['soplo','Soplo','s-dynH','Recarga un 3 % de movimiento al tocar un poder.'],
     ['relevo','Relevo','s-bomb','Recarga un 6 % de movimiento al combinar poderes.'],
@@ -152,6 +152,51 @@ const Talents=(()=>{
   link(right[3].band[7],left[2].band[3]);
   link(right[5].band[7],left[4].band[3]);
  }
+ // Los antiguos rangos son estrellas del mismo mapa. Cada nivel conserva
+ // el precio que se pagó y puede recuperarse como cualquier otro talento.
+ const lanes=[
+  [
+   ['guante','Guante','s-guante',[2,6,10],'Añade un guante gratis por nivel para intercambiar dos piezas vecinas.'],
+   ['iman','Imán','s-iman',[8,14],'Añade un imán por nivel para teñir las gemas de alrededor.']
+  ],[
+   ['pico','Pico','s-pico',[4,7,11],'Añade un pico gratis por nivel. Rompe una pieza o golpea una roca.'],
+   ['cinturon','Cinturón','s-belt',[18],'Al terminar el nivel guardas una herramienta sobrante de cada tipo.']
+  ],[
+   ['rumbo','Puntería','s-dynV',[3],'Con Ajustar poderes puedes orientar los cohetes en fila o columna, incluso los que ya tienes.'],
+   ['molde','Elección','s-bomb',[5],'Con Ajustar poderes puedes crear un cohete en lugar de una bomba, o elegir un poder menor.'],
+   ['mecha','Mecha corta','s-dynH',[8],'Empiezas cada nivel con un cohete adicional.'],
+   ['racha','Racha','s-st',[10],'Recibes un cohete a partir de dos victorias seguidas.'],
+   ['estrella','Estrella fugaz','s-star',[16],'Empiezas los niveles difíciles con una estrella cuando la hayas desbloqueado.']
+  ],[
+   ['botas','Botas','s-boot',[2,9],'Añade un movimiento al principio de cada nivel.'],
+   ['vida','Corazón','s-heart',[2,8],'Aumenta en una vida tu capacidad máxima.']
+  ],[
+   ['oro','Bolsa de oro','s-coin',[3,7],'Suma un 25 % a las monedas por nivel.'],
+   ['cofre','Cofre grande','s-chest',[7],'Duplica las ayudas y monedas del cofre diario.']
+  ],[
+   ['sabio','Mente sabia','s-brain',[6,10],'Cada ejercicio superado te da un punto de esfuerzo más.']
+  ]
+ ];
+ const extras=[],legacy=new Map();
+ lanes.forEach((lane,b)=>{
+  const angle=(b-1)*Math.PI/3,branch=[];
+  let prev=gates[b];
+  for(const [effect,name,icon,costs,desc] of lane)costs.forEach((price,j)=>{
+   const key=effect+(j+1),radius=[172,256,354,444,534][branch.length];
+   const id=['rumbo','molde'].includes(effect)?effect:'mina-'+key;
+   const title=name+(costs.length>1?' '+(j+1):'');
+   const step=node(id,b,radius*Math.cos(angle),radius*Math.sin(angle),'skill',price,[effect,title,icon,desc]);
+   if(id!==effect){legacy.set(key,id);if(!j)legacy.set(effect,id)}
+   link(prev,step);prev=step;branch.push(step);
+  });
+  extras.push(branch);
+ });
+ function migrate(s){
+  const ids=new Set((Array.isArray(s.talents)?s.talents:[]).filter(id=>id!=='raiz'&&byId.has(id)));
+  if(Array.isArray(s.tree))for(const old of s.tree)if(legacy.has(old))ids.add(legacy.get(old));
+  s.talents=[...ids];
+  delete s.tree;
+ }
  // Un punto ya aprendido sirve de origen. Se minimiza el coste, no la distancia gráfica.
  function paths(owned){
   const dist=new Map(),prev=new Map(),q=[];
@@ -222,6 +267,6 @@ const Talents=(()=>{
   return {base:Math.round(base*(1+.2*(a.fortuna||0)+.03*(a.veta||0)))+fixed,
    rush:Math.round(rush*(1+.05*(a.sobrante||0)))};
  }
- return {schools,nodes,edges,byId,groups,gates,core,paths,levels,learn,refund,echo,campaign,mental,earnings};
+ return {schools,nodes,edges,byId,groups,gates,extras,migrate,core,paths,levels,learn,refund,echo,campaign,mental,earnings};
 })();
 if(typeof module!=='undefined')module.exports=Talents;

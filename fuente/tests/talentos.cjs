@@ -1,8 +1,18 @@
 const assert=require('node:assert/strict');
 const M=require('../engine'),T=require('../talentos');
 const pool={pe:4000,talents:[]};
-assert.equal(T.byId.size,403);
-assert.equal(T.nodes.length,403);
+assert.equal(T.byId.size,426);
+assert.equal(T.nodes.length,426);
+// El mismo guardado se puede cargar varias veces. Se respetan los precios ya pagados.
+const old={pe:4,tree:['guante1','vida1','oro1','botas','pico1','pico2','mecha1'],talents:['tiempo']};
+T.migrate(old);
+assert(!('tree' in old));
+assert.deepEqual(old.talents,['tiempo','mina-guante1','mina-vida1','mina-oro1','mina-botas1','mina-pico1','mina-pico2','mina-mecha1']);
+assert.equal(T.levels(old.talents).pico,2);
+const once=structuredClone(old);
+T.migrate(old);assert.deepEqual(old,once);
+assert.equal(T.refund(old,7),2+2+3+2+4+7+8);
+assert.deepEqual(old,{pe:32,talents:['tiempo']});
 const routes=T.paths([]);
 const counts={};
 for(const n of T.nodes){
@@ -24,11 +34,11 @@ for(const n of T.nodes){
  if(n.kind==='small')counts[n.effect]=(counts[n.effect]||0)+1;
  T.learn(pool,n.id);
 }
-assert.equal(pool.talents.length,402);
+assert.equal(pool.talents.length,425);
 assert.equal(Object.keys(counts).length,36);
 assert(Object.values(counts).every(n=>n===10));
 const all=T.levels(pool.talents);
-assert.equal(Object.keys(all).length,78);
+assert.equal(Object.keys(all).length,92);
 const spent=4000-pool.pe;assert.equal(T.refund(pool,500),spent);assert.equal(pool.pe,4000);
 const base={pow:[5,7,9],ini:[],extra:0,bias:0};
 const L={moves:10,map:['....','....','....','....'],colors:4,goals:{gems:{0:200}},cls:'N'};

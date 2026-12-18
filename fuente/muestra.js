@@ -1,6 +1,6 @@
 // Las muestras solo viven en la pestaña. Nunca leen ni escriben la partida habitual.
 const samples={
- guia:'Práctica del primer nivel',
+ guia:'Práctica del primer nivel',forja:'Práctica de poderes',
  libre:'Partida de prueba',arbol:'Árbol de prueba',novato:'Primera visita',regreso:'Vuelta a la mina'
 };
 const sample=Object.prototype.hasOwnProperty.call(samples,params.get('prueba'))?params.get('prueba'):'';
@@ -10,6 +10,10 @@ function sampleState(){
  const data={seen:true,sound:false,stars:{},pe:0,peTotal:0,talents:[]};
  if(sample==='arbol'){
   data.pe=data.peTotal=95;
+ }else if(sample==='forja'){
+  data.lvl=21;
+  data.pe=data.peTotal=40;
+  for(const id of ['rumbo','molde'])Talents.learn(data,id);
  }else if(duel){
   const advanced=sample==='regreso';
   data.lvl=advanced?50:trialLevel;
@@ -31,6 +35,11 @@ function openSample(){
  if(sample==='guia')return launchCampaign(1);
  document.querySelector('.hud').insertAdjacentHTML('beforeend',`<div class="sampleBar">
   <a href="comparar.html" aria-label="Volver a las propuestas">‹ Propuestas</a><span>${samples[sample]}</span></div>`);
+ if(sample==='forja'){
+  startLevel(21,[],false);
+  $('#helpline').textContent='Toca Ajustar para elegir qué crear con las nueve gemas azules.';
+  return;
+ }
  if(duel)return preLevel(trialLevel);
  if(sample==='arbol')return constellation();
  const routes={mosaico:mosaic,agua:()=>room('agua'),astro:()=>room('astro'),mente:()=>training(),mina:()=>preLevel(1)};

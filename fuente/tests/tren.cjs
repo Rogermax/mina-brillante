@@ -57,7 +57,7 @@ const wk=!!process.env.WEBKIT;
     await p.waitForFunction(()=>__ev('!busy||G.over'));
     const point=await ev(`(()=>{
      if(G.over)return;
-     const i=MINA.scored(G)[0].i,b=$('#board').getBoundingClientRect();
+     const i=Lessons.target(MINA,G,cur.lesson)[0]??MINA.scored(G)[0].i,b=$('#board').getBoundingClientRect();
      return [b.x+(i%G.W+.5)*cell,b.y+(Math.floor(i/G.W)+.5)*cell];
     })()`);
     if(!point)break;
@@ -82,7 +82,7 @@ const wk=!!process.env.WEBKIT;
   assert.deepEqual(await ev('[S.lvl,S.tren.wins]'),[2,1]);
   await act('build');await act('work','.rwRight');await snap('cabina');
   console.log('Primer nivel, repetición y cobro verificados.');
-  await act('mind');await tap('[data-reward=star]');await tap('[data-game=parejas]');await tap('#go');
+  await act('mind');await tap('[data-reward=pico]');await tap('[data-game=parejas]');await tap('#go');
   for(let turn=0;turn<3;turn++){
    await p.waitForFunction(i=>__ev('run.i')===i&&document.querySelector('#stage:not([data-answered]) .puzzle'),turn);
    const pairs=await p.locator('.puzzle button').evaluateAll(bs=>{
@@ -95,7 +95,7 @@ const wk=!!process.env.WEBKIT;
   await p.waitForSelector('#ok');await snap('mente');
   assert.match(await p.locator('#sheet').innerText(),/señal para el tren/);
   await tap('#ok');
-  assert.deepEqual(await ev('[S.tren.brain,S.bo.star]'),[1,2]);
+  assert.deepEqual(await ev('[S.tren.brain,S.inv.pico]'),[1,1]);
   assert.equal(await p.locator('#railScreen').count(),1);
   const state=await ev('JSON.stringify(S.tren)');
   await act('close');await tap('#goValley');await p.waitForSelector('.trainWindow');await snap('valle-progreso');
@@ -105,7 +105,7 @@ const wk=!!process.env.WEBKIT;
   if(!wk)await c.setOffline(true);
   await tap('#railNav');await p.waitForSelector('#railScreen');
   assert.equal(await ev('JSON.stringify(S.tren)'),state);
-  console.log('Tres rondas de memoria, señal, poder, regreso y saldos independientes verificados.');
+  console.log('Tres rondas de memoria, señal, pico, regreso y saldos independientes verificados.');
   // A partir de aquí se inyecta el material que requeriría ganar 118 partidas más.
   await ev('S.coins=4285;S.tren.wins=118;S.tren.brain=24;save();openRail()');
   for(let id=2;id<24;id++){
@@ -137,15 +137,18 @@ const wk=!!process.env.WEBKIT;
   }
   assert.deepEqual(await ev('[S.coins,S.tren.wins,S.tren.brain,S.tren.built]'),[0,0,0,24]);
   assert.equal(await ev('passOpts(2).trainMoves'),3);
-  assert.deepEqual(await ev('passOpts(10).trainPowers'),['dyn']);
+  assert.deepEqual(await ev('passOpts(10).trainPowers'),[]);
+  await ev('S.lvl=121;save()'); // Coincide con las 120 victorias simuladas.
+  assert.deepEqual(await ev('passOpts(10).trainPowers'),['bomb','dyn']);
   assert.deepEqual(await ev('passOpts(1).trainPowers'),['bomb']);
+  assert.deepEqual(await ev('passOpts(130).trainPowers'),['dyn']);
   await act('atlas');assert.equal(await p.locator('.rwPlace:disabled').count(),0);
   await snap('completo');
   await act('place');await act('work','.rwRight');
   assert.match(await p.locator('.rwRight h3').innerText(),/Servicio 1/);
   await ev('Rail.earn(S,"wins",3);Rail.earn(S,"brain");save();openRail()');
   await act('build');await reloadTrain();
-  assert.deepEqual(await ev('[S.coins,S.bo.dyn,S.tren.trips,S.tren.built]'),[70,2,1,24]);
+  assert.deepEqual(await ev('[S.coins,S.bo.dyn,S.tren.trips,S.tren.built]'),[70,1,1,24]);
   await act('close');await tap('#goValley');await p.waitForSelector('.trainWindow');
   await snap('valle-final');
   await tap('.trainWindow');await p.waitForSelector('.rwRide');

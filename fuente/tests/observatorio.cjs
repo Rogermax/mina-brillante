@@ -36,11 +36,11 @@ const {chromium}=require('playwright');
   }
   await p.goto(url+'?prueba=guia');
   await p.waitForSelector('.pc.lessonLit',{timeout:5500});
-  assert.equal(await p.locator('.pc.lessonLit').count(),9);
+  assert.equal(await p.locator('.pc.lessonLit').count(),2);
   assert.match(await p.locator('#helpline').innerText(),/rubí/);
-  const pos=await ev('MINA.scored(G)[0].i');
+  const pos=await ev('Lessons.target(MINA,G,1)[0]');
   await tap(`.tile[data-i="${pos}"]`);
-  assert.equal(await ev('G.goal.g[0]'),3);
+  assert.equal(await ev('G.goal.g[0]'),10);
   assert.equal(await ev('G.used'),1);
   await p.waitForFunction(()=>__ev('!busy'));
   await tap('#bQuit');await tap('#leave');

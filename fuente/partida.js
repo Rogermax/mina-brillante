@@ -24,12 +24,31 @@ function recoverCampaign(){
  const game=MINA.resume(pending.game);
  if(!game)return false;
  G=game;
- cur={...level,L:G.L,lesson:learningLevel(level.k)};
+ // No se reconstruye un tablero de la versión anterior. Los poderes que el
+ // jugador ya pagó se mantienen, y los siguientes respetan su progreso.
+ const previous=G.powerTier==null;
+ G.powerTier??=availablePowers().length;
+ if(previous&&!DEP()&&!G.over&&[10,20].includes(level.k)){
+  // Conserva los golpes ya dados y suma solo los movimientos nuevos. Un
+  // guardián todavía en pie necesita al menos un último golpe del jugador.
+  const revised=LV(level.k),boss=G.cells.find(c=>c?.boss);
+  if(boss&&revised.bossHp<boss.max){
+   G.moves+=Math.max(0,revised.moves-G.L.moves);
+   G.goal.b=boss.hp=Math.max(1,revised.bossHp-(boss.max-boss.hp));
+   boss.max=revised.bossHp;
+   G.L=revised;
+  }
+ }
+ const lesson=previous&&level.k!==1?0:level.lesson??learningLevel(level.k);
+ cur={...level,L:G.L,lesson};
+ if(lesson===3)cur.lessonPick??=toolCount('pico')>0;
  presentBoard(true);
  if(G.over)endLevel();
  else{
-  sheet(`<h2>${cur.season?eventStage(cur.season):'Nivel '+cur.k} en pausa</h2>
-   <p class="center">Te quedan <b>${G.moves} movimientos</b>. Tienes ${fmt(G.score)} puntos.</p>
+  const progress=cur.lesson===1?'Sigue recogiendo grupos de rubíes.':
+   G.moves===1?'Te queda un movimiento.':'Te quedan '+G.moves+' movimientos.';
+  sheet(`<h2>${cur.season?eventStage(cur.season):'Nivel '+cur.k}</h2>
+   <p class="center">${progress}</p>
    <button class="btn green" id="resumeLevel">Seguir jugando</button>
    <button class="btn ghost" id="stopLevel">Salir del nivel</button>`);
   $('#resumeLevel').onclick=()=>{closeSheet();applyLesson();idle()};
@@ -40,11 +59,12 @@ function recoverCampaign(){
 function pauseGame(){
  if(busy||!G||G.over)return;
  const mar=cur.k==='m',campaign=typeof cur.k==='number'&&!sample;
- const free=cur.lesson===1||cur.k==='e';
- sheet(`<h2>${campaign?'Nivel '+cur.k+' en pausa':'¿Salir del nivel?'}</h2>
-  ${campaign?'<p class="center">Si cierras la aplicación, podrás continuar desde esta jugada.</p>':''}
+ const practice=sample==='guia'||sample==='forja';
+ const free=practice||cur.lesson===1||cur.k==='e';
+ sheet(`<h2>¿Salir del nivel?</h2>
+  ${campaign&&!free?'<p class="center">También puedes cerrar el juego. Guardamos esta jugada para cuando vuelvas.</p>':''}
   <button class="btn green" id="stay">Seguir jugando</button>
-  <button class="btn ghost" id="leave">${mar?'Terminar el maratón':free?'Salir sin perder vidas':'Abandonar · Pierdes una vida'}</button>`);
+  <button class="btn ghost" id="leave">${mar?'Terminar el maratón':practice?'Volver a mis niveles':free?'Salir sin perder vidas':'Abandonar · Pierdes una vida'}</button>`);
  $('#stay').onclick=()=>{closeSheet();applyLesson();idle()};
  $('#leave').onclick=()=>{
   closeSheet();
@@ -52,22 +72,25 @@ function pauseGame(){
    const event=!!cur.season;
    cur.closed=true;retBoost();save();backToMap();
    if(event)seasonRoom();
-   else if(sample==='guia')location.assign(Journey.link('index.html'));
+   else if(practice)location.assign(Journey.link('index.html'));
   }else if(mar)marEnd();else lose();
  };
 }
 function startLevel(k,boosters,helped,nInv=0){
  const L=k==='m'?marL(0):LV(k),po=passOpts(k);
- // La primera lección y sus reintentos siempre ofrecen dos grupos de rubíes.
- const lesson=learningLevel(k),intro=lesson===1;
- const seed=duel&&k===trialLevel?31000+k:intro?20261216:undefined;
+ const lesson=learningLevel(k);
+ const powerTier=availablePowers().length;
+ const presentation=Lessons.setup(MINA,L,k===1&&!DEP()?1:lesson,{...po,powerTier});
+ // En los tableros que enseñan un poder se empieza en modo automático.
  G=MINA.newGame(L,{
-  seed,boosters:[...boosters,...po.ini],
+  seed:duel&&k===trialLevel?31000+k:undefined,...presentation,
+  powerTier,boosters:[...boosters,...po.ini],
   extraMoves:po.extra,pow:po.pow,rockMinus:po.rockMinus,bias:po.bias,up:S.up||{},
   talents:po.talents,echo:po.echo,guardian:po.guardian
  });
- cur={k,L,helped,intro,lesson,season:k==='e'?eventToken():null,extra:0,tools:toolsPerLevel(po.talents),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};
+ cur={k,L,helped,lesson,season:k==='e'?eventToken():null,extra:0,tools:toolsPerLevel(po.talents),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};
  if(po.village?.pick)cur.tools.pico++;
+ if(lesson===3)cur.lessonPick=toolCount('pico')>0;
  if(typeof k==='number'){
   S.seen=true;
   const history=st(k);history.a++;
@@ -89,9 +112,10 @@ function presentBoard(restored){
  $('#frame').className='frame fr-'+(S.frame||'base');
  shownSc=G.score;$('#map').hidden=true;$('#play').hidden=false;window.scrollTo(0,0);
  applyLesson();
- build();applySnap(G.cells,true);hudPlay(0);drawTools();idle();
+ hudPlay(0,false);drawTools();
+ build();applySnap(G.cells,true);markBig();idle();
  $('#helpline').textContent=k==='m'?`Maratón · tramo 1 · récord ${S.marBest||0}`:tip||'Toca un grupo de gemas del mismo color.';
- if(!restored&&S.hints!==false&&tip&&!S.rb&&(L.goals.rocks||L.goals.gold))setTimeout(()=>{
+ if(!restored&&!Lessons.demos[cur.lesson]&&S.hints!==false&&tip&&!S.rb&&(L.goals.rocks||L.goals.gold))setTimeout(()=>{
   if(G===game&&!G.used)for(const p of G.cells)if(p&&(p.k==='r'||p.k==='n')){
    const el=PE.get(p.id);el?.classList.add('hint');setTimeout(()=>el?.classList.remove('hint'),9000);
   }
@@ -101,10 +125,10 @@ function presentBoard(restored){
   if(m)$('#helpline').textContent=m==='boss'?guardHelp():MTIP[m];
  }
  if(cur.season)$('#helpline').textContent=L.tip||goalText(L);
- else if(k===5&&!S.rb&&S.lvl===5&&!G.used)$('#helpline').textContent='Puedes tocar una herramienta para ver cómo se usa. Tócala otra vez para guardarla.';
+ else if(k===6&&!S.rb&&S.lvl===6&&!G.used)$('#helpline').textContent='Toca una herramienta para ver cómo se usa.';
  $('#crackL').innerHTML='';drawIce();applyLesson();
  if(!restored)giftFx();
- if(S.pet==='topo'&&k!=='m'&&!cur.molePlayed&&!G.used){
+ if(S.pet==='topo'&&!Lessons.demos[cur.lesson]&&k!=='m'&&!cur.molePlayed&&!G.used){
   setTimeout(()=>{if(G===game&&!G.over&&!busy&&!G.used&&$('#ov').hidden)petTopo()},G.bIds.length?1200:650);
  }
 }
@@ -121,8 +145,18 @@ function boardSize(){
  const style=getComputedStyle(area),across=style.display==='grid';
  const wide=style.getPropertyValue('--wide-play').trim()==='1';
  const hudHeight=$('.hud').offsetHeight;
- let w=width,h=height-hudHeight-(height<=700?239:270+(S.size-1)*15);
- if(cur?.lesson&&!across)h=height-(height<=700?213:264)-(S.size-1)*26;
+ let w=width,h=height-hudHeight;
+ if(!across){
+  // El espacio de la pista es fijo. Una frase nueva no redimensiona las fichas.
+  const px=n=>parseFloat(n)||0;
+  h-=px(style.paddingTop)+px(style.paddingBottom)+px(getComputedStyle(area.parentElement).paddingTop);
+  for(const item of area.children){
+   const cs=getComputedStyle(item);
+   if(cs.display==='none')continue;
+   h-=px(cs.marginTop)+px(cs.marginBottom);
+   if(item.id!=='frame')h-=item.id==='helpline'?px(cs.minHeight):item.offsetHeight;
+  }
+ }
  if(wide){
   area.style.setProperty('--top-bar',hudHeight+'px');
   w=parseFloat(style.gridTemplateColumns)||width*.53;
@@ -131,7 +165,7 @@ function boardSize(){
   w=width-Math.max(232,Math.min(335,width*.4))-16;
   h=height-14;
  }
- const min=Math.min(across?36:40,(w-20)/G.W);
+ const min=Math.min(across?36:34,(w-20)/G.W);
  return Math.max(12,Math.floor(Math.min(500/G.W,(w-20)/G.W,Math.max(min,(h-20)/G.H))));
 }
 let fitTimer=0;
@@ -154,7 +188,7 @@ if(typeof ResizeObserver!=='undefined'){
 }
 // Una sola insignia por grupo y la misma información al recorrer las casillas con teclado.
 const gemNames=['Rubí','Zafiro','Esmeralda','Topacio','Amatista'];
-const powerNames={dynH:'Dinamita horizontal',dynV:'Dinamita vertical',star:'Estrella',bomb:'Bomba'};
+const powerNames={dynH:'Cohete horizontal',dynV:'Cohete vertical',star:'Estrella',bomb:'Bomba'};
 function markBig(){
  document.querySelectorAll('.pc .mk').forEach(el=>el.remove());
  const info=new Map();
@@ -224,6 +258,7 @@ async function hitTile(i){
  if(busy){if(!armed)bufferTap(i);return}
  if(armed){idle();return toolTap(i)}
  if(!guideTouch(i))return;
+ const demo=Lessons.demos[cur.lesson],usedPower=demo?.item&&G.cells[i]?.p?.startsWith(demo.item);
  const saved=G.savedMoves,fr=MINA.tap(G,i);idle();
  const message=$('#helpline');
  if(!fr){
@@ -236,16 +271,17 @@ async function hitTile(i){
    p?.k==='g'?'Esa gema está sola. Busca dos o más iguales juntas.':'Toca un grupo de gemas junto a esa pieza.';
   tone(196,.17,'sine',.065);return;
  }
+ if(usedPower)S.seenM['practica'+cur.lesson]=1;
  save();
- if(cur.season)message.textContent=cur.L.tip||goalText(cur.L);
+ if(cur.lesson&&!cur.freeMode){if(G.win)message.textContent='¡Objetivo conseguido!'}
+ else if(cur.season)message.textContent=cur.L.tip||goalText(cur.L);
  else if(cur.L.bossHp)message.textContent=guardHelp();
- else if(cur.intro&&G.goal.g[0]>0)message.textContent=G.goal.g[0]===1?'Solo falta un rubí rojo.':'Te faltan '+G.goal.g[0]+' rubíes rojos.';
- else if(!cur.L.mech||G.used>4)message.textContent='El símbolo del grupo indica qué poder puedes crear.';
+ else if(!cur.L.mech||G.used>4)message.textContent=boardHint();
  if(G.savedMoves>saved){
   const b=$('#movesbox').getBoundingClientRect();ptsPop(b.left+b.width/2,b.bottom,'+'+(G.savedMoves-saved)+' mov.');
  }
  $('#moves').textContent=G.moves;await play(fr);hudPlay();await petOwl();applyLesson();
  const next=queued;queued=null;
- if(G.over){if(!RM)await wait(420);endLevel()}
+ if(G.over){await wait(RM?200:480);endLevel()}
  else if(next&&G.cells[next.i]?.id===next.id)hitTile(next.i);
 }

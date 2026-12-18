@@ -14,7 +14,7 @@ const {join}=require('node:path');
    const cells=await p.evaluate(()=>__ev('G.cells.map(c=>c?.c)'));
    if(!first)first=cells;
    assert.deepEqual(cells,first);
-   assert.equal(await p.locator('#tiles button').count(),56);
+   assert.equal(await p.locator('#tiles button').count(),30);
    await p.locator('#frame').screenshot({animations:'disabled',path:join(__dirname,'..','web','tablero-'+style+'.png')});
   }
   console.log('OK · Comparación del mismo tablero en los tres estilos.');

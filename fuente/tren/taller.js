@@ -81,7 +81,7 @@ function railWorkshop(){
  let actions='',tip='';
  if(ready){
   actions=railAction('build',q.delivery?'Entregar el pedido':'Montar por '+q.price+' monedas','primary',`data-i="${id}"`);
-  tip=q.delivery?'Recibirás '+q.reward+' monedas y '+BOO[q.power].n.toLowerCase()+'.':'Se usarán las victorias y los retos indicados. Guardas el resto.';
+  tip=q.delivery?'Recibirás '+q.reward+' monedas y '+article(q.power)+'.':'Se usarán las victorias y los retos indicados. Guardas el resto.';
  }else if(workReady){
   actions=railAction('route',q.delivery?'Abrir el desvío':'Trazar la vía');
   tip='Une las estaciones para terminar este tramo.';
@@ -190,7 +190,7 @@ function assemble(id){
  const next=Rail.job(r);
  const arrived=!q.delivery&&q.part===3;
  const headline=q.delivery?'Entrega completada':arrived?area.cargo+' en marcha':q.label;
- const text=q.delivery?'Has recibido '+q.reward+' monedas y '+BOO[q.power].n.toLowerCase()+'.':
+ const text=q.delivery?'Has recibido '+q.reward+' monedas y '+article(q.power)+'.':
    arrived?area.gift:'Has montado '+(q.part+1)+' de las cuatro piezas de esta estación.';
  railwaySheet(`${railTop('Ferrocarril',true)}
   <div class="rwLayout">

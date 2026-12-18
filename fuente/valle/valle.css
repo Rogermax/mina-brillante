@@ -503,3 +503,10 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
  header .balance span{display:inline;position:static;width:auto;height:auto;clip-path:none;font-size:15px}
 }
 @media(max-width:350px){header .balance span{font-size:13px}}
+.story #tip{min-height:3lh}
+@media(prefers-reduced-motion:no-preference){
+ .scene.game.finished .grid{animation:finalGrid .7s ease-out}
+ .grid .card.open svg:not(.tick){animation:revealCard .23s ease-out}
+ @keyframes finalGrid{50%{filter:brightness(1.25) saturate(1.14)}}
+ @keyframes revealCard{from{transform:rotateY(80deg)}to{transform:none}}
+}

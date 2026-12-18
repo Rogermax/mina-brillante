@@ -23,7 +23,8 @@ await click('#atAll');await page.waitForTimeout(320);
 await page.setViewportSize({width:1240,height:840});await snap('wide');
 await click('#atUndo');assert.equal(await ev('talents().pureza'),undefined);
 await click('#atReset');await click('#atYes');assert.equal(await ev('S.pe'),95);
-await click('#atCraft');await click('#toTalents');await snap('rootDesk');
+assert.equal(await page.locator('#atCraft').count(),0);
+await click('#atView');await click('[data-list=mina-guante1]');await click('#atView');await snap('rootDesk');
 await page.setViewportSize({width:320,height:568});await ev('S.size=3;applySize();');await click('#atHome');await snap('xs');await click('#x');
 assert.equal(err.length,0);
 }finally{await browser.close()}

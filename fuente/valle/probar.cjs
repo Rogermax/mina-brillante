@@ -48,10 +48,11 @@ async function run(){
  await p.reload();assert.equal(await p.evaluate(()=>JSON.stringify(MINA.snapshot(rounds.get(0).board))),board);
  await item('play',0,'.story');
  console.log('Reanudación de gemas y pista');
- for(let i=0;i<16 && await p.locator('.gem').count();i++){
+ for(let i=0;i<16 && await p.evaluate(()=>rounds.has(0));i++){
   const n=await p.evaluate(()=>MINA.scored(rounds.get(0).board)[0].i);
   await item('move',n);
  }
+ await p.waitForSelector('.miniSuccess');
  await item('close');assert.equal((await state()).coins,220);
  await item('build',0);assert.equal((await state()).coins,100);
  await item('compare');assert(await p.locator('.old').count());
@@ -130,7 +131,7 @@ async function run(){
  console.log('Cámara, hallazgos, cielos, reinicio aislado y sonido');
  await item('mine',0,'.story');await item('dig',2);await item('play',0,'dialog');
  // Diez movimientos válidos en la veta inicial que dejan rubíes por retirar.
- for(const n of [6,6,1,16,2,22,12,6,0,21])await item('move',n);
+ for(const n of [23,6,1,8,1,9,8,2,3,2])await item('move',n);
  assert(await p.locator('.gem[disabled]').count());
  await brain();
  assert.equal(await p.evaluate(()=>rounds.get(0).board.moves),5);

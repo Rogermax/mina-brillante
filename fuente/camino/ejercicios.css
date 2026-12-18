@@ -1,0 +1,65 @@
+/* El enunciado y las respuestas tienen sitio propio, también con letra grande. */
+#stage .clues{font-size:clamp(17px,4.7vw,1.08rem);line-height:1.2;padding:8px 11px;margin:0}
+#stage .clues p{margin:4px 0}
+#stage .balances{display:grid;gap:7px;max-width:100%}
+#stage .bal{margin:0;padding:6px 10px}
+#stage .bal .pan{min-height:40px;padding:4px 8px}
+#stage .seq{margin:2px 0 5px}
+#stage .seq b{font-size:clamp(20px,5.5vw,1.32rem)}
+#stage .word{font-size:clamp(24px,7vw,39px);line-height:1.18}
+#stage .ink{font-size:clamp(38px,11vw,63px);padding:17px 4px;line-height:1.15}
+#stage .rule{font-size:clamp(19px,5.3vw,1.16rem);line-height:1.14;min-height:calc(2lh + 20px)}
+#stage .tokens button{font-size:clamp(24px,7.6vw,35px)}
+#stage .sum{font-size:clamp(18px,5vw,1.16rem)}
+#stage[data-game-id=logica] .opts{gap:7px}
+#stage[data-game-id=logica] .opt{min-height:57px}
+#stage[data-game-id=logica] .q{min-height:3lh}
+#stage[data-game-id=vel] .opts .opt{font-size:18px}
+@media(max-height:700px) and (orientation:portrait){
+ #stage .opt{min-height:55px;padding:7px 5px}
+ #stage .opts{gap:7px}
+ #stage .clues{font-size:17px;padding:6px 8px;line-height:1.14}
+ #stage .clues p{margin:3px 0}
+ #stage .seq b{min-width:44px;padding:8px 4px}
+ #stage .bal{padding:3px 7px}
+ #stage .bal .fg{width:30px;height:30px}
+ #stage[data-game-id=logica] .opt{min-height:46px}
+ #stage .tokens{max-width:min(100%,43svh)}
+ #stage[data-game-id=cambio] .btn{font-size:20px;min-height:47px;margin:0}
+ #stage[data-game-id=cambio] .q{min-height:1.4lh}
+ #stage .sum{font-size:18px;min-height:1.4lh}
+ #stage[data-game-id=vel] .opt svg{width:40px;height:40px}
+}
+@media(min-width:550px) and (orientation:landscape) and (max-height:610px){
+ #ov:has(#stage){padding:max(5px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-left)) max(5px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-right))}
+ #sheet:has(#stage){
+  width:min(940px,100%);max-width:100%;margin:auto;display:grid;align-items:center;
+  grid-template-columns: minmax(0,1.02fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto;
+  column-gap:clamp(12px,3vw,26px);row-gap:4px;padding:9px 11px;
+ }
+ #sheet:has(#stage) #x{position:static;grid-area:1/2;justify-self:end;padding:4px 9px;font-size:17px;min-height:43px}
+ #sheet:has(#stage) .prog{grid-area:1/2;pointer-events:none;font-size:clamp(16px,2.4vw,20px)}
+ #stage{display:contents}
+ #stage>*{grid-column:2;min-width:0;justify-self:stretch}
+ #stage :is(.vis,.pots,.puzzle,.balances,.seq,.word,.ink,.clues),
+ #stage:is([data-game-id=calc],[data-game-id=reloj]) .q,#stage[data-game-id=pal]:not(:has(.word)) .q{
+  grid-area:1/1/6/2;align-self:center;justify-self:center;max-width:100%
+ }
+ #stage :is(.vis,.pots,.puzzle,.puzzle.route,.puzzle.tokens){width:min(100%,calc(100svh - 44px));max-width:100%;gap:5px}
+ #stage .puzzle.tokens{max-width:312px}
+ #stage .puzzle.memorySet{max-width:min(100%,calc((100svh - 44px) * var(--cols) / var(--rows)))}
+ #stage .q,#stage[data-game-id=logica] .q{font-size:clamp(18px,2.75vw,26px);min-height:2lh;line-height:1.12}
+ #stage .rule{min-height:2.6lh;font-size:clamp(18px,2.7vw,23px)}
+ #stage .ink{font-size:clamp(39px,6.6vw,67px)}
+ #stage .opts,#stage[data-game-id=logica] .opts{gap:6px;max-height:100%}
+ #stage .opts button.opt{padding:5px 3px;min-height:clamp(44px,14svh,70px);font-size:clamp(17px,2.6vw,22px)}
+ #stage .opts .opt svg{width:43px;height:43px}
+ #stage .puzzle.tokens button{font-size:clamp(25px,8.5svh,35px)}
+ #stage .btn,#stage .memoryFooter .btn{font-size:clamp(17px,2.6vw,23px);margin:0;min-height:50px}
+ #stage .memoryCount,#stage .sum{font-size:clamp(17px,2.6vw,23px)}
+ #stage .clues{font-size:clamp(17px,2.5vw,23px)}
+ #stage[data-game-id=logica] .opts .opt{min-height:44px}
+ #stage .seq b{min-width:43px;padding:8px 5px;font-size:clamp(20px,3.8vw,30px)}
+ #fb{grid-area:5/2;margin:0;min-height:2.25lh;line-height:1.12;font-size:clamp(17px,2.6vw,21px)}
+ #fb #nx{font-size:18px;min-height:46px;margin:5px 0 0!important}
+}

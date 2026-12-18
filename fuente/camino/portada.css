@@ -88,7 +88,7 @@ body:has(#map:not([hidden])) #nav{grid-template-columns:none;grid-auto-flow:colu
 
 /* El tutorial usa el tablero y los controles de la partida real. */
 body:has(#play.learning:not([hidden])) .hud,
-#play.learning #tools,#play.learning #scorebox,#play.learning .goldCounter,
+#play.learning:not(.lessonPick,.lessonAim) #tools,#play.learning #scorebox,#play.learning .goldCounter,
 #play[data-lesson="1"] #board .mk{display:none!important}
 #play[data-lesson="1"] #tiles .tile.hasPower{box-shadow:none}
 #play.learning .top{grid-template-columns:1fr auto;column-gap:4px;row-gap:14px;align-items:center}
@@ -103,12 +103,12 @@ body:has(#play.learning:not([hidden])) .hud,
 #play.learning #goals .goal{min-width:0;padding:5px 8px;line-height:1.12;width:auto;font-size:1.29rem;gap:4px}
 #play.learning #goals .goal svg{width:37px;height:37px}
 #play.learning #helpline{opacity:1;color:var(--ink);text-shadow:none;font-size:clamp(18px,5vw,1.18rem);line-height:1.24;min-height:3.6em;padding:12px 14px;display:grid;place-content:center;background:var(--card);border:1px solid var(--line);border-radius:15px;text-align:center;text-wrap:balance;margin:0 auto 13px;width:100%;font-weight:bold}
-#play.learning #board .lessonDim{opacity:.47;filter:saturate(.6)}
-#play.learning #board .lessonLit{filter:drop-shadow(0 0 4px #ffbd3b) drop-shadow(0 0 6px #ff8632)}
-#play.learning #board .lessonLit:before{content:'';position:absolute;inset:-1px;border-radius:22%;border:2px solid #fff0ab;box-shadow:0 0 5px #ffe4a8, inset 0 0 6px #ffb545}
-#play.learning #board .lessonLit svg{filter:brightness(1.09)}
+#play #board .lessonDim{opacity:.47;filter:saturate(.6)}
+#play #board .lessonLit{filter:drop-shadow(0 0 4px #ffbd3b) drop-shadow(0 0 6px #ff8632)}
+#play #board .lessonLit:before{content:'';position:absolute;inset:-1px;border-radius:22%;border:2px solid #fff0ab;box-shadow:0 0 5px #ffe4a8, inset 0 0 6px #ffb545}
+#play #board .lessonLit svg{filter:brightness(1.09)}
 @media(prefers-reduced-motion:no-preference){
- html:not(.still) #play.learning #board .lessonLit:not(.press) svg{animation:lessonPulse 1.8s ease-in-out infinite}
+ html:not(.still) #play #board .lessonLit:not(.press) svg{animation:lessonPulse 1.8s ease-in-out infinite}
  html:not(.still) .roadPointer{animation:levelPulse 2.4s ease-in-out infinite}
 }
 @keyframes lessonPulse{50%{transform:scale(.91)}}

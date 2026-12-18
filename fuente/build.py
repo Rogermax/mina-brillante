@@ -49,8 +49,8 @@ images=':root{'+''.join(background(var, file) for var,file in [
 parts = {
     '<!--PIEDRAS-->': '\n'.join([*gemas(), *colecciones()])+'\n'+open(d+'ornamentos.svg').read()+'\n'+open(d+'astros.svg').read()+'\n'+open(d+'insignias.svg').read()+'\n'+open(d+'reliquias.svg').read()+'\n'+open(d+'tren/icono.svg').read(),
     '/*SALAS*/': open(d+'salas.js').read().split('if(typeof module')[0],
-    '/*CAMINO*/': '\n'.join(open(d+'camino/'+nombre).read() for nombre in ('avance.js','temporadas.js','portada.js','aprender.js','eventos.js')),
-    '/*CAMINO_CSS*/': open(d+'camino/portada.css').read(),
+    '/*CAMINO*/': '\n'.join(open(d+'camino/'+nombre).read() for nombre in ('avance.js','inicio.js','poderes.js','impacto.js','temporadas.js','portada.js','aprender.js','eventos.js')),
+    '/*CAMINO_CSS*/': open(d+'camino/portada.css').read()+open(d+'camino/ritmo.css').read()+open(d+'camino/ejercicios.css').read()+open(d+'camino/celebrar.css').read(),
     '/*VIAJE*/': open(d+'viaje.js').read(),
     '/*SONIDO*/': open(d+'sonido.js').read(),
     '/*CUADERNO*/': open(d+'cuaderno.js').read(),

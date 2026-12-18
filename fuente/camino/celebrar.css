@@ -1,0 +1,10 @@
+.miniSuccess{position:absolute;z-index:16;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 19px 14px;border:1px solid #e8c994;border-radius:18px;white-space:nowrap;line-height:1.2;text-align:center;font-size:clamp(19px,5.2vw,25px);font-weight:700;color:#fff4d8;background:linear-gradient(125deg,#19413f,#102337 72%);box-shadow:inset 0 0 0 4px #05182480,0 8px 26px #05061a88;pointer-events:none}
+.miniSuccess:before{content:'✓';padding-right:7px;color:#91efd2}
+@media(prefers-reduced-motion:no-preference){
+ .miniSuccess{animation:winRibbon .32s cubic-bezier(.15,.83,.3,1.07) .65s backwards}
+ @keyframes winRibbon{from{opacity:0;transform:translate(-50%,-30%) scale(.91)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+}
+@media(prefers-reduced-motion:reduce){
+ .miniSuccess{animation:winQuiet .01s linear .48s backwards}
+ @keyframes winQuiet{from{opacity:0}to{opacity:1}}
+}

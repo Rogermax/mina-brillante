@@ -17,8 +17,8 @@ function launchCampaign(k=S.lvl){
 }
 function homeGoals(k,L){
  if(L.bossHp)return `${U('s-boss')}<span>Vence al ${GUARDS[passOpts(k).guardian||0].name}</span>`;
- if(k===1&&!S.rb)return `${U('s-g0')}<span>Recoge 12 rubíes rojos</span>`;
- if(k===2&&!S.rb)return `<span class="roadChip">${U('s-g1')}15 azules</span><span class="roadChip">${U('s-g2')}15 verdes</span>`;
+ if(k===1&&!S.rb)return `${U('s-g0')}<span>Toca grupos de rubíes</span>`;
+ if(k===2&&!S.rb)return `<span class="roadChip">${U('s-g1')}10 azules</span><span class="roadChip">${U('s-g2')}10 verdes</span>`;
  if(k===3&&!S.rb)return `${U('s-r3')}<span>Rompe las 7 rocas</span>`;
  if(k===4&&!S.rb)return `${U('s-n')}<span>Baja el oro hasta el fondo</span>`;
  const goal={g:{...L.goals.gems},r:L.map.join('').replace(/[^123]/g,'').length,n:L.goals.gold||0};
@@ -50,10 +50,10 @@ function drawMap(){
  villageState=sample?{built:[],started:false}:Journey.village();
  const a=course(),k=S.lvl,L=LV(k),mine=mineList().find(m=>m.a<=k&&m.b>=k),first=a.won===0;
  const chapter=Math.floor((k-1)/10),scene=chapter<3&&!DEP()?chapter:(chapter+DEP())%3;
- const showPrep=a.mind||sample;
+ const showPrep=availablePowers().length>0;
  const title=Journey.preview?'Partida de prueba':DEP()?'Profundidad '+DEP():'Mina Brillante';
  const ability=passOpts(k);
- const gift=ability.village?.pick?'Pico del puente':ability.village?.turn?'Movimiento del molino':ability.village?.star?'Estrella de la cúpula':'';
+ const gift=ability.village?.pick?'Pico del puente':ability.village?.turn?'Movimiento del molino':ability.village?.star?BOO[bestPrize()].n+' de la cúpula':'';
  const fresh=first&&!sample&&!a.mind&&!a.train&&!a.tree&&!a.events;
  document.body.classList.toggle('firstTrip',fresh);
  document.body.classList.toggle('hasStops',a.mind||a.tree||a.valley||a.events||!!sample);
@@ -72,10 +72,10 @@ function drawMap(){
    <button id="playCurrent" class="roadPlay">${actionText(k)}<span aria-hidden="true">›</span></button>
    ${fresh?'<p class="roadNote">Te enseñamos a jugar paso a paso.</p>':''}
    ${!fresh?`<div class="roadChoices">
-    ${showPrep?`<button id="prepare">${U('s-bomb')}Elegir poderes</button>`:''}
+    ${showPrep?`<button id="prepare">${U(BOO[bestPrize()].s)}Elegir poderes</button>`:''}
     <button data-n="viaje">${routeIcon('viaje')}Ver mapa</button>
    </div>`:''}
-   ${gift?`<p class="roadPerk">${gift} incluido en este nivel</p>`:S.streak>=(has('racha')?2:3)?`<p class="roadPerk">Racha de ${S.streak} · Dinamita de regalo</p>`:''}
+   ${gift?`<p class="roadPerk">${gift} incluido en este nivel</p>`:powerOpen('dyn')&&learningLevel(k)!==5&&S.streak>=(has('racha')?2:3)?`<p class="roadPerk">Racha de ${S.streak} · Cohete de regalo</p>`:''}
   </div>
  </section>`;
  $('#coinPill').disabled=!a.tree&&!sample;
@@ -90,9 +90,10 @@ function nav(){
  const list=[['levels','Niveles',true],['mind','Mente',a.mind||sample],['tree','Mejoras',a.tree||sample],
    ['valley','Valle',a.valley&&!sample],['events','Eventos',a.events||sample]];
  $('#nav').innerHTML=list.filter(([,label,active])=>active).map(([id,label])=>{
-  const text=routeIcon(id==='events'?'chest':id)+`<span>${label}</span>`;
+  const can=id==='tree'&&!!nextTalent();
+  const text=(can?attention():'')+routeIcon(id==='events'?'chest':id)+`<span>${label}</span>`;
   return id==='valley'?`<a class="nb" id="goValley" href="${Journey.link('valle.html')}" data-n="valley">${text}</a>`:
-    `<button type="button" class="nb" data-n="${id}" ${id==='levels'?'aria-current="page"':''}>${text}</button>`;
+    `<button type="button" class="nb" data-n="${id}" ${can?'aria-label="Mejoras disponibles. '+S.pe+' puntos de esfuerzo"':''} ${id==='levels'?'aria-current="page"':''}>${text}</button>`;
  }).join('');
 }
 function scrollCur(){window.scrollTo({top:0,behavior:'instant'})}
@@ -129,9 +130,10 @@ async function openValley(){
 }
 function noticeFor(k){
  if(sample||DEP()||S.rb||k!==S.lvl-1||st(k).w!==1)return null;
- return Journey.milestones.find(entry=>entry.at===k);
+ return Journey.powerSteps.find(entry=>entry.at===k)||Journey.milestones.find(entry=>entry.at===k);
 }
 function discoveryCard(entry){
+ if(BOO[entry.id])return `<div class="roadDiscovery foundPower" data-unlock="${entry.id}">${U(entry.icon)}<span><b>Nuevo poder · ${entry.title}</b><small>${entry.text}</small></span></div>`;
  return `<button class="roadDiscovery" id="discover" data-unlock="${entry.id}">
   ${U(entry.icon)}<span><b>Nuevo · ${entry.title}</b><small>${entry.text}</small></span><i aria-hidden="true">›</i>
  </button>`;
@@ -144,6 +146,7 @@ function homeVictory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGol
   campaign?'Para el trofeo de oro, gana en '+par+' jugadas o menos.':'';
  const title=campaign?'Nivel '+k+' superado':lvTitle(k)+' · Victoria';
  const advanced=a.tree&&points;
+ const improve=next&&a.tree&&!first&&!LV(S.lvl).bossHp&&nextTalent()&&(S.lvl===7||!S.talents.length||S.lvl%5===0);
  const newMine=next&&k%10===0?mineList().find(m=>m.a===S.lvl):null;
  const gain=[G.extraGems?'+'+G.extraGems+' gemas':'',G.extraDamage?'+'+G.extraDamage+' de daño':'',G.savedMoves?'+'+G.savedMoves+' mov.':''].filter(Boolean).join(' · ');
  const more=`<details class="roadDetails"><summary>Ver las recompensas</summary>
@@ -166,45 +169,68 @@ function homeVictory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGol
   ${evTxt?`<p class="roadNote">${evTxt}</p>`:''}
   <button class="roadPlay" id="nextLevel">${next?actionText(S.lvl):'Volver al nivel '+S.lvl}<span aria-hidden="true">›</span></button>
   <button class="roadLink" id="continueMap">Ver niveles</button>
-  ${first?discoveryCard(first):''}
+  ${first?discoveryCard(first):improve?`<button class="roadLink" id="invest">${attention()}Mejorar mi equipo · ${S.pe} PE</button>`:''}
   ${more}
  </section>`);
  $('#continueMap').onclick=backToMap;
  $('#nextLevel').onclick=()=>{backToMap();launchCampaign()};
+ if($('#invest'))$('#invest').onclick=()=>{backToMap();upgradeRoom()};
  if($('#discover'))$('#discover').onclick=()=>{backToMap();visitFeature(first.id)};
  if($('#wonRail'))$('#wonRail').onclick=()=>{backToMap();openRail()};
 }
-function upgradeRoom(){
- const pick=['tiempo','prisma','cantera','forja'].find(id=>!S.talents.includes(id));
- const t=Talents.byId.get(pick);
+// Un aviso solo si alcanza el saldo para una mejora real. Consultarlo nunca cobra.
+function nextTalent(k=S.lvl){
+ const limit=S.pe,level=LV(k),owned=new Set(S.talents),route=Talents.paths(owned);
+ const picks=['tiempo'];
+ if(level.bossHp)picks.unshift('forja','tiempo','mina-pico1','rumbo','mina-botas1','cantera-0-0');
+ else if(chosenTalent())picks.unshift(chosenTalent().id);
+ if(level.goals.rocks)picks.push('cantera','mina-pico1');
+ if(availablePowers().length)picks.push('forja','rumbo');
+ if(powerOpen('bomb'))picks.push('molde');
+ picks.push('prisma','cantera','mina-botas1','ingenio','fortuna','mina-guante1','mina-oro1','aire','espejo');
+ const ready=step=>step&&!owned.has(step.id)&&step.cost<=limit;
+ for(const id of picks){
+  const step=route(id).list[0];
+  if(ready(step))return step;
+ }
+ return Talents.nodes.find(n=>n!==Talents.core&&ready(n)&&n.near.some(id=>id==='raiz'||owned.has(id)));
+}
+const attention=()=>'<i class="canLearn" aria-hidden="true"></i>';
+function upgradeRoom(back=null,k=S.lvl){
+ const t=nextTalent(k),boss=!!LV(k).bossHp;
+ const close=back||closeSheet;
+ const top=()=>`<div class="baseTop"><button id="x" class="homeBack">‹ ${back?'Nivel '+k:'Niveles'}</button><h2>Árbol de mejoras</h2></div>`;
  sheet(`<section class="baseRoom">
-  <div class="baseTop">${levelsBack()}<h2>Mejoras</h2></div>
-  <div class="baseBank">${U('em-raiz')}${S.pe} puntos de esfuerzo</div>
-  <p>Ganas puntos de esfuerzo al conseguir estrellas en los niveles y superar juegos de Mente.</p>
-  ${t?`<div class="starterPerk">${U(t.icon)}<h3>${t.name}</h3><p>${t.desc}</p>
-    <button id="starterBuy" class="roadPlay" ${S.pe<t.cost?'disabled':''}>${S.pe<t.cost?'Necesitas '+t.cost+' puntos':'Aprender por '+t.cost+' puntos'}</button></div>`:''}
+  ${top()}
+  <div class="baseBank">${U('em-raiz')}${fmt(S.pe)} ${S.pe===1?'punto':'puntos'} de esfuerzo</div>
+  ${t?`<div class="starterPerk" data-pick="${t.id}">
+   <div class="recommend">${boss?'Para el guardián':'Para tu próxima partida'}</div>${U(t.icon)}<h3>${t.name}</h3><p>${t.desc}</p>
+   <button id="starterBuy" class="roadPlay">Aprender por ${t.cost} ${t.cost===1?'punto':'puntos'}</button></div>`:`<p>${S.talents.length===Talents.nodes.length-1?'¡Has completado el árbol!':'Ganas puntos al conseguir estrellas y al superar juegos de Mente.'}</p>`}
   <button class="roadSecondary" id="toTree">Ver árbol completo</button>
-  <button class="roadLink" id="toShop">Tienda · ${fmt(S.coins)} monedas</button>
+  ${back?`<button class="roadLink" id="toLevel">Volver al nivel ${k}</button>`:`<button class="roadLink" id="toShop">Tienda · ${fmt(S.coins)} monedas</button>`}
  </section>`);
- $('#x').onclick=closeSheet;
- $('#toTree').onclick=()=>constellation();
- $('#toShop').onclick=()=>shop(upgradeRoom);
+ $('#x').onclick=close;
+ $('#toTree').onclick=()=>constellation(undefined,back);
+ if($('#toShop'))$('#toShop').onclick=()=>shop(()=>upgradeRoom());
+ if($('#toLevel'))$('#toLevel').onclick=back;
  if(t)$('#starterBuy').onclick=()=>{
   if(!Talents.learn(S,t.id))return;
-  save();winS();
-  sheet(`<section class="baseRoom"><div class="baseTop">${levelsBack()}<h2>Mejora activa</h2></div>
-    <div class="starterPerk">${U(t.icon)}<h3>${t.name}</h3><p>${t.desc}</p></div>
-    <button class="roadPlay" id="perkPlay">${actionText(S.lvl)}</button>
-    <button class="roadLink" id="againPerk">Ver más mejoras</button></section>`);
-  $('#x').onclick=closeSheet;$('#perkPlay').onclick=()=>launchCampaign();$('#againPerk').onclick=upgradeRoom;
+  if(S.aim===t.id)delete S.aim;
+  setMax();regen();save();hud();winS();
+  const another=nextTalent(k);
+  sheet(`<section class="baseRoom">${top()}
+    <div class="starterPerk">${U(t.icon)}<h3>¡Mejora activa! · ${t.name}</h3><p>${t.desc}</p></div>
+    <button class="roadPlay" id="perkPlay">${back?'Volver al nivel '+k:actionText(S.lvl)}</button>
+    <button class="roadLink" id="againPerk">${another?attention():''}Ver más mejoras · ${S.pe} PE</button></section>`);
+  $('#x').onclick=close;$('#perkPlay').onclick=back||(()=>launchCampaign());$('#againPerk').onclick=()=>upgradeRoom(back,k);
  };
 }
 function mindRoom(){
- const prize=S.lives<MAXL?'vida':'bomb',life=prize==='vida';
+ const prize=mindPrize(),life=prize==='vida';
  sheet(`<section class="baseRoom">
   <div class="baseTop">${levelsBack()}<h2>Mente</h2></div>
-  <div class="starterPerk">${U(life?'s-heart':'s-bomb')}
-   <h3>Gana una ${life?'vida':'bomba'}</h3>
+  <div class="starterPerk">${U(prizeIcon(prize))}
+   <h3>Gana ${article(prize)}</h3>
    <p>Encuentra las parejas de cartas. Juega a tu ritmo, sin gastar vidas.</p>
    <button class="roadPlay" id="tryPairs">Jugar a Parejas</button>
   </div>
@@ -212,7 +238,10 @@ function mindRoom(){
   <button class="roadLink" id="moreGames">Más juegos sin perder vidas</button>
  </section>`);
  $('#x').onclick=closeSheet;
- $('#tryPairs').onclick=()=>exercise(life?'una vida':'una bomba',()=>life?grantLife():void giveItem('bomb',1),mindRoom,false,'parejas','starter');
+ $('#tryPairs').onclick=()=>{
+  exercise(article(prize),()=>life?grantLife():void giveItem(prize,1),mindRoom,false,'parejas','starter');
+  run.reward=prize;
+ };
  $('#mindChoose').onclick=()=>training(prize);
  $('#moreGames').onclick=miniRoom;
 }

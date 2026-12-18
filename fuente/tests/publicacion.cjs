@@ -1,4 +1,4 @@
-// Prueba local con el mismo prefijo que Pages. VERSION_ANTERIOR puede apuntar a las webs 2.6, 3.7 o 3.8 exportadas.
+// Prueba local con el mismo prefijo que Pages. VERSION_ANTERIOR puede apuntar a las webs 2.6, 3.7, 3.8 o 3.9 exportadas.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
@@ -38,23 +38,32 @@ const server=http.createServer((req,res)=>{
    const state=await p.evaluate(async()=>{
     for(let i=0;i<80;i++){
      const keys=await caches.keys(),reg=await navigator.serviceWorker.getRegistration();
-     if(keys.includes('mina-3.9')&&!keys.some(k=>['mina-2.6','mina-3.7','mina-3.8'].includes(k))&&
+     if(keys.includes('mina-4.0')&&!keys.some(k=>['mina-2.6','mina-3.7','mina-3.8','mina-3.9'].includes(k))&&
        reg.active?.state==='activated'&&reg.active===navigator.serviceWorker.controller){
-      const cache=await caches.open('mina-3.9'),html=await cache.match('index.html');
-      if(await cache.match('fuente/tren/arte/cobre.webp')&&await cache.match('valle.html')&&(await html?.text())?.includes('window.MINA_WEB="3.9"'))return 'ready';
+      const cache=await caches.open('mina-4.0'),html=await cache.match('index.html');
+      if(await cache.match('fuente/tren/arte/cobre.webp')&&await cache.match('valle.html')&&(await html?.text())?.includes('window.MINA_WEB="4.0"'))return 'ready';
      }
      await new Promise(resolve=>setTimeout(resolve,65));
     }
     return (await caches.keys()).join(',');
    });
-   assert.equal(state,'ready','La caché de 3.9 debe contener la campaña y sus paisajes');
+   assert.equal(state,'ready','La caché de 4.0 debe contener la campaña y sus paisajes');
+  };
+  const verify=(state,oldAllowed=false)=>{
+   for(const [key,v] of Object.entries(fixture)){
+    if(key!=='tree'||oldAllowed&&state.tree)assert.deepEqual(state[key],v,key);
+    else{
+     assert.equal(state.tree,undefined);
+     assert.deepEqual(state.talents,v.map(id=>'mina-'+id));
+    }
+   }
   };
   const checkApp=async()=>{
-   await p.waitForFunction(()=>window.MINA_WEB==='3.9');
+   await p.waitForFunction(()=>window.MINA_WEB==='4.0');
    assert.match(await p.locator('#playCurrent').innerText(),/Jugar el nivel 41/);
    assert.equal(await p.locator('.node.cur').getAttribute('data-l'),'41');
    const current=await p.evaluate(()=>window.__ev('S'));
-   for(const [key,v] of Object.entries(fixture))assert.deepEqual(current[key],v,key);
+   verify(current);
   };
   await p.goto(root);
   await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
@@ -96,19 +105,32 @@ const server=http.createServer((req,res)=>{
    await click('[data-rail=close]');await click('#goValley');await p.waitForSelector('#railNav');
    assert.equal(await p.evaluate(()=>localStorage.getItem(KEY)),before.valley);
    assert.deepEqual(errors,[]);
-   console.log('OK · Actualización de '+version+' a 3.9 con cortes de conexión, cielo, tren y nivel 41.');
+   console.log('OK · Actualización de '+version+' a 4.0 con cortes de conexión, cielo, tren y nivel 41.');
    return;
   }
+  let interrupted;
+  if(serving!==app&&version==='3.9'){
+   // Crea una partida real de la versión antigua antes de reemplazar sus archivos.
+   interrupted=await p.evaluate(()=>window.__ev(`(()=>{
+    S.sound=false;S.lvl=10;S.tree=['vida1','pico1'];S.still=true;S.bo.dyn=2;
+    startLevel(10,[],false);
+    MINA.tap(G,MINA.scored(G)[0].i);
+    const copy=JSON.stringify(stateForDisk());
+    backToMap();
+    return JSON.parse(copy);
+   })()`));
+   assert.equal(interrupted.pending.game.board.L.bossHp,31);
+  }
   if(serving!==app){
-   assert.equal(version,'2.6');
+   assert(['2.6','3.9'].includes(version));
    await p.evaluate(state=>window.__ev('load('+JSON.stringify(state)+');save()'),fixture);
    serving=app;
-   console.log('La versión 2.6 ha creado la partida y su caché.');
+   console.log('La versión '+version+' ha creado la partida y su caché.');
   }else await p.evaluate(state=>window.__ev('load('+JSON.stringify(state)+');save()'),fixture);
   await p.reload();
   await checkApp();
   const saved=JSON.parse(await old());
-  for(const [key,v] of Object.entries(fixture))assert.deepEqual(saved[key],v,key);
+  verify(saved,true);
   await checkCache();
   await shot('portada');
   await click('#goValley');await p.waitForSelector('.story');
@@ -132,7 +154,7 @@ const server=http.createServer((req,res)=>{
   await p.waitForURL(root+'index.html');
   await p.waitForSelector('#goValley');
   const current=await p.evaluate(()=>window.__ev('S'));
-  for(const [key,v] of Object.entries(fixture))assert.deepEqual(current[key],v,key);
+  verify(current);
   assert.equal(await p.locator('.node.cur').getAttribute('data-l'),'41');
   await shot('campana');
   await click('#goValley');
@@ -141,8 +163,24 @@ const server=http.createServer((req,res)=>{
   assert.equal(await p.evaluate(()=>rounds.get(0).board.moves),9);
   await p.reload();
   await click('#info');await click('[data-do=askReset]');await click('[data-do=reset]');
-  for(const [key,v] of Object.entries(fixture))assert.deepEqual(JSON.parse(await old())[key],v,key);
+  verify(JSON.parse(await old()),true);
   await p.goto(root);await checkApp();
+  if(interrupted){
+   const initial=interrupted.pending.game.board;
+   // Salir antes de cargar el guardado. La campaña guarda al pasar a segundo plano.
+   await p.goto(root+'valle.html');
+   await p.evaluate(s=>localStorage.setItem('mina-brillante-v1',JSON.stringify(s)),interrupted);
+   await p.goto(root);await click('#resumeLevel');
+   const game=()=>p.evaluate(()=>window.__ev('JSON.stringify(MINA.snapshot(G))'));
+   const state=await game(),g=JSON.parse(state).board;
+   assert.equal(g.powerTier,1);assert.equal(g.L.bossHp,14);
+   assert.equal(g.goal.b,Math.max(1,initial.goal.b-17));assert.equal(g.moves,initial.moves+3);
+   assert.deepEqual(g.cells.map(c=>c?.id),initial.cells.map(c=>c?.id));
+   assert.deepEqual(await p.evaluate(()=>window.__ev('[MAXL,talents().pico,S.bo.dyn,S.still===undefined]')),[6,1,2,true]);
+   await p.evaluate(()=>window.__ev('save()'));await p.reload();await click('#resumeLevel');
+   assert.equal(await game(),state);
+   console.log('OK · Combate de la 3.9 en curso, ajustes y mejoras sin duplicar movimientos.');
+  }
   assert.deepEqual(errors,[]);
   console.log('OK · Actualización, partida antigua, opinión simulada, dos juegos sin conexión y reinicio aislado.');
  }finally{await browser.close()}

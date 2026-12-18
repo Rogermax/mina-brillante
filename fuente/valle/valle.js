@@ -397,7 +397,7 @@ document.addEventListener('click',e=>{
   case 'play':launch(n);break;
   case 'move':move(n);break;
   case 'again':rounds.delete(selected);launch(selected);break;
-  case 'hideCards':rounds.get(selected).study=false;save();draw();window.scrollTo(0,0);break;
+  case 'hideCards':rounds.get(selected).study=false;save();draw();break;
   case 'help':mind();break;
   case 'digit':digit(n);break;
   case 'sky':if(V.color(s,v)){save();draw();window.scrollTo(0,0);sound('gem');spark('build',$('.landscape'))}break;

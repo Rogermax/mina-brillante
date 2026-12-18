@@ -37,7 +37,7 @@ const Rail=(()=>{
     ['Techo de vidrio','Los paneles dejan pasar la luz y guardan el calor.',6,1,205],
     ['Flores del alba','Lleva un jardín entero hasta el puerto.',6,1,225]
    ]},
-  {name:'Puerto del Farol',small:'Puerto',cargo:'El correo',gift:'Una dinamita al empezar cada combate contra un guardián de la campaña.',icon:'s-dynH',
+  {name:'Puerto del Farol',small:'Puerto',cargo:'El correo',gift:'Un cohete al empezar cada combate contra un guardián de la campaña.',icon:'s-dynH',
    tale:'El farero guarda sacos de cartas de los pueblos de la costa. Hace un invierno que no llega correo a la cumbre.',
    after:'Una familia del faro acaba de recibir su primera carta de la cumbre. El correo vuelve a cruzar la cordillera.',
    pieces:[
@@ -104,6 +104,10 @@ const Rail=(()=>{
  const finished=r=>Math.floor((r?.built||0)/4);
  function status(S){
   const r=S.tren||load(),q=job(r);
+  if(q.delivery){
+   const journey=typeof Journey!=='undefined'?Journey:require('../camino/avance');
+   q.power=journey.reward(S,q.power);
+  }
   const win=Math.max(0,q.wins-r.wins),mind=Math.max(0,q.brain-r.brain),gold=Math.max(0,q.price-S.coins);
   const workReady=win+mind+gold===0;
   return {r,q,win,mind,gold,workReady,id:r.built+r.trips};
@@ -114,7 +118,9 @@ const Rail=(()=>{
   S.coins-=q.price;
   r.wins-=q.wins;r.brain-=q.brain;r.path=[];
   if(q.delivery){
-   r.trips++;S.coins+=q.reward;S.bo[q.power]=(S.bo[q.power]||0)+1;
+   r.trips++;S.coins+=q.reward;
+   const bag=q.power==='pico'?(S.inv??={}):S.bo;
+   bag[q.power]=(bag[q.power]||0)+1;
   }else r.built++;
   return true;
  }

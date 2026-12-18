@@ -1,0 +1,49 @@
+'use strict';
+// node fuente/tests/pantallas.cjs 8000 · WEBKIT=1 para el segundo motor.
+// Cada medición usa los mismos estilos, letras y tamaño del tablero que el juego.
+const assert=require('node:assert/strict');
+const root=process.env.VALLE_URL||'http://127.0.0.1:'+(Number(process.argv[2])||8000)+'/';
+const {chromium,webkit}=require('playwright');
+(async()=>{
+ const b=process.env.WEBKIT?await webkit.launch():await chromium.launch({channel:'chrome'});
+ try{
+ const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'es-ES',reducedMotion:'reduce',serviceWorkers:'block'});
+ const ev=s=>p.evaluate(s=>window.__ev(s),s);
+ const errors=[];
+ p.on('pageerror',err=>errors.push(err.message));
+ await p.goto(root+'?ensayo=1',{timeout:45000});await p.waitForSelector('#playCurrent');await p.evaluate(()=>document.fonts.ready);
+ for(const [width,height] of [[320,568],[360,640],[375,667],[375,812],[390,844],[430,932],[412,720],[568,320],[667,375],[844,390],[896,414],[768,1024],[1024,768],[1440,900]]){
+  await p.setViewportSize({width,height});
+  const result=await ev(`(()=>{
+    const result=[];
+    const rect=s=>$(s).getBoundingClientRect();
+    const st=()=>['#frame','#helpline','#tools','#bQuit','#goals'].map(s=>[s,rect(s)]);
+    const check=id=>{
+      let errs=[];
+      for(let [q,r] of st()){
+       if(!r.height)continue;
+       if(r.top<-.5||r.bottom>innerHeight+1||r.left<-.5||r.right>innerWidth+1)errs.push([q,Math.round(r.bottom-innerHeight),Math.round(r.right-innerWidth)]);
+      }
+      if(document.body.scrollWidth>innerWidth+1)errs.push(['ancho',document.body.scrollWidth-innerWidth]);
+      if(errs.length)result.push([id,errs]);
+    }
+    for(const size of [1,3]){
+     for(const k of [1,2,3,4,5,6,8,10,11,15,20,21,30,31,40,60]){
+      if(G)backToMap();load({...fresh(),style:S.style,lvl:k,inv:{pico:1},talents:k>=6?['forja','rumbo','molde']:[],size,sound:false});applySize();drawMap();
+      startLevel(k,[],false);fitBoard();check(k+'-'+size);
+      const frame=rect('#frame');
+      const tip=$('#helpline'),h=tip.textContent;
+      tip.textContent=k<6?'Toca dos gemas del mismo color para juntarlas.':'Rompe el hielo con grupos junto a las gemas congeladas o con un poder. El número indica los golpes que faltan.';
+      const y=rect('#frame').top;
+      if(Math.abs(y-frame.top)>.5)result.push([k+'-'+size,'salto',Math.round(y-frame.top)]);
+      tip.textContent=h;
+     }
+    }
+    return result;
+  })()`);
+  assert.deepEqual(result,[],width+' × '+height+' · '+JSON.stringify(result.slice(0,6)));
+ }
+ assert.deepEqual(errors,[]);
+ console.log('OK · Tablero y pistas en 14 pantallas, con dos tamaños de letra y 16 niveles.');
+ }finally{await b.close()}
+})().catch(err=>{console.error(err);process.exitCode=1})

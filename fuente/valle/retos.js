@@ -20,6 +20,7 @@ function loadRounds(state,kept){
    if(q.id===0){
     const board=MINA.resume(k.snapshot);
     if(board?.W!==5||board?.H!==5||board.win||!board.cells.every(c=>c&&(c.k==='g'||c.k==='p')))continue;
+    board.powerTier=Journey.powers(Journey.read(Journey.gameKey)).length;
     rounds.set(0,{board,lit:valid(k.lit,25)?k.lit:null});
    }else if(q.id===1){
     const board=Rooms.water(2);
@@ -39,7 +40,7 @@ function loadRounds(state,kept){
  }
 }
 function makeRound(id){
- if(id===0)return {board:MINA.newGame({moves:10,map:Array(5).fill('.....'),goals:{gems:{0:9}},colors:4},{seed:96})};
+ if(id===0)return {board:MINA.newGame({moves:10,map:Array(5).fill('.....'),goals:{gems:{0:9}},colors:4},{seed:96,powerTier:Journey.powers(Journey.read(Journey.gameKey)).length})};
  if(id===1)return {board:Rooms.water(2)};
  const cards=[0,1,2,4,0,1,2,4];
  do{
@@ -55,7 +56,7 @@ function launch(id){
  save();draw();window.scrollTo(0,0);
 }
 const colors=['rubí','zafiro','esmeralda','topacio','amatista'];
-const powers={bomb:'bomba',dynH:'dinamita horizontal',dynV:'dinamita vertical',star:'estrella'};
+const powers={bomb:'bomba',dynH:'cohete horizontal',dynV:'cohete vertical',star:'estrella'};
 function gemBoard(r){
  const g=r.board;
  const tiles=g.cells.map((c,i)=>{
@@ -140,8 +141,19 @@ function move(i){
 }
 function claim(id){
  if(!V.win(s,id))return;
- rounds.delete(id);save();
- const q=V.sites[id];page='valle';selected=id;draw();window.scrollTo(0,0);sound('win');
+ // Se muestra la última conexión, gema o pareja antes de enseñar el premio.
+ draw();rounds.delete(id);save();sound('win');
+ const stage=$('#stage'),game=$('.scene.game');
+ stage.querySelectorAll('button').forEach(button=>button.disabled=true);
+ game.classList.add('finished');
+ game.insertAdjacentHTML('beforeend','<div class="miniSuccess" role="status">¡Prueba superada!</div>');
+ setTimeout(()=>{
+  if(!game.isConnected||page!=='reto'||id!==selected)return;
+  showPrize(id);
+ },reduce()?1350:1970);
+}
+function showPrize(id){
+ const q=V.sites[id];page='valle';selected=id;draw();window.scrollTo(0,0);
  modal(`<div class="medal">${ic('i-'+q.icon)}</div><p class="eyebrow">Prueba superada</p>
   <h2 id="modalName">${q.object}</h2><p>${q.ready}</p><div class="checkRow">${amount(q.earn,true)}<span>${s.coins} en total</span></div>
   ${action('close','Ver la obra','primary')}${id===0?'':action('mine','Seguir excavando','textButton')}`);

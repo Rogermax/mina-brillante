@@ -14,7 +14,7 @@ const {chromium}=require('playwright');
   };
   page.setDefaultTimeout(6400);
   await page.goto(`http://127.0.0.1:${Number(process.argv[2])||8000}/index.html`);
-  await ev('S.lvl=10;S.sound=false;save();drawMap();scrollCur()');
+  await ev('S.lvl=10;S.bo.dyn=1;S.inv.pico=1;S.sound=false;save();drawMap();scrollCur()');
   await tap('[data-l="10"]');await tap('[data-b="dyn"]');await tap('#go');
   await turn('MINA.candidates(G).find(x=>x.grp).i');
   assert.equal(await ev('G.used'),1);

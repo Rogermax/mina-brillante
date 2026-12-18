@@ -3,17 +3,20 @@
 Puzle de gemas sin anuncios. Las vidas y ayudas se ganan con ejercicios mentales.
 Pensado para jugadores mayores, con texto grande, sin prisas y en español.
 
-[Jugar a Mina Brillante](https://rogermax.github.io/mina-brillante/) · [Probar el inicio en otra partida](https://rogermax.github.io/mina-brillante/?ensayo=1) · [Practicar solo el primer nivel](https://rogermax.github.io/mina-brillante/?prueba=guia)
+[Jugar a Mina Brillante](https://rogermax.github.io/mina-brillante/) · [Probar el inicio en otra partida](https://rogermax.github.io/mina-brillante/?ensayo=1) · [Practicar solo el primer nivel](https://rogermax.github.io/mina-brillante/?prueba=guia) · [Probar los poderes de Forja](https://rogermax.github.io/mina-brillante/?prueba=forja)
 
 La pantalla principal muestra **el nivel actual**. Al ganar se puede jugar el siguiente directamente. Las primeras cuatro partidas enseñan a recoger rubíes, combinar otros colores, romper rocas y bajar oro. Los demás lugares son opcionales.
 
 | Al superar | Se abre | Qué aporta a los niveles |
 | --- | --- | --- |
-| 2 | Mente | Parejas recomienda una vida si te falta alguna, o una bomba si tienes todas. También puedes elegir otro premio o juego. |
-| 3 | Mejoras | El primer talento sugerido añade un movimiento a cada nivel. También están el árbol completo y la tienda. |
-| 5 | Valle | El puente da un pico en niveles con rocas. El molino añade un movimiento en niveles con oro. La cúpula coloca una estrella contra los guardianes. |
+| 2 | Mente | Parejas recomienda una vida si te falta alguna o un pico si tienes todas. Al avanzar, puedes ganar los poderes que ya hayas descubierto. |
+| 3 | Mejoras | El primer talento sugerido añade un movimiento a cada nivel. Las mejoras permanentes están en un único árbol. También se abre la tienda. |
+| 4 | Cohete | En el nivel 5 aprenderás a crearlo con cinco gemas iguales y a limpiar una línea. |
+| 5 | Valle | El puente da un pico en niveles con rocas. El molino añade un movimiento en niveles con oro. La cúpula coloca el mejor poder disponible contra los guardianes. |
 | 7 | Valle → Tren | Cada victoria aporta una vía desde el principio. Los juegos mentales dan señales. Invierte las monedas de los niveles para montar el tren y ganar mejoras permanentes. |
-| 10 | Eventos | Cada semana hay tres etapas sin perder vidas. Sus poderes, puntos y monedas se reciben en la partida principal. |
+| 10 | Bomba | Vence al primer guardián. En el siguiente nivel, toca siete gemas juntas para crear una bomba. |
+| 12 | Eventos | Cada semana hay tres etapas sin perder vidas. Sus poderes, puntos y monedas se reciben en la partida principal. |
+| 20 | Estrella | Vence al segundo guardián. Con nueve gemas juntas podrás recoger todas las de un color. |
 
 En **Menú → Cómo jugar** se puede repetir la práctica y consultar los hitos. **Ver mapa** permite volver a una mina anterior. **Mente → Más juegos** reúne Mosaico, Acueductos y Astrolabio.
 
@@ -39,11 +42,11 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 ## Construir y publicar la web
 
 ```bash
-python3 fuente/web/build_web.py 3.9      # versión que verá el jugador
+python3 fuente/web/build_web.py 4.0      # versión que verá el jugador
 git status --short
 # Revisa los cambios y añade las fuentes modificadas junto con la web generada.
 git add index.html valle.html mina.html sw.js manifest.webmanifest icon-192.png icon-512.png .nojekyll
-git commit -m "Mina Brillante 3.9" && git push origin main
+git commit -m "Mina Brillante 4.0" && git push origin main
 ```
 
 `build_web.py` llama a `fuente/build.py` (que junta todo en `fuente/index.html`, ignorado por git), mete las fuentes tipográficas en línea, añade PWA (manifest + `sw.js` red-primero) y escribe el resultado en la raíz. Requiere Python 3 con Pillow (`pip install pillow`).
@@ -53,7 +56,7 @@ Para probar en local, ejecuta `python3 -m http.server 8000 --bind 127.0.0.1` en 
 
 ## Niveles y calibrado
 
-Objetivo de dificultad: niveles fáciles ~100 % de éxito, normales ~75 %, difíciles y jefes ~5 % sin ayudas y ~50 % con ayudas. Se mide con el bot "listo" (`fuente/gen/strong.js`).
+Los niveles generados se calibran con el bot de `fuente/gen/strong.js`. Los dos primeros guardianes están ajustados a mano para poder vencerlos con los poderes aprendidos en la campaña. Si regeneras `0_10.json` o `0_20.json` revisa los movimientos y la resistencia, y ejecuta `node fuente/tests/aprendizaje.cjs` antes de publicar.
 
 ```bash
 cd fuente/gen2
@@ -103,8 +106,8 @@ La paleta de la barra superior o **Más → Cambiar aspecto** permite elegir ent
 
 ## 3.0 · Talentos y experiencia
 
-- En **Árbol** hay seis ramas originales, 402 talentos que se pueden aprender y un centro. Los 36 talentos principales, 6 inicios de rama y 36 efectos menores suman 78 efectos distintos. Los menores tienen diez copias cada uno. Aprenderlo todo cuesta 924 puntos de esfuerzo. En **Oficios** se conservan las habilidades y compras de la versión anterior.
-- Elige un punto para ver la ruta de menor coste. Si incluye varios talentos, confirma la ruta. **Deshacer** devuelve la última compra individual. **Recuperar PE** devuelve los puntos del árbol nuevo. La lista muestra también los talentos menores. Las compras se guardan por identificador estable en `S.talents`.
+- En **Árbol** hay seis ramas, 425 talentos que se pueden aprender y un centro. Aprenderlo todo cuesta 1.100 puntos de esfuerzo. Desde la 4.0 los antiguos oficios forman parte del mismo mapa.
+- Elige un punto para ver la ruta de menor coste. Si incluye varios talentos, confirma la ruta. **Deshacer** devuelve la última compra individual. **Recuperar PE** devuelve los puntos del árbol. La lista muestra también los talentos menores. Las compras se guardan por identificador estable en `S.talents`.
 - El motor de la campaña recibe las ventajas al iniciar un nivel. El multiplicador de regreso crece con la distancia entre el nivel repetido y la frontera alcanzada y con el esfuerzo acumulado. Se limita a 3,6 y solo se usa en niveles ya superados. Los efectos de daño y recogida fraccionarios se acumulan dentro del nivel. Los talentos de tiempo devuelven un máximo de seis movimientos por partida, además de las ayudas iniciales. Los poderes de los juegos mentales conservan el progreso por separado.
 - `fuente/talentos.js` define efectos, grafo, costes y progresión. `fuente/constelaciones.js` y `fuente/constelaciones.css` implementan las vistas de mapa y lista. Para comprobar costes y efectos, usa `node fuente/tests/talentos.cjs`. Para medir dificultad con el bot sin herramientas, ejecuta `node fuente/tests/progresion.cjs 120`. La cifra indica las partidas por nivel y perfil. Las tasas del bot no predicen las de una persona.
 - Con Playwright y el servidor local de la raíz, `node fuente/tests/arbol.cjs 8000` y `node fuente/tests/movil.cjs 8000` prueban la interfaz con perfiles desechables.
@@ -142,9 +145,9 @@ Los móviles en horizontal utilizan una segunda columna para controles. Las pant
 ## 3.5 · Observatorio y rutas guiadas
 
 - Observatorio es el estilo inicial de las partidas sin una apariencia guardada. Las cinco tallas de `fuente/gemas.py` llevan un sol, una luna, Saturno, una estrella y un cometa grabados bajo el reflejo del cristal. Abre [el nivel 1 de prueba](index.html?estilo=cielo&prueba=libre&juego=mina) para verlas sin alterar tu partida.
-- El nivel 1 ofrece dos grupos de rubíes en la primera partida y una pista si se tarda en jugar. Los intentos siguientes utilizan el generador habitual.
+- El nivel 1 empieza con dos rubíes iluminados. La pista se adapta a cada jugada.
 - En **Árbol → Rutas guiadas** puedes elegir entre seis objetivos. El mapa recuerda el destino, enseña la siguiente mejora y calcula cuánto falta. Elegir un objetivo o cancelarlo no cuesta PE. Cada compra es voluntaria.
-- **Más → Ajustes** permite elegir entre tres tamaños de texto, activar las pistas automáticas, silenciar los sonidos o reducir las animaciones. La opción de vibración solo aparece en dispositivos compatibles. La preferencia de movimiento reducido del sistema tiene prioridad. El borrado de la partida pide una segunda confirmación.
+- **Menú → Ajustes** permite elegir entre tres tamaños de texto, activar las pistas automáticas y silenciar los sonidos. La vibración solo aparece en dispositivos compatibles. El juego adapta las animaciones a la preferencia del sistema. El borrado de la partida pide una segunda confirmación.
 - **Más → Tu progreso** muestra las victorias, los intentos y la dificultad que has alcanzado en cada ejercicio. Las victorias se agrupan por nivel entre todas las profundidades. **Viajar** separa los récords de cada profundidad.
 - En `fuente/tests/`, ejecuta `node observatorio.cjs 8000`, `node rutas.cjs 8000` y `node ajustes.cjs 8000` con Chrome, Playwright y el servidor de la raíz en marcha. El simulador de progresión usa semillas independientes y repetibles para el tablero y el jugador automático.
 
@@ -153,7 +156,7 @@ Los móviles en horizontal utilizan una segunda columna para controles. Las pant
 - El árbol muestra en oro las mejoras aprendidas. Los trazos discontinuos señalan el recorrido propuesto. **Ver los pasos** desglosa su coste y el saldo que quedará o los PE que faltan. La lista de ramas incluye el avance de cada una. En pantallas anchas también se puede cambiar de rama desde sus seis emblemas.
 - Las ilustraciones vectoriales de los emblemas están en `fuente/insignias.svg`. Las piezas de los poderes, las estrellas, el pico, las botas y la vagoneta están en `fuente/reliquias.svg`. El generador integra todo en un archivo para jugar sin red.
 - El tablero utiliza una columna lateral para los controles en escritorio. Los teléfonos bajos dejan espacio para la pista. Cambiar de tamaño conserva la partida en curso.
-- Con Playwright y el servidor de la raíz, ejecuta `node fuente/tests/atlas.cjs 8000` en Chrome o `WEBKIT=1 node fuente/tests/atlas.cjs 8000` en WebKit. Comprueba los importes, el reintegro, la pausa y las rotaciones en seis tamaños.
+- Con Playwright y el servidor de la raíz, ejecuta `node fuente/tests/atlas.cjs 8000` en Chrome o `WEBKIT=1 node fuente/tests/atlas.cjs 8000` en WebKit. Comprueba los importes, el reintegro, la salida y las rotaciones en seis tamaños.
 - Después de compilar la web y de actualizar las capturas si cambian las fichas, ejecuta `python3 fuente/web/paquete.py ../Entregas` desde la raíz para obtener el ZIP portátil. Incluye la web, la comparativa y una guía de uso. La clave de Android y las partidas personales quedan fuera del paquete.
 ## 3.7 · El valle de las estrellas
 
@@ -176,7 +179,18 @@ Los móviles en horizontal utilizan una segunda columna para controles. Las pant
 - La campaña se sirve en `index.html`. Los enlaces de la 3.8 a `mina.html` conservan parámetros y fragmento. El acceso directo al tren se abre una vez y la siguiente entrada muestra los niveles. Una partida en pausa tiene prioridad.
 - Los datos de la mina siguen en `mina-brillante-v1`. El valle sigue en `valle-de-las-estrellas-prueba-v1`. Cada página escribe solo su partida. La mina consulta las obras y el valle lee el avance del tren. Las antiguas monedas locales del valle pasan a llamarse materiales y mantienen su saldo. Se conservan las actividades ya utilizadas.
 - `?ensayo=1` usa `sessionStorage` para ambas partidas. Permite recorrer los hitos con una partida de prueba en la pestaña. **Menú → Salir de la prueba** vuelve a la partida habitual. `?prueba=guia` practica un solo tablero en memoria.
-- La Noche Polar, la Ruta del Faro y el Jardín de Cristal alternan cada lunes a medianoche local. Una ruta a medias conserva su etapa hasta la siguiente visita. La completada se reinicia cuando vuelve su mapa. El guardado del tablero permite reanudar una etapa incluso si cambia la semana. Completar las tres etapas concede una dinamita, una bomba, una estrella, 115 monedas, tres puntos de esfuerzo y tres vías.
+- La Noche Polar, la Ruta del Faro y el Jardín de Cristal alternan cada lunes a medianoche local. Una ruta a medias conserva su etapa hasta la siguiente visita. La completada se reinicia cuando vuelve su mapa. El guardado del tablero permite reanudar una etapa incluso si cambia la semana. Completar las tres etapas concede un cohete, una bomba, el mejor poder disponible, 115 monedas, tres puntos de esfuerzo y tres vías.
 - `node fuente/tests/camino-modelo.cjs` comprueba la primera partida, los hitos, las obras, el calendario y 2.160 simulaciones de temporada. Los porcentajes son del simulador y sirven para ajustar las jugadas.
-- Con Playwright y el servidor local, `node fuente/tests/camino.cjs 8000` recorre los diez primeros niveles, Parejas, la primera mejora, el puente, el tren y un evento. `WEBKIT=1 ENSAYO=1 node fuente/tests/camino.cjs 8000` comprueba además el aislamiento de la partida de prueba. `node fuente/tests/portada.cjs 8000` verifica la primera victoria con animaciones, el teclado y doce tamaños de pantalla. `node fuente/tests/offline.cjs 8000` prueba la PWA sin conexión.
+- Con Playwright y el servidor local, `node fuente/tests/camino.cjs 8000` recorre los doce primeros niveles, Parejas, la primera mejora, el puente, el tren y un evento. `WEBKIT=1 ENSAYO=1 node fuente/tests/camino.cjs 8000` comprueba además el aislamiento de la partida de prueba. `node fuente/tests/portada.cjs 8000` verifica la primera victoria con animaciones, el teclado y doce tamaños de pantalla. `node fuente/tests/offline.cjs 8000` prueba la PWA sin conexión.
 - `VERSION_ANTERIOR=/ruta/a/web-3.8 node fuente/tests/publicacion.cjs` prueba también la actualización con una partida de nivel 41 y un corte de conexión. Se admiten las exportaciones 2.6 y 3.7.
+
+## 4.0 · De los dos rubíes al primer guardián
+
+- Las demostraciones de `fuente/camino/inicio.js` usan el motor del juego. Empiezas con un grupo de dos rubíes. El objetivo aparece tras el primer toque y los movimientos se enseñan en el nivel 2. En el 3 se ve qué rocas reciben el impacto. Los niveles 5, 11 y 21 enseñan a crear y activar cada poder. Los niveles ya abiertos se pueden recorrer con las flechas de su ficha. Las pistas valoran el hielo junto al grupo y dan prioridad al último obstáculo. Si queda un bloque de hielo aislado, se puede sugerir una herramienta gratuita sin gastarla.
+- `Journey.powers` limita el tablero, las ayudas, la tienda y los premios a lo aprendido. La **Forja** incluye **Puntería** (3 PE) para orientar cohetes y **Elección** (5 PE) para crear un poder menor. **Ajustar** funciona durante el nivel, sin gastar movimientos. En la [prueba de Forja](https://rogermax.github.io/mina-brillante/?prueba=forja) las dos mejoras están aprendidas y el tablero del nivel 21 está preparado en memoria.
+- Una exclamación señala que ya se puede aprender una mejora. Antes de un guardián se puede ir al árbol y volver a la ficha del nivel. `Talents.migrate` mueve los oficios de `S.tree` a `S.talents` respetando los rangos y costes. Los combates en curso de la 3.9 conservan el daño y reciben el nuevo margen de movimientos una sola vez.
+- Las gemas redondeadas conservan los grabados de los tres paisajes. `fuente/camino/impacto.js` indica la dirección del daño y adapta los destellos al ajuste de movimiento del dispositivo. Los ejercicios conservan el espacio de las cartas y las pistas. La última jugada queda a la vista antes del resultado. El mercado admite precios con céntimos.
+- `node fuente/tests/aprendizaje.cjs` comprueba las lecciones, el inventario permitido y los poderes. Compara 600 partidas por perfil con las mismas semillas. El jugador simulado a veces elige entre varias jugadas. Las tasas sirven para comparar ajustes y no predicen el resultado de una persona.
+- Con Playwright y el servidor local de la raíz, ejecuta `node fuente/tests/pulido.cjs 8000` para comprobar las transiciones, las compras y los poderes, y `node fuente/tests/ejercicios.cjs 8000` para comprobar los doce juegos en cinco pantallas y seis dificultades. `node fuente/tests/pantallas.cjs 8000` compara la posición del tablero en 14 pantallas y dos tamaños de letra. Puedes anteponer `WEBKIT=1` a las tres pruebas.
+- `VERSION_ANTERIOR=/ruta/a/web-3.9 node fuente/tests/publicacion.cjs` verifica la actualización de una partida durante el combate del nivel 10.
+- `node fuente/tests/recorrido.cjs 8000` juega desde el inicio hasta terminar las 24 obras del tren, incluidos los puzles y las señales de Mente. Al volver a abrir la partida, se comprueban el nivel 121, las obras y el saldo.

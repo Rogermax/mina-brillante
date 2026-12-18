@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.MINA_WEB="3.9";if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){if(reg.active&&!reg.installing&&!(await caches.match("index.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();}).catch(function(){});}</script>
+<script>window.MINA_WEB="4.0";if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){if(reg.active&&!reg.installing&&!(await caches.match("index.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();}).catch(function(){});}</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -563,6 +563,24 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
  header .balance span{display:inline;position:static;width:auto;height:auto;clip-path:none;font-size:15px}
 }
 @media(max-width:350px){header .balance span{font-size:13px}}
+.story #tip{min-height:3lh}
+@media(prefers-reduced-motion:no-preference){
+ .scene.game.finished .grid{animation:finalGrid .7s ease-out}
+ .grid .card.open svg:not(.tick){animation:revealCard .23s ease-out}
+ @keyframes finalGrid{50%{filter:brightness(1.25) saturate(1.14)}}
+ @keyframes revealCard{from{transform:rotateY(80deg)}to{transform:none}}
+}
+
+.miniSuccess{position:absolute;z-index:16;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 19px 14px;border:1px solid #e8c994;border-radius:18px;white-space:nowrap;line-height:1.2;text-align:center;font-size:clamp(19px,5.2vw,25px);font-weight:700;color:#fff4d8;background:linear-gradient(125deg,#19413f,#102337 72%);box-shadow:inset 0 0 0 4px #05182480,0 8px 26px #05061a88;pointer-events:none}
+.miniSuccess:before{content:'✓';padding-right:7px;color:#91efd2}
+@media(prefers-reduced-motion:no-preference){
+ .miniSuccess{animation:winRibbon .32s cubic-bezier(.15,.83,.3,1.07) .65s backwards}
+ @keyframes winRibbon{from{opacity:0;transform:translate(-50%,-30%) scale(.91)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+}
+@media(prefers-reduced-motion:reduce){
+ .miniSuccess{animation:winQuiet .01s linear .48s backwards}
+ @keyframes winQuiet{from{opacity:0}to{opacity:1}}
+}
 
 </style>
 </head>
@@ -596,8 +614,9 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
   <symbol id="s-buho" viewBox="0 0 100 100"><path d="M20 30l10 12h40l10-12v50c0 10-14 16-30 16S20 90 20 80z" fill="#a0784a" stroke="#3a2210" stroke-width="5"/><circle cx="38" cy="50" r="12" fill="#fff"/><circle cx="62" cy="50" r="12" fill="#fff"/><circle cx="38" cy="50" r="6" fill="#111"/><circle cx="62" cy="50" r="6" fill="#111"/><path d="M45 62l5 8 5-8z" fill="#ffb020"/><path d="M34 78q16 8 32 0" stroke="#e8c89a" stroke-width="6" fill="none"/></symbol>
   <symbol id="s-dragon" viewBox="0 0 100 100"><path d="M18 70c0-26 14-46 34-46s32 18 32 40-14 30-32 30S18 86 18 70z" fill="#3fbf6a" stroke="#0e4a24" stroke-width="5"/><path d="M30 26l6 12M50 18v14M70 26l-6 12" stroke="#ffcf3a" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="56" r="6" fill="#111"/><circle cx="64" cy="56" r="6" fill="#111"/><circle cx="42" cy="54" r="2" fill="#fff"/><circle cx="66" cy="54" r="2" fill="#fff"/><ellipse cx="52" cy="74" rx="14" ry="8" fill="#a8f0c0"/><path d="M84 60q12-6 10-20" stroke="#ff6a3d" stroke-width="6" fill="none" stroke-linecap="round"/></symbol>
   <symbol id="s-sello" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#ff3d7a" stroke="#7a0a30" stroke-width="5"/><circle cx="50" cy="50" r="28" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="6 5"/><path d="M36 50l10 10 20-22" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <linearGradient id="cut0" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#ffb8a8"/><stop offset=".18" stop-color="#ff5255"/><stop offset=".6" stop-color="#ed1d39"/><stop offset="1" stop-color="#a20529"/></linearGradient>
-<symbol id="cobre-g0" viewBox="0 0 100 100"><polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="#a20529" stroke="#ffb8a8" stroke-linejoin="round" stroke-width="3"/>
+ <path id="perfil0" d="M35.2 12.3Q50.0 4.0 64.8 12.3L76.2 18.7Q91.0 27.0 91.0 43.6L91.0 56.4Q91.0 73.0 76.2 81.3L64.8 87.7Q50.0 96.0 35.2 87.7L23.8 81.3Q9.0 73.0 9.0 56.4L9.0 43.6Q9.0 27.0 23.8 18.7Z"/><clipPath id="borde0"><path d="M35.2 12.3Q50.0 4.0 64.8 12.3L76.2 18.7Q91.0 27.0 91.0 43.6L91.0 56.4Q91.0 73.0 76.2 81.3L64.8 87.7Q50.0 96.0 35.2 87.7L23.8 81.3Q9.0 73.0 9.0 56.4L9.0 43.6Q9.0 27.0 23.8 18.7Z"/></clipPath>
+<linearGradient id="cut0" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#ffb8a8"/><stop offset=".18" stop-color="#ff5255"/><stop offset=".6" stop-color="#ed1d39"/><stop offset="1" stop-color="#a20529"/></linearGradient>
+<symbol id="cobre-g0" viewBox="0 0 100 100"><use href="#perfil0" fill="#a20529" stroke="#ffb8a8" stroke-width="3"/><g clip-path="url(#borde0)">
 <polygon points="9,27 50,4 33.4,22.1" fill="#ffb8a8"/>
 <polygon points="9,27 25.8,36.4 33.4,22.1" fill="#ff5255"/>
 <polygon points="50,4 50.0,22.9 33.4,22.1" fill="#ed1d39"/>
@@ -622,13 +641,14 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 <polygon points="9,73 25.8,63.6 16.8,50.0" fill="#ff5255"/>
 <polygon points="9,27 25.8,36.4 16.8,50.0" fill="#ed1d39"/>
 <polygon points="25.8,63.6 25.8,36.4 16.8,50.0" fill="#ff5255"/>
-<polygon points="50.0,22.9 74.2,36.4 74.2,63.6 50.0,77.1 25.8,63.6 25.8,36.4" fill="url(#cut0)"/>
-<polygon points="50.0,22.9 74.2,36.4 74.2,63.6 50.0,77.1 25.8,63.6 25.8,36.4" fill="none" stroke="white" stroke-width="1.6" opacity=".4"/></symbol>
+<use href="#perfil0" transform="translate(50 50) scale(.64) translate(-50 -50)" fill="url(#cut0)" stroke="white" stroke-opacity=".5" stroke-width="2.4"/>
+<use href="#perfil0" fill="url(#luzSuave)"/></g></symbol>
 <linearGradient id="mesa0" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ff9491"/><stop offset="0.42" stop-color="#ff304a"/><stop offset="0.88" stop-color="#b5092a"/><stop offset="1" stop-color="#ff304a"/></linearGradient>
 <linearGradient id="hueco0" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#590827"/><stop offset="0.67" stop-color="#b5092a"/><stop offset="1" stop-color="#ff304a"/></linearGradient>
 <path id="incision0" d="M50 39a11 11 0 1 1 0 22 11 11 0 0 1 0-22ZM73.00 50.00 L64.64 46.73 L64.64 53.27ZM66.26 66.26 L62.67 58.04 L58.04 62.67ZM50.00 73.00 L53.27 64.64 L46.73 64.64ZM33.74 66.26 L41.96 62.67 L37.33 58.04ZM27.00 50.00 L35.36 53.27 L35.36 46.73ZM33.74 33.74 L37.33 41.96 L41.96 37.33ZM50.00 27.00 L46.73 35.36 L53.27 35.36ZM66.26 33.74 L58.04 37.33 L62.67 41.96Z"/>
 <symbol id="cielo-g0" viewBox="0 0 100 100">
-<polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="#b5092a" stroke="url(#metal)" stroke-width="4" stroke-linejoin="round"/>
+<use href="#perfil0" fill="#b5092a" stroke="url(#metal)" stroke-width="4"/>
+<g clip-path="url(#borde0)"><use href="#perfil0" fill="url(#mesa0)"/><g opacity=".78">
 <polygon points="9.82,27.46 50.00,4.92 33.39,22.05" fill="#ffe7df"/>
 <polygon points="50.00,4.92 50.00,19.64 33.39,22.05" fill="#ff9491"/>
 <polygon points="50.00,19.64 22.94,34.82 33.39,22.05" fill="#ff304a"/>
@@ -653,13 +673,15 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 <polygon points="9.82,27.46 22.94,34.82 16.79,50.00" fill="#ff9491"/>
 <polygon points="22.94,34.82 22.94,65.18 16.79,50.00" fill="#ff304a"/>
 <polygon points="22.94,65.18 9.82,72.54 16.79,50.00" fill="#ff9491"/>
-<polygon points="50.00,19.64 77.06,34.82 77.06,65.18 50.00,80.36 22.94,65.18 22.94,34.82" fill="url(#mesa0)" stroke="#ffe7df" stroke-width="1.25" stroke-opacity=".6"/>
+</g><use href="#perfil0" transform="translate(50 50) scale(.715) translate(-50 -50)" fill="url(#mesa0)" stroke="#ffe7df" stroke-width="2.3" stroke-opacity=".64"/>
 <use href="#incision0" x=".8" y="2.9" fill="#ffe7df" opacity=".84"/>
 <use href="#incision0" fill="#590827" opacity=".94"/>
 <use href="#incision0" y="1.45" fill="url(#hueco0)"/>
-<polygon points="50.00,19.64 77.06,34.82 77.06,65.18 50.00,80.36 22.94,65.18 22.94,34.82" fill="url(#reflejoEstelar)"/></symbol>
+<use href="#perfil0" transform="translate(50 50) scale(.715) translate(-50 -50)" fill="url(#reflejoEstelar)"/>
+<use href="#perfil0" fill="url(#luzSuave)" stroke="#ff9491" stroke-width="3.6" stroke-opacity=".68"/></g></symbol>
+<path id="perfil1" d="M5 50A45 45 0 1 1 95 50A45 45 0 1 1 5 50Z"/><clipPath id="borde1"><path d="M5 50A45 45 0 1 1 95 50A45 45 0 1 1 5 50Z"/></clipPath>
 <linearGradient id="cut1" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#b6faff"/><stop offset=".18" stop-color="#42c8ff"/><stop offset=".6" stop-color="#167afa"/><stop offset="1" stop-color="#1444b0"/></linearGradient>
-<symbol id="cobre-g1" viewBox="0 0 100 100"><polygon points="95.0,50.0 90.5,69.5 78.1,85.2 60.0,93.9 40.0,93.9 21.9,85.2 9.5,69.5 5.0,50.0 9.5,30.5 21.9,14.8 40.0,6.1 60.0,6.1 78.1,14.8 90.5,30.5" fill="#1444b0" stroke="#b6faff" stroke-linejoin="round" stroke-width="3"/>
+<symbol id="cobre-g1" viewBox="0 0 100 100"><use href="#perfil1" fill="#1444b0" stroke="#b6faff" stroke-width="3"/><g clip-path="url(#borde1)">
 <polygon points="90.5,30.5 95.0,50.0 84.6,42.1" fill="#101c6c"/>
 <polygon points="90.5,30.5 73.9,38.5 84.6,42.1" fill="#1444b0"/>
 <polygon points="95.0,50.0 76.5,50.0 84.6,42.1" fill="#42c8ff"/>
@@ -716,13 +738,14 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 <polygon points="78.1,14.8 66.6,29.2 77.8,27.8" fill="#42c8ff"/>
 <polygon points="90.5,30.5 73.9,38.5 77.8,27.8" fill="#167afa"/>
 <polygon points="66.6,29.2 73.9,38.5 77.8,27.8" fill="#42c8ff"/>
-<polygon points="76.5,50.0 73.9,61.5 66.6,70.8 55.9,75.9 44.1,75.9 33.4,70.8 26.1,61.5 23.4,50.0 26.1,38.5 33.4,29.2 44.1,24.1 55.9,24.1 66.6,29.2 73.9,38.5" fill="url(#cut1)"/>
-<polygon points="76.5,50.0 73.9,61.5 66.6,70.8 55.9,75.9 44.1,75.9 33.4,70.8 26.1,61.5 23.4,50.0 26.1,38.5 33.4,29.2 44.1,24.1 55.9,24.1 66.6,29.2 73.9,38.5" fill="none" stroke="white" stroke-width="1.6" opacity=".4"/></symbol>
+<use href="#perfil1" transform="translate(50 50) scale(.64) translate(-50 -50)" fill="url(#cut1)" stroke="white" stroke-opacity=".5" stroke-width="2.4"/>
+<use href="#perfil1" fill="url(#luzSuave)"/></g></symbol>
 <linearGradient id="mesa1" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#83e6ff"/><stop offset="0.42" stop-color="#1a9aff"/><stop offset="0.88" stop-color="#1146c1"/><stop offset="1" stop-color="#1a9aff"/></linearGradient>
 <linearGradient id="hueco1" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#071959"/><stop offset="0.67" stop-color="#1146c1"/><stop offset="1" stop-color="#1a9aff"/></linearGradient>
 <path id="incision1" d="M55 29A21 21 0 1 0 70 60A18 18 0 0 1 55 29ZM62 35 64.5 42 71 44 64.5 46.5 62 53 59.5 46.5 53 44 59.5 42Z"/>
 <symbol id="cielo-g1" viewBox="0 0 100 100">
-<polygon points="95.0,50.0 90.5,69.5 78.1,85.2 60.0,93.9 40.0,93.9 21.9,85.2 9.5,69.5 5.0,50.0 9.5,30.5 21.9,14.8 40.0,6.1 60.0,6.1 78.1,14.8 90.5,30.5" fill="#1146c1" stroke="url(#metal)" stroke-width="4" stroke-linejoin="round"/>
+<use href="#perfil1" fill="#1146c1" stroke="url(#metal)" stroke-width="4"/>
+<g clip-path="url(#borde1)"><use href="#perfil1" fill="url(#mesa1)"/><g opacity=".78">
 <polygon points="89.69,30.89 94.10,50.00 84.63,42.10" fill="#1146c1"/>
 <polygon points="94.10,50.00 79.70,50.00 84.63,42.10" fill="#071959"/>
 <polygon points="79.70,50.00 76.73,37.13 84.63,42.10" fill="#1a9aff"/>
@@ -779,13 +802,15 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 <polygon points="89.69,30.89 76.73,37.13 77.78,27.85" fill="#1a9aff"/>
 <polygon points="76.73,37.13 68.55,26.77 77.78,27.85" fill="#1146c1"/>
 <polygon points="68.55,26.77 77.54,15.50 77.78,27.85" fill="#e1fcff"/>
-<polygon points="79.70,50.00 76.73,62.87 68.55,73.23 56.60,78.97 43.40,78.97 31.45,73.23 23.27,62.87 20.30,50.00 23.27,37.13 31.45,26.77 43.40,21.03 56.60,21.03 68.55,26.77 76.73,37.13" fill="url(#mesa1)" stroke="#e1fcff" stroke-width="1.25" stroke-opacity=".6"/>
+</g><use href="#perfil1" transform="translate(50 50) scale(.715) translate(-50 -50)" fill="url(#mesa1)" stroke="#e1fcff" stroke-width="2.3" stroke-opacity=".64"/>
 <use href="#incision1" x=".8" y="2.9" fill="#e1fcff" opacity=".84"/>
 <use href="#incision1" fill="#071959" opacity=".94"/>
 <use href="#incision1" y="1.45" fill="url(#hueco1)"/>
-<polygon points="79.70,50.00 76.73,62.87 68.55,73.23 56.60,78.97 43.40,78.97 31.45,73.23 23.27,62.87 20.30,50.00 23.27,37.13 31.45,26.77 43.40,21.03 56.60,21.03 68.55,26.77 76.73,37.13" fill="url(#reflejoEstelar)"/></symbol>
+<use href="#perfil1" transform="translate(50 50) scale(.715) translate(-50 -50)" fill="url(#reflejoEstelar)"/>
+<use href="#perfil1" fill="url(#luzSuave)" stroke="#83e6ff" stroke-width="3.6" stroke-opacity=".68"/></g></symbol>
+<path id="perfil2" d="M20.3 12.7Q26.0 7.0 40.4 7.0L59.6 7.0Q74.0 7.0 79.7 12.7L87.3 20.3Q93.0 26.0 93.0 40.4L93.0 59.6Q93.0 74.0 87.3 79.7L79.7 87.3Q74.0 93.0 59.6 93.0L40.4 93.0Q26.0 93.0 20.3 87.3L12.7 79.7Q7.0 74.0 7.0 59.6L7.0 40.4Q7.0 26.0 12.7 20.3Z"/><clipPath id="borde2"><path d="M20.3 12.7Q26.0 7.0 40.4 7.0L59.6 7.0Q74.0 7.0 79.7 12.7L87.3 20.3Q93.0 26.0 93.0 40.4L93.0 59.6Q93.0 74.0 87.3 79.7L79.7 87.3Q74.0 93.0 59.6 93.0L40.4 93.0Q26.0 93.0 20.3 87.3L12.7 79.7Q7.0 74.0 7.0 59.6L7.0 40.4Q7.0 26.0 12.7 20.3Z"/></clipPath>
 <linearGradient id="cut2" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#bcffdd"/><stop offset=".18" stop-color="#49faae"/><stop offset=".6" stop-color="#11c874"/><stop offset="1" stop-color="#00855e"/></linearGradient>
-<symbol id="cobre-g2" viewBox="0 0 100 100"><polygon points="26,7 74,7 93,26 93,74 74,93 26,93 7,74 7,26" fill="#00855e" stroke="#bcffdd" stroke-linejoin="round" stroke-width="3"/>
+<symbol id="cobre-g2" viewBox="0 0 100 100"><use href="#perfil2" fill="#00855e" stroke="#bcffdd" stroke-width="3"/><g clip-path="url(#borde2)">
 <polygon points="7,26 26,7 22.9,22.9" fill="#bcffdd"/>
 <polygon points="7,26 24.6,35.8 22.9,22.9" fill="#49faae"/>
 <polygon points="26,7 35.8,24.6 22.9,22.9" fill="#11c874"/>
@@ -818,13 +843,14 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 <polygon points="7,74 24.6,64.2 15.2,50.0" fill="#49faae"/>
 <polygon points="7,26 24.6,35.8 15.2,50.0" fill="#11c874"/>
 <polygon points="24.6,64.2 24.6,35.8 15.2,50.0" fill="#49faae"/>
-<polygon points="35.8,24.6 64.2,24.6 75.4,35.8 75.4,64.2 64.2,75.4 35.8,75.4 24.6,64.2 24.6,35.8" fill="url(#cut2)"/>
-<polygon points="35.8,24.6 64.2,24.6 75.4,35.8 75.4,64.2 64.2,75.4 35.8,75.4 24.6,64.2 24.6,35.8" fill="none" stroke="white" stroke-width="1.6" opacity=".4"/></symbol>
+<use href="#perfil2" transform="translate(50 50) scale(.64) translate(-50 -50)" fill="url(#cut2)" stroke="white" stroke-opacity=".5" stroke-width="2.4"/>
+<use href="#perfil2" fill="url(#luzSuave)"/></g></symbol>
 <linearGradient id="mesa2" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#87ffd0"/><stop offset="0.42" stop-color="#1be699"/><stop offset="0.88" stop-color="#00915f"/><stop offset="1" stop-color="#1be699"/></linearGradient>
 <linearGradient id="hueco2" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#004334"/><stop offset="0.67" stop-color="#00915f"/><stop offset="1" stop-color="#1be699"/></linearGradient>
 <path id="incision2" d="M34 45A16.76 16.76 0 0 1 66 45Q50 49 34 45ZM35 57A16.55 16.55 0 0 0 65 57Q50 59 35 57ZM32 45C20 47 20 55 50 55S80 47 68 45C74 47 67 49.7 50 49.7S26 47 32 45Z" transform="rotate(-28 50 50)"/>
 <symbol id="cielo-g2" viewBox="0 0 100 100">
-<polygon points="26,7 74,7 93,26 93,74 74,93 26,93 7,74 7,26" fill="#00915f" stroke="url(#metal)" stroke-width="4" stroke-linejoin="round"/>
+<use href="#perfil2" fill="#00915f" stroke="url(#metal)" stroke-width="4"/>
+<g clip-path="url(#borde2)"><use href="#perfil2" fill="url(#mesa2)"/><g opacity=".78">
 <polygon points="7.86,26.48 26.48,7.86 22.86,22.86" fill="#e2fff4"/>
 <polygon points="26.48,7.86 34.16,21.62 22.86,22.86" fill="#87ffd0"/>
 <polygon points="34.16,21.62 21.62,34.16 22.86,22.86" fill="#1be699"/>
@@ -857,101 +883,109 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 <polygon points="7.86,26.48 21.62,34.16 15.17,50.00" fill="#87ffd0"/>
 <polygon points="21.62,34.16 21.62,65.84 15.17,50.00" fill="#1be699"/>
 <polygon points="21.62,65.84 7.86,73.52 15.17,50.00" fill="#87ffd0"/>
-<polygon points="34.16,21.62 65.84,21.62 78.38,34.16 78.38,65.84 65.84,78.38 34.16,78.38 21.62,65.84 21.62,34.16" fill="url(#mesa2)" stroke="#e2fff4" stroke-width="1.25" stroke-opacity=".6"/>
+</g><use href="#perfil2" transform="translate(50 50) scale(.715) translate(-50 -50)" fill="url(#mesa2)" stroke="#e2fff4" stroke-width="2.3" stroke-opacity=".64"/>
 <use href="#incision2" x=".8" y="2.9" fill="#e2fff4" opacity=".84"/>
 <use href="#incision2" fill="#004334" opacity=".94"/>
 <use href="#incision2" y="1.45" fill="url(#hueco2)"/>
-<polygon points="34.16,21.62 65.84,21.62 78.38,34.16 78.38,65.84 65.84,78.38 34.16,78.38 21.62,65.84 21.62,34.16" fill="url(#reflejoEstelar)"/></symbol>
+<use href="#perfil2" transform="translate(50 50) scale(.715) translate(-50 -50)" fill="url(#reflejoEstelar)"/>
+<use href="#perfil2" fill="url(#luzSuave)" stroke="#87ffd0" stroke-width="3.6" stroke-opacity=".68"/></g></symbol>
+<path id="perfil3" d="M37 16Q50 -2 63 16Q81 42 92 70Q100 88 80 90Q50 93 20 90Q0 88 8 70Q19 42 37 16Z"/><clipPath id="borde3"><path d="M37 16Q50 -2 63 16Q81 42 92 70Q100 88 80 90Q50 93 20 90Q0 88 8 70Q19 42 37 16Z"/></clipPath>
 <linearGradient id="cut3" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#fff6b8"/><stop offset=".18" stop-color="#ffdb51"/><stop offset=".6" stop-color="#ffac0e"/><stop offset="1" stop-color="#dc6401"/></linearGradient>
-<symbol id="cobre-g3" viewBox="0 0 100 100"><polygon points="50,5 96,88 4,88" fill="#dc6401" stroke="#fff6b8" stroke-linejoin="round" stroke-width="3"/>
-<polygon points="4,88 50,5 31.4,49.1" fill="#fff6b8"/>
-<polygon points="4,88 22.9,76.5 31.4,49.1" fill="#ffdb51"/>
-<polygon points="50,5 50.0,27.6 31.4,49.1" fill="#ffac0e"/>
-<polygon points="22.9,76.5 50.0,27.6 31.4,49.1" fill="#ffdb51"/>
-<polygon points="50,5 96,88 68.6,49.1" fill="#833b04"/>
-<polygon points="50,5 50.0,27.6 68.6,49.1" fill="#dc6401"/>
-<polygon points="96,88 77.1,76.5 68.6,49.1" fill="#ffdb51"/>
-<polygon points="50.0,27.6 77.1,76.5 68.6,49.1" fill="#fff6b8"/>
-<polygon points="96,88 4,88 50.0,82.7" fill="#833b04"/>
-<polygon points="96,88 77.1,76.5 50.0,82.7" fill="#dc6401"/>
-<polygon points="4,88 22.9,76.5 50.0,82.7" fill="#ffdb51"/>
-<polygon points="77.1,76.5 22.9,76.5 50.0,82.7" fill="#ffac0e"/>
-<polygon points="50.0,27.6 77.1,76.5 22.9,76.5" fill="url(#cut3)"/>
-<polygon points="50.0,27.6 77.1,76.5 22.9,76.5" fill="none" stroke="white" stroke-width="1.6" opacity=".4"/></symbol>
+<symbol id="cobre-g3" viewBox="0 0 100 100"><use href="#perfil3" fill="#dc6401" stroke="#fff6b8" stroke-width="3"/><g clip-path="url(#borde3)">
+<polygon points="-12,98 50,-10 24.9,47.0" fill="#fff6b8"/>
+<polygon points="-12,98 13.4,82.4 24.9,47.0" fill="#ffdb51"/>
+<polygon points="50,-10 50.0,18.7 24.9,47.0" fill="#ffac0e"/>
+<polygon points="13.4,82.4 50.0,18.7 24.9,47.0" fill="#ffdb51"/>
+<polygon points="50,-10 112,98 75.1,47.0" fill="#833b04"/>
+<polygon points="50,-10 50.0,18.7 75.1,47.0" fill="#dc6401"/>
+<polygon points="112,98 86.6,82.4 75.1,47.0" fill="#ffdb51"/>
+<polygon points="50.0,18.7 86.6,82.4 75.1,47.0" fill="#fff6b8"/>
+<polygon points="112,98 -12,98 50.0,90.8" fill="#833b04"/>
+<polygon points="112,98 86.6,82.4 50.0,90.8" fill="#dc6401"/>
+<polygon points="-12,98 13.4,82.4 50.0,90.8" fill="#ffdb51"/>
+<polygon points="86.6,82.4 13.4,82.4 50.0,90.8" fill="#ffac0e"/>
+<use href="#perfil3" transform="translate(50 60) scale(.64) translate(-50 -60)" fill="url(#cut3)" stroke="white" stroke-opacity=".5" stroke-width="2.4"/>
+<use href="#perfil3" fill="url(#luzSuave)"/></g></symbol>
 <linearGradient id="mesa3" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ffec85"/><stop offset="0.42" stop-color="#ffbc24"/><stop offset="0.88" stop-color="#e16a04"/><stop offset="1" stop-color="#ffbc24"/></linearGradient>
 <linearGradient id="hueco3" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#873000"/><stop offset="0.67" stop-color="#e16a04"/><stop offset="1" stop-color="#ffbc24"/></linearGradient>
 <path id="incision3" d="M50 43 54.3 54.5 66 55.5 57.3 63 60 74 50 68 40 74 42.7 63 34 55.5 45.7 54.5Z"/>
 <symbol id="cielo-g3" viewBox="0 0 100 100">
-<polygon points="50,5 96,88 4,88" fill="#e16a04" stroke="url(#metal)" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="4.92,87.44 50.00,6.10 31.37,49.06" fill="#ffec85"/>
-<polygon points="50.00,6.10 50.00,23.70 31.37,49.06" fill="#ffbc24"/>
-<polygon points="50.00,23.70 19.64,78.48 31.37,49.06" fill="#e16a04"/>
-<polygon points="19.64,78.48 4.92,87.44 31.37,49.06" fill="#fffce2"/>
-<polygon points="50.00,6.10 95.08,87.44 68.63,49.06" fill="#e16a04"/>
-<polygon points="95.08,87.44 80.36,78.48 68.63,49.06" fill="#873000"/>
-<polygon points="80.36,78.48 50.00,23.70 68.63,49.06" fill="#ffbc24"/>
-<polygon points="50.00,23.70 50.00,6.10 68.63,49.06" fill="#ffec85"/>
-<polygon points="95.08,87.44 4.92,87.44 50.00,82.68" fill="#873000"/>
-<polygon points="4.92,87.44 19.64,78.48 50.00,82.68" fill="#e16a04"/>
-<polygon points="19.64,78.48 80.36,78.48 50.00,82.68" fill="#ffec85"/>
-<polygon points="80.36,78.48 95.08,87.44 50.00,82.68" fill="#ffbc24"/>
-<polygon points="50.00,23.70 80.36,78.48 19.64,78.48" fill="url(#mesa3)" stroke="#fffce2" stroke-width="1.25" stroke-opacity=".6"/>
+<use href="#perfil3" fill="#e16a04" stroke="url(#metal)" stroke-width="4"/>
+<g clip-path="url(#borde3)"><use href="#perfil3" fill="url(#mesa3)"/><g opacity=".78">
+<polygon points="-10.76,97.24 50.00,-8.60 24.89,47.04" fill="#ffec85"/>
+<polygon points="50.00,-8.60 50.00,13.80 24.89,47.04" fill="#ffbc24"/>
+<polygon points="50.00,13.80 9.08,85.08 24.89,47.04" fill="#e16a04"/>
+<polygon points="9.08,85.08 -10.76,97.24 24.89,47.04" fill="#fffce2"/>
+<polygon points="50.00,-8.60 110.76,97.24 75.11,47.04" fill="#e16a04"/>
+<polygon points="110.76,97.24 90.92,85.08 75.11,47.04" fill="#873000"/>
+<polygon points="90.92,85.08 50.00,13.80 75.11,47.04" fill="#ffbc24"/>
+<polygon points="50.00,13.80 50.00,-8.60 75.11,47.04" fill="#ffec85"/>
+<polygon points="110.76,97.24 -10.76,97.24 50.00,90.78" fill="#873000"/>
+<polygon points="-10.76,97.24 9.08,85.08 50.00,90.78" fill="#e16a04"/>
+<polygon points="9.08,85.08 90.92,85.08 50.00,90.78" fill="#ffec85"/>
+<polygon points="90.92,85.08 110.76,97.24 50.00,90.78" fill="#ffbc24"/>
+</g><use href="#perfil3" transform="translate(50 60) scale(.715) translate(-50 -60)" fill="url(#mesa3)" stroke="#fffce2" stroke-width="2.3" stroke-opacity=".64"/>
 <use href="#incision3" x=".8" y="2.9" fill="#fffce2" opacity=".84"/>
 <use href="#incision3" fill="#873000" opacity=".94"/>
 <use href="#incision3" y="1.45" fill="url(#hueco3)"/>
-<polygon points="50.00,23.70 80.36,78.48 19.64,78.48" fill="url(#reflejoEstelar)"/></symbol>
+<use href="#perfil3" transform="translate(50 60) scale(.715) translate(-50 -60)" fill="url(#reflejoEstelar)"/>
+<use href="#perfil3" fill="url(#luzSuave)" stroke="#ffec85" stroke-width="3.6" stroke-opacity=".68"/></g></symbol>
+<path id="perfil4" d="M36 10Q50 -2 64 10Q77 21 89 37Q98 50 89 63Q77 79 64 90Q50 102 36 90Q23 79 11 63Q2 50 11 37Q23 21 36 10Z"/><clipPath id="borde4"><path d="M36 10Q50 -2 64 10Q77 21 89 37Q98 50 89 63Q77 79 64 90Q50 102 36 90Q23 79 11 63Q2 50 11 37Q23 21 36 10Z"/></clipPath>
 <linearGradient id="cut4" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#f9d5ff"/><stop offset=".18" stop-color="#e998ff"/><stop offset=".6" stop-color="#b258f7"/><stop offset="1" stop-color="#8227bd"/></linearGradient>
-<symbol id="cobre-g4" viewBox="0 0 100 100"><polygon points="50,2 91,50 50,98 9,50" fill="#8227bd" stroke="#f9d5ff" stroke-linejoin="round" stroke-width="3"/>
-<polygon points="9,50 50,2 33.4,30.6" fill="#f9d5ff"/>
-<polygon points="9,50 25.8,50.0 33.4,30.6" fill="#e998ff"/>
-<polygon points="50,2 50.0,21.7 33.4,30.6" fill="#b258f7"/>
-<polygon points="25.8,50.0 50.0,21.7 33.4,30.6" fill="#e998ff"/>
-<polygon points="50,2 91,50 66.6,30.6" fill="#f9d5ff"/>
-<polygon points="50,2 50.0,21.7 66.6,30.6" fill="#e998ff"/>
-<polygon points="91,50 74.2,50.0 66.6,30.6" fill="#b258f7"/>
-<polygon points="50.0,21.7 74.2,50.0 66.6,30.6" fill="#e998ff"/>
-<polygon points="91,50 50,98 66.6,69.4" fill="#3b1474"/>
-<polygon points="91,50 74.2,50.0 66.6,69.4" fill="#8227bd"/>
-<polygon points="50,98 50.0,78.3 66.6,69.4" fill="#e998ff"/>
-<polygon points="74.2,50.0 50.0,78.3 66.6,69.4" fill="#b258f7"/>
-<polygon points="50,98 9,50 33.4,69.4" fill="#3b1474"/>
-<polygon points="50,98 50.0,78.3 33.4,69.4" fill="#8227bd"/>
-<polygon points="9,50 25.8,50.0 33.4,69.4" fill="#e998ff"/>
-<polygon points="50.0,78.3 25.8,50.0 33.4,69.4" fill="#f9d5ff"/>
-<polygon points="50.0,21.7 74.2,50.0 50.0,78.3 25.8,50.0" fill="url(#cut4)"/>
-<polygon points="50.0,21.7 74.2,50.0 50.0,78.3 25.8,50.0" fill="none" stroke="white" stroke-width="1.6" opacity=".4"/></symbol>
+<symbol id="cobre-g4" viewBox="0 0 100 100"><use href="#perfil4" fill="#8227bd" stroke="#f9d5ff" stroke-width="3"/><g clip-path="url(#borde4)">
+<polygon points="-2,50 50,-5 28.9,27.7" fill="#f9d5ff"/>
+<polygon points="-2,50 19.3,50.0 28.9,27.7" fill="#e998ff"/>
+<polygon points="50,-5 50.0,17.6 28.9,27.7" fill="#b258f7"/>
+<polygon points="19.3,50.0 50.0,17.6 28.9,27.7" fill="#e998ff"/>
+<polygon points="50,-5 102,50 71.1,27.7" fill="#f9d5ff"/>
+<polygon points="50,-5 50.0,17.6 71.1,27.7" fill="#e998ff"/>
+<polygon points="102,50 80.7,50.0 71.1,27.7" fill="#b258f7"/>
+<polygon points="50.0,17.6 80.7,50.0 71.1,27.7" fill="#e998ff"/>
+<polygon points="102,50 50,105 71.1,72.3" fill="#3b1474"/>
+<polygon points="102,50 80.7,50.0 71.1,72.3" fill="#8227bd"/>
+<polygon points="50,105 50.0,82.4 71.1,72.3" fill="#e998ff"/>
+<polygon points="80.7,50.0 50.0,82.4 71.1,72.3" fill="#b258f7"/>
+<polygon points="50,105 -2,50 28.9,72.3" fill="#3b1474"/>
+<polygon points="50,105 50.0,82.4 28.9,72.3" fill="#8227bd"/>
+<polygon points="-2,50 19.3,50.0 28.9,72.3" fill="#e998ff"/>
+<polygon points="50.0,82.4 19.3,50.0 28.9,72.3" fill="#f9d5ff"/>
+<use href="#perfil4" transform="translate(50 50) scale(.64) translate(-50 -50)" fill="url(#cut4)" stroke="white" stroke-opacity=".5" stroke-width="2.4"/>
+<use href="#perfil4" fill="url(#luzSuave)"/></g></symbol>
 <linearGradient id="mesa4" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#e9b5ff"/><stop offset="0.42" stop-color="#b975ff"/><stop offset="0.88" stop-color="#7115c0"/><stop offset="1" stop-color="#b975ff"/></linearGradient>
 <linearGradient id="hueco4" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#380966"/><stop offset="0.67" stop-color="#7115c0"/><stop offset="1" stop-color="#b975ff"/></linearGradient>
 <path id="incision4" d="M35 55Q36 51 40 47L56 30 51 43 65 36 56 50 67 47 53 62A10.5 10.5 0 0 1 35 55Z"/>
 <symbol id="cielo-g4" viewBox="0 0 100 100">
-<polygon points="50,2 91,50 50,98 9,50" fill="#7115c0" stroke="url(#metal)" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="9.82,50.00 50.00,2.96 33.39,30.56" fill="#fdeaff"/>
-<polygon points="50.00,2.96 50.00,18.32 33.39,30.56" fill="#e9b5ff"/>
-<polygon points="50.00,18.32 22.94,50.00 33.39,30.56" fill="#b975ff"/>
-<polygon points="22.94,50.00 9.82,50.00 33.39,30.56" fill="#e9b5ff"/>
-<polygon points="50.00,2.96 90.18,50.00 66.61,30.56" fill="#e9b5ff"/>
-<polygon points="90.18,50.00 77.06,50.00 66.61,30.56" fill="#b975ff"/>
-<polygon points="77.06,50.00 50.00,18.32 66.61,30.56" fill="#7115c0"/>
-<polygon points="50.00,18.32 50.00,2.96 66.61,30.56" fill="#fdeaff"/>
-<polygon points="90.18,50.00 50.00,97.04 66.61,69.44" fill="#380966"/>
-<polygon points="50.00,97.04 50.00,81.68 66.61,69.44" fill="#7115c0"/>
-<polygon points="50.00,81.68 77.06,50.00 66.61,69.44" fill="#e9b5ff"/>
-<polygon points="77.06,50.00 90.18,50.00 66.61,69.44" fill="#b975ff"/>
-<polygon points="50.00,97.04 9.82,50.00 33.39,69.44" fill="#7115c0"/>
-<polygon points="9.82,50.00 22.94,50.00 33.39,69.44" fill="#380966"/>
-<polygon points="22.94,50.00 50.00,81.68 33.39,69.44" fill="#b975ff"/>
-<polygon points="50.00,81.68 50.00,97.04 33.39,69.44" fill="#e9b5ff"/>
-<polygon points="50.00,18.32 77.06,50.00 50.00,81.68 22.94,50.00" fill="url(#mesa4)" stroke="#fdeaff" stroke-width="1.25" stroke-opacity=".6"/>
+<use href="#perfil4" fill="#7115c0" stroke="url(#metal)" stroke-width="4"/>
+<g clip-path="url(#borde4)"><use href="#perfil4" fill="url(#mesa4)"/><g opacity=".78">
+<polygon points="-0.96,50.00 50.00,-3.90 28.94,27.72" fill="#fdeaff"/>
+<polygon points="50.00,-3.90 50.00,13.70 28.94,27.72" fill="#e9b5ff"/>
+<polygon points="50.00,13.70 15.68,50.00 28.94,27.72" fill="#b975ff"/>
+<polygon points="15.68,50.00 -0.96,50.00 28.94,27.72" fill="#e9b5ff"/>
+<polygon points="50.00,-3.90 100.96,50.00 71.06,27.72" fill="#e9b5ff"/>
+<polygon points="100.96,50.00 84.32,50.00 71.06,27.72" fill="#b975ff"/>
+<polygon points="84.32,50.00 50.00,13.70 71.06,27.72" fill="#7115c0"/>
+<polygon points="50.00,13.70 50.00,-3.90 71.06,27.72" fill="#fdeaff"/>
+<polygon points="100.96,50.00 50.00,103.90 71.06,72.28" fill="#380966"/>
+<polygon points="50.00,103.90 50.00,86.30 71.06,72.28" fill="#7115c0"/>
+<polygon points="50.00,86.30 84.32,50.00 71.06,72.28" fill="#e9b5ff"/>
+<polygon points="84.32,50.00 100.96,50.00 71.06,72.28" fill="#b975ff"/>
+<polygon points="50.00,103.90 -0.96,50.00 28.94,72.28" fill="#7115c0"/>
+<polygon points="-0.96,50.00 15.68,50.00 28.94,72.28" fill="#380966"/>
+<polygon points="15.68,50.00 50.00,86.30 28.94,72.28" fill="#b975ff"/>
+<polygon points="50.00,86.30 50.00,103.90 28.94,72.28" fill="#e9b5ff"/>
+</g><use href="#perfil4" transform="translate(50 50) scale(.715) translate(-50 -50)" fill="url(#mesa4)" stroke="#fdeaff" stroke-width="2.3" stroke-opacity=".64"/>
 <use href="#incision4" x=".8" y="2.9" fill="#fdeaff" opacity=".84"/>
 <use href="#incision4" fill="#380966" opacity=".94"/>
 <use href="#incision4" y="1.45" fill="url(#hueco4)"/>
-<polygon points="50.00,18.32 77.06,50.00 50.00,81.68 22.94,50.00" fill="url(#reflejoEstelar)"/></symbol>
+<use href="#perfil4" transform="translate(50 50) scale(.715) translate(-50 -50)" fill="url(#reflejoEstelar)"/>
+<use href="#perfil4" fill="url(#luzSuave)" stroke="#e9b5ff" stroke-width="3.6" stroke-opacity=".68"/></g></symbol>
 <linearGradient id="reflejoEstelar" x1=".3" y1="0" x2=".73" y2="1"><stop stop-color="#fff" stop-opacity=".38"/><stop offset=".39" stop-color="#fff" stop-opacity=".10"/><stop offset=".395" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="luzSuave" cx=".35" cy=".13" r=".89"><stop stop-color="#fff" stop-opacity=".29"/><stop offset=".29" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#4f1039" stop-opacity="0"/><stop offset="1" stop-color="#290927" stop-opacity=".23"/></radialGradient>
 <linearGradient id="tinta0" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#e45538"/><stop offset=".6" stop-color="#ae2828"/><stop offset="1" stop-color="#671921"/></linearGradient>
 <symbol id="mapa-g0" viewBox="0 0 100 100">
-<path d="M50 5 90 28 90 72 50 95 10 72 10 28Z" fill="#671921" stroke="#523317" stroke-width="3" stroke-linejoin="round" transform="translate(0 3)"/>
-<path d="M50 5 90 28 90 72 50 95 10 72 10 28Z" fill="url(#tinta0)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
-<path d="M50 5 90 28 90 72 50 95 10 72 10 28Z" fill="none" stroke="#fff1ce" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 50) scale(.83) translate(-50 -50)"/>
+<use href="#perfil0" fill="#671921" stroke="#523317" stroke-width="3" stroke-linejoin="round" transform="translate(0 3)"/>
+<use href="#perfil0" fill="url(#tinta0)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
+<use href="#perfil0" fill="none" stroke="#fff1ce" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 50) scale(.83) translate(-50 -50)"/>
 <g color="#fff1ce" fill="#fff1ce"><path d="M50 17 58 42 79 50 58 58 50 83 42 58 21 50 42 42Z"/><circle cx="50" cy="50" r="6" fill="#a52b23"/></g></symbol>
 <symbol id="s-g0" viewBox="0 0 100 100">
 <use href="#cobre-g0" width="100" height="100" style="display:var(--talla-cobre,inline)"/>
@@ -960,9 +994,9 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 </symbol>
 <linearGradient id="tinta1" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#3187b2"/><stop offset=".6" stop-color="#1b528e"/><stop offset="1" stop-color="#0f355d"/></linearGradient>
 <symbol id="mapa-g1" viewBox="0 0 100 100">
-<path d="M5 50a45 45 0 1 0 90 0 45 45 0 1 0-90 0Z" fill="#0f355d" stroke="#523317" stroke-width="3" stroke-linejoin="round" transform="translate(0 3)"/>
-<path d="M5 50a45 45 0 1 0 90 0 45 45 0 1 0-90 0Z" fill="url(#tinta1)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
-<path d="M5 50a45 45 0 1 0 90 0 45 45 0 1 0-90 0Z" fill="none" stroke="#eafaff" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 50) scale(.83) translate(-50 -50)"/>
+<use href="#perfil1" fill="#0f355d" stroke="#523317" stroke-width="3" stroke-linejoin="round" transform="translate(0 3)"/>
+<use href="#perfil1" fill="url(#tinta1)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
+<use href="#perfil1" fill="none" stroke="#eafaff" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 50) scale(.83) translate(-50 -50)"/>
 <g color="#eafaff" fill="#eafaff"><path d="M20 42q10-11 20-2t20 0 20 0M20 60q10-11 20-2t20 0 20 0" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></g></symbol>
 <symbol id="s-g1" viewBox="0 0 100 100">
 <use href="#cobre-g1" width="100" height="100" style="display:var(--talla-cobre,inline)"/>
@@ -971,9 +1005,9 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 </symbol>
 <linearGradient id="tinta2" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#38936e"/><stop offset=".6" stop-color="#0c694f"/><stop offset="1" stop-color="#0a4337"/></linearGradient>
 <symbol id="mapa-g2" viewBox="0 0 100 100">
-<path d="M26 8H74L92 26V74L74 92H26L8 74V26Z" fill="#0a4337" stroke="#523317" stroke-width="3" stroke-linejoin="round" transform="translate(0 3)"/>
-<path d="M26 8H74L92 26V74L74 92H26L8 74V26Z" fill="url(#tinta2)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
-<path d="M26 8H74L92 26V74L74 92H26L8 74V26Z" fill="none" stroke="#ffefbc" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 50) scale(.83) translate(-50 -50)"/>
+<use href="#perfil2" fill="#0a4337" stroke="#523317" stroke-width="3" stroke-linejoin="round" transform="translate(0 3)"/>
+<use href="#perfil2" fill="url(#tinta2)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
+<use href="#perfil2" fill="none" stroke="#ffefbc" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 50) scale(.83) translate(-50 -50)"/>
 <g color="#ffefbc" fill="#ffefbc"><path d="m50 17 19 25h-9l13 16H62l15 13H55V82H45V71H23l15-13H27l13-16h-9Z"/></g></symbol>
 <symbol id="s-g2" viewBox="0 0 100 100">
 <use href="#cobre-g2" width="100" height="100" style="display:var(--talla-cobre,inline)"/>
@@ -982,9 +1016,9 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 </symbol>
 <linearGradient id="tinta3" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#ffde72"/><stop offset=".6" stop-color="#eaa535"/><stop offset="1" stop-color="#915016"/></linearGradient>
 <symbol id="mapa-g3" viewBox="0 0 100 100">
-<path d="M50 7 95 88H5Z" fill="#915016" stroke="#523317" stroke-width="3" stroke-linejoin="round" transform="translate(0 3)"/>
-<path d="M50 7 95 88H5Z" fill="url(#tinta3)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
-<path d="M50 7 95 88H5Z" fill="none" stroke="#60380d" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 59) scale(.83) translate(-50 -59)"/>
+<use href="#perfil3" fill="#915016" stroke="#523317" stroke-width="3" stroke-linejoin="round" transform="translate(0 3)"/>
+<use href="#perfil3" fill="url(#tinta3)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
+<use href="#perfil3" fill="none" stroke="#60380d" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 59) scale(.83) translate(-50 -59)"/>
 <g color="#60380d" fill="#60380d"><path d="m24 74 24-37 14 21 4-5 13 21Zm23-22-9 13 11-2 7 3Z" fill-rule="evenodd"/></g></symbol>
 <symbol id="s-g3" viewBox="0 0 100 100">
 <use href="#cobre-g3" width="100" height="100" style="display:var(--talla-cobre,inline)"/>
@@ -993,9 +1027,9 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 </symbol>
 <linearGradient id="tinta4" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#a269b6"/><stop offset=".6" stop-color="#714797"/><stop offset="1" stop-color="#492369"/></linearGradient>
 <symbol id="mapa-g4" viewBox="0 0 100 100">
-<path d="M50 3 93 50 50 97 7 50Z" fill="#492369" stroke="#523317" stroke-width="3" stroke-linejoin="round" transform="translate(0 3)"/>
-<path d="M50 3 93 50 50 97 7 50Z" fill="url(#tinta4)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
-<path d="M50 3 93 50 50 97 7 50Z" fill="none" stroke="#f5e6ff" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 50) scale(.83) translate(-50 -50)"/>
+<use href="#perfil4" fill="#492369" stroke="#523317" stroke-width="3" stroke-linejoin="round" transform="translate(0 3)"/>
+<use href="#perfil4" fill="url(#tinta4)" stroke="#faeac6" stroke-width="3" stroke-linejoin="round"/>
+<use href="#perfil4" fill="none" stroke="#f5e6ff" stroke-opacity=".72" stroke-width="2.8" stroke-linejoin="round" transform="translate(50 50) scale(.83) translate(-50 -50)"/>
 <g color="#f5e6ff" fill="#f5e6ff"><path d="M35 64Q20 36 66 23Q80 66 40 68L32 78 28 73 58 35Z"/></g></symbol>
 <symbol id="s-g4" viewBox="0 0 100 100">
 <use href="#cobre-g4" width="100" height="100" style="display:var(--talla-cobre,inline)"/>
@@ -1236,11 +1270,15 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
  <path d="M44 52 51 61 44 70 37 61Z" fill="#f03753"/>
 </symbol>
 <symbol id="s-dyn" viewBox="0 0 100 100">
- <rect x="17" y="29" width="66" height="42" rx="13" fill="url(#barniz)" stroke="url(#luzMarfil)" stroke-width="3"/>
- <path d="M28 27H36V73H28ZM64 27H72V73H64Z" fill="url(#luzMarfil)"/>
- <path d="M50 32 60 50 50 68 40 50Z" fill="url(#luzMarfil)" stroke="#952526" stroke-width="2"/>
- <path d="M50 43 56 50 50 57 44 50Z" fill="#fffde3"/>
- <path d="M1 50 14 35 14 65ZM99 50 86 35 86 65Z" fill="#ffe993" stroke="#fff5ca" stroke-width="2"/>
+ <path d="M37 33Q26 16 11 19Q20 28 18 42V58Q20 72 11 81Q26 84 37 67Z" fill="url(#barniz)" stroke="#ffda92" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M24 39Q13 37 1 50Q12 63 24 61Z" fill="#ff913b" stroke="#ffe997" stroke-width="2"/>
+ <path d="M21 45 8 50 21 55Z" fill="white"/>
+ <path d="M22 35C39 23 71 20 95 48Q97 50 95 52C71 80 39 77 22 65Z" fill="url(#barniz)" stroke="#fff1bc" stroke-width="3"/>
+ <path d="M74 32Q70 50 74 68Q87 61 95 50Q87 39 74 32Z" fill="url(#metal)" stroke="#fff1bc" stroke-width="2"/>
+ <path d="M30 33V67M69 30Q64 50 69 70" fill="none" stroke="#ffdf92" stroke-width="4"/>
+ <circle cx="49" cy="50" r="13" fill="#0d365e" stroke="url(#luzMarfil)" stroke-width="4"/>
+ <path d="M40 50A9 9 0 0 1 57 46Q49 45 42 55Z" fill="#7ae4ff"/>
+ <circle cx="46" cy="46" r="3" fill="white"/>
 </symbol>
 <symbol id="s-dynH" viewBox="0 0 100 100"><use href="#s-dyn"/></symbol>
 <symbol id="s-dynV" viewBox="0 0 100 100"><use href="#s-dyn" transform="rotate(90 50 50)"/></symbol>
@@ -1356,11 +1394,28 @@ const POW_ORDER={dynH:1,dynV:1,bomb:2,star:3};
 function nb(G,i){const x=i%G.W,y=(i/G.W)|0,o=[];if(x>0)o.push(i-1);if(x<G.W-1)o.push(i+1);if(y>0)o.push(i-G.W);if(y<G.H-1)o.push(i+G.W);return o.filter(j=>!G.hole[j])}
 const gem=(G)=>{const g=gem0(G);if(G.L.cham&&G.rnd()<G.L.cham)g.cham=1;return g};
 const gem0=(G)=>{if(G.bias&&G.rnd()<G.bias){const need=Object.keys(G.goal.g).filter(c=>G.goal.g[c]>0);if(need.length)return{id:UID++,k:'g',c:+need[Math.floor(G.rnd()*need.length)]}}return{id:UID++,k:'g',c:Math.floor(G.rnd()*G.colors)}};
+// Los poderes se abren al avanzar por la mina. Un cohete sigue la forma
+// del grupo salvo que el jugador elija la dirección con Puntería.
+const tiers=['dyn','bomb','star'];
+function canUse(G,t){const rank=tiers.indexOf(t==='dynH'||t==='dynV'?'dyn':t);return rank>=0&&rank<(G.powerTier??3)}
+function powerMode(G,axis='',choice=''){
+ G.axis=G.talents.rumbo&&['dynH','dynV'].includes(axis)?axis:'';
+ G.choice=G.talents.molde&&['dyn','bomb'].includes(choice)&&canUse(G,choice)?choice:'';
+ for(const c of G.cells)if(c?.k==='p'&&c.p.startsWith('dyn')){
+  c.defaultAxis ||= c.p;
+  c.p=G.axis||c.defaultAxis;
+ }
+}
+function rocket(G,i){
+ // Los cohetes de regalo siguen el eje más útil en su casilla.
+ const h=powerArea(G,i,'dynH'),v=powerArea(G,i,'dynV');
+ return useful(G,v,true)>useful(G,h,true)?'dynV':'dynH';
+}
 function newGame(L,opts={}){
  const H=L.map.length,W=L.map[0].length;
  const G={L,W,H,rnd:mul(opts.seed??(Math.random()*2**31|0)),cells:new Array(W*H).fill(null),hole:new Array(W*H).fill(false),
   moves:L.moves+(opts.extraMoves||0),colors:L.colors,min:L.min||2,goal:{g:Object.assign({},L.goals.gems||{}),r:0,n:L.goals.gold||0,i:0,k:0,l:0,b:0},ice:new Array(W*H).fill(0),
-  nSpawned:0,over:false,win:false,frames:[],used:0,score:0,bIds:[],up:opts.up||{},pw:opts.pow||[5,7,9],bias:0,
+  nSpawned:0,over:false,win:false,frames:[],used:0,score:0,bIds:[],up:opts.up||{},pw:opts.pow||[5,7,9],powerTier:opts.powerTier??3,bias:0,
   talents:opts.talents||{},echo:Math.max(1,Math.min(3.6,opts.echo||1)),source:'',chainMove:false,
   guardian:opts.guardian||0,bossCycle:opts.talents?.guardia?4:3,savedMoves:0,turnCharge:0,extraGems:0,extraDamage:0};
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const ch=L.map[y][x],i=y*W+x;
@@ -1371,8 +1426,14 @@ function newGame(L,opts={}){
   else if(ch==='l'){G.cells[i]={id:UID++,k:'r',hp:1,lava:1};G.goal.l++}
   else if(ch==='B'){const hp=L.bossHp||15;G.cells[i]={id:UID++,k:'r',hp,boss:1,max:hp};G.goal.b=hp}
   else{G.cells[i]=gem(G);if(ch==='c')G.cells[i].cham=1;if(ch==='i'||ch==='I'){G.ice[i]=ch==='I'?3:1;G.goal.i++}}}
- for(const b of opts.boosters||[]){const gs=G.cells.map((c,i)=>c&&c.k==='g'?i:-1).filter(i=>i>=0);if(!gs.length)break;const i=gs[Math.floor(G.rnd()*gs.length)];
-  G.cells[i]={id:UID++,k:'p',p:b==='dyn'?(G.rnd()<.5?'dynH':'dynV'):b};G.bIds.push(G.cells[i].id)}
+ if(opts.layout)for(const [i,n] of [...opts.layout.join('')].entries()){
+  if(G.cells[i]?.k==='g'&&Number(n)<G.colors)G.cells[i].c=Number(n);
+ }
+ for(const b of opts.boosters||[]){
+  if(!canUse(G,b))continue;
+  const gs=G.cells.map((c,i)=>c&&c.k==='g'&&!opts.reserved?.includes(i)?i:-1).filter(i=>i>=0);if(!gs.length)break;const i=gs[Math.floor(G.rnd()*gs.length)];
+  G.cells[i]={id:UID++,k:'p',p:b==='dyn'?rocket(G,i):b};G.bIds.push(G.cells[i].id)}
+ powerMode(G,opts.axis,opts.choice);
  G.bias=opts.bias||0;ensureMove(G);G.frames=[];return G}
 function group(G,i){const c=G.cells[i];if(!c||c.k!=='g')return[i];const seen=new Set([i]),st=[i];
  while(st.length){const j=st.pop();for(const n of nb(G,j)){const q=G.cells[n];if(!seen.has(n)&&q&&q.k==='g'&&q.c===c.c){seen.add(n);st.push(n)}}}return[...seen]}
@@ -1457,8 +1518,17 @@ function blast(G,area,fx,at){G.effect=fx;G.source='power';const cl=[],chain=[],h
  for(const j of chain){const q=G.cells[j];if(!q||q.k!=='p')continue;G.cells[j]=null;blast(G,powerArea(G,j,q.p),q.p,j)}}
 function comboType(ts){const s=ts.filter(t=>t==='star').length,b=ts.filter(t=>t==='bomb').length,d=ts.filter(t=>t.startsWith('dyn')).length;
  if(s>=2)return'all';if(s)return'star2';if(b&&d)return'big';if(b>=2)return'mega';if(d>=2)return'cross';return ts[0]}
-function powerFor(G,grp){if(grp.length<G.pw[0])return null;if(grp.length>=G.pw[2])return'star';if(grp.length>=G.pw[1])return'bomb';
- const xs=grp.map(j=>j%G.W),ys=grp.map(j=>(j/G.W)|0);return(Math.max(...xs)-Math.min(...xs))>=(Math.max(...ys)-Math.min(...ys))?'dynH':'dynV'}
+function powerFor(G,grp){
+ if(!canUse(G,'dyn')||grp.length<G.pw[0])return null;
+ if(!G.choice&&canUse(G,'star')&&grp.length>=G.pw[2])return 'star';
+ if(G.choice!=='dyn'&&canUse(G,'bomb')&&grp.length>=G.pw[1])return 'bomb';
+ if(G.axis)return G.axis;
+ return groupAxis(G,grp);
+}
+function groupAxis(G,grp){
+ const xs=grp.map(j=>j%G.W),ys=grp.map(j=>(j/G.W)|0);
+ return Math.max(...xs)-Math.min(...xs)>=Math.max(...ys)-Math.min(...ys)?'dynH':'dynV';
+}
 function chargeMove(G){
  const a=G.talents;
  const charge=(a.pausa||0)+(G.moves<=3?3*(a.pasos||0):0)+
@@ -1473,6 +1543,7 @@ function chargeMove(G){
  G.savedMoves+=gain;G.moves+=gain;
 }
 function tap(G,i){
+ let made=null;
  if(G.over)return null;const p=G.cells[i];if(!p)return null;G.frames=[];G.lavaHit=false;G.chainMove=false;
  if(p.k==='g'){if(G.ice[i]>0)return null;const grp=group(G,i);if(grp.length<G.min)return null;
   G.source='group';G.clusterSize=grp.length;G.firstGroup=!G.touchedGroup;G.touchedGroup=true;
@@ -1486,7 +1557,8 @@ function tap(G,i){
   if(G.goal.g[p.c]>0&&((grp.length>=6&&G.talents.racimo)||(grp.length<=3&&G.talents.pulso))){
    G.goal.g[p.c]--;G.extraGems++;cl[0].bonus++;
   }
-  let made=null;if(grp.length>=G.pw[0]){const t=powerFor(G,grp);made={id:UID++,k:'p',p:t};G.cells[i]=made;G.score+=15*(G.talents.chispa||0)}
+  const t=powerFor(G,grp);
+  if(t){made={id:UID++,k:'p',p:t};if(t.startsWith('dyn'))made.defaultAxis=groupAxis(G,grp);G.cells[i]=made;G.score+=15*(G.talents.chispa||0)}
   push(G,'clear',{type:'group',at:i,size:grp.length,made:made&&made.p},cl)}
  else if(p.k==='p'){G.moves--;G.used++;
   const adj=nb(G,i).filter(n=>G.cells[n]&&G.cells[n].k==='p');const ts=[p.p,...adj.map(n=>G.cells[n].p)];
@@ -1494,7 +1566,10 @@ function tap(G,i){
   G.chainMove=adj.length>0;G.score+=30*(G.talents.dupla||0)*adj.length+50*ts.length+(adj.length?250*adj.length:0);const t=adj.length?comboType(ts):p.p;if(adj.length)push(G,'clear',{type:'merge',at:i,parts:adj},cl);
   blast(G,powerArea(G,i,t),t,i)}
  else return null;
- chargeMove(G);settle(G);if(goalsLeft(G)>0)afterMove(G);checkEnd(G);return G.frames}
+ chargeMove(G);settle(G);if(goalsLeft(G)>0)afterMove(G);checkEnd(G);
+ // La lección debe señalar la casilla de llegada, incluso al recuperar la partida.
+ if(G.used===1&&made)G.firstPower=G.cells.indexOf(made);
+ return G.frames}
 function afterMove(G){
  if(G.goal.l>0&&!G.lavaHit&&(!G.talents.dique||G.used%2===0)){const ls=G.cells.map((c,i)=>c&&c.lava?i:-1).filter(i=>i>=0).sort(()=>G.rnd()-.5);
   for(const l of ls){const t=nb(G,l).filter(n=>G.cells[n]&&G.cells[n].k==='g');if(t.length){const n=t[Math.floor(G.rnd()*t.length)];G.cells[n]={id:UID++,k:'r',hp:1,lava:1};G.goal.l++;push(G,'fall',{type:'lava',at:n});break}}}
@@ -1530,8 +1605,8 @@ function useTool(G,tool,i,j){if(G.over)return null;const p=G.cells[i];if(!p)retu
  else if(tool==='guante'){const q=G.cells[j];if(j==null||!nb(G,i).includes(j)||!q||p.k==='r'||q.k==='r')return null;G.cells[i]=q;G.cells[j]=p;push(G,'fall',{type:'swap',a:i,b:j});ensureMove(G);return G.frames}
  else return null;
  settle(G);checkEnd(G,true);return G.frames}
-function giftPower(G,t){G.frames=[];const gs=G.cells.map((c,i)=>c&&c.k==='g'?i:-1).filter(i=>i>=0);if(!gs.length)return G.frames;const i=gs[Math.floor(G.rnd()*gs.length)];
- G.cells[i]={id:UID++,k:'p',p:t==='dyn'?(G.rnd()<.5?'dynH':'dynV'):t};push(G,'fall',{type:'gift',at:i});return G.frames}
+function giftPower(G,t){G.frames=[];if(!canUse(G,t))return G.frames;const gs=G.cells.map((c,i)=>c&&c.k==='g'?i:-1).filter(i=>i>=0);if(!gs.length)return G.frames;const i=gs[Math.floor(G.rnd()*gs.length)];
+ G.cells[i]={id:UID++,k:'p',p:t==='dyn'?rocket(G,i):t};powerMode(G,G.axis,G.choice);push(G,'fall',{type:'gift',at:i});return G.frames}
 function goalsLeft(G){const o=G.goal;return Object.values(o.g).reduce((a,b)=>a+b,0)+o.r+o.n+(o.i||0)+(o.k||0)+(o.l||0)+(o.b||0)}
 function slotsOf(G,x){const s=[];for(let y=G.H-1;y>=0;y--){const i=y*G.W+x;if(G.hole[i])continue;const c=G.cells[i];if(c&&(c.k==='r'||(c.k==='g'&&G.ice[i]>0)))continue;s.push(i)}return s}
 function settle(G){
@@ -1550,7 +1625,16 @@ function ensureMove(G){let t=0;while(!hasMove(G)&&t++<50){for(const c of G.cells
  if(t){
   if(!hasMove(G)){
    const i=G.cells.findIndex(c=>c&&c.k==='g');
-   if(i>=0)G.cells[i]={id:UID++,k:'p',p:'bomb'};
+   if(i>=0){
+    if(canUse(G,'dyn'))G.cells[i]={id:UID++,k:'p',p:canUse(G,'bomb')?'bomb':G.axis||rocket(G,i)};
+    else{
+     const pair=G.cells.findIndex((c,j)=>c?.k==='g'&&nb(G,j).some(z=>G.cells[z]?.k==='g'));
+     if(pair>=0){
+      const other=nb(G,pair).find(z=>G.cells[z]?.k==='g');
+      G.cells[pair].c=G.cells[other].c;
+     }
+    }
+   }
   }
   push(G,'fall',{type:'shuffle'});
  }}
@@ -1559,24 +1643,62 @@ function addMoves(G,n){G.moves+=n;G.over=false}
 function goldRush(G){G.frames=[];const n=G.moves;let k=0;for(;k<n;k++){const gs=G.cells.map((c,i)=>c&&c.k==='g'?i:-1).filter(i=>i>=0);if(!gs.length)break;const i=gs[Math.floor(G.rnd()*gs.length)];const t=G.rnd()<.5?'dynH':'dynV';G.cells[i]=null;G.moves--;blast(G,powerArea(G,i,t),t,i);settle(G)}return G.frames}
 const MOVEBONUS=200;
 function rushStep(G,doBlast){G.frames=[];if(G.moves<=0)return G.frames;G.moves--;G.score+=MOVEBONUS;
- if(doBlast){const gs=G.cells.map((c,i)=>c&&c.k==='g'?i:-1).filter(i=>i>=0);if(gs.length){const i=gs[Math.floor(G.rnd()*gs.length)];const t=G.rnd()<.5?'dynH':'dynV';G.cells[i]=null;G.score+=50;blast(G,powerArea(G,i,t),t,i);settle(G)}}
+ if(doBlast&&canUse(G,'dyn')){const gs=G.cells.map((c,i)=>c&&c.k==='g'?i:-1).filter(i=>i>=0);if(gs.length){const i=gs[Math.floor(G.rnd()*gs.length)];const t=G.rnd()<.5?'dynH':'dynV';G.cells[i]=null;G.score+=50;blast(G,powerArea(G,i,t),t,i);settle(G)}}
  return G.frames}
 function finalScore(G){while(G.moves>0)rushStep(G,true);return G.score}
 function candidates(G){const seen=new Set(),o=[];for(let i=0;i<G.cells.length;i++){if(seen.has(i))continue;const c=G.cells[i];if(!c)continue;
  if(c.k==='p'){o.push({i,p:c.p});continue}if(c.k!=='g')continue;const g=group(G,i);g.forEach(j=>seen.add(j));const t=g.find(j=>!(G.ice[j]>0));if(g.length>=G.min&&t!=null)o.push({i:t,grp:g})}return o}
 function rockVal(G,q){if(q.boss)return 2.2;if(q.lava)return 2.4*(1+3/(G.goal.l+1));if(q.ch!=null)return 1.6*(1+4/(G.goal.k+1));if(q.foe)return G.goal.b>0?.4:0;return G.L.goals.rocks?1.6*(1+4/(G.goal.r+1)):0}
-function useful(G,cells,p){let v=0;const rocks=new Set();const need=Object.assign({},G.goal.g);
- for(const j of cells){const q=G.cells[j];if(G.ice[j]>0&&(!q||q.k==='g'))v+=1.8*(1+4/(G.goal.i+1));if(!q)continue;if(q.k==='g'&&need[q.c]>0){need[q.c]--;v+=1}
+function useful(G,cells,p){let v=0;const rocks=new Set(),ice=new Set();const need=Object.assign({},G.goal.g);
+ for(const j of cells){const q=G.cells[j];if(G.ice[j]>0&&(!q||q.k==='g'||p&&G.goal.i))ice.add(j);if(!q)continue;if(q.k==='g'&&need[q.c]>0){need[q.c]--;v+=1}
   if(p&&q.k==='r')rocks.add(j);if(p&&q.k==='p')v+=3}
- if(!p)for(const j of cells)for(const n of nb(G,j)){const q=G.cells[n];if(q&&q.k==='r')rocks.add(n)}
+ // Al estallar un grupo también cuenta el hielo vecino, una vez por casilla.
+ if(!p)for(const j of cells)for(const n of nb(G,j)){
+  const q=G.cells[n];
+  if(q?.k==='r')rocks.add(n);
+  else if(G.goal.i&&frozen(G,n))ice.add(n);
+ }
+ v+=ice.size*1.8*(1+4/(G.goal.i+1));
  for(const j of rocks)v+=rockVal(G,G.cells[j]);
  if(G.goal.n>0&&!p){const ns=new Set();for(const j of cells)for(const n of nb(G,j)){const q=G.cells[n];if(q&&q.k==='n')ns.add(n)}v+=ns.size*2.5*(1+2/G.goal.n)}
  if(G.goal.n>0){for(const j of cells){const x=j%G.W,y=(j/G.W)|0;for(let yy=y-1;yy>=0;yy--){const q=G.cells[yy*G.W+x];if(q&&q.k==='n'){v+=2.5*(1+2/G.goal.n);break}}}}
  return v}
-function scored(G){const cs=candidates(G);
- for(const c of cs){if(c.grp){c.s=useful(G,c.grp,false)+c.grp.length*.15+(c.grp.length>=G.pw[2]?9:c.grp.length>=G.pw[1]?6:c.grp.length>=G.pw[0]?4:0)}
-  else{const adj=nb(G,c.i).filter(n=>G.cells[n]&&G.cells[n].k==='p').map(n=>G.cells[n].p);const t=adj.length?comboType([c.p,...adj]):c.p;c.s=useful(G,powerArea(G,c.i,t),true)+2}}
- cs.sort((a,b)=>b.s-a.s);return cs}
+// Al quedar un único obstáculo, se recomienda una jugada que lo alcance.
+// Si sigue aislado interesa crear un poder en su fila o cerca de él.
+function lastObstacle(G){
+ if(goalsLeft(G)!==1)return -1;
+ if(G.goal.i)return G.ice.findIndex(x=>x>0);
+ if(G.goal.r)return G.cells.findIndex(q=>q?.k==='r'&&!q.boss&&!q.lava&&q.ch==null&&!q.foe);
+ return -1;
+}
+function scored(G){
+ const cs=candidates(G),last=lastObstacle(G);
+ const distance=j=>Math.abs(last%G.W-j%G.W)+Math.abs(Math.floor(last/G.W)-Math.floor(j/G.W));
+ for(const c of cs){
+  let cells=c.grp,made;
+  if(cells){
+   made=powerFor(G,cells);
+   c.s=useful(G,cells,false)+cells.length*.15+(made==='star'?9:made==='bomb'?6:made?4:0);
+  }else{
+   const adj=nb(G,c.i).filter(n=>G.cells[n]?.k==='p').map(n=>G.cells[n].p);
+   const t=adj.length?comboType([c.p,...adj]):c.p;
+   cells=powerArea(G,c.i,t);
+   c.s=useful(G,cells,true)+2;
+  }
+  if(last<0)continue;
+  const near=Math.min(...cells.map(distance));
+  c.direct=near===0||near===1&&(c.grp?G.goal.r>0||frozen(G,last):G.goal.r>0);
+  if(c.direct)c.s+=35;
+  else{
+   c.s+=5/(near||1);
+   if(made&&made!=='star'){
+    const origin=cells.find(j=>!G.ice[j]&&powerArea(G,j,made).includes(last));
+    if(origin!==undefined){c.i=origin;c.s+=10}
+   }
+  }
+ }
+ cs.sort((a,b)=>b.s-a.s);return cs;
+}
 function botPick(G,skill){const cs=scored(G);if(!cs.length)return-1;
  if(G.rnd()<skill)return cs[0].i;const k=Math.min(cs.length,4);return cs[Math.floor(G.rnd()*k)].i}
 function simulate(L,{n=300,boosters=[],skill=.75,extra=0}={}){let w=0;for(let k=0;k<n;k++){const G=newGame(L,{boosters,extraMoves:extra});
@@ -1599,7 +1721,7 @@ function resume(data){
  UID=Math.max(UID,...ids.map(x=>x+1),...g.bIds.map(x=>x+1));
  return {...g,rnd:mul(data.random),frames:[]};
 }
-return{newGame,snapshot,resume,giftPower,afterMove,powerFor,rushStep,finalScore,MOVEBONUS,tap,useTool,group,goalsLeft,addMoves,goldRush,candidates,scored,botPick,simulate,powerArea,hasMove}
+return{newGame,powerMode,canUse,snapshot,resume,giftPower,afterMove,powerFor,rushStep,finalScore,MOVEBONUS,tap,useTool,group,goalsLeft,addMoves,goldRush,candidates,scored,botPick,simulate,powerArea,hasMove}
 })();
 
 // Dos puzles reproducibles. El número de nivel determina la misma partida inicial.
@@ -1808,17 +1930,28 @@ const Journey=(()=>{
  const preview=typeof location!=='undefined'&&new URLSearchParams(location.search).get('ensayo')==='1';
  const storage=()=>preview?sessionStorage:localStorage;
  const link=path=>preview?path+(path.includes('?')?'&':'?')+'ensayo=1':path;
+ const powerSteps=[
+  {id:'dyn',at:4,title:'Cohete',icon:'s-dynH',text:'Con cinco gemas juntas limpias una línea. Lo probarás en el nivel 5.'},
+  {id:'bomb',at:10,title:'Bomba',icon:'s-bomb',text:'A partir de siete gemas puedes crear una bomba. Pruébala en el nivel 11.'},
+  {id:'star',at:20,title:'Estrella',icon:'s-star',text:'Con nueve gemas creas una estrella. Recoge todas las de un color.'}
+ ];
+ const wins=s=>Math.max(0,(s.lvl||1)-1,s.maxLvl||0,s.rb?30:0);
+ const powers=s=>powerSteps.filter(m=>wins(s)>=m.at).map(m=>m.id);
+ function reward(s,id){
+  const pool=powers(s);
+  return pool.includes(id)?id:pool.at(-1)||'pico';
+ }
  const milestones=[
-  {id:'mind',at:2,title:'Mente',icon:'s-brain',text:'Gana vidas y poderes para tus niveles con juegos cortos.'},
+  {id:'mind',at:2,title:'Mente',icon:'s-brain',text:'Encuentra parejas de cartas para ganar una vida o un pico.'},
   {id:'tree',at:3,title:'Mejoras',icon:'em-tiempo',text:'Usa tus puntos para empezar cada nivel con un movimiento más.'},
   {id:'valley',at:5,title:'Valle',icon:'s-pico',text:'Repara el puente y tendrás un pico gratis en los niveles con rocas.'},
   {id:'train',at:7,title:'Tren del valle',icon:'rail-icon',text:'Tus victorias ya han reunido vías. Monta la locomotora para ganar otro movimiento.'},
-  {id:'events',at:10,title:'Eventos',icon:'s-cal',text:'Explora el mapa de esta semana y gana poderes para la mina.'}
+  {id:'events',at:12,title:'Eventos',icon:'s-cal',text:'Explora el mapa de esta semana y gana poderes para la mina.'}
  ];
  const gifts=[
   'Un pico gratis en cada nivel con rocas.',
   'Un movimiento más en cada nivel con pepitas de oro.',
-  'Una estrella al empezar cada combate contra un guardián.'
+  'Tu mejor poder al empezar cada combate contra un guardián.'
  ];
  function read(key){
   try{return JSON.parse(storage().getItem(key))||{}}catch(e){return {}}
@@ -1829,21 +1962,21 @@ const Journey=(()=>{
   return {built,started:!!(built.length||data?.version===1&&data.dug?.length)};
  }
  function progress(s,land=village()){
-  const won=Math.max(0,(s.lvl||1)-1,s.maxLvl||0,s.rb?30:0);
+  const won=wins(s);
   const a=Object.fromEntries(milestones.map(m=>[m.id,won>=m.at]));
   // Una obra, talento o sala ya adquiridos siempre siguen disponibles en partidas antiguas.
-  a.tree ||= !!(s.talents?.length||s.tree?.length);
+  a.tree ||= !!(s.talents?.length);
   a.mind ||= !!(s.exDone||s.lamps?.length||s.mosaic||s.rooms||Object.values(s.ex||{}).some(e=>e?.plays));
   a.train ||= !!(s.tren?.built||s.tren?.path?.length||s.trainKnown);
   a.valley ||= land.started||a.train;
-  a.events ||= !!(s.seasons||s.dDone||s.wDone||s.marBest||s.secOpen);
+  a.events ||= !!(s.eventsKnown||s.seasons||s.dDone||s.wDone||s.marBest||s.secOpen);
   return {...a,won};
  }
  function benefits(land,L){
   const has=i=>land.built.includes(i);
   return {pick:has(0)&&L.goals.rocks?1:0,turn:has(1)&&L.goals.gold?1:0,star:has(2)&&L.bossHp?1:0};
  }
- return {milestones,read,village,progress,benefits,gifts,valleyKey,gameKey,preview,storage,link};
+ return {milestones,powerSteps,powers,reward,read,village,progress,benefits,gifts,valleyKey,gameKey,preview,storage,link};
 })();
 if(typeof module!=='undefined')module.exports=Journey;
 
@@ -1886,7 +2019,7 @@ const Rail=(()=>{
     ['Techo de vidrio','Los paneles dejan pasar la luz y guardan el calor.',6,1,205],
     ['Flores del alba','Lleva un jardín entero hasta el puerto.',6,1,225]
    ]},
-  {name:'Puerto del Farol',small:'Puerto',cargo:'El correo',gift:'Una dinamita al empezar cada combate contra un guardián de la campaña.',icon:'s-dynH',
+  {name:'Puerto del Farol',small:'Puerto',cargo:'El correo',gift:'Un cohete al empezar cada combate contra un guardián de la campaña.',icon:'s-dynH',
    tale:'El farero guarda sacos de cartas de los pueblos de la costa. Hace un invierno que no llega correo a la cumbre.',
    after:'Una familia del faro acaba de recibir su primera carta de la cumbre. El correo vuelve a cruzar la cordillera.',
    pieces:[
@@ -1953,6 +2086,10 @@ const Rail=(()=>{
  const finished=r=>Math.floor((r?.built||0)/4);
  function status(S){
   const r=S.tren||load(),q=job(r);
+  if(q.delivery){
+   const journey=typeof Journey!=='undefined'?Journey:require('../camino/avance');
+   q.power=journey.reward(S,q.power);
+  }
   const win=Math.max(0,q.wins-r.wins),mind=Math.max(0,q.brain-r.brain),gold=Math.max(0,q.price-S.coins);
   const workReady=win+mind+gold===0;
   return {r,q,win,mind,gold,workReady,id:r.built+r.trips};
@@ -1963,7 +2100,9 @@ const Rail=(()=>{
   S.coins-=q.price;
   r.wins-=q.wins;r.brain-=q.brain;r.path=[];
   if(q.delivery){
-   r.trips++;S.coins+=q.reward;S.bo[q.power]=(S.bo[q.power]||0)+1;
+   r.trips++;S.coins+=q.reward;
+   const bag=q.power==='pico'?(S.inv??={}):S.bo;
+   bag[q.power]=(bag[q.power]||0)+1;
   }else r.built++;
   return true;
  }
@@ -2297,6 +2436,7 @@ function loadRounds(state,kept){
    if(q.id===0){
     const board=MINA.resume(k.snapshot);
     if(board?.W!==5||board?.H!==5||board.win||!board.cells.every(c=>c&&(c.k==='g'||c.k==='p')))continue;
+    board.powerTier=Journey.powers(Journey.read(Journey.gameKey)).length;
     rounds.set(0,{board,lit:valid(k.lit,25)?k.lit:null});
    }else if(q.id===1){
     const board=Rooms.water(2);
@@ -2316,7 +2456,7 @@ function loadRounds(state,kept){
  }
 }
 function makeRound(id){
- if(id===0)return {board:MINA.newGame({moves:10,map:Array(5).fill('.....'),goals:{gems:{0:9}},colors:4},{seed:96})};
+ if(id===0)return {board:MINA.newGame({moves:10,map:Array(5).fill('.....'),goals:{gems:{0:9}},colors:4},{seed:96,powerTier:Journey.powers(Journey.read(Journey.gameKey)).length})};
  if(id===1)return {board:Rooms.water(2)};
  const cards=[0,1,2,4,0,1,2,4];
  do{
@@ -2332,7 +2472,7 @@ function launch(id){
  save();draw();window.scrollTo(0,0);
 }
 const colors=['rubí','zafiro','esmeralda','topacio','amatista'];
-const powers={bomb:'bomba',dynH:'dinamita horizontal',dynV:'dinamita vertical',star:'estrella'};
+const powers={bomb:'bomba',dynH:'cohete horizontal',dynV:'cohete vertical',star:'estrella'};
 function gemBoard(r){
  const g=r.board;
  const tiles=g.cells.map((c,i)=>{
@@ -2417,8 +2557,19 @@ function move(i){
 }
 function claim(id){
  if(!V.win(s,id))return;
- rounds.delete(id);save();
- const q=V.sites[id];page='valle';selected=id;draw();window.scrollTo(0,0);sound('win');
+ // Se muestra la última conexión, gema o pareja antes de enseñar el premio.
+ draw();rounds.delete(id);save();sound('win');
+ const stage=$('#stage'),game=$('.scene.game');
+ stage.querySelectorAll('button').forEach(button=>button.disabled=true);
+ game.classList.add('finished');
+ game.insertAdjacentHTML('beforeend','<div class="miniSuccess" role="status">¡Prueba superada!</div>');
+ setTimeout(()=>{
+  if(!game.isConnected||page!=='reto'||id!==selected)return;
+  showPrize(id);
+ },reduce()?1350:1970);
+}
+function showPrize(id){
+ const q=V.sites[id];page='valle';selected=id;draw();window.scrollTo(0,0);
  modal(`<div class="medal">${ic('i-'+q.icon)}</div><p class="eyebrow">Prueba superada</p>
   <h2 id="modalName">${q.object}</h2><p>${q.ready}</p><div class="checkRow">${amount(q.earn,true)}<span>${s.coins} en total</span></div>
   ${action('close','Ver la obra','primary')}${id===0?'':action('mine','Seguir excavando','textButton')}`);
@@ -2962,7 +3113,7 @@ document.addEventListener('click',e=>{
   case 'play':launch(n);break;
   case 'move':move(n);break;
   case 'again':rounds.delete(selected);launch(selected);break;
-  case 'hideCards':rounds.get(selected).study=false;save();draw();window.scrollTo(0,0);break;
+  case 'hideCards':rounds.get(selected).study=false;save();draw();break;
   case 'help':mind();break;
   case 'digit':digit(n);break;
   case 'sky':if(V.color(s,v)){save();draw();window.scrollTo(0,0);sound('gem');spark('build',$('.landscape'))}break;

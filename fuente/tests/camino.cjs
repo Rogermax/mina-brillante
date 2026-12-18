@@ -39,7 +39,7 @@ const engine=wk?'WebKit':'Chrome';
    await p.screenshot({path:path.join(process.env.CAPTURAS,engine+'-'+n+'.png')});
   };
   const pressBest=async()=>{
-   const i=await ev(`cur.lesson===1?G.cells.findIndex(q=>q&&PE.get(q.id)?.classList.contains('lessonLit')):MINA.scored(G)[0].i`);
+   const i=await ev(`Lessons.target(MINA,G,cur.lesson)[0]??MINA.scored(G)[0].i`);
    assert(i>=0);
    await tap('.tile[data-i="'+i+'"]');
    await ready();
@@ -61,9 +61,16 @@ const engine=wk?'WebKit':'Chrome';
   const win=async k=>{
    if(await locate('#ov .mission #go').isVisible())await tap('.mission #go');
    await ready();assert.equal(await ev('cur.k'),k);
-   if([1,2,3,4].includes(k)){
-    assert.equal(await locate('#tools').isVisible(),false);
+   if([1,2,3,4,5].includes(k)){
+    assert.equal(await locate('#tools').isVisible(),k===3);
     assert.equal(await locate('.goldCounter').isVisible(),false);
+   }
+   if([5,11].includes(k)){
+    assert.equal(await p.locator('.lessonLit').count(),k===5?5:7);
+    await shot('grupo-'+k);await pressBest();
+    assert.equal(await p.locator('.lessonLit').count(),1);
+    assert.equal(await ev('G.cells[G.firstPower].p'),k===5?'dynH':'bomb');
+    await shot('poder-'+k);await pressBest();
    }
    let count=0;
    while(++count<100){
@@ -79,8 +86,8 @@ const engine=wk?'WebKit':'Chrome';
    assert(count<100);
    await p.waitForSelector('#nextLevel');
    assert.equal(await ev('S.lvl'),k+1);
-   const unlock={2:'mind',3:'tree',5:'valley',7:'train',10:'events'}[k];
-   if(unlock)assert.equal(await locate('#discover').getAttribute('data-unlock'),unlock);
+   const unlock={2:'mind',3:'tree',4:'dyn',5:'valley',7:'train',10:'bomb',12:'events'}[k];
+   if(unlock)assert.equal(await locate('[data-unlock]').getAttribute('data-unlock'),unlock);
    else assert.equal(await p.locator('#discover').count(),0);
    if(k<7)assert.equal(await p.locator('#wonRail').count(),0);
    assert.match(await locate('#nextLevel').innerText(),new RegExp('nivel '+(k+1)));
@@ -95,33 +102,37 @@ const engine=wk?'WebKit':'Chrome';
    }
   },previous);
   await p.goto(root+(preview?'?ensayo=1':''));await checkActive(1);
-  assert.equal(await p.evaluate(()=>window.MINA_WEB),'3.9');
+  assert.equal(await p.evaluate(()=>window.MINA_WEB),'4.0');
   assert.equal(await ev('S.style'),'cielo');
   assert.deepEqual(await nav(),[]);
   assert.equal(await locate('#ov').isVisible(),false);
   assert.equal(await locate('#coinPill').isVisible(),false);
   await shot('inicio');await tap('#playCurrent');await ready();
-  assert.equal(await p.locator('.lessonLit').count(),9);
+  assert.equal(await p.locator('.lessonLit').count(),2);
+  assert(!await locate('#movesbox').isVisible());
+  assert(!await locate('#goals').isVisible());
+  assert(!await p.locator('#board .mk').count());
   await tap('.tile[data-i="0"]');assert.equal(await ev('G.used'),0);
   await tap('#bQuit');await tap('#leave');await checkActive(1);
   assert.equal(await ev('S.lives'),5);
   await tap('#playCurrent');await ready();await shot('tutorial');
   await pressBest();
-  assert.equal(await ev('G.goal.g[0]'),3);
+  assert.equal(await ev('G.goal.g[0]'),10);
   const pending=await ev('JSON.stringify(MINA.snapshot(G))');
   await p.reload();await tap('#resumeLevel');await ready();
   assert.equal(await ev('JSON.stringify(MINA.snapshot(G))'),pending);
-  assert.equal(await p.locator('.lessonLit').count(),5);
+  assert.equal(await p.locator('.lessonLit').count(),4);
   await win(1);await shot('victoria');
   await tap('#nextLevel');await win(2);
   await tap('#discover');
   assert.deepEqual(await nav(),['Niveles','Mente']);
-  const initial=await ev('S.bo.bomb');
+  const initial=await ev('S.inv.pico');
   await tap('#tryPairs');await pairs();
-  assert.equal(await ev('S.bo.bomb'),initial+1);
-  await tap('#ok');assert.equal(await locate('[data-b=bomb]').getAttribute('aria-pressed'),'true');
-  await tap('.mission #x');assert.equal(await ev('S.bo.bomb'),initial+1);
-  await tap('#playCurrent');await win(3);
+  assert.equal(await ev('S.inv.pico'),initial+1);
+  await tap('#ok');await ready();
+  assert.equal(await ev('cur.k'),3);
+  assert.equal(await p.locator('#tools button:visible').count(),1);
+  await shot('rocas');await win(3);
   await tap('#discover');await shot('mejoras');
   const balance=await ev('S.pe');
   await tap('#starterBuy');
@@ -130,17 +141,18 @@ const engine=wk?'WebKit':'Chrome';
   await tap('#perkPlay');await ready();
   assert.equal(await ev('G.moves-G.L.moves'),1);
   await win(4);await tap('#nextLevel');await win(5);
-  console.log(engine+' · Tutorial, reanudación, bomba, mejora y cinco niveles.');
+  console.log(engine+' · Tutorial, reanudación, pico, mejora, cohete y cinco niveles.');
   await tap('#discover');await p.waitForSelector('.campaignLink');
   assert.equal(await p.locator('#railNav').count(),0);
   assert.match(await locate('.story .benefit').innerText(),/pico gratis/);
   await shot('valle');
   await tap('.story [data-do=mine]');await tap('.fracture[data-v="2"]');
   await tap('dialog [data-do=play]');
-  for(let turn=0;turn<10&&await p.locator('.gem').count();turn++){
+  for(let turn=0;turn<10&&await p.evaluate(()=>rounds.has(0));turn++){
    const i=await p.evaluate(()=>MINA.scored(rounds.get(0).board)[0].i);
    await tap('[data-do=move][data-v="'+i+'"]');
   }
+  await p.waitForSelector('.miniSuccess');
   await tap('dialog [data-do=close]');await tap('[data-do=build]');
   await tap('.toLevels');await checkActive(6);
   assert.deepEqual(await nav(),['Niveles','Mente','Mejoras','Valle']);
@@ -155,7 +167,13 @@ const engine=wk?'WebKit':'Chrome';
   await tap('[data-rail=close]');await checkActive(8);
   await tap('#playCurrent');await win(8);await tap('#nextLevel');await win(9);
   await tap('#nextLevel');await p.waitForSelector('.mission .guardCover');await shot('guardian');
-  await win(10);await tap('#discover');await p.waitForSelector('#seasonGo');await shot('eventos');
+  await tap('#beforeBoss');await shot('consejo');
+  assert.equal(await locate('[data-pick]').getAttribute('data-pick'),'forja');
+  await tap('#starterBuy');await tap('#perkPlay');
+  assert.equal(await locate('.mission h2').innerText(),'Nivel 10');
+  assert.equal(await p.locator('.mission [data-b]').count(),1);
+  await win(10);await tap('#nextLevel');await win(11);await tap('#nextLevel');await win(12);
+  await tap('#discover');await p.waitForSelector('#seasonGo');await shot('eventos');
   assert.deepEqual(await nav(),['Niveles','Mente','Mejoras','Valle','Eventos']);
   console.log(engine+' · Pico del puente, tren con siete vías y guardián de la primera mina.');
   const saved=await ev('[S.lvl,S.lives,S.coins,S.pe,S.bo.dyn,S.bo.bomb,S.bo.star,S.tren.wins]');
@@ -175,20 +193,21 @@ const engine=wk?'WebKit':'Chrome';
    if(j<2)await tap('#seasonAgain');
   }
   const [lvl,lives,coins,pe,dyn,bomb,star,rails]=saved;
-  const final=[lvl,lives,coins+115,pe+3,dyn+1,bomb+1,star+1,rails+3];
+  const final=[lvl,lives,coins+115,pe+3,dyn+1,bomb+2,star,rails+3];
   const state='[S.lvl,S.lives,S.coins,S.pe,S.bo.dyn,S.bo.bomb,S.bo.star,S.tren.wins]';
   assert.deepEqual(await ev(state),final);await shot('ruta-completa');
   await tap('#seasonLeave');
-  assert.equal(await locate('.mission [data-b=star]').getAttribute('aria-pressed'),'true');
-  await tap('.mission #x');await checkActive(11);
-  await shot('nivel-11');
-  await p.reload();await checkActive(11);assert.deepEqual(await ev(state),final);
+  assert.equal(await locate('.mission [data-b=bomb]').getAttribute('aria-pressed'),'true');
+  await tap('.mission #x');await checkActive(13);
+  await shot('nivel-13');
+  await p.reload();await checkActive(13);assert.deepEqual(await ev(state),final);
   await tap('[data-n=events]');assert(await locate('#seasonHome').isVisible());
   await tap('#x');await tap('#homeMenu');await tap('#mWhy');
   const snapshot=await p.evaluate(()=>localStorage.getItem('mina-brillante-v1'));
   await tap('a[href*="prueba=guia"]');await p.waitForSelector('.lessonLit');
-  await pressBest();await pressBest();await tap('#sheet a.roadPlay');
-  await checkActive(11);
+  for(let i=0;i<4;i++)await pressBest();
+  await tap('#sheet a.roadPlay');
+  await checkActive(13);
   assert.equal(await p.evaluate(()=>localStorage.getItem('mina-brillante-v1')),snapshot);
   if(preview){
    assert.deepEqual(JSON.parse(snapshot),previous);
@@ -199,6 +218,6 @@ const engine=wk?'WebKit':'Chrome';
    assert.equal(await ev('S.tren.built'),12);
   }
   assert.deepEqual(errors,[]);
-  console.log('OK · '+engine+' · Tres etapas, un cobro por etapa, práctica y regreso al nivel 11.');
+  console.log('OK · '+engine+' · Tres etapas, un cobro por etapa, práctica y regreso al nivel 13.');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

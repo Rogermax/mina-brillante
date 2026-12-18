@@ -33,11 +33,15 @@
  <path d="M44 52 51 61 44 70 37 61Z" fill="#f03753"/>
 </symbol>
 <symbol id="s-dyn" viewBox="0 0 100 100">
- <rect x="17" y="29" width="66" height="42" rx="13" fill="url(#barniz)" stroke="url(#luzMarfil)" stroke-width="3"/>
- <path d="M28 27H36V73H28ZM64 27H72V73H64Z" fill="url(#luzMarfil)"/>
- <path d="M50 32 60 50 50 68 40 50Z" fill="url(#luzMarfil)" stroke="#952526" stroke-width="2"/>
- <path d="M50 43 56 50 50 57 44 50Z" fill="#fffde3"/>
- <path d="M1 50 14 35 14 65ZM99 50 86 35 86 65Z" fill="#ffe993" stroke="#fff5ca" stroke-width="2"/>
+ <path d="M37 33Q26 16 11 19Q20 28 18 42V58Q20 72 11 81Q26 84 37 67Z" fill="url(#barniz)" stroke="#ffda92" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M24 39Q13 37 1 50Q12 63 24 61Z" fill="#ff913b" stroke="#ffe997" stroke-width="2"/>
+ <path d="M21 45 8 50 21 55Z" fill="white"/>
+ <path d="M22 35C39 23 71 20 95 48Q97 50 95 52C71 80 39 77 22 65Z" fill="url(#barniz)" stroke="#fff1bc" stroke-width="3"/>
+ <path d="M74 32Q70 50 74 68Q87 61 95 50Q87 39 74 32Z" fill="url(#metal)" stroke="#fff1bc" stroke-width="2"/>
+ <path d="M30 33V67M69 30Q64 50 69 70" fill="none" stroke="#ffdf92" stroke-width="4"/>
+ <circle cx="49" cy="50" r="13" fill="#0d365e" stroke="url(#luzMarfil)" stroke-width="4"/>
+ <path d="M40 50A9 9 0 0 1 57 46Q49 45 42 55Z" fill="#7ae4ff"/>
+ <circle cx="46" cy="46" r="3" fill="white"/>
 </symbol>
 <symbol id="s-dynH" viewBox="0 0 100 100"><use href="#s-dyn"/></symbol>
 <symbol id="s-dynV" viewBox="0 0 100 100"><use href="#s-dyn" transform="rotate(90 50 50)"/></symbol>

@@ -1,6 +1,7 @@
 // Desde la raíz: node fuente/tests/progresion.cjs [número de partidas por casilla]
 const M=require('../engine'),T=require('../talentos'),levels=require('../levels'),moves=require('../moves.json');
 const {mk}=require('../gen/strong');
+const J=require('../camino/avance'),Lessons=require('../camino/inicio');
 const assert=require('node:assert/strict');
 const repetitions=Number(process.argv[2])||80;
 // El jugador de prueba tiene su propio azar para imaginar posibles jugadas.
@@ -29,9 +30,10 @@ function simulate(s,k,d){
  let wins=0,used=0;
  for(let trial=1;trial<=repetitions;trial++){
   seed=(trial*1000+k)>>>0;
-  const g=M.newGame(L,{...po,extraMoves:po.extra,boosters:po.ini,seed:trial*1000+k});
+  const powerTier=d?3:J.powers({...s,lvl:Math.max(s.lvl,k)}).length;
+  const g=M.newGame(L,{...po,powerTier,extraMoves:po.extra,boosters:po.ini,seed:trial*1000+k,...(!d&&k===1?Lessons.setup(M,L,k,po):{})});
   for(let turn=0;!g.over&&turn<L.moves+po.extra+8;turn++){
-   const j=pick(g);if(j<0)break;
+   const j=(!d&&k===1?Lessons.target(M,g,1)[0]:undefined)??pick(g);if(j<0)break;
    M.tap(g,j);
   }
   assert(g.over||!M.hasMove(g),'Partida sin fin en '+k);
@@ -41,7 +43,7 @@ function simulate(s,k,d){
  }
  return `${Math.round(wins*100/repetitions)}% / ${wins?(used/wins).toFixed(1):'–'}`;
 }
-console.log('Victoria y jugadas medias al ganar. Sin mochila, mascotas, oficios ni pasivas de Renacer.');
+console.log('Victoria y jugadas medias al ganar. Sin mochila, mascotas ni pasivas de Renacer.');
 const results={};
 for(const [d,keys] of [[0,[1,5,8,10,12,15,19,20,22,25,30,31,38,40]],[1,[1,6,9,10,18,30]],[3,[2,6,10,30,60]]]){
  for(const k of keys){

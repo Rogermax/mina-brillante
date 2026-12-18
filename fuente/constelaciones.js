@@ -3,7 +3,7 @@ const GUIDES=[
  ['Más movimientos','tiempo',['margen','aire','rescate','instante','tenacidad','eterno']],
  ['Más gemas por jugada','prisma',['espejo','pulso','racimo','pureza','arcoiris','reguero']],
  ['Vencer a los guardianes','cantera',['guardia','seismo','titan','acero','deshielo','dique']],
- ['Crear más poderes','forja',['taller','fusion','yunque','radio','cruz','cometa']],
+ ['Crear más poderes','forja',['rumbo','molde','taller','fusion','yunque','radio','cruz','cometa']],
  ['Mejores premios mentales','ingenio',['claridad','farol','viaje','biblioteca','balsamo','prodigio']],
  ['Monedas y herramientas','fortuna',['bolsa','troquel','canje','corona','lingote','magnetita']]
 ];
@@ -11,7 +11,7 @@ function chosenTalent(){
  const node=Talents.byId.get(S.aim);
  return node&&!S.talents.includes(node.id)?node:null;
 }
-function talentGuide(){
+function talentGuide(back=null){
  const route=Talents.paths(S.talents),target=chosenTalent();
  const choices=GUIDES.map(([title,branch,goals])=>{
   const id=goals.find(key=>!S.talents.includes(key));
@@ -30,15 +30,15 @@ function talentGuide(){
    ${target?`<button id="clearAim" class="btn ghost">Quitar objetivo · ${target.name}</button>`:''}
    <div class="guideGoals">${choices}</div>
   </section>`);
- $('#x').onclick=()=>constellation();
- if($('#clearAim'))$('#clearAim').onclick=()=>{delete S.aim;save();constellation('raiz')};
+ $('#x').onclick=()=>constellation(undefined,back);
+ if($('#clearAim'))$('#clearAim').onclick=()=>{delete S.aim;save();constellation('raiz',back)};
  for(const el of document.querySelectorAll('[data-aim]')){
-  el.onclick=()=>{S.aim=el.dataset.aim;save();constellation()};
+  el.onclick=()=>{S.aim=el.dataset.aim;save();constellation(undefined,back)};
  }
 }
 
 // Vista del árbol. Las coordenadas de mundo pertenecen al grafo, no a la pantalla.
-function constellation(startId=chosenTalent()?.id||'raiz'){
+function constellation(startId=chosenTalent()?.id||'raiz',back=null){
  const T=Talents;
  const abort=new AbortController();
  const listen=(el,event,handler,opts={})=>el.addEventListener(event,handler,{...opts,signal:abort.signal});
@@ -49,8 +49,8 @@ function constellation(startId=chosenTalent()?.id||'raiz'){
  const schoolOptions=T.schools.map((s,i)=>`<option value="${i}">${s.name}</option>`).join('');
  sheet(`<section class="atlas" aria-label="Árbol de talentos">
   <header class="atHeader">
-   <h2>Talentos</h2><strong id="atPe"></strong>
-   <button id="atCraft">Oficios</button><button id="x">Cerrar</button>
+   <h2>Árbol</h2><strong id="atPe"></strong>
+   <button id="atSuggest"></button><button id="x">Cerrar</button>
   </header>
   <div class="atMain">
    <div class="atMap">
@@ -103,6 +103,7 @@ function constellation(startId=chosenTalent()?.id||'raiz'){
    const button=branches[i],total=nodes.length,n=nodes.filter(t=>owned.has(t.id)).length;
    const name=T.schools[i].name;
    button.querySelector('small').textContent=n+' / '+total;
+   button.classList.toggle('hasPoint',nodes.some(q=>!owned.has(q.id)&&q.cost<=S.pe&&q.near.some(x=>owned.has(x))));
    button.setAttribute('aria-label',name+', '+n+' de '+total+' talentos');
    button.style.setProperty('--mastery',(100*n/total)+'%');
    picker.querySelector('[value="'+i+'"]').textContent=name+' · '+n+'/'+total;
@@ -165,7 +166,7 @@ function constellation(startId=chosenTalent()?.id||'raiz'){
   const lines=['base','next','active','road'].map(state=>`<path class="${state}"/>`).join('');
   const marks=T.nodes.map(n=>{
    const gate=n.kind==='gate',center=n===T.core,major=n.kind==='crown';
-   const r=center?38:gate?30:major?34:20;
+   const r=center?38:gate?30:major?34:n.kind==='skill'?25:20;
    return `<g class="atNode ${n.kind==='root'?'origin':n.kind}" style="color:${hue(n.b)}" data-skill="${n.id}" transform="${xy(n.x,n.y)}">
     ${circle(Math.max(32,r+7),'hot')}${circle(r+5,'aura')}
     ${major||center?`<rect class="bezel" x="-${r*.78}" y="-${r*.78}" width="${r*1.56}" height="${r*1.56}" transform="rotate(45)"/>`:''}
@@ -223,6 +224,14 @@ function constellation(startId=chosenTalent()?.id||'raiz'){
  function refresh(){
   owned=new Set(['raiz',...S.talents]);route=T.paths(owned);
   updateCounts();
+  const tip=nextTalent(),suggest=$('#atSuggest');
+  suggest.innerHTML=tip?attention()+'Mejorar':'Rutas';
+  suggest.setAttribute('aria-label',tip?'Ver mejora disponible. '+tip.name:'Rutas guiadas');
+  suggest.onclick=()=>{
+   if(!tip){dispose();talentGuide(back);return}
+   if(mode==='list')setMode('map');
+   select(tip);
+  };
   $('#atPe').textContent=S.pe+' PE';
   $('#atCount').textContent=S.talents.length+' / '+(T.nodes.length-1);
   $('#atReset').disabled=$('#atUndo').disabled=!S.talents.length;
@@ -236,6 +245,7 @@ function constellation(startId=chosenTalent()?.id||'raiz'){
    el.classList.toggle('acquired',active);
    el.classList.toggle('nearby',!active&&n.near.some(id=>owned.has(id)));
    el.classList.toggle('chosen',n===focus);
+   el.classList.toggle('affordable',!active&&n.cost<=S.pe&&n.near.some(id=>owned.has(id)));
    el.classList.toggle('itinerary',path.has(n.id));
   }
   // Todos los enlaces con el mismo estado se dibujan en una sola capa.
@@ -251,8 +261,9 @@ function constellation(startId=chosenTalent()?.id||'raiz'){
   const s=T.schools[school];
   const row=n=>`<button data-list="${n.id}" aria-pressed="${focus===n}">${U(n.icon)}
    <span><b>${n.name}</b><small>${n.desc}</small></span>
-   <strong>${owned.has(n.id)?'✓':route(n.id).cost+' PE'}</strong></button>`;
+   <strong class="${!owned.has(n.id)&&route(n.id).cost<=S.pe?'readyCost':''}">${owned.has(n.id)?'✓':route(n.id).cost+' PE'}</strong></button>`;
   list.innerHTML=`<b class="atListTitle">${s.name}</b>${row(T.gates[school])}
+   ${T.extras[school].map(row).join('')}
    ${T.groups[school].map(g=>row(g.crown)).join('')}
    <details><summary>Talentos menores</summary>${T.groups[school].map(g=>`<h3>${g.crown.name}</h3>${g.band.map(row).join('')}`).join('')}</details>`;
  }
@@ -271,7 +282,7 @@ function constellation(startId=chosenTalent()?.id||'raiz'){
     <p>Toca un símbolo o abre la lista. Consigue puntos de esfuerzo (PE) con estrellas, trofeos y juegos mentales.</p>
     <div class="atGuideRow"><button class="atPrimary" id="atGuide">Rutas guiadas</button>
     ${chosenTalent()||S.talents.length?'<button id="atLatest">'+(chosenTalent()?'Mi objetivo':'Última mejora')+'</button>':''}</div>`;
-   $('#atGuide').onclick=()=>{dispose();talentGuide()};
+   $('#atGuide').onclick=()=>{dispose();talentGuide(back)};
    if($('#atLatest'))$('#atLatest').onclick=()=>select(chosenTalent()||at(S.talents.at(-1)));
    return;
   }
@@ -286,7 +297,7 @@ function constellation(startId=chosenTalent()?.id||'raiz'){
   if(learned&&aim&&route(aim.id).list.some(step=>step.b===n.b)){
    target=aim;actions='<button id="atNext" class="atPrimary">Seguir hacia '+aim.name+'</button>';
   }else if(learned){
-   const branch=n.kind==='gate'?T.groups[n.b][0].crown:n.kind==='small'?T.groups[n.b][n.ring].crown:n;
+   const branch=n.kind==='skill'?T.extras[n.b].find(t=>!owned.has(t.id))||n:n.kind==='gate'?T.groups[n.b][0].crown:n.kind==='small'?T.groups[n.b][n.ring].crown:n;
    target=!owned.has(branch.id)?branch:T.groups[n.b].find(g=>!owned.has(g.crown.id))?.crown;
    actions=target?`<button id="atNext" class="atPrimary">Ver ${target.name}</button>`:'<button class="atPrimary" id="atNext">Volver al centro</button>';
   }else if(afford){
@@ -309,7 +320,7 @@ function constellation(startId=chosenTalent()?.id||'raiz'){
    if(!T.learn(S,n.id))return;
    const reached=S.aim&&S.talents.includes(S.aim);
    if(reached)delete S.aim;
-   save();winS();refresh();select(n,false,reached?'¡Objetivo conseguido!':num>1?'Has aprendido la ruta completa.':'Talento aprendido.');
+   setMax();regen();save();hud();winS();refresh();select(n,false,reached?'¡Objetivo conseguido!':num>1?'Has aprendido la ruta completa.':'Talento aprendido.');
    if(!RM)$('#atPe').animate([{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:380});
   };
  }
@@ -339,24 +350,23 @@ function constellation(startId=chosenTalent()?.id||'raiz'){
   const last=at(S.talents.at(-1));
   if(all){
    const cost=S.talents.reduce((sum,id)=>sum+at(id).cost,0);
-   info.innerHTML=`<h3>¿Recuperar ${cost} PE?</h3><p>Se quitarán tus ${n} talentos. Mantienes los oficios y el progreso de la mina.</p>
+   info.innerHTML=`<h3>¿Recuperar ${cost} PE?</h3><p>Se quitarán tus ${n} talentos. Mantienes tus niveles y tu mochila. La capacidad de vidas vuelve a cinco.</p>
     <div class="atConfirm"><button id="atCancel">Cancelar</button><button id="atYes" class="atPrimary">Recuperar</button></div>`;
    $('#atCancel').onclick=()=>select(focus,false);$('#atYes').onclick=apply;
   }else apply();
   function apply(){
    const amount=T.refund(S,n);
-   save();refresh();select(all?T.core:last,true,'Recuperas '+amount+' PE.');
+   setMax();regen();save();hud();refresh();select(all?T.core:last,true,'Recuperas '+amount+' PE.');
   }
  }
  function chooseBranch(){
-  if(picker.value==='-2'){dispose();talentGuide();return}
+  if(picker.value==='-2'){dispose();talentGuide(back);return}
   if(picker.value==='-1'){setMode('map');select(T.core);return}
   const idx=+picker.value;
   select(T.gates[idx]);
   if(mode==='list')list.scrollTop=0;
  }
- $('#x').onclick=closeSheet;
- $('#atCraft').onclick=()=>{dispose();treeScreen()};
+ $('#x').onclick=()=>{dispose();if(back)back();else closeSheet()};
  $('#atUndo').onclick=()=>recover(false);
  $('#atReset').onclick=()=>recover(true);
  $('#atView').onclick=()=>setMode(mode==='map'?'list':'map');

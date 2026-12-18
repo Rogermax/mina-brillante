@@ -17,13 +17,19 @@ GUIDE = """MINA BRILLANTE
 Descomprime la carpeta y abre index.html. Jugar el nivel te lleva al
 tablero de gemas. En Menú, Cómo jugar, puedes repetir la práctica.
 
-Al superar el nivel 2 se abre Mente para ganar vidas y poderes.
-Tras el 3, Mejoras permite invertir puntos en talentos permanentes.
+Empieza tocando uno de los dos rubíes iluminados.
+Tras el nivel 2 puedes ganar vidas y picos con los juegos de Mente.
+Tras el 3, usa tus puntos en el árbol de Mejoras. La exclamación
+indica que tienes puntos suficientes para aprender algo.
+Tras el 4 se abre el cohete. Toca cinco gemas juntas para crearlo.
 Tras el 5 aparece el Valle. Usa los materiales del valle para obtener
 ventajas en niveles con rocas, pepitas de oro y guardianes.
 Tras el 7, dentro del Valle, el tren usa las vías de las victorias,
 las señales de Mente y las monedas de los niveles.
-Tras el 10 se abre Eventos con un mapa de tres etapas cada semana.
+Al ganar al guardián del nivel 10 consigues la bomba y al del 20,
+la estrella. Con Puntería y Elección de la rama Forja podrás orientar
+los cohetes y elegir qué poder crear.
+Tras el 12 se abre Eventos con un mapa de tres etapas cada semana.
 
 Para compartir el progreso entre Valle y Niveles y conservar el juego
 sin conexión, usa la web publicada o sirve la carpeta con un servidor
@@ -31,7 +37,8 @@ local. Algunos navegadores aíslan el guardado de cada archivo local.
 Observatorio es el aspecto inicial. Puedes cambiarlo en Menú.
 
 Abre comparar.html para explorar los otros paisajes, probar el árbol
-con 95 puntos o comparar el mismo guardián antes y después de mejorar.
+con 95 puntos, ajustar los poderes o comparar el mismo guardián antes
+y después de mejorar.
 Las pruebas se reinician al recargar y dejan intacta tu partida.
 
 El progreso se guarda en el navegador si permite almacenamiento local.

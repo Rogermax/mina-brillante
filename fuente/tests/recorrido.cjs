@@ -69,11 +69,13 @@ async function journey(){
      if(G.win)break;
      click('#exm');await mind();rescues++;
     }else{
-     const next=MINA.scored(G)[0];
+     const lit=Lessons.target(MINA,G,cur.lesson);
+     const next=lit.length?{i:lit[0]}:MINA.scored(G)[0];
      if(!next)throw Error('Sin jugadas en '+S.lvl);
      await hitTile(next.i);moves++;
     }
    }
+   if(!G.win)throw Error('El recorrido no ha superado el nivel '+S.lvl+' en '+G.used+' jugadas. Objetivos restantes '+JSON.stringify(G.goal));
    await until('#wonRail');click('.roadDetails summary');click('#wonRail');wins++;
    if(wins%10===0)console.log(wins+' niveles · '+moves+' jugadas · '+S.tren.built+' obras · '+S.coins+' monedas');
    continue;

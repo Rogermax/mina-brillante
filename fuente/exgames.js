@@ -32,6 +32,7 @@ const COL=[['ROJO','#c81e1e'],['AZUL','#1d4ed8'],['VERDE','#15803d'],['NEGRO','#
 const DIRS=['arriba','arriba a la derecha','a la derecha','abajo a la derecha','abajo','abajo a la izquierda','a la izquierda','arriba a la izquierda'];
 
 /* ---------- games ---------- */
+const eur=n=>(Number.isInteger(n)?String(n):n.toFixed(2).replace('.',','))+' €';
 function choose(st,html,ok,msg,done){
  st.insertAdjacentHTML('beforeend',html);
  const bs=[...st.querySelectorAll('.opt')];
@@ -62,18 +63,18 @@ const GAMES={
     svg.onclick=e=>{const t=e.target.closest('[data-k]');if(!t||used)return;used=true;const k=+t.dataset.k;
      if(k!==pos)t.setAttribute('fill','#ffb4a8');g.insertAdjacentHTML('beforeend',bee(...ring(pos)));
      const ok=a1===c&&k===pos;
-     done(ok,ok?'':(a1!==c?`Era ${c?'uvas':'una naranja'}`:'La fruta, bien')+(k!==pos?`; la abeja estaba ${DIRS[pos]}.`:'; la abeja, también bien.'))}}
+     done(ok,ok?'':(a1!==c?c?'Eran uvas.':'Era una naranja.':'¡Acertaste la fruta!')+(k!==pos?` La abeja estaba ${DIRS[pos]}.`:' Acertaste la posición.'))}}
   }},
  mem:{n:'Semillero',area:'Memoria de trabajo',rounds:5,how:'Varias macetas brotarán una detrás de otra. Cuando terminen, tócalas en el mismo orden.',
   round(st,d,done){
    const n=d<8?3:4,len=Math.min(10,2+Math.ceil(d/2)),seq=[];
    while(seq.length<len){const v=r(0,n*n-1);if(v!==seq[seq.length-1])seq.push(v)}
    const pot=`<svg viewBox="0 0 100 100"><g class="sp"><path d="M50 62V36" stroke="#2f7d32" stroke-width="6"/><ellipse cx="38" cy="36" rx="13" ry="7" fill="#4caf50" transform="rotate(-25 38 36)"/><ellipse cx="62" cy="32" rx="13" ry="7" fill="#4caf50" transform="rotate(25 62 32)"/></g><path d="M24 62h52l-7 30H31z" fill="#c2622d"/><rect x="20" y="56" width="60" height="10" rx="3" fill="#d97a43"/></svg>`;
-   st.innerHTML=`<p class="q">Mira qué macetas brotan (${len})</p><div class="pots" style="--n:${n}">${Array.from({length:n*n},(_,k)=>`<button class="pot" data-k="${k}" disabled aria-label="Maceta ${k+1}">${pot}</button>`).join('')}</div>`;
+   st.innerHTML=`<p class="q">Recuerda ${len} brotes</p><div class="pots" style="--n:${n}">${Array.from({length:n*n},(_,k)=>`<button class="pot" data-k="${k}" disabled aria-label="Maceta ${k+1}">${pot}</button>`).join('')}</div>`;
    const q=st.querySelector('.q'),ps=[...st.querySelectorAll('.pot')];
    const flash=(k,t)=>{ps[k].classList.add('on');setTimeout(()=>ps[k].classList.remove('on'),t)};
    seq.forEach((k,i)=>setTimeout(()=>flash(k,700),900+i*1050));
-   setTimeout(()=>{q.textContent='Ahora tócalas en el mismo orden';let i=0,over=false;
+   setTimeout(()=>{q.textContent='Repite el mismo orden';let i=0,over=false;
     ps.forEach(p=>{p.disabled=false;p.onclick=()=>{if(over)return;const k=+p.dataset.k;
      if(k===seq[i]){flash(k,350);i++;if(i===len){over=true;done(true)}}
      else{over=true;p.classList.add('bad');ps[seq[i]].classList.add('on');done(false,`Tocaba otra maceta: la que ahora brota. Llevabas ${i} de ${len}.`)}}})},900+len*1050);
@@ -114,7 +115,7 @@ const GAMES={
   round(st,d,done){
    const ink=r(0,3);let word=ink;if(Math.random()<Math.min(.9,.3+.06*d))while(word===ink)word=r(0,3);
    const rule=d>=8&&Math.random()<.3?'word':'ink',order=d>=5?shuffle([0,1,2,3]):[0,1,2,3],ans=rule==='ink'?ink:word;
-   st.innerHTML=`<p class="rule ${rule==='word'?'word2':''}">${rule==='ink'?'Toca el <b>color de la tinta</b>':'Ahora al revés: toca lo que <b>dice la palabra</b>'}</p><div class="ink" style="color:${COL[ink][1]}">${COL[word][0]}</div>`;
+   st.innerHTML=`<p class="rule ${rule==='word'?'word2':''}">${rule==='ink'?'Toca el <b>color de la tinta</b>':'Toca lo que <b>dice la palabra</b>'}</p><div class="ink" style="color:${COL[ink][1]}">${COL[word][0]}</div>`;
    choose(st,`<div class="opts">${order.map(k=>`<button class="opt col" data-v="${k}"><i style="background:${COL[k][1]}"></i>${cap(COL[k][0])}</button>`).join('')}</div>`,ans,rule==='ink'?`La tinta era ${COL[ink][0].toLowerCase()}.`:`La palabra decía ${COL[word][0].toLowerCase()}.`,done);
   }}};
 const GKEYS=Object.keys(GAMES);
@@ -139,27 +140,27 @@ const NG={
    if(t===0){rows=[[0,0]];ask=0}else if(t===1){rows=[[0,0,0]];ask=0}
    else if(t===2){rows=[[0,0],[0,1]];ask=1}else if(t===3){rows=[[0,1],[0,0,1]];ask=0}
    else{rows=[[0,0],[0,1,1],[1,2]];ask=2}
-   const a=w[ask];st.innerHTML=`<p class="q">¿Cuánto pesa ${SH[ask]}?</p>${rows.map(k=>row(k,sum(k))).join('')}`;
+   const a=w[ask];st.innerHTML=`<p class="q">¿Cuánto pesa ${SH[ask]}?</p><div class="balances">${rows.map(k=>row(k,sum(k))).join('')}</div>`;
    const opts=[a,...shuffle([1,-1,2,-2,3].map(x=>a+x).filter(x=>x>0)).slice(0,3)];
    choose(st,`<div class="opts">${shuffle(opts).map(v=>`<button class="opt" data-v="${v}">${v}</button>`).join('')}</div>`,a,`Pesaba ${a}.`,done)}},
  logica:{n:'Lógica',area:'Deducción',rounds:5,how:'Lee las pistas con calma y deduce la respuesta. No hay prisa.',
   round(st,d,done){const NM=shuffle(['Ana','Luis','Pepe','Rosa','Juan','Carmen','Toni','Lola']);const t=Math.min(4,Math.floor((d-1)/2));
    const n=t<2?3:t<4?4:5,ord=NM.slice(0,n);// ord[0] el más alto
-   const adj=pick([['más alto','más bajo','el más alto','el más bajo'],['mayor','menor','el mayor','el menor'],['más rápido','más lento','el más rápido','el más lento']]);
-   let cl=[];for(let i=0;i<n-1;i++)cl.push(Math.random()<.5?`${ord[i]} es ${adj[0]} que ${ord[i+1]}.`:`${ord[i+1]} es ${adj[1]} que ${ord[i]}.`);
+   const adj=pick([['mide más','mide menos','De mayor a menor altura'],['tiene más años','tiene menos años','De mayor a menor edad'],['llega antes','llega después','En orden de llegada']]);
+   let cl=[];for(let i=0;i<n-1;i++)cl.push(Math.random()<.5?`${ord[i]} ${adj[0]} que ${ord[i+1]}.`:`${ord[i+1]} ${adj[1]} que ${ord[i]}.`);
    cl=shuffle(cl);const askTop=Math.random()<.5;let q,a;
-   if(t>=3&&Math.random()<.5){const k=r(1,n-2);q=`Si los ordenas empezando por ${adj[2]}, ¿quién queda en el puesto ${k+1}?`;a=ord[k]}
-   else{q=`¿Quién es ${askTop?adj[2]:adj[3]}?`;a=askTop?ord[0]:ord[n-1]}
+   if(t>=3&&Math.random()<.5){const k=r(1,n-2);q=`${adj[2]}, ¿quién va en el puesto ${k+1}?`;a=ord[k]}
+   else{q=`¿Quién ${askTop?adj[0]:adj[1]}?`;a=askTop?ord[0]:ord[n-1]}
    st.innerHTML=`<div class="clues">${cl.map(c=>`<p>${c}</p>`).join('')}</div><p class="q">${q}</p>`;
    choose(st,`<div class="opts">${shuffle([...ord]).slice(0,n).map(v=>`<button class="opt" data-v="${v}">${v}</button>`).join('')}</div>`,a,`Era ${a}. Ordenados: ${ord.join(', ')}.`,done)}},
  reloj:{n:'Reloj y rebajas',area:'Cálculo de la vida diaria',rounds:5,how:'Problemas de horas, rebajas y repartos como los del día a día. Elige la respuesta correcta.',
   round(st,d,done){const t=Math.min(5,Math.floor((d-1)/2));const hh=m=>`${Math.floor(m/60)%24}:${String(m%60).padStart(2,'0')}`;let txt,a,f=String,ds;
    if(t===0){const h=r(8,18)*60+pick([0,15,30,45]),m=pick([15,30,45]);a=h+m;f=hh;ds=[15,-15,30,60];txt=`Son las ${hh(h)}. La comida estará lista en ${m} minutos. ¿A qué hora?`}
    else if(t===1){const h=r(8,18)*60+r(0,11)*5,m=r(25,95);a=h+m;f=hh;ds=[5,-5,10,-10,60];txt=`El autobús sale a las ${hh(h)} y el viaje dura ${m} minutos. ¿A qué hora llegas?`}
-   else if(t===2){const p=r(2,9)*10,pc=pick([10,20,25,50]);a=p-p*pc/100;ds=[1,-1,2,-2,5];txt=`Una chaqueta cuesta ${p} € y la rebajan un ${pc}%. ¿Cuánto cuesta ahora (en euros)?`}
-   else if(t===3){const n=pick([3,4,5,6]),tot=n*r(6,25);a=tot/n;ds=[1,-1,2,-2,3];txt=`Entre ${n} amigos pagáis una cena de ${tot} €, a partes iguales. ¿Cuánto paga cada uno?`}
+   else if(t===2){const p=r(2,9)*10,pc=pick([10,20,25,50]);f=eur;a=p-p*pc/100;ds=[1,-1,2,-2,5];txt=`Una chaqueta cuesta ${p} € y la rebajan un ${pc}%. ¿Cuánto cuesta ahora (en euros)?`}
+   else if(t===3){const n=pick([3,4,5,6]),tot=n*r(6,25);f=eur;a=tot/n;ds=[1,-1,2,-2,3];txt=`Entre ${n} amigos pagáis una cena de ${tot} €, a partes iguales. ¿Cuánto paga cada uno?`}
    else if(t===4){const a0=r(7,10)*60+r(0,11)*5,b0=a0+r(70,200);a=b0-a0;ds=[5,-5,10,-10,60,-60];f=m=>`${Math.floor(m/60)} h ${m%60} min`;txt=`Sales de casa a las ${hh(a0)} y vuelves a las ${hh(b0)}. ¿Cuánto tiempo has estado fuera?`}
-   else{const p=r(4,12)*10,pc=pick([20,25,30]),pc2=10;a=Math.round((p*(1-pc/100))*(1-pc2/100)*100)/100;ds=[p*pc2/100,-p*pc2/100,1,-2];f=v=>String(v).replace('.',',');txt=`Unos zapatos de ${p} € tienen un ${pc}% de rebaja y, sobre ese precio, un ${pc2}% más. ¿Cuánto pagas?`}
+   else{const p=r(4,12)*10,pc=pick([20,25,30]),pc2=10;a=Math.round((p*(1-pc/100))*(1-pc2/100)*100)/100;ds=[p*pc2/100,-p*pc2/100,1,-2];f=eur;txt=`Unos zapatos de ${p} € tienen un ${pc}% de rebaja y, sobre ese precio, un ${pc2}% más. ¿Cuánto pagas?`}
    const opts=[a,...shuffle(ds.map(x=>Math.round((a+x)*100)/100).filter(x=>x>0&&x!==a)).slice(0,3)];
    st.innerHTML=`<p class="q">${txt}</p>`;
    choose(st,`<div class="opts">${shuffle(opts).map(v=>`<button class="opt" data-v="${v}">${f(v)}</button>`).join('')}</div>`,a,`Era ${f(a)}.`,done)}}};

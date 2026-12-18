@@ -5,9 +5,9 @@ const assert=require('node:assert/strict');
  const browser=await chromium.launch({channel:'chrome'});
  try{
   const c=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
-  const p=await c.newPage(),errors=[];p.setDefaultTimeout(7500);
+  const p=await c.newPage(),errors=[];p.setDefaultTimeout(process.env.VALLE_URL?45000:7500);
   p.on('pageerror',err=>errors.push(err.message));
-  const root='http://127.0.0.1:'+(Number(process.argv[2])||8000)+'/';
+  const root=process.env.VALLE_URL||'http://127.0.0.1:'+(Number(process.argv[2])||8000)+'/';
   await p.goto(root+'icon-192.png');
   await p.evaluate(async()=>{await caches.open('otra-aplicacion');await caches.open('mina-2.0')});
   await p.goto(root+'comparar.html?v=3.4#tableros');
@@ -24,7 +24,12 @@ const assert=require('node:assert/strict');
    await p.waitForSelector('.tile');
    assert.equal(await p.locator('html').getAttribute('data-style'),style);
   }
-  await p.goto(root+'?v=3.9');
+  await p.goto(root+'?prueba=guia');await p.waitForSelector('.lessonLit');
+  assert.equal(await p.locator('.lessonLit').count(),2);
+  await p.goto(root+'?prueba=forja');await p.waitForSelector('#adjustPower');
+  assert.equal(await p.locator('.lessonLit').count(),9);
+  await p.goto(root+'?v=4.0');
+  assert.equal(await p.evaluate(()=>window.MINA_WEB),'4.0');
   assert.equal(await p.locator('h1').innerText(),'Mina del Cobre');
   await p.evaluate(()=>__ev('S.lvl=8;save();drawMap()'));
   await p.locator('#goValley').tap();await p.waitForURL(root+'valle.html');
