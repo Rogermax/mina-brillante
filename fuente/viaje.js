@@ -1,7 +1,7 @@
 // Acceso directo a una galería, sus marcas y los trofeos que aún se pueden lograr.
 function visitAltar(){
  if(S.lvl>ALTL||S.rb)return altar();
- lockedSheet('Renacer',ALTL,'Al superar el nivel 30 podrás bajar a una nueva profundidad. Mantendrás los talentos y podrás volver a los niveles anteriores.');
+ lockedSheet('Renacer',ALTL,'Al superar el nivel 30 podrás bajar a una nueva profundidad. Ganarás almas y podrás volver con más fuerza. El árbol y los PE empiezan de cero.');
 }
 const medalsAt=k=>S.records[goldKey(k)]<=goldTarget(k,LV(k));
 function travel(start=Math.floor((S.lvl-1)/10)){

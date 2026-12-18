@@ -31,6 +31,18 @@ la estrella. Con Puntería y Elección de la rama Forja podrás orientar
 los cohetes y elegir qué poder crear.
 Tras el 12 se abre Eventos con un mapa de tres etapas cada semana.
 
+En el nivel 20 hacen falta 6 PE invertidos para romper el escudo.
+Puedes elegir tus mejoras o revisar la ruta recomendada.
+Si te quedas sin movimientos, prueba un juego de Mente. Al subir
+la dificultad se ganan 3, 4, 5, 6 u 8 movimientos. Puedes bajar
+de nivel cuando quieras. Se cobra un rescate por intento.
+
+Tras el nivel 30, Menú → Renacer abre una mina nueva. El árbol
+y los puntos disponibles vuelven a cero. Las almas se conservan.
+Si vuelves al nivel pendiente de la mina anterior, tus golpes
+y gemas de objetivo cuentan el doble. Puedes consultar los últimos
+intentos en Menú → Tu progreso.
+
 Para compartir el progreso entre Valle y Niveles y conservar el juego
 sin conexión, usa la web publicada o sirve la carpeta con un servidor
 local. Algunos navegadores aíslan el guardado de cada archivo local.

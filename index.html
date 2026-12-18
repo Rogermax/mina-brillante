@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.MINA_WEB="4.0";try{var K="mina-brillante-v1";if(new URLSearchParams(location.search).get("ensayo")!=="1"&&!localStorage.getItem(K)&&window.Android&&Android.legacySave){var v=Android.legacySave();if(v)localStorage.setItem(K,v)}}catch(e){}if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){if(reg.active&&!reg.installing&&!(await caches.match("index.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();}).catch(function(){});}</script>
+<script>window.MINA_WEB="4.1";try{var K="mina-brillante-v1";if(new URLSearchParams(location.search).get("ensayo")!=="1"&&!localStorage.getItem(K)&&window.Android&&Android.legacySave){var v=Android.legacySave();if(v)localStorage.setItem(K,v)}}catch(e){}if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){if(reg.active&&!reg.installing&&!(await caches.match("index.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();}).catch(function(){});}</script>
 
 <meta name="claude:search" content="Juego de puzles de gemas en una mina: se tocan grupos de gemas del mismo color para hacerlas estallar, crear cohetes, bombas y estrellas, romper rocas y bajar pepitas de oro en un número limitado de movimientos. Sin anuncios: las vidas, los movimientos extra y los potenciadores se ganan con ejercicios mentales cortos de memoria, velocidad, cálculo, lenguaje y atención. Estilo oscuro de mina con gemas brillantes, mapa de niveles, expediciones mentales y un taller para crear niveles calibrados. Parecido a los juegos de combinar tres o de explotar bloques.">
 <style>@font-face {
@@ -309,12 +309,7 @@ body:has(#play:not([hidden])) .nav{display:none}
 .node.m .ball{background:conic-gradient(from 200deg,#f3e0ff,#5a0f8a,#d6a0ff,#2a0640,#e8c8ff,#5a0f8a,#f3e0ff);box-shadow:0 6px 0 #2a0640,0 0 28px #c084fc}
 .node.m .ball::before{background:radial-gradient(circle at 38% 30%,#fff 0 8%,#c084fc 30%,#7e22ce 62%,#2e0650)}
 .rib.my{background:linear-gradient(#c084fc,#6b21a8)!important;box-shadow:0 3px 0 #2e0650!important}
-.rbhead{display:flex;gap:12px;align-items:center;margin:6px 0}.lvbadge.rb{background:radial-gradient(circle at 35% 30%,#f3e0ff,#a855f7 50%,#4c1d95);color:#fff;box-shadow:0 0 18px #c084fc}
-.rbbox{background:#0004;border:2px dashed #a98ad6;border-radius:16px;padding:10px 12px;margin:10px 0}.rbbox.ok{border:3px solid #c084fc;background:#7e22ce44;box-shadow:0 0 22px #c084fc66}
-.rlist{display:grid;gap:8px}.rnode{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#0004;border-radius:16px;padding:8px}
-.rnode .orb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 30%,#7a5aa8,#3a2060 70%);border:3px solid #6a4a98}.rnode.has .orb{border-color:#c084fc;box-shadow:0 0 14px #c084fc}.rnode .orb svg{width:32px;height:32px}
-.rtx b{display:block;font:1.05rem 'Atkinson Hyperlegible',sans-serif;font-weight:400}.rtx b small{color:#e9c8ff;font:700 .8rem 'Atkinson Hyperlegible',sans-serif}.rtx>small{display:block;color:var(--mute);line-height:1.3}.rtx>small b{display:inline;font:inherit;color:#c8f7d0}
-.rbuy{width:auto;padding:8px 12px;margin:0;display:flex;align-items:center;gap:4px}.rbuy svg{width:18px;height:18px}.mx{font-style:normal;color:var(--gold);font-weight:700}
+.mx{font-style:normal;color:var(--gold);font-weight:700}
 .rbfx{position:fixed;inset:0;z-index:70;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle,#c084fc88,#0000 60%);animation:rbf 2.6s ease-out forwards}
 .rbfx div{display:grid;justify-items:center;font:3rem 'Atkinson Hyperlegible',sans-serif;color:#fff;text-shadow:0 0 20px #c084fc,0 4px 0 #4c1d95;animation:rbz 2.6s cubic-bezier(.2,1.6,.4,1) forwards}.rbfx span{font-size:4rem;color:#f3e0ff}
 @keyframes rbf{80%{opacity:1}100%{opacity:0}}@keyframes rbz{0%{transform:scale(.2)}20%{transform:scale(1.1)}30%,100%{transform:scale(1)}}
@@ -374,7 +369,6 @@ body:has(#play:not([hidden])) .nav{display:none}
 .sheet{position:relative}.exq{position:absolute;top:12px;right:12px;margin:0;font-size:.85rem!important;padding:6px 12px!important}
 .onb{display:grid;gap:10px;margin:10px 0 16px}.oc{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;background:#0004;border-radius:18px;padding:12px}.oc svg{width:60px;height:60px}.oc b{font:1.3rem 'Atkinson Hyperlegible',sans-serif;font-weight:400}.oc p{margin:4px 0 0;font-size:1.1rem;line-height:1.3}
 .nb.lk{opacity:.55}.nb .nlk{position:absolute;top:2px;right:calc(50% - 24px);width:20px;height:20px}.nb .nlk svg{width:20px;height:20px}
-.pts.alm{border-color:#c084fc}.pts.alm b{color:#e9c8ff}.rbx i{background:linear-gradient(90deg,#a855f7,#f3e0ff)!important}
 .pc.hint{filter:drop-shadow(0 0 10px #fff27a) drop-shadow(0 0 4px #fff)}
 @media (max-height:700px){.tools button{min-height:56px!important;padding:4px 8px!important}.tools svg{width:28px!important;height:28px!important}.hud{padding:4px 0}.top{margin:6px 0}}
 .helpline{font-size:1.05rem;color:#fff;opacity:.9}
@@ -2232,6 +2226,135 @@ body:has(#play.learning:not([hidden])) .hud,
  .miniSuccess{animation:winQuiet .01s linear .48s backwards}
  @keyframes winQuiet{from{opacity:0}to{opacity:1}}
 }
+/* Rescate. La misma caja aloja los cinco niveles y sus premios. */
+.exerciseIntro,.exerciseResult,.lastTry,.shield,.soulRoom{text-align:center}
+.exerciseIntro .how,.tierNext,.shield p,.soulRoom p,.lastTry p{margin:8px 0;line-height:1.26;text-wrap:pretty}
+.exerciseIntro .intro svg.gi{width:77px;height:77px}
+#sheet :is(.exerciseIntro,.soulRoom) .plhead h2{flex:1;margin:0;font:400 clamp(25px,6.8vw,33px)/1.07 var(--book);text-align:left}
+.tierBox,.shield,.soulHero,.soulReserve{border:1px solid var(--line);border-radius:18px;padding:14px;background:#0002}
+.tierBox{margin:13px 0 0;padding:13px}
+.tierBar{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:6px;min-height:64px}
+.tierBar b,.tierPrize,.shield b,.soulRoom b{color:var(--gold)}
+.tierBar b{display:block;font-size:1.2rem}
+.tierBar span{display:block;font-size:.95rem;color:var(--mute)}
+.tierBar button,.soulBuy{min-height:48px;font-weight:bold;border:1px solid var(--line);color:var(--ink);background:var(--card);border-radius:14px}
+.tierBar button{font-size:1.5rem;line-height:1}
+.tierBar button:disabled,.soulBuy:disabled{opacity:.48;cursor:default}
+.tierTrack,.depthBar{display:flex;gap:5px;height:8px;border-radius:10px;margin:9px auto 13px;overflow:hidden}
+.tierTrack i,.depthBar{background:#a9b5cb38}
+.tierTrack i{flex:1;border-radius:7px}
+.tierTrack i.open{background:var(--line)}
+.tierTrack i.filled,.depthBar i{background:linear-gradient(to right,#cf9a55,#ffe6a4)}
+.tierBox p{margin:2px 0}
+.tierPrize,.soulMeter,.soulBuy,.soulPrice{display:flex;justify-content:center;align-items:center;gap:5px}
+.tierPrize{font-weight:bold;font-size:1.18rem;line-height:1.15;min-height:1.7em}
+.tierPrize svg,.soulLink svg{width:28px;height:28px;flex:none}
+.tierNext,.tierUnlock{font-size:.96rem;line-height:1.23;color:var(--mute);margin:14px 0 4px}
+.exerciseIntro .tierNext{min-height:2.46em;display:grid;place-items:center}
+.tierUnlock{color:var(--ok);font-weight:bold}
+.exerciseResult .res p{margin-block:8px}
+.lastTry .goalrow{margin:10px 0}
+#sheet .lastTry button small{display:block;font-size:.9rem;line-height:1.15;margin:4px 0 0;font-weight:400}
+.lastTry .roadDiscovery{text-align:left}
+.tool b.spent{font-size:.7rem;background:var(--card);color:var(--mute)}
+/* Escudo y ruta propuesta. */
+#sheet :is(.shield,.soulRoom) h3{margin:3px 0 10px;font:400 clamp(23px,6vw,1.52rem)/1.08 var(--book);color:var(--gold)}
+.shield .shieldWallet{color:var(--mute);margin:10px 0 14px}
+.shield .roadLink,.soulRoom .roadLink{margin:3px auto 0}
+.shield .roadPlay,.shieldPlan .roadPlay{font-size:1.02rem}
+.shieldPlan .planItem,.soulRow{
+ display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;
+ gap:11px;text-align:left;border-top:1px solid var(--line);padding:12px 0;font-size:.97rem;line-height:1.2
+}
+.shieldPlan .planItem b,.soulRow b{display:block;color:var(--gold)}
+.planItem svg,.soulRow>svg{width:40px;height:40px}
+.shieldPlan details{margin-bottom:12px}
+.shieldPlan .planItem>span{color:var(--mute)}
+/* Almas. */
+.soulHero{margin:14px 0 19px;background:radial-gradient(ellipse at 50% 0,#a76ac622,transparent 85%),#16142635}
+.soulHero .roadPlay{margin-block:15px 8px}
+.soulRoom small{font-size:.9rem;color:var(--mute);line-height:1.15}
+.soulMeter{width:fit-content;margin:0 auto 10px;border:1px solid #c5a5fd80;border-radius:26px;padding:5px 16px 5px 9px;color:#f0d7ff;background:#281d46;font-weight:bold}
+.soulMeter svg{width:31px;height:31px}
+.soulHero .depthBar i{background:linear-gradient(90deg,#9565ca,#edc7ff)}
+.soulRoom .soulReserve{margin:12px 0;padding:12px;background:#c593ff12}
+.soulRow p{margin:3px 0;font-size:.94rem}
+.soulRow{grid-template-columns:40px minmax(0,1fr) minmax(62px,22%);font-size:1rem}
+.soulRow.has>svg{filter:drop-shadow(0 0 6px #bca3f477)}
+.soulBuy{padding:5px 3px;margin:0;gap:1px;font-size:.93rem}
+.soulBuy svg,.soulPrice svg{width:26px;height:26px}
+.soulState{text-align:center}
+.roadMission #homeAltar.roadLink{min-height:44px;width:fit-content;margin:0 auto;padding-block:4px;color:var(--glow)}
+.soulRoom.confirmSoul>p{margin:16px 0}
+[data-style=mapa] :is(.tierBox,.shield,.soulHero,.soulReserve){background:#a68a4d16}
+[data-style=mapa] .depthBar,[data-style=mapa] .tierTrack i:not(.filled){background:#85613144}
+[data-style=mapa] .tierTrack i.filled,[data-style=mapa] .shield .depthBar i{background:#966629}
+@media (max-width:365px){
+ .soulRow,.shieldPlan .planItem{grid-template-columns:minmax(0,1fr) minmax(60px,26%);gap:8px}
+ .soulRow>svg,.shieldPlan .planItem>svg{display:none}
+ .tierBox{padding:9px}
+ .tierBar{grid-template-columns:44px minmax(0,1fr) 44px}
+ .tierBar b{font-size:1.04rem}
+}
+@media (max-height:730px){
+ .exerciseIntro .intro svg.gi{width:55px;height:55px}
+ .exerciseIntro .how,.exerciseIntro .tierNext,.tierBox{margin-top:5px}
+ .exerciseIntro .how{font-size:.95rem}
+ .tierBox{padding:8px 11px}
+ .tierTrack{margin:6px auto}
+ .shield{padding:10px}
+ .shield .roadLink{min-height:44px;padding-block:6px}
+}
+@media (max-height:625px){.exerciseIntro .intro{display:none}}
+.paceMarks{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:12px auto}
+.paceMarks i{aspect-ratio:1/1;display:grid;place-items:center;border-radius:6px;color:var(--mute);background:#939aba38;font:700 16px/1 sans-serif}
+.paceMarks i.win{background:#5bcc9933;color:var(--ok)}
+.paceMarks i.loss{background:#ff997d2b;color:var(--no)}
+.logbook #viewPace{margin-top:14px}
+/* El selector ocupa las mismas dos líneas al subir y al bajar. */
+.exerciseIntro .tierBar>div{line-height:1.16}
+.exerciseIntro .tierBar span{min-height:2.32em;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+.soulRoom .soulRow .soulState{overflow-wrap:anywhere}
+@media (max-width:400px),(max-height:730px){
+ .roadMission #homeAltar.roadLink{font-size:min(1rem,18px);padding-inline:3px;line-height:1.1}
+ .roadMission #homeAltar svg{width:24px;height:24px}
+ .tierBox .tierPrize{font-size:min(1.16rem,22px)}
+ .tierBar :is(b,span){font-size:min(1rem,19px)}
+ .exerciseIntro .tierNext{font-size:min(.94rem,18px)}
+ .exerciseIntro .how,.tierBox p,.shield p,.confirmSoul p,.shieldPlan .planItem{font-size:min(.96rem,20px)}
+ .soulRoom.confirmSoul h2{font-size:clamp(26px,7vw,34px)}
+}
+@media (max-width:549px) and (max-height:715px){
+ .roadHome:has(#homeAltar) .roadPainting{height:clamp(205px,38svh,267px)}
+ .roadHome:has(#homeAltar) .roadMission{padding-bottom:8px}
+ .roadHome:has(#homeAltar) .roadGoal{margin-block:4px;min-height:40px}
+ .roadHome:has(#homeAltar) .roadChoices{margin-top:4px}
+ .roadHome:has(#homeAltar) .roadTag{font-size:min(1rem,19px)}
+ .roadHome:has(#homeAltar) .roadPlay{font-size:min(1.15rem,21px)}
+ .exerciseIntro .tierNext{margin-block:6px 0}
+ .exerciseIntro .how,.shield p{line-height:1.17}
+ .exerciseIntro .btn,.shield .roadPlay{font-size:min(1.06rem,21px);min-height:52px;padding:8px;margin-top:8px}
+}
+@media (orientation:landscape) and (max-height:365px){
+ .roadHome:has(#homeAltar) .roadTag{display:none}
+}
+@media (min-width:550px) and (orientation:landscape) and (max-height:520px){
+ #sheet:has(.exerciseIntro){width:min(100%,820px);padding:11px 15px 15px}
+ .exerciseIntro{display:grid;grid-template-columns:1fr 1.08fr;gap:6px 15px;align-items:center}
+ .exerciseIntro .intro{display:none}
+ .exerciseIntro .how,.exerciseIntro .tierNext{margin:0;line-height:1.13}
+ .exerciseIntro .how{font-size:min(.94rem,18px)}
+ .exerciseIntro .tierNext{font-size:min(.94rem,17px)}
+ .exerciseIntro .plhead{margin:0;gap:5px}
+ #sheet .exerciseIntro .plhead h2{font-size:clamp(21px,4.2vw,27px)}
+ #sheet .exerciseIntro .plhead .x{font-size:17px;padding-inline:9px}
+ .exerciseIntro .tierBox{grid-column:2;grid-row:1/3;margin:0;padding:7px}
+ .exerciseIntro .btn{grid-column:2;grid-row:3;min-height:48px;margin:0;font-size:min(1rem,20px)}
+ .exerciseIntro .tierBar{gap:4px}
+ .exerciseIntro .tierBar span{font-size:min(.89rem,17px)}
+ .exerciseIntro .tierPrize{font-size:min(1.09rem,20px)}
+ .exerciseIntro .tierBox p:last-child{font-size:min(.93rem,18px)}
+}
 
 </style>
 </head>
@@ -3411,6 +3534,13 @@ LEVELS[19]={"cls":"H","colors":4,"goals":{},"map":["#.....#",".......","......."
 LEVELS[29]={"cls":"H","colors":4,"goals":{},"map":[".......",".......",".......","...B...",".......",".......",".......","..1.1.."],"moves":14,"bossHp":30,"mech":["boss"],"st":[7400,8900],"d":0};MOVES[29]=14;
 LEVELS.push(...[{"cls":"E","colors":4,"goals":{"ice":true},"map":[".......",".......",".......",".......",".......","..i.i..",".......","#i...i#"],"moves":14,"mech":["ice"],"st":[3800,4200],"d":0},{"cls":"N","colors":4,"goals":{"ice":true,"gems":{"1":52,"3":52}},"map":[".......",".......",".......","...i...","i.i.i.i","...i...","..iii..","ii.i.ii"],"moves":36,"mech":["ice"],"st":[8750,12700],"d":0},{"cls":"N","colors":4,"goals":{"ice":true},"map":[".......",".......",".......","#.iii.#","..i.i..",".i.i.i.","i..i..i",".ii.ii."],"moves":6,"mech":["ice"],"st":[1450,1850],"d":0},{"cls":"N","colors":4,"goals":{"ice":true,"rocks":true,"gems":{"0":20}},"map":[".......",".......",".......",".......",".......","i11.11i",".i.1.i.","..1i1.."],"moves":13,"mech":["ice","rocks"],"st":[2350,3200],"d":0},{"cls":"N","colors":4,"goals":{"rocks":true,"gems":{"0":45}},"map":[".......",".......",".......",".......","...1...","113.311","..1.1..","..111.."],"moves":28,"mech":["rocks"],"st":[5100,7050],"d":0},{"cls":"N","colors":4,"goals":{"ice":true,"gems":{"0":39,"1":39,"3":39}},"map":[".......",".......",".......","i.i.i.i","ii...ii",".iI.Ii.",".......",".i...i."],"moves":33,"mech":["ice"],"st":[6250,9650],"d":0},{"cls":"N","colors":4,"goals":{"ice":true,"rocks":true},"map":[".......",".......",".......","..i.i..","12...21","1.i1i.1",".......","#3iii3#"],"moves":13,"mech":["ice","rocks"],"st":[3050,3950],"d":0},{"cls":"N","colors":4,"goals":{"rocks":true,"gems":{"3":30}},"map":[".......",".......",".......","..2.2..","...1...",".21.12.",".......",".1...1."],"moves":20,"mech":["rocks"],"st":[3450,4900],"d":0},{"cls":"N","colors":4,"goals":{"ice":true,"rocks":true,"gems":{"1":14,"2":14}},"map":[".......",".......",".......","ii...ii","1i...i1",".1.1.1.",".1...1.","......."],"moves":12,"mech":["ice","rocks"],"st":[2150,3200],"d":0},{"cls":"H","colors":4,"goals":{},"map":[".......",".......",".......","...B...",".......",".......",".......","......."],"moves":15,"bossHp":32,"mech":["boss"],"st":[7850,9450],"d":0},{"cls":"E","colors":4,"goals":{"chain":true,"gems":{"0":13,"1":13}},"map":[".......",".......",".......","..k.k..","...k...",".......",".......","......."],"moves":14,"mech":["chain"],"st":[2200,3200],"d":0},{"cls":"N","colors":4,"goals":{"chain":true,"gems":{"1":21}},"map":[".......",".......",".......","k.....k",".......",".......",".......","...k..."],"moves":12,"mech":["chain"],"st":[1750,2750],"d":0},{"cls":"N","colors":4,"goals":{"chain":true,"gems":{"0":15,"3":15}},"map":[".......",".......",".......",".......","..k.k..",".......",".......","..k.k.."],"moves":13,"mech":["chain"],"st":[1800,2700],"d":0},{"cls":"N","colors":4,"goals":{"chain":true,"ice":true,"gems":{"0":22,"1":22}},"map":[".......",".......","...k...","k.....k","..i.i..",".k.k.k.",".......",".iiiii."],"moves":19,"mech":["chain","ice"],"st":[3150,4600],"d":0},{"cls":"N","colors":5,"goals":{"ice":true,"gems":{"2":21}},"map":["#.....#",".......",".......",".i...i.",".......","..i.i..","..i.i..","#.....#"],"moves":21,"mech":["ice"],"st":[3100,4050],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"1":15,"3":15}},"map":[".......",".......",".k...k.",".......","..k.k..",".......",".......","#.....#"],"moves":18,"mech":["chain"],"st":[2000,2850],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"rocks":true},"map":["#.....#",".......",".......","k..k..k","..2.2..","1k121k1",".1...1.","#.....#"],"moves":14,"mech":["chain","rocks"],"st":[2750,3450],"d":0},{"cls":"N","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......",".......",".11111.",".2...2.","3.121.3","..1.1.."],"moves":24,"mech":["rocks"],"st":[4800,6000],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"ice":true,"gems":{"2":15,"3":15}},"map":[".......",".......","..kkk..",".i...i.","i.....i","k.....k",".......","i.....i"],"moves":23,"mech":["chain","ice"],"st":[3050,4500],"d":0},{"cls":"M","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......","1.....1","......."],"moves":12,"bossHp":26,"mech":["boss"],"st":[6150,6550],"d":0},{"cls":"E","colors":5,"goals":{"lava":true,"gems":{"0":9,"3":9}},"map":[".......",".......",".......",".......","...l...",".......",".l...l.","......."],"moves":26,"mech":["lava"],"st":[5400,6550],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":13,"1":13,"2":13}},"map":[".......",".......",".......",".......","...l...",".......",".......","..lll.."],"moves":20,"mech":["lava"],"st":[2500,3800],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":22}},"map":[".......",".......",".......",".......",".......",".ll.ll.",".......","......."],"moves":22,"mech":["lava"],"st":[3000,4400],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"chain":true,"gems":{"0":22}},"map":["#.....#",".......",".......","k.....k",".......","k.l.l.k","..l.l..","......."],"moves":23,"mech":["lava","chain"],"st":[3150,4600],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"2":13,"3":13,"4":13}},"map":[".......",".......",".......","k.....k",".......",".......","..k.k..","#.....#"],"moves":20,"mech":["chain"],"st":[2250,3400],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"3":23}},"map":[".......",".......",".......",".......",".l...l.",".l...l.",".......","#.....#"],"moves":23,"mech":["lava"],"st":[3300,4550],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"ice":true,"gems":{"3":23}},"map":[".......",".......",".......","#.i.i.#","l.....l",".......",".i.l.i.",".i...i."],"moves":25,"mech":["lava","ice"],"st":[3650,5000],"d":0},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......","#.....#",".......","i..i..i",".......","..I.I.."],"moves":16,"mech":["ice"],"st":[3400,4250],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"chain":true,"gems":{"0":13,"1":13,"2":13}},"map":[".......",".......","..k.k..",".......","..kkk..","l.....l",".l...l.","......."],"moves":22,"mech":["lava","chain"],"st":[2950,4200],"d":0},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......",".......","......."],"moves":15,"bossHp":24,"mech":["boss"],"st":[6000,7200],"d":0},{"cls":"E","colors":5,"goals":{"gems":{"0":10,"2":10}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":14,"cham":0.13,"mech":["cham"],"st":[2000,2900],"d":0},{"cls":"N","colors":5,"goals":{"gems":{"3":16,"4":16}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":16,"cham":0.13,"mech":["cham"],"st":[1600,2400],"d":0},{"cls":"N","colors":5,"goals":{"gems":{"0":14,"2":14,"4":14}},"map":["#.....#",".......",".......",".......",".......",".......",".......","#.....#"],"moves":17,"cham":0.13,"mech":["cham"],"st":[1850,2650],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":24}},"map":[".......",".......",".......",".......",".......",".......",".......",".l.l.l."],"moves":21,"cham":0.13,"mech":["cham","lava"],"st":[2800,3850],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":24}},"map":[".......",".......",".......",".......",".l...l.",".l...l.",".......","......."],"moves":25,"mech":["lava"],"st":[3450,4800],"d":0},{"cls":"N","colors":5,"goals":{"gems":{"0":17,"1":17}},"map":[".......",".......",".......","#.....#",".......",".......",".......","......."],"moves":19,"cham":0.13,"mech":["cham"],"st":[2100,3150],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":14,"2":14,"3":14}},"map":[".......",".......",".k...k.",".k...k.",".......",".......",".......","......."],"moves":18,"cham":0.13,"mech":["cham","chain"],"st":[2000,2900],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"3":24}},"map":[".......",".......",".......",".......",".......","..k.k..","..k.k..","......."],"moves":24,"mech":["chain"],"st":[3000,4600],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"4":24}},"map":[".......",".......",".......",".......",".......",".l...l.",".......","..l.l.."],"moves":21,"cham":0.13,"mech":["cham","lava"],"st":[2950,4150],"d":0},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".1...1.",".1...1.","......."],"moves":13,"bossHp":21,"mech":["boss"],"st":[5700,6850],"d":0},{"cls":"E","colors":5,"goals":{"gold":1,"gems":{"4":15}},"map":[".......",".......",".o.....",".......",".......",".......",".......","......."],"moves":25,"mech":["gold"],"st":[4700,5900],"d":0},{"cls":"N","colors":5,"goals":{"gold":2,"gems":{"3":17,"4":17}},"map":[".......",".......",".o.o...",".......",".......",".......",".......","......."],"moves":21,"mech":["gold"],"st":[2300,3200],"d":0},{"cls":"N","colors":5,"goals":{"gold":1,"gems":{"0":17,"1":17}},"map":[".......",".......","...o...",".......",".......",".......",".......","......."],"moves":21,"mech":["gold"],"st":[2300,3600],"d":0},{"cls":"N","colors":5,"goals":{"gold":1,"gems":{"0":14,"1":14,"3":14}},"map":[".......",".......",".o.....",".......",".......",".......",".......","......."],"moves":18,"cham":0.13,"mech":["gold","cham"],"st":[1950,2800],"d":0},{"cls":"N","colors":5,"goals":{"gems":{"3":25}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":19,"cham":0.13,"mech":["cham"],"st":[2200,3400],"d":0},{"cls":"N","colors":5,"goals":{"gold":2,"gems":{"1":25}},"map":[".......",".......","...o.o.",".......",".......",".......",".......","......."],"moves":25,"mech":["gold"],"st":[3300,4450],"d":0},{"cls":"N","colors":5,"goals":{"gold":2,"lava":true,"gems":{"0":18,"1":18}},"map":[".......",".......",".o.o...",".......","l.....l","...l...","l.....l","......."],"moves":25,"mech":["gold","lava"],"st":[3500,4700],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"1":15,"2":15,"4":15}},"map":[".......",".......",".......",".......",".l...l.",".......",".l...l.","......."],"moves":22,"mech":["lava"],"st":[2800,3700],"d":0},{"cls":"N","colors":5,"goals":{"gold":2,"gems":{"0":25}},"map":[".......",".......",".o.o...",".......",".......",".......",".......","......."],"moves":21,"cham":0.14,"mech":["gold","cham"],"st":[2500,3650],"d":0},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......",".......","1.....1"],"moves":12,"bossHp":22,"mech":["boss"],"st":[5600,6650],"d":0},{"cls":"E","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......",".......",".......",".3...3.",".......","......."],"moves":17,"mech":["rocks"],"st":[3800,4600],"d":0},{"cls":"N","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......",".......","..1.1..","3.1.1.3","2.....2","......."],"moves":17,"mech":["rocks"],"st":[3300,4200],"d":0},{"cls":"N","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......",".......","...1...","1..1..1",".11.11.","#1.2.1#"],"moves":17,"mech":["rocks"],"st":[3550,4400],"d":0},{"cls":"N","colors":5,"goals":{"rocks":true,"gold":2,"gems":{"2":26}},"map":[".......",".......",".o.o...","#.....#","2.....2","1..1..1",".......",".1...1."],"moves":31,"mech":["rocks","gold"],"st":[4150,5600],"d":0},{"cls":"N","colors":5,"goals":{"gold":2,"gems":{"2":19,"3":19}},"map":[".......",".......","...o.o.",".......",".......",".......",".......","......."],"moves":24,"mech":["gold"],"st":[2550,3850],"d":0},{"cls":"N","colors":5,"goals":{"rocks":true,"gems":{"3":26}},"map":[".......",".......",".......",".......",".13131.","..2.2..",".......","...3..."],"moves":28,"mech":["rocks"],"st":[3850,5100],"d":0},{"cls":"N","colors":5,"goals":{"rocks":true,"gems":{"3":19,"4":19}},"map":[".......",".......",".......","1.....1","...1...",".......","2.....2","1..2..1"],"moves":23,"cham":0.14,"mech":["rocks","cham"],"st":[3000,4150],"d":0},{"cls":"N","colors":5,"goals":{"gems":{"0":19,"3":19}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":19,"cham":0.14,"mech":["cham"],"st":[1950,2900],"d":0},{"cls":"N","colors":5,"goals":{"rocks":true,"gold":2,"gems":{"0":19,"4":19}},"map":[".......",".......",".o.o...","..323..",".1...1.",".......","..222..","...2..."],"moves":28,"mech":["rocks","gold"],"st":[3800,4900],"d":0},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......",".......","1.....1"],"moves":14,"bossHp":23,"mech":["boss"],"st":[5950,6900],"d":0},{"cls":"E","colors":5,"goals":{"ice":true},"map":[".......",".......",".......","...i...","I.....I",".......",".......","......."],"moves":23,"mech":["ice"],"st":[5350,6450],"d":0},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......",".......","ii...ii",".......",".......","I.....I"],"moves":32,"mech":["ice"],"st":[6500,9000],"d":0},{"cls":"N","colors":5,"goals":{"ice":true},"map":["#.....#",".......",".......",".......","i.i.i.i",".......","I.i.i.I","#..i..#"],"moves":22,"mech":["ice"],"st":[4600,5950],"d":0},{"cls":"N","colors":5,"goals":{"ice":true,"rocks":true,"gems":{"0":27}},"map":[".......",".......",".......","..2I2..","..1.1..",".......","i.1.1.i","2ii.ii2"],"moves":32,"mech":["ice","rocks"],"st":[4800,6550],"d":0},{"cls":"N","colors":5,"goals":{"rocks":true,"gems":{"0":19,"1":19}},"map":[".......",".......",".......","1.2.2.1","...1...","..1.1..","...3...","......."],"moves":26,"mech":["rocks"],"st":[3000,4250],"d":0},{"cls":"N","colors":5,"goals":{"ice":true,"gems":{"2":16,"3":16,"4":16}},"map":[".......",".......",".......",".......",".......",".i...i.",".......","i.iii.i"],"moves":25,"mech":["ice"],"st":[3050,4550],"d":0},{"cls":"N","colors":5,"goals":{"ice":true,"gold":2},"map":[".......",".......",".o.o...","#.....#","..i.i..","..i.i..","..I.I..","...I..."],"moves":12,"mech":["ice","gold"],"st":[2250,3100],"d":0},{"cls":"N","colors":5,"goals":{"gold":2,"gems":{"0":16,"1":16,"3":16}},"map":[".......",".......",".o.o...",".......",".......",".......",".......","......."],"moves":24,"mech":["gold"],"st":[2400,3850],"d":0},{"cls":"N","colors":5,"goals":{"ice":true,"rocks":true},"map":[".......",".......",".......","ii...ii",".1.i.1.","..3.3..","I.....I","33...33"],"moves":35,"mech":["ice","rocks"],"st":[6900,9150],"d":0},{"cls":"M","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......","1.....1",".......",".1...1."],"moves":13,"bossHp":27,"mech":["boss"],"st":[6050,7100],"d":0},{"cls":"E","colors":5,"goals":{"chain":true,"gems":{"1":17}},"map":[".......",".......",".k.k.k.",".......",".......",".......",".......","......."],"moves":24,"mech":["chain"],"st":[3950,5300],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"1":16,"2":16,"3":16}},"map":["#.....#",".......",".......",".......",".k...k.","..k.k..",".......","k.....k"],"moves":24,"mech":["chain"],"st":[2900,4250],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":20,"3":20}},"map":[".......",".......",".k...k.","k.....k",".......","...k...",".......","......."],"moves":24,"mech":["chain"],"st":[2750,4150],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"ice":true,"gems":{"1":29}},"map":[".......",".......",".......",".......","...i...","kki.ikk","i.i.i.i","k.....k"],"moves":31,"mech":["chain","ice"],"st":[4550,6250],"d":0},{"cls":"N","colors":5,"goals":{"ice":true,"gems":{"3":23,"4":23}},"map":["#.....#",".......",".......","...i...","..i.i..",".......","ii...ii","#i...i#"],"moves":29,"mech":["ice"],"st":[3700,5150],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":20,"1":20}},"map":[".......",".......","...k...",".k...k.","k.....k",".......",".......","......."],"moves":24,"mech":["chain"],"st":[2650,4050],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"rocks":true},"map":[".......",".......",".......","k..k..k",".k121k.","11...11",".......","...3..."],"moves":15,"mech":["chain","rocks"],"st":[2800,3550],"d":0},{"cls":"N","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......","3..2..3","...3...",".1.1.1.",".......","..2.2.."],"moves":16,"mech":["rocks"],"st":[2550,3350],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"ice":true,"gems":{"0":29}},"map":[".......",".......",".k...k.",".k.i.k.","ii.i.ii","...k...","...I...","......."],"moves":29,"mech":["chain","ice"],"st":[4300,5750],"d":0},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......",".......",".11.11."],"moves":15,"bossHp":25,"mech":["boss"],"st":[6000,7300],"d":0},{"cls":"E","colors":5,"goals":{"lava":true,"gems":{"3":18}},"map":[".......",".......",".......",".......","...l...",".l...l.",".......",".l...l."],"moves":33,"mech":["lava"],"st":[6400,8000],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":21,"2":21}},"map":["#.....#",".......",".......",".......",".......",".......",".l.l.l.",".l...l."],"moves":27,"mech":["lava"],"st":[3250,4650],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":21,"1":21}},"map":[".......",".......",".......",".......",".......","l..l..l",".......","..l.l.."],"moves":26,"mech":["lava"],"st":[3200,4500],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"chain":true,"gems":{"2":30}},"map":[".......",".......","..k.k..",".......","..klk..","..k.k..",".......",".ll.ll."],"moves":33,"mech":["lava","chain"],"st":[4850,6700],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"1":17,"2":17,"4":17}},"map":[".......",".......","k.k.k.k",".......","..k.k..",".......",".......","......."],"moves":23,"mech":["chain"],"st":[2600,3750],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":17,"2":17,"3":17}},"map":[".......",".......",".......",".......","..l.l..",".......","l.....l",".l...l."],"moves":26,"mech":["lava"],"st":[3300,4650],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"ice":true,"gems":{"0":21,"1":21}},"map":[".......",".......",".......","i.....i","li.l.il","l..i..l","...i...","...i..."],"moves":27,"mech":["lava","ice"],"st":[3650,5050],"d":0},{"cls":"N","colors":5,"goals":{"ice":true,"gems":{"2":18,"3":18,"4":18}},"map":[".......",".......",".......","..i.i..",".......",".ii.ii.",".......","i.....i"],"moves":25,"mech":["ice"],"st":[2900,4100],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"chain":true,"gems":{"0":18,"3":18,"4":18}},"map":[".......",".......",".......",".......","..l.l..",".lk.kl.","..k.k..","kl...lk"],"moves":29,"mech":["lava","chain"],"st":[3950,5400],"d":0},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......","..1.1..","..1.1.."],"moves":16,"bossHp":26,"mech":["boss"],"st":[6400,7750],"d":0},{"cls":"E","colors":5,"goals":{"gems":{"2":18}},"map":[".......",".......",".......",".......",".......",".......",".......","#.....#"],"moves":19,"cham":0.16,"mech":["cham"],"st":[3000,4050],"d":0},{"cls":"N","colors":5,"goals":{"gems":{"0":22,"3":22}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":22,"cham":0.16,"mech":["cham"],"st":[2500,3600],"d":0},{"cls":"N","colors":5,"goals":{"gems":{"1":22,"3":22}},"map":["#.....#",".......",".......",".......",".......",".......",".......","#.....#"],"moves":22,"cham":0.17,"mech":["cham"],"st":[2300,3300],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":31}},"map":["#.....#",".......",".......",".......","...l...",".l...l.","..l.l..","......."],"moves":26,"cham":0.17,"mech":["cham","lava"],"st":[3400,4500],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":31}},"map":[".......",".......",".......","#.....#","l.....l","...l...",".......","..l.l.."],"moves":34,"mech":["lava"],"st":[4200,6000],"d":0},{"cls":"N","colors":5,"goals":{"gems":{"1":18,"2":18,"3":18}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":21,"cham":0.17,"mech":["cham"],"st":[2150,3300],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":18,"1":18,"2":18}},"map":["#.....#",".......",".......","..kkk..",".k...k.","...k...",".......","#.....#"],"moves":22,"cham":0.17,"mech":["cham","chain"],"st":[2550,3450],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":22,"1":22}},"map":[".......",".......","k.....k","k.....k","..k.k..",".......",".......","#.....#"],"moves":27,"mech":["chain"],"st":[3250,4700],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"1":32}},"map":[".......",".......",".......","#.....#",".......",".......","...l...",".ll.ll."],"moves":27,"cham":0.17,"mech":["cham","lava"],"st":[3250,4800],"d":0},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......",".......",".11.11."],"moves":13,"bossHp":22,"mech":["boss"],"st":[5900,6700],"d":0},{"cls":"E","colors":5,"goals":{"ice":true,"gems":{"0":6,"4":6}},"map":["#.....#",".......",".......",".......",".......",".......",".......","#i...i#"],"moves":35,"mech":["ice"],"st":[8600,9600],"d":0},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......","I..i..I",".I...I.",".i...i.","..I.I..","......."],"moves":15,"mech":["ice"],"st":[3050,3950],"d":0},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......",".......","i.....i","I.iIi.I","..iIi..",".i...i."],"moves":13,"mech":["ice"],"st":[2750,3450],"d":0},{"cls":"N","colors":5,"goals":{"ice":true,"gems":{"2":23,"3":23}},"map":[".......",".......",".......",".i...i.",".......",".I.i.I.","i.....i","I.....I"],"moves":27,"cham":0.17,"mech":["ice","cham"],"st":[3600,5000],"d":0},{"cls":"N","colors":5,"goals":{"gems":{"2":33}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":26,"cham":0.17,"mech":["cham"],"st":[3150,4650],"d":0},{"cls":"N","colors":5,"goals":{"ice":true,"gems":{"4":33}},"map":[".......",".......",".......","#.....#",".......",".i...i.",".Ii.iI.",".i...i."],"moves":34,"mech":["ice"],"st":[4650,6050],"d":0},{"cls":"N","colors":5,"goals":{"ice":true,"lava":true,"gems":{"0":25}},"map":[".......",".......",".......","#.i.i.#","..I.I..","...l...",".il.li.","l.....l"],"moves":28,"mech":["ice","lava"],"st":[4300,5900],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":23,"3":23}},"map":[".......",".......",".......",".......",".......","..lll..",".......","..l.l.."],"moves":28,"mech":["lava"],"st":[3500,4950],"d":0},{"cls":"N","colors":5,"goals":{"ice":true,"gems":{"2":33}},"map":[".......",".......",".......","...i...",".......",".i.I.i.","..i.i..","i.....i"],"moves":25,"cham":0.18,"mech":["ice","cham"],"st":[3350,4650],"d":0},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......",".......","#.....#"],"moves":15,"bossHp":23,"mech":["boss"],"st":[6200,7200],"d":0},{"cls":"E","colors":5,"goals":{"chain":true,"gems":{"0":14,"2":14}},"map":[".......",".......",".......",".k...k.",".......",".......",".......","......."],"moves":22,"mech":["chain"],"st":[3100,4150],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":19,"1":19,"2":19}},"map":[".......",".......",".......","..k.k..",".......",".......",".k...k.","..k.k.."],"moves":28,"mech":["chain"],"st":[3300,4700],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":24,"1":24}},"map":[".......",".......",".......",".......","..k.k..",".......",".......","kk...kk"],"moves":30,"mech":["chain"],"st":[3600,5250],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"ice":true},"map":[".......",".......",".......","i.kkk.i",".kk.kk.","i.kik.i",".i.I.i.","#iiiii#"],"moves":18,"mech":["chain","ice"],"st":[4100,4900],"d":0},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......","#i...i#",".iI.Ii.","Ii.i.iI","i.....i","......."],"moves":13,"mech":["ice"],"st":[2650,3550],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":24,"1":24}},"map":[".......",".......",".kk.kk.",".......",".......",".......","k.....k","......."],"moves":30,"mech":["chain"],"st":[3600,5000],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":20,"1":20,"3":20}},"map":["#.....#",".......",".k...k.",".......",".k...k.","...k...",".......","#.k.k.#"],"moves":25,"cham":0.18,"mech":["chain","cham"],"st":[2750,3900],"d":0},{"cls":"N","colors":5,"goals":{"gems":{"2":20,"3":20,"4":20}},"map":[".......",".......",".......","#.....#",".......",".......",".......","......."],"moves":24,"cham":0.18,"mech":["cham"],"st":[2650,3850],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"ice":true},"map":[".......",".......",".k...k.","#.iki.#","i..k..i","k.....k",".I...I.",".i...i."],"moves":13,"mech":["chain","ice"],"st":[2600,3400],"d":0},{"cls":"M","colors":5,"goals":{},"map":["#.....#",".......",".......","...B...",".......",".......",".......","......."],"moves":13,"bossHp":27,"mech":["boss"],"st":[6050,7200],"d":0},{"cls":"E","colors":5,"goals":{"lava":true,"gems":{"3":21}},"map":["#.....#",".......",".......",".......","l.l.l.l",".......",".l...l.","#.....#"],"moves":29,"mech":["lava"],"st":[4250,6000],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":20,"1":20,"3":20}},"map":[".......",".......",".......",".......",".......",".ll.ll.",".......","...l..."],"moves":28,"mech":["lava"],"st":[3400,4950],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":35}},"map":[".......",".......",".......",".......","l.....l",".l...l.",".......","...l..."],"moves":36,"mech":["lava"],"st":[4900,6900],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"chain":true,"gems":{"0":25,"1":25}},"map":[".......",".......","k.....k","k.....k","..k.k..","..lll..","..l.l..","......."],"moves":32,"mech":["lava","chain"],"st":[4200,6100],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"1":25,"3":25}},"map":["#.....#",".......",".......","k.k.k.k",".......",".k...k.","...k...","#.....#"],"moves":31,"mech":["chain"],"st":[3800,5350],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"1":20,"2":20,"3":20}},"map":[".......",".......",".......",".......",".......","..lll..",".......",".l.l.l."],"moves":28,"mech":["lava"],"st":[3300,5000],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"ice":true,"gems":{"0":25,"1":25}},"map":["#.....#",".......",".......",".......",".i...i.","llIlIll","i.....i","#.i.i.#"],"moves":33,"mech":["lava","ice"],"st":[4500,6350],"d":0},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......",".I...I.",".i...i.",".......",".i.i.i.",".i...i."],"moves":12,"mech":["ice"],"st":[2350,3100],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"chain":true,"gems":{"0":21,"1":21,"2":21}},"map":[".......",".......",".......",".......","l.....l","..l.l..","l.....l","kkk.kkk"],"moves":31,"mech":["lava","chain"],"st":[4000,5650],"d":0},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......","1.....1","..1.1..","......."],"moves":16,"bossHp":25,"mech":["boss"],"st":[6200,7450],"d":0},{"cls":"E","colors":5,"goals":{"gems":{"4":21}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":20,"cham":0.19,"mech":["cham"],"st":[2950,4150],"d":0},{"cls":"N","colors":5,"goals":{"gems":{"0":21,"1":21,"2":21}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":24,"cham":0.19,"mech":["cham"],"st":[2600,3800],"d":0},{"cls":"N","colors":5,"goals":{"gems":{"1":21,"3":21,"4":21}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":25,"cham":0.19,"mech":["cham"],"st":[2600,3900],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"4":36}},"map":[".......",".......",".......",".......",".......",".......","l..l..l",".ll.ll."],"moves":30,"cham":0.19,"mech":["cham","lava"],"st":[3900,5300],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"2":27}},"map":[".......",".......",".......",".......","l.l.l.l",".......",".l...l.","......."],"moves":28,"mech":["lava"],"st":[3900,5600],"d":0},{"cls":"N","colors":5,"goals":{"gems":{"0":36}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":28,"cham":0.19,"mech":["cham"],"st":[3400,4550],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"1":37}},"map":[".......",".......",".......",".......",".......",".k.k.k.","..k.k..","...k..."],"moves":30,"cham":0.19,"mech":["cham","chain"],"st":[3850,5150],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"3":28}},"map":[".......",".......","..kkk..","k.....k",".......",".......",".......","......."],"moves":28,"mech":["chain"],"st":[3750,5450],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":26,"1":26}},"map":[".......",".......",".......",".......",".......","..l.l..","l.l.l.l","......."],"moves":27,"cham":0.19,"mech":["cham","lava"],"st":[3300,4700],"d":0},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......",".11.11.","......."],"moves":12,"bossHp":21,"mech":["boss"],"st":[5650,6850],"d":0},{"cls":"E","colors":5,"goals":{"gold":1,"gems":{"3":22}},"map":[".......",".......",".o.....",".......",".......",".......",".......","......."],"moves":32,"mech":["gold"],"st":[5500,6950],"d":0},{"cls":"N","colors":5,"goals":{"gold":3,"gems":{"0":26,"1":26}},"map":[".......",".......",".o.o...",".......",".......",".......",".......","......."],"moves":34,"mech":["gold"],"st":[4250,5550],"d":0},{"cls":"N","colors":5,"goals":{"gold":2,"gems":{"0":28}},"map":[".......",".......",".o.o...",".......",".......",".......",".......","......."],"moves":28,"mech":["gold"],"st":[3600,5000],"d":0},{"cls":"N","colors":5,"goals":{"gold":2,"gems":{"1":26,"2":26}},"map":[".......",".......","...o.o.",".......",".......",".......",".......","......."],"moves":27,"cham":0.2,"mech":["gold","cham"],"st":[2850,3850],"d":0},{"cls":"N","colors":5,"goals":{"gems":{"4":38}},"map":[".......",".......",".......","#.....#",".......",".......",".......","......."],"moves":31,"cham":0.2,"mech":["cham"],"st":[3750,5100],"d":0},{"cls":"N","colors":5,"goals":{"gold":3,"gems":{"1":28}},"map":[".......",".......",".o.o...",".......",".......",".......",".......","......."],"moves":31,"mech":["gold"],"st":[4050,5550],"d":0},{"cls":"N","colors":5,"goals":{"gold":3,"lava":true,"gems":{"2":22,"3":22,"4":22}},"map":[".......",".......",".o.o...",".......",".......","l.lll.l","...l...","......."],"moves":34,"mech":["gold","lava"],"st":[4350,6050],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":27,"4":27}},"map":[".......",".......",".......",".......","l.....l","...l...","l.....l","..l.l.."],"moves":33,"mech":["lava"],"st":[4400,5650],"d":0},{"cls":"N","colors":5,"goals":{"gold":3,"gems":{"0":27,"3":27}},"map":[".......",".......",".o...o.",".......",".......",".......",".......","......."],"moves":31,"cham":0.2,"mech":["gold","cham"],"st":[3300,4550],"d":0},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......",".......","1.1.1.1"],"moves":12,"bossHp":22,"mech":["boss"],"st":[5500,6550],"d":0},{"cls":"E","colors":5,"goals":{"rocks":true,"gems":{"2":12,"3":12}},"map":[".......",".......",".......","1.....1",".......",".......","3.....3","......."],"moves":36,"mech":["rocks"],"st":[7400,8900],"d":0},{"cls":"N","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......",".......",".......","11.1.11",".2...2.","3.....3"],"moves":36,"mech":["rocks"],"st":[7650,9650],"d":0},{"cls":"N","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......",".3...3.",".23332.","..3.3..","..3.3..","......."],"moves":22,"mech":["rocks"],"st":[3500,4600],"d":0},{"cls":"N","colors":5,"goals":{"rocks":true,"gold":3},"map":[".......",".......","...o.o.","3.....3","..323..","32...23",".......","......."],"moves":25,"mech":["rocks","gold"],"st":[4150,5350],"d":0},{"cls":"N","colors":5,"goals":{"gold":2,"gems":{"1":22,"2":22,"3":22}},"map":[".......",".......",".o...o.",".......",".......",".......",".......","#.....#"],"moves":32,"mech":["gold"],"st":[3650,5250],"d":0},{"cls":"N","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......","#.....#","..121..","3..3..3","1..3..1","..3.3.."],"moves":27,"mech":["rocks"],"st":[4750,6550],"d":0},{"cls":"N","colors":5,"goals":{"rocks":true,"gems":{"4":29}},"map":[".......",".......",".......","#.....#",".......",".23.32.","3.....3","3.....3"],"moves":34,"cham":0.21,"mech":["rocks","cham"],"st":[4900,6200],"d":0},{"cls":"N","colors":5,"goals":{"gems":{"1":23,"2":23,"3":23}},"map":[".......",".......",".......",".......",".......",".......",".......","#.....#"],"moves":26,"cham":0.21,"mech":["cham"],"st":[2650,4000],"d":0},{"cls":"N","colors":5,"goals":{"rocks":true,"gold":3,"gems":{"3":22}},"map":[".......",".......",".o.o...",".......",".......",".......","1.3.3.1","#2...2#"],"moves":28,"mech":["rocks","gold"],"st":[3700,5250],"d":0},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......",".11.11.","1.....1"],"moves":14,"bossHp":23,"mech":["boss"],"st":[5900,7100],"d":0},{"cls":"E","colors":5,"goals":{"ice":true},"map":[".......",".......",".......","i.....i",".......",".......",".i...i.","#.....#"],"moves":17,"mech":["ice"],"st":[4300,4750],"d":0},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......","i..i..i",".......","..I.I..","i.....i",".i...i."],"moves":12,"mech":["ice"],"st":[2250,2900],"d":0},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......",".II.II.",".I...I.",".......",".i...i.","..i.i.."],"moves":13,"mech":["ice"],"st":[2600,3550],"d":0},{"cls":"N","colors":5,"goals":{"ice":true,"rocks":true,"gems":{"0":17,"3":17,"4":17}},"map":[".......",".......",".......","2.1i1.2",".i...i.","33.i.33",".......","3i.I.i3"],"moves":35,"mech":["ice","rocks"],"st":[5550,7200],"d":0},{"cls":"N","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......","#.....#",".......","..2.2..","...3...","31...13"],"moves":33,"mech":["rocks"],"st":[5850,8200],"d":0},{"cls":"N","colors":5,"goals":{"ice":true,"gems":{"2":21,"4":21}},"map":[".......",".......",".......",".......",".i...i.","..i.i..",".......","I.I.I.I"],"moves":32,"mech":["ice"],"st":[4900,6500],"d":0},{"cls":"N","colors":5,"goals":{"ice":true,"gold":2,"gems":{"0":17,"1":17,"3":17}},"map":[".......",".......",".o.o...",".I.I.I.","I..I..I",".I...I.",".......","......."],"moves":28,"mech":["ice","gold"],"st":[4000,5600],"d":0},{"cls":"N","colors":5,"goals":{"gold":3,"gems":{"1":23,"2":23,"4":23}},"map":["#.....#",".......",".o.o...",".......",".......",".......",".......","......."],"moves":34,"mech":["gold"],"st":[3550,5450],"d":0},{"cls":"N","colors":5,"goals":{"ice":true,"rocks":true},"map":[".......",".......",".......",".3.I.3.","I.i2i.I",".......","3.2.2.3",".i3i3i."],"moves":36,"mech":["ice","rocks"],"st":[6900,9250],"d":0},{"cls":"M","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......","..1.1..",".1...1."],"moves":18,"bossHp":33,"mech":["boss"],"st":[7450,8550],"d":0},{"cls":"E","colors":5,"goals":{"chain":true,"gems":{"0":17,"1":17}},"map":[".......",".......",".......","..k.k..",".......",".......","k.....k","......."],"moves":31,"mech":["chain"],"st":[5100,6600],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"4":31}},"map":[".......",".......","..k.k..",".......",".......","..k.k..",".......","..k.k.."],"moves":32,"mech":["chain"],"st":[4400,6150],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":24,"2":24,"3":24}},"map":[".......",".......","...k...",".k...k.",".k...k.",".......",".......","k.....k"],"moves":33,"mech":["chain"],"st":[3650,5250],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"ice":true},"map":[".......",".......",".kk.kk.","i.....i","..i.i..",".I...I.",".i...i.","kIk.kIk"],"moves":26,"mech":["chain","ice"],"st":[6000,7400],"d":0},{"cls":"N","colors":5,"goals":{"ice":true,"gems":{"0":24,"1":24,"2":24}},"map":[".......",".......",".......","#.....#","Ii.i.iI","..i.i..",".i.I.i.","...I..."],"moves":35,"mech":["ice"],"st":[4850,6550],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"2":29,"4":29}},"map":[".......",".......",".......",".......",".......",".k...k.",".k...k.","k.k.k.k"],"moves":36,"mech":["chain"],"st":[4550,6300],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"rocks":true},"map":["#.....#",".......",".k...k.","..1k1..",".......","1..1..1","..2.2..","#1k.k1#"],"moves":20,"mech":["chain","rocks"],"st":[4200,5250],"d":0},{"cls":"N","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......","3.3.3.3",".1...1.","1.3.3.1",".3.1.3.","......."],"moves":21,"mech":["rocks"],"st":[3400,4900],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"ice":true},"map":[".......",".......",".......",".......","I.k.k.I","..k.k..","k..i..k","ii...ii"],"moves":21,"mech":["chain","ice"],"st":[4450,5450],"d":0},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".1...1.",".......","......."],"moves":15,"bossHp":24,"mech":["boss"],"st":[5800,7150],"d":0},{"cls":"E","colors":5,"goals":{"lava":true,"gems":{"0":10,"2":10}},"map":[".......",".......",".......",".......","l.....l",".......","ll...ll","......."],"moves":34,"mech":["lava"],"st":[7350,8750],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"1":24,"2":24,"4":24}},"map":[".......",".......",".......",".......",".......",".......","l.l.l.l","l..l..l"],"moves":34,"mech":["lava"],"st":[4350,6050],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"2":30,"3":30}},"map":[".......",".......",".......",".......","..l.l..","...l...","..l.l..","..l.l.."],"moves":36,"mech":["lava"],"st":[4350,6150],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"chain":true,"gems":{"0":22,"1":22}},"map":["#.....#",".......",".k.k.k.","...k...",".......",".klllk.","...l...","#l...l#"],"moves":30,"mech":["lava","chain"],"st":[4150,5400],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":24,"1":24,"3":24}},"map":[".......",".......",".......","..k.k..",".k...k.","k.....k",".k...k.","......."],"moves":34,"mech":["chain"],"st":[3950,5700],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":24,"1":24,"3":24}},"map":[".......",".......",".......",".......","l.....l","...l...",".......","ll...ll"],"moves":34,"mech":["lava"],"st":[4550,6000],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"ice":true,"gems":{"0":24,"3":24,"4":24}},"map":[".......",".......",".......","#..I..#","I.lil.I","i..i..i",".IlllI.",".l.i.l."],"moves":35,"mech":["lava","ice"],"st":[5150,6500],"d":0},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......","...i...",".i.i.i.","I.....I",".II.II.","...I..."],"moves":17,"mech":["ice"],"st":[3700,4850],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"chain":true,"gems":{"3":32}},"map":[".......",".......","..k.k..",".......","lkk.kkl",".l...l.",".......","l.....l"],"moves":36,"mech":["lava","chain"],"st":[5250,6950],"d":0},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......",".......","......."],"moves":14,"bossHp":24,"mech":["boss"],"st":[5900,7050],"d":0},{"cls":"E","colors":5,"goals":{"gems":{"0":25}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":23,"cham":0.22,"mech":["cham"],"st":[3350,4400],"d":0},{"cls":"N","colors":5,"goals":{"gems":{"0":30,"1":30}},"map":[".......",".......",".......","#.....#",".......",".......",".......","......."],"moves":30,"cham":0.22,"mech":["cham"],"st":[3300,4400],"d":0},{"cls":"N","colors":5,"goals":{"gems":{"2":30,"4":30}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":30,"cham":0.22,"mech":["cham"],"st":[3150,4500],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":30,"1":30}},"map":[".......",".......",".......",".......","..lll..",".l...l.",".l...l.","......."],"moves":31,"cham":0.22,"mech":["cham","lava"],"st":[3500,5000],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":32}},"map":[".......",".......",".......",".......",".......","...l...",".l...l.","..lll.."],"moves":33,"mech":["lava"],"st":[4400,6200],"d":0},{"cls":"N","colors":5,"goals":{"gems":{"0":30,"3":30}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":29,"cham":0.22,"mech":["cham"],"st":[2950,4250],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"1":42}},"map":[".......",".......","k.....k","k.....k",".......",".k...k.","..k.k..","......."],"moves":33,"cham":0.22,"mech":["cham","chain"],"st":[4150,5850],"d":0},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":24,"1":24,"2":24}},"map":[".......",".......",".......",".k...k.",".......","...k...","kk...kk","......."],"moves":33,"mech":["chain"],"st":[3900,5500],"d":0},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"2":30,"3":30}},"map":[".......",".......",".......",".......",".l...l.","..l.l..",".......","l.l.l.l"],"moves":30,"cham":0.22,"mech":["cham","lava"],"st":[3650,5000],"d":0},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......","1.....1","......."],"moves":13,"bossHp":24,"mech":["boss"],"st":[5950,6800],"d":0}]);
 const DEPTH={"1":[{"cls":"E","colors":5,"goals":{"lava":true,"gems":{"0":12,"2":12}},"map":["#.....#",".......",".......",".......",".......","l..l..l",".......","l.....l"],"moves":25,"mech":["lava"],"st":[5000,5900],"d":1},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":17,"1":17,"2":17}},"map":[".......",".......",".......",".......","..l.l..","l.....l",".......","......."],"moves":23,"mech":["lava"],"st":[2750,4050],"d":1},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"2":21,"3":21}},"map":[".......",".......",".......",".......",".......",".......",".......","l.l.l.l"],"moves":25,"mech":["lava"],"st":[3300,4900],"d":1},{"cls":"N","colors":5,"goals":{"lava":true,"chain":true,"gems":{"2":29}},"map":["#.....#",".......","..k.k..","..k.k..",".......",".......",".l.l.l.",".kl.lk."],"moves":31,"mech":["lava","chain"],"st":[4650,5900],"d":1},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"1":21,"2":21}},"map":[".......",".......","k..k..k",".......",".......",".......",".......","k.....k"],"moves":24,"mech":["chain"],"st":[3200,4650],"d":1},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":17,"1":17,"4":17}},"map":[".......",".......",".......",".......",".......",".l...l.",".......","l.....l"],"moves":24,"mech":["lava"],"st":[3000,4300],"d":1},{"cls":"N","colors":5,"goals":{"lava":true,"ice":true,"gems":{"0":21,"1":21}},"map":[".......",".......",".......","i.....i","...I...",".l.i.l.","IlililI","......."],"moves":32,"mech":["lava","ice"],"st":[5150,7000],"d":1},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......",".......","i.....i","i.iIi.i","I.....I","......."],"moves":16,"mech":["ice"],"st":[3700,4550],"d":1},{"cls":"N","colors":5,"goals":{"lava":true,"chain":true,"gems":{"2":21,"3":21}},"map":["#.....#",".......",".......",".......","kk...kk","..lll..","k.....k","#.l.l.#"],"moves":26,"mech":["lava","chain"],"st":[3550,5000],"d":1},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......",".......","......."],"moves":15,"bossHp":26,"mech":["boss"],"st":[6350,7600],"d":1},{"cls":"E","colors":5,"goals":{"gems":{"2":13,"3":13}},"map":[".......",".......",".......","#.....#",".......",".......",".......","......."],"moves":18,"cham":0.16,"mech":["cham"],"st":[2900,3900],"d":1},{"cls":"N","colors":5,"goals":{"gems":{"2":22,"3":22}},"map":[".......",".......",".......","#.....#",".......",".......",".......","......."],"moves":22,"cham":0.16,"mech":["cham"],"st":[2500,3750],"d":1},{"cls":"N","colors":5,"goals":{"gems":{"1":22,"4":22}},"map":["#.....#",".......",".......",".......",".......",".......",".......","......."],"moves":20,"cham":0.17,"mech":["cham"],"st":[2150,3500],"d":1},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":22,"1":22}},"map":[".......",".......",".......","#.....#","l.....l","l.....l","..l.l..","......."],"moves":23,"cham":0.17,"mech":["cham","lava"],"st":[3000,4100],"d":1},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"4":32}},"map":[".......",".......",".......",".......","...l...",".......",".l.l.l.","...l..."],"moves":31,"mech":["lava"],"st":[4300,6200],"d":1},{"cls":"N","colors":5,"goals":{"gems":{"2":22,"3":22}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":21,"cham":0.17,"mech":["cham"],"st":[2500,3700],"d":1},{"cls":"N","colors":5,"goals":{"ice":true,"gems":{"0":18,"3":18,"4":18}},"map":["#.....#",".......",".......","...I...","...I...",".I.I.I.",".i.i.i.","#.....#"],"moves":21,"cham":0.17,"mech":["cham","ice"],"st":[3100,4350],"d":1},{"cls":"N","colors":5,"goals":{"ice":true,"gems":{"1":32}},"map":[".......",".......",".......","..i.i..",".i...i.","...i...","..i.i..",".I...I."],"moves":32,"mech":["ice"],"st":[4750,6750],"d":1},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":23,"1":23}},"map":["#.....#",".......",".......",".......",".l...l.",".......",".l...l.","l.....l"],"moves":24,"cham":0.17,"mech":["cham","lava"],"st":[3100,4400],"d":1},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......","1.....1",".1...1."],"moves":12,"bossHp":23,"mech":["boss"],"st":[5850,6900],"d":1},{"cls":"E","colors":5,"goals":{"gold":1,"gems":{"0":14,"4":14}},"map":[".......",".......",".o.....",".......",".......",".......",".......","......."],"moves":22,"mech":["gold"],"st":[3600,4650],"d":1},{"cls":"N","colors":5,"goals":{"gold":3,"gems":{"2":19,"3":19,"4":19}},"map":[".......",".......",".o...o.",".......",".......",".......",".......","......."],"moves":29,"mech":["gold"],"st":[3350,5050],"d":1},{"cls":"N","colors":5,"goals":{"gold":2,"gems":{"0":23,"4":23}},"map":[".......",".......",".o.o...",".......",".......",".......",".......","......."],"moves":27,"mech":["gold"],"st":[3200,4750],"d":1},{"cls":"N","colors":5,"goals":{"gold":2,"gems":{"2":24,"3":24}},"map":[".......",".......",".o...o.",".......",".......",".......",".......","......."],"moves":24,"cham":0.18,"mech":["gold","cham"],"st":[2850,3950],"d":1},{"cls":"M","colors":5,"goals":{"gems":{"2":29,"3":29,"4":29}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":13,"cham":0.18,"mech":["cham"],"st":[3000,3550],"d":1},{"cls":"N","colors":5,"goals":{"gold":2,"gems":{"0":24,"3":24}},"map":["#.....#",".......",".o.o...",".......",".......",".......",".......","#.....#"],"moves":29,"mech":["gold"],"st":[3450,4750],"d":1},{"cls":"N","colors":5,"goals":{"gold":2,"lava":true,"gems":{"3":34}},"map":["#.....#",".......",".o.o...",".......",".l...l.",".......",".l.l.l.","......."],"moves":35,"mech":["gold","lava"],"st":[5050,6750],"d":1},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"1":24,"2":24}},"map":[".......",".......",".......","#.....#",".......","l.....l","..l.l..","..l.l.."],"moves":30,"mech":["lava"],"st":[3850,5250],"d":1},{"cls":"N","colors":5,"goals":{"gold":3,"gems":{"1":20,"2":20,"4":20}},"map":[".......",".......","...o.o.","#.....#",".......",".......",".......","......."],"moves":26,"cham":0.18,"mech":["gold","cham"],"st":[3100,4500],"d":1},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......","..1.1..",".......","......."],"moves":14,"bossHp":24,"mech":["boss"],"st":[6150,7400],"d":1},{"cls":"E","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......","2..1..2",".......",".......",".......","...2..."],"moves":18,"mech":["rocks"],"st":[4500,5200],"d":1},{"cls":"N","colors":5,"goals":{"rocks":true,"gems":{"1":15,"3":15,"4":15}},"map":[".......",".......",".......","...1...",".......","...2...","..1.1..","3..3..3"],"moves":32,"mech":["rocks"],"st":[5350,6650],"d":1},{"cls":"N","colors":5,"goals":{"rocks":true},"map":["#.....#",".......",".......","..1.1..",".3.1.3.","11.2.11","..1.1..","#.2.2.#"],"moves":13,"mech":["rocks"],"st":[2650,3300],"d":1},{"cls":"N","colors":5,"goals":{"rocks":true,"gold":2,"gems":{"2":25,"3":25}},"map":["#.....#",".......",".o.o...","3..1..3","..3.3..",".......","..121..",".1...1."],"moves":32,"mech":["rocks","gold"],"st":[4150,5950],"d":1},{"cls":"N","colors":5,"goals":{"gold":2,"gems":{"0":25,"1":25}},"map":[".......",".......",".o.o...",".......",".......",".......",".......","......."],"moves":30,"mech":["gold"],"st":[3700,5300],"d":1},{"cls":"N","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......",".33.33.",".2...2.",".12.21.",".......","......."],"moves":13,"mech":["rocks"],"st":[2200,2900],"d":1},{"cls":"N","colors":5,"goals":{"rocks":true,"gems":{"3":25,"4":25}},"map":[".......",".......",".......",".3...3.","23...32","3.....3",".......","2.....2"],"moves":30,"cham":0.19,"mech":["rocks","cham"],"st":[4000,5150],"d":1},{"cls":"N","colors":5,"goals":{"gems":{"1":21,"3":21,"4":21}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":23,"cham":0.19,"mech":["cham"],"st":[2550,3750],"d":1},{"cls":"N","colors":5,"goals":{"rocks":true,"gold":3},"map":["#.....#",".......","...o.o.","..3.3..","...2...",".......",".3...3.","211.112"],"moves":29,"mech":["rocks","gold"],"st":[5550,7150],"d":1},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","#..B..#",".......",".......",".......","......."],"moves":17,"bossHp":26,"mech":["boss"],"st":[6600,7500],"d":1},{"cls":"E","colors":5,"goals":{"ice":true},"map":["#.....#",".......",".......","...I...","i.....i",".......","..i.i..","#.....#"],"moves":16,"mech":["ice"],"st":[4050,4650],"d":1},{"cls":"N","colors":5,"goals":{"ice":true},"map":["#.....#",".......",".......","..I.I..",".......",".......","ii...ii","iI...Ii"],"moves":22,"mech":["ice"],"st":[5000,6350],"d":1},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......","...i...",".......","...I...",".i...i.","iI.i.Ii"],"moves":20,"mech":["ice"],"st":[4900,6000],"d":1},{"cls":"N","colors":5,"goals":{"ice":true,"rocks":true},"map":[".......",".......",".......","..3i3..","2.i.i.2","i.222.i","i11211i","..iii.."],"moves":17,"mech":["ice","rocks"],"st":[3800,4550],"d":1},{"cls":"N","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......","..1.1..",".1.2.1.",".3...3.","..3.3..",".3...3."],"moves":21,"mech":["rocks"],"st":[4050,5300],"d":1},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......","i.....i","i.i.i.i","I.....I",".......","#i...i#"],"moves":15,"mech":["ice"],"st":[3200,4150],"d":1},{"cls":"N","colors":5,"goals":{"ice":true,"gold":2},"map":[".......",".......","...o.o.","...i...",".......","I.....I",".I...I.",".i...i."],"moves":14,"mech":["ice","gold"],"st":[2900,3800],"d":1},{"cls":"N","colors":5,"goals":{"gold":2,"gems":{"1":29}},"map":["#.....#",".......","...o.o.",".......",".......",".......",".......","#.....#"],"moves":29,"mech":["gold"],"st":[3800,5550],"d":1},{"cls":"N","colors":5,"goals":{"ice":true,"rocks":true},"map":[".......",".......",".......","1..3..1","ii313ii","i3.I.3i","..3.3..","1.I.I.1"],"moves":24,"mech":["ice","rocks"],"st":[5250,6350],"d":1},{"cls":"M","colors":5,"goals":{},"map":["#.....#",".......",".......","...B...",".......",".......",".......","......."],"moves":15,"bossHp":31,"mech":["boss"],"st":[7350,8200],"d":1},{"cls":"E","colors":5,"goals":{"chain":true,"gems":{"0":23}},"map":["#.....#",".......",".......",".k...k.",".k...k.",".......",".......","#.....#"],"moves":32,"mech":["chain"],"st":[5450,7100],"d":1},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"2":23,"3":23,"4":23}},"map":[".......",".......",".......",".......",".......","k.....k","..k.k..","..kkk.."],"moves":30,"mech":["chain"],"st":[3450,5200],"d":1},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":28,"1":28}},"map":[".......",".......","...k...",".......","k.....k","...k...",".......",".kk.kk."],"moves":32,"mech":["chain"],"st":[4100,5550],"d":1},{"cls":"N","colors":5,"goals":{"chain":true,"ice":true},"map":[".......",".......","...k...","#ikkki#","I.iii.I","...k...",".......","...i..."],"moves":13,"mech":["chain","ice"],"st":[2700,3600],"d":1},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......","..i.i..",".......","...I...","I.i.i.I","..I.I.."],"moves":22,"mech":["ice"],"st":[4800,6450],"d":1},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"1":28,"3":28}},"map":["#.....#",".......",".......",".......","..k.k..",".......","kk.k.kk","#.....#"],"moves":34,"mech":["chain"],"st":[4200,5750],"d":1},{"cls":"N","colors":5,"goals":{"chain":true,"rocks":true,"gems":{"0":30}},"map":[".......",".......","...k...","..k.k..",".k3.3k.","3.....3","...3...","2.1.1.2"],"moves":35,"mech":["chain","rocks"],"st":[5100,6900],"d":1},{"cls":"N","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......","1..3..1","...3...","..222..","2.....2","......."],"moves":14,"mech":["rocks"],"st":[2700,3550],"d":1},{"cls":"N","colors":5,"goals":{"chain":true,"ice":true},"map":[".......",".......",".......","k.I.I.k","i.kkk.i","i.....i","i.k.k.i","ki.I.ik"],"moves":17,"mech":["chain","ice"],"st":[3900,4900],"d":1},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......",".......","......."],"moves":12,"bossHp":23,"mech":["boss"],"st":[5750,6750],"d":1}],"2":[{"cls":"E","colors":5,"goals":{"gold":1,"gems":{"3":20}},"map":["#.....#",".......",".....o.",".......",".......",".......",".......","#.....#"],"moves":26,"mech":["gold"],"st":[4400,6000],"d":2},{"cls":"N","colors":5,"goals":{"gold":2,"gems":{"0":34}},"map":[".......",".......","...o.o.",".......",".......",".......",".......","......."],"moves":31,"mech":["gold"],"st":[4200,5800],"d":2},{"cls":"N","colors":5,"goals":{"gold":2,"gems":{"0":20,"1":20,"2":20}},"map":[".......",".......",".o.o...",".......",".......",".......",".......","......."],"moves":26,"mech":["gold"],"st":[3000,4300],"d":2},{"cls":"N","colors":5,"goals":{"gold":2,"gems":{"2":24,"4":24}},"map":[".......",".......","...o.o.",".......",".......",".......",".......","......."],"moves":23,"cham":0.18,"mech":["gold","cham"],"st":[2500,3800],"d":2},{"cls":"N","colors":5,"goals":{"gems":{"0":20,"1":20,"3":20}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":21,"cham":0.18,"mech":["cham"],"st":[2600,3650],"d":2},{"cls":"N","colors":5,"goals":{"gold":3,"gems":{"0":24,"1":24}},"map":["#.....#",".......",".o.o...",".......",".......",".......",".......","......."],"moves":28,"mech":["gold"],"st":[3450,4800],"d":2},{"cls":"N","colors":5,"goals":{"gold":3,"lava":true,"gems":{"2":20,"3":20,"4":20}},"map":[".......",".......",".o...o.",".......",".......",".......","..lll..","..l.l.."],"moves":29,"mech":["gold","lava"],"st":[4150,5300],"d":2},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"3":35}},"map":[".......",".......",".......","#.....#","..l.l..",".......",".......",".l.l.l."],"moves":34,"mech":["lava"],"st":[4900,6400],"d":2},{"cls":"N","colors":5,"goals":{"gold":3,"gems":{"1":20,"2":20,"4":20}},"map":[".......",".......",".o.o...","#.....#",".......",".......",".......","......."],"moves":26,"cham":0.19,"mech":["gold","cham"],"st":[3350,4750],"d":2},{"cls":"H","colors":5,"goals":{},"map":["#.....#",".......",".......","...B...",".......",".......",".......","#.....#"],"moves":14,"bossHp":25,"mech":["boss"],"st":[6250,7200],"d":2},{"cls":"E","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......",".......",".......","2.....2",".......","#1...1#"],"moves":24,"mech":["rocks"],"st":[6450,7550],"d":2},{"cls":"N","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......",".......","1331331","1.....1",".11.11.","...2..."],"moves":13,"mech":["rocks"],"st":[2900,3750],"d":2},{"cls":"N","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......",".1...1.","...1...",".1...1.","..2.2..","2..2..2"],"moves":18,"mech":["rocks"],"st":[4250,5400],"d":2},{"cls":"N","colors":5,"goals":{"rocks":true,"gold":2,"gems":{"1":27}},"map":[".......",".......",".o...o.","2.....2",".......",".13.31.",".1...1.","......."],"moves":28,"mech":["rocks","gold"],"st":[4250,5950],"d":2},{"cls":"N","colors":5,"goals":{"gold":3,"gems":{"0":21,"1":21,"2":21}},"map":[".......",".......",".o.o...",".......",".......",".......",".......","......."],"moves":29,"mech":["gold"],"st":[3750,5500],"d":2},{"cls":"N","colors":5,"goals":{"rocks":true,"gems":{"0":21,"1":21,"4":21}},"map":[".......",".......",".......",".3...3.","3.1.1.3",".......","2.3.3.2","......."],"moves":32,"mech":["rocks"],"st":[4400,6050],"d":2},{"cls":"N","colors":5,"goals":{"rocks":true,"lava":true,"gems":{"0":20,"3":20}},"map":[".......",".......",".......","..1.1..",".......","l2.l.2l",".......","3l3.3l3"],"moves":34,"mech":["rocks","lava"],"st":[5900,7550],"d":2},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"4":37}},"map":["#.....#",".......",".......",".......",".ll.ll.",".......","..l.l..","#.....#"],"moves":35,"mech":["lava"],"st":[5200,6650],"d":2},{"cls":"N","colors":5,"goals":{"rocks":true,"gold":2,"gems":{"0":26,"3":26}},"map":[".......",".......",".o.o...",".1...1.",".......","1..3..1","111.111","......."],"moves":32,"mech":["rocks","gold"],"st":[4550,6150],"d":2},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......","1.....1","#.....#"],"moves":14,"bossHp":26,"mech":["boss"],"st":[6550,7800],"d":2},{"cls":"E","colors":5,"goals":{"ice":true},"map":[".......",".......",".......",".......",".i...i.",".......","..i.i..","#.....#"],"moves":12,"mech":["ice"],"st":[3650,4000],"d":2},{"cls":"N","colors":5,"goals":{"ice":true},"map":["#.....#",".......",".......",".i.i.i.","..i.i..","..i.i..",".......","I.....I"],"moves":32,"mech":["ice"],"st":[7900,9750],"d":2},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......","IIi.iII","..I.I..","i.i.i.i",".......","i..i..i"],"moves":15,"mech":["ice"],"st":[3500,4700],"d":2},{"cls":"N","colors":5,"goals":{"ice":true,"rocks":true},"map":[".......",".......",".......","...2...",".1I1I1.","I1I3I1I",".3...3.","2.iii.2"],"moves":24,"mech":["ice","rocks"],"st":[5700,7150],"d":2},{"cls":"M","colors":5,"goals":{"rocks":true,"gems":{"0":33,"3":33,"4":33}},"map":[".......",".......",".......",".12.21.",".......","11.3.11","32...23","#..2..#"],"moves":22,"mech":["rocks"],"st":[5450,6650],"d":2},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......",".Ii.iI.","I.....I",".i.I.i.",".i...i.","...i..."],"moves":12,"mech":["ice"],"st":[2750,3800],"d":2},{"cls":"N","colors":5,"goals":{"ice":true,"gold":3},"map":[".......",".......",".o.o...",".......",".I...I.","ii...ii","..I.I..","..I.I.."],"moves":16,"mech":["ice","gold"],"st":[3400,4500],"d":2},{"cls":"N","colors":5,"goals":{"gold":3,"gems":{"1":23,"2":23,"3":23}},"map":[".......",".......",".o.o...",".......",".......",".......",".......","......."],"moves":32,"mech":["gold"],"st":[3750,5600],"d":2},{"cls":"N","colors":5,"goals":{"ice":true,"rocks":true},"map":[".......",".......",".......","Ii.1.iI",".11211.",".I.3.I.","I3I1I3I","#.3.3.#"],"moves":33,"mech":["ice","rocks"],"st":[7050,9300],"d":2},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".1...1.","1.....1","......."],"moves":15,"bossHp":28,"mech":["boss"],"st":[6900,7900],"d":2},{"cls":"E","colors":5,"goals":{"chain":true,"gems":{"2":17,"4":17}},"map":[".......",".......","..k.k..","..k.k..",".......",".......",".......","#.....#"],"moves":25,"mech":["chain"],"st":[4050,5450],"d":2},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"2":28,"3":28}},"map":[".......",".......","..k.k..","k.....k",".......","kk...kk",".......","......."],"moves":32,"mech":["chain"],"st":[4100,5800],"d":2},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"2":28,"3":28}},"map":[".......",".......","..k.k..",".......","..k.k..",".......",".......","k.k.k.k"],"moves":31,"mech":["chain"],"st":[4200,5950],"d":2},{"cls":"N","colors":5,"goals":{"chain":true,"ice":true},"map":[".......",".......",".......",".k...k.","..iii..",".kIIIk.","I..I..I","k.kIk.k"],"moves":19,"mech":["chain","ice"],"st":[5050,6350],"d":2},{"cls":"N","colors":5,"goals":{"ice":true},"map":["#.....#",".......",".......","...I...","..I.I..","i.....i",".I...I.","..iii.."],"moves":13,"mech":["ice"],"st":[3300,4100],"d":2},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":23,"2":23,"3":23}},"map":[".......",".......",".......","#.....#","k..k..k",".......","..k.k..","..kkk.."],"moves":31,"mech":["chain"],"st":[3750,5650],"d":2},{"cls":"N","colors":5,"goals":{"chain":true,"rocks":true},"map":["#.....#",".......",".......","3k...k3","..3k3..",".3.k.3.","313k313","..k.k.."],"moves":34,"mech":["chain","rocks"],"st":[6700,8500],"d":2},{"cls":"N","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......","#.....#","1.....1","3..1..3","11...11","......."],"moves":15,"mech":["rocks"],"st":[2900,4200],"d":2},{"cls":"N","colors":5,"goals":{"chain":true,"ice":true,"gems":{"0":24,"1":24,"3":24}},"map":[".......",".......",".......","k.....k",".IiIiI.","kk...kk","I.i.i.I","..kik.."],"moves":31,"mech":["chain","ice"],"st":[4700,6200],"d":2},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......",".......","1.....1"],"moves":17,"bossHp":29,"mech":["boss"],"st":[7200,8400],"d":2},{"cls":"E","colors":5,"goals":{"lava":true,"gems":{"1":18,"3":18}},"map":[".......",".......",".......",".......","...l...",".......","ll.l.ll","......."],"moves":31,"mech":["lava"],"st":[5950,7300],"d":2},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":24,"1":24,"3":24}},"map":[".......",".......",".......",".......","l.....l","..lll..","...l...","......."],"moves":29,"mech":["lava"],"st":[3800,5100],"d":2},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":24,"2":24,"3":24}},"map":["#.....#",".......",".......",".......","..l.l..",".......","lll.lll","......."],"moves":30,"mech":["lava"],"st":[4050,5550],"d":2},{"cls":"N","colors":5,"goals":{"lava":true,"chain":true,"gems":{"3":22,"4":22}},"map":[".......",".......",".k...k.","...k...",".lkkkl.","..l.l..",".......","#l.l.l#"],"moves":27,"mech":["lava","chain"],"st":[4050,5650],"d":2},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":24,"1":24,"2":24}},"map":[".......",".......","...k...",".k...k.","...k...",".......",".kk.kk.","......."],"moves":30,"mech":["chain"],"st":[3300,5050],"d":2},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":24,"1":24,"4":24}},"map":[".......",".......",".......",".......",".......","ll...ll","..l.l..","l.....l"],"moves":31,"mech":["lava"],"st":[4450,6050],"d":2},{"cls":"N","colors":5,"goals":{"lava":true,"ice":true,"gems":{"0":22,"1":22}},"map":[".......",".......",".......",".i.i.i.","..i.i..",".l...l.",".i.I.i.",".ll.ll."],"moves":25,"mech":["lava","ice"],"st":[3850,5350],"d":2},{"cls":"N","colors":5,"goals":{"ice":true,"gems":{"0":22,"3":22}},"map":[".......",".......",".......","...i...",".......","i..I..i","..I.I..","..iIi.."],"moves":25,"mech":["ice"],"st":[3750,5150],"d":2},{"cls":"N","colors":5,"goals":{"lava":true,"chain":true,"gems":{"0":18,"1":18,"4":18}},"map":[".......",".......",".......","..k.k..","..lll..","..l.l..","..klk..","k.....k"],"moves":24,"mech":["lava","chain"],"st":[3700,4900],"d":2},{"cls":"M","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".1...1.","1.....1","......."],"moves":16,"bossHp":34,"mech":["boss"],"st":[7550,8950],"d":2},{"cls":"E","colors":5,"goals":{"gems":{"0":25}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":21,"cham":0.22,"mech":["cham"],"st":[3500,4600],"d":2},{"cls":"N","colors":5,"goals":{"gems":{"2":42}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":29,"cham":0.22,"mech":["cham"],"st":[3750,5000],"d":2},{"cls":"N","colors":5,"goals":{"gems":{"0":24,"3":24,"4":24}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":25,"cham":0.22,"mech":["cham"],"st":[2850,4350],"d":2},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"1":30,"3":30}},"map":[".......",".......",".......",".......",".ll.ll.","l.....l",".......",".l...l."],"moves":28,"cham":0.22,"mech":["cham","lava"],"st":[3900,5000],"d":2},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":24,"1":24,"2":24}},"map":[".......",".......",".......",".......","..l.l..",".......","..lll..","..l.l.."],"moves":30,"mech":["lava"],"st":[3900,5500],"d":2},{"cls":"N","colors":5,"goals":{"gems":{"0":24,"1":24,"2":24}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":24,"cham":0.22,"mech":["cham"],"st":[2850,3950],"d":2},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":30,"1":30}},"map":[".......",".......",".......",".k.k.k.","kk...kk",".......","...k...","......."],"moves":28,"cham":0.22,"mech":["cham","chain"],"st":[3500,4850],"d":2},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":22,"4":22}},"map":[".......",".......",".......","k.....k","..k.k..",".......",".k...k.","......."],"moves":24,"mech":["chain"],"st":[3250,4450],"d":2},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"1":24,"3":24,"4":24}},"map":[".......",".......",".......","#.....#","ll...ll",".......",".l.l.l.","......."],"moves":26,"cham":0.22,"mech":["cham","lava"],"st":[3450,4750],"d":2},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......","..1.1..","......."],"moves":12,"bossHp":24,"mech":["boss"],"st":[6150,7000],"d":2}],"3":[{"cls":"E","colors":5,"goals":{"ice":true,"gems":{"1":15,"2":15}},"map":[".......",".......",".......","...i...",".......",".i...i.","...i...","......."],"moves":20,"mech":["ice"],"st":[3300,4650],"d":3},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......",".......","...i...","iI...Ii","..IiI..","I.....I"],"moves":27,"mech":["ice"],"st":[6800,8600],"d":3},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......","I.....I",".i.i.i.",".I...I.",".......","i..i..i"],"moves":14,"mech":["ice"],"st":[3250,4450],"d":3},{"cls":"N","colors":5,"goals":{"ice":true,"rocks":true},"map":[".......",".......",".......","i.I.I.i","12.i.21","i.333.i","2i.3.i2","1..i..1"],"moves":22,"mech":["ice","rocks"],"st":[5500,6500],"d":3},{"cls":"N","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......","#..3..#",".3.1.3.","..333..","1.313.1",".3...3."],"moves":33,"mech":["rocks"],"st":[6900,9050],"d":3},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......",".......",".......",".I...I.","i.I.I.i","i.i.i.i"],"moves":13,"mech":["ice"],"st":[3450,4400],"d":3},{"cls":"N","colors":5,"goals":{"ice":true,"gold":3,"gems":{"2":23,"3":23,"4":23}},"map":[".......",".......","...o.o.","..iii..",".......",".I...I.","...i...","..iii.."],"moves":30,"mech":["ice","gold"],"st":[4500,5750],"d":3},{"cls":"N","colors":5,"goals":{"gold":3,"gems":{"2":30}},"map":[".......",".......",".o.o...",".......",".......",".......",".......","......."],"moves":29,"mech":["gold"],"st":[4300,5750],"d":3},{"cls":"N","colors":5,"goals":{"ice":true,"rocks":true},"map":[".......",".......",".......","i21312i","2.....2","iI.3.Ii","1.i.i.1","3.I.I.3"],"moves":28,"mech":["ice","rocks"],"st":[6800,8450],"d":3},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......",".......",".1...1."],"moves":15,"bossHp":28,"mech":["boss"],"st":[6850,7800],"d":3},{"cls":"E","colors":5,"goals":{"chain":true,"gems":{"0":17,"1":17}},"map":[".......",".......","..k.k..",".......",".......",".......","...k...","......."],"moves":23,"mech":["chain"],"st":[4000,5200],"d":3},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"2":23,"3":23,"4":23}},"map":["#.....#",".......",".......","k.....k","..k.k..","k.....k",".......","#k...k#"],"moves":28,"mech":["chain"],"st":[3600,4900],"d":3},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":29,"1":29}},"map":[".......",".......",".......",".k...k.","k.....k",".......","k.....k","..k.k.."],"moves":31,"mech":["chain"],"st":[3950,6150],"d":3},{"cls":"N","colors":5,"goals":{"chain":true,"ice":true},"map":[".......",".......",".k...k.","i.kik.i","IkIIIkI",".......","k.....k",".I...I."],"moves":20,"mech":["chain","ice"],"st":[5450,6350],"d":3},{"cls":"N","colors":5,"goals":{"ice":true,"gems":{"3":29,"4":29}},"map":[".......",".......",".......","iI.i.Ii","i..I..i","..i.i..",".......","......."],"moves":31,"mech":["ice"],"st":[4600,6500],"d":3},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"1":24,"3":24,"4":24}},"map":[".......",".......",".......","k.k.k.k","...k...",".......",".k...k.","......."],"moves":28,"mech":["chain"],"st":[3700,5350],"d":3},{"cls":"N","colors":5,"goals":{"chain":true,"gold":3},"map":[".......",".......","...o.o.","k.....k","k.....k",".k...k.",".......","..k.k.."],"moves":14,"mech":["chain","gold"],"st":[2650,3500],"d":3},{"cls":"N","colors":5,"goals":{"gold":3,"gems":{"0":31}},"map":[".......",".......","...o.o.",".......",".......",".......",".......","......."],"moves":28,"mech":["gold"],"st":[4000,5600],"d":3},{"cls":"N","colors":5,"goals":{"chain":true,"ice":true,"gems":{"0":24,"1":24,"2":24}},"map":[".......",".......",".......",".k.I.k.","I..I..I","kIi.iIk",".ik.ki.",".k.I.k."],"moves":32,"mech":["chain","ice"],"st":[5450,7200],"d":3},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......",".......","......."],"moves":15,"bossHp":29,"mech":["boss"],"st":[7000,8400],"d":3},{"cls":"E","colors":5,"goals":{"lava":true,"gems":{"4":25}},"map":["#.....#",".......",".......",".......","...l...",".l.l.l.","l.....l",".l...l."],"moves":34,"mech":["lava"],"st":[6700,8700],"d":3},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":30,"1":30}},"map":[".......",".......",".......","#.....#",".l.l.l.","l.....l",".......","..l.l.."],"moves":34,"mech":["lava"],"st":[4350,5950],"d":3},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":24,"1":24,"2":24}},"map":["#.....#",".......",".......",".......",".l.l.l.","..l.l..",".......","..lll.."],"moves":30,"mech":["lava"],"st":[4150,5900],"d":3},{"cls":"N","colors":5,"goals":{"lava":true,"chain":true,"gems":{"0":22,"3":22}},"map":[".......",".......",".......","#..k..#","l.k.k.l",".k...k.","..l.l..","l.....l"],"moves":27,"mech":["lava","chain"],"st":[3900,5600],"d":3},{"cls":"M","colors":5,"goals":{"chain":true,"gems":{"3":63}},"map":[".......",".......",".......","kk.k.kk",".k...k.","k.....k",".k...k.","......."],"moves":36,"mech":["chain"],"st":[7600,9600],"d":3},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"3":30,"4":30}},"map":[".......",".......",".......",".......",".......","..lll..","...l...",".ll.ll."],"moves":32,"mech":["lava"],"st":[4550,6600],"d":3},{"cls":"N","colors":5,"goals":{"lava":true,"ice":true,"gems":{"0":18,"3":18,"4":18}},"map":[".......",".......",".......",".I...I.",".IIIII.",".......","l.I.I.l","l.l.l.l"],"moves":26,"mech":["lava","ice"],"st":[5150,6500],"d":3},{"cls":"N","colors":5,"goals":{"ice":true},"map":[".......",".......",".......","..III..","i.....i","...i...","I.....I",".I...I."],"moves":17,"mech":["ice"],"st":[4300,5300],"d":3},{"cls":"N","colors":5,"goals":{"lava":true,"chain":true,"gems":{"0":24,"1":24,"3":24}},"map":["#.....#",".......","k..k..k","k.....k","...k...",".l.l.l.","lkl.lkl","......."],"moves":32,"mech":["lava","chain"],"st":[4750,6150],"d":3},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......",".......","..1.1..","1.....1"],"moves":17,"bossHp":29,"mech":["boss"],"st":[7450,8700],"d":3},{"cls":"E","colors":5,"goals":{"gems":{"0":18,"3":18}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":18,"cham":0.22,"mech":["cham"],"st":[2700,3850],"d":3},{"cls":"N","colors":5,"goals":{"gems":{"1":24,"3":24,"4":24}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":24,"cham":0.22,"mech":["cham"],"st":[2900,4450],"d":3},{"cls":"N","colors":5,"goals":{"gems":{"3":42}},"map":[".......",".......",".......","#.....#",".......",".......",".......","......."],"moves":28,"cham":0.22,"mech":["cham"],"st":[3650,4900],"d":3},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":24,"1":24,"2":24}},"map":[".......",".......",".......",".......",".......","l.....l",".l...l.",".ll.ll."],"moves":26,"cham":0.22,"mech":["cham","lava"],"st":[4050,5100],"d":3},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":30,"4":30}},"map":[".......",".......",".......",".......","lll.lll","..l.l..",".......","......."],"moves":31,"mech":["lava"],"st":[4350,6150],"d":3},{"cls":"N","colors":5,"goals":{"gems":{"0":42}},"map":[".......",".......",".......",".......",".......",".......",".......","#.....#"],"moves":29,"cham":0.22,"mech":["cham"],"st":[3850,5250],"d":3},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"4":42}},"map":[".......",".......","kk...kk","k.....k",".k...k.",".......",".......","......."],"moves":30,"cham":0.22,"mech":["cham","chain"],"st":[4200,5650],"d":3},{"cls":"N","colors":5,"goals":{"chain":true,"gems":{"0":30,"1":30}},"map":[".......",".......","...k...","#.....#",".k...k.",".......",".k...k.","..k.k.."],"moves":34,"mech":["chain"],"st":[4450,6350],"d":3},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"0":42}},"map":[".......",".......",".......",".......","...l...","..l.l..","...l...",".l.l.l."],"moves":29,"cham":0.22,"mech":["cham","lava"],"st":[4050,5500],"d":3},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......","..1.1..","..1.1..","......."],"moves":17,"bossHp":29,"mech":["boss"],"st":[7550,8650],"d":3},{"cls":"E","colors":5,"goals":{"gold":1,"gems":{"1":25}},"map":[".......",".......",".o.....",".......",".......",".......",".......","......."],"moves":30,"mech":["gold"],"st":[5450,6900],"d":3},{"cls":"N","colors":5,"goals":{"gold":3,"gems":{"0":30,"4":30}},"map":["#.....#",".......","...o.o.",".......",".......",".......",".......","......."],"moves":34,"mech":["gold"],"st":[4250,6350],"d":3},{"cls":"N","colors":5,"goals":{"gold":3,"gems":{"3":32}},"map":["#.....#",".......",".o.o...",".......",".......",".......",".......","#.....#"],"moves":32,"mech":["gold"],"st":[4150,6000],"d":3},{"cls":"N","colors":5,"goals":{"gold":3,"gems":{"0":24,"3":24,"4":24}},"map":[".......",".......",".o.o...",".......",".......",".......",".......","......."],"moves":27,"cham":0.22,"mech":["gold","cham"],"st":[3600,4900],"d":3},{"cls":"N","colors":5,"goals":{"gems":{"3":42}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":29,"cham":0.22,"mech":["cham"],"st":[4050,5500],"d":3},{"cls":"N","colors":5,"goals":{"gold":3,"gems":{"0":24,"1":24,"4":24}},"map":["#.....#",".......",".o.o...",".......",".......",".......",".......","......."],"moves":32,"mech":["gold"],"st":[3800,5650],"d":3},{"cls":"N","colors":5,"goals":{"gold":3,"lava":true,"gems":{"0":32}},"map":[".......",".......",".o.o...",".......",".......",".l...l.","l..l..l","l.....l"],"moves":32,"mech":["gold","lava"],"st":[4900,6900],"d":3},{"cls":"N","colors":5,"goals":{"lava":true,"gems":{"3":32}},"map":[".......",".......",".......",".......","ll...ll","l..l..l",".......","......."],"moves":30,"mech":["lava"],"st":[4500,6350],"d":3},{"cls":"N","colors":5,"goals":{"gold":3,"gems":{"0":24,"1":24,"4":24}},"map":["#.....#",".......",".o...o.",".......",".......",".......",".......","......."],"moves":27,"cham":0.22,"mech":["gold","cham"],"st":[3500,4800],"d":3},{"cls":"M","colors":5,"goals":{},"map":["#.....#",".......",".......","...B...",".......",".......",".......","#.....#"],"moves":15,"bossHp":34,"mech":["boss"],"st":[7400,8150],"d":3},{"cls":"E","colors":5,"goals":{"rocks":true,"gems":{"0":18,"1":18}},"map":["#.....#",".......",".......",".......","..2.2..",".1...1.",".1...1.","......."],"moves":30,"mech":["rocks"],"st":[5500,6900],"d":3},{"cls":"N","colors":5,"goals":{"rocks":true},"map":["#.....#",".......",".......","..131..",".3...3.",".3...3.","..212..","#..2..#"],"moves":12,"mech":["rocks"],"st":[2700,3300],"d":3},{"cls":"N","colors":5,"goals":{"rocks":true},"map":[".......",".......",".......","..333..",".......",".......","31...13","2.....2"],"moves":29,"mech":["rocks"],"st":[6000,8100],"d":3},{"cls":"N","colors":5,"goals":{"rocks":true,"gold":3},"map":[".......",".......",".o.o...","2.....2","3.....3","2.1.1.2","32...23","......."],"moves":28,"mech":["rocks","gold"],"st":[5350,7050],"d":3},{"cls":"N","colors":5,"goals":{"gold":3,"gems":{"2":24,"3":24,"4":24}},"map":[".......",".......",".o.o...",".......",".......",".......",".......","......."],"moves":31,"mech":["gold"],"st":[3750,5850],"d":3},{"cls":"N","colors":5,"goals":{"rocks":true,"gems":{"4":32}},"map":[".......",".......",".......","...2...",".......",".21312.",".1...1.","...3..."],"moves":32,"mech":["rocks"],"st":[4900,6400],"d":3},{"cls":"N","colors":5,"goals":{"rocks":true,"gems":{"3":42}},"map":[".......",".......",".......","...3...",".1.1.1.","...3...","21...12",".13.31."],"moves":32,"cham":0.22,"mech":["rocks","cham"],"st":[4750,6100],"d":3},{"cls":"N","colors":5,"goals":{"gems":{"1":24,"2":24,"4":24}},"map":[".......",".......",".......",".......",".......",".......",".......","......."],"moves":25,"cham":0.22,"mech":["cham"],"st":[3050,4450],"d":3},{"cls":"N","colors":5,"goals":{"rocks":true,"gold":3,"gems":{"4":32}},"map":[".......",".......",".o.o...","1.....1",".......",".1.1.1.","..3.3..",".3...3."],"moves":36,"mech":["rocks","gold"],"st":[5150,7350],"d":3},{"cls":"H","colors":5,"goals":{},"map":[".......",".......",".......","...B...",".......","..1.1..",".......","......."],"moves":17,"bossHp":29,"mech":["boss"],"st":[7300,8600],"d":3}]};
+const CURVE=[
+ [7,14,10,6,15,17,10,24,13,17,17,25,11,16,24,15,34,19,18,17,16,12,29,10,26,7,20,22,11,17,9,26,7,8,20,18,7,11,7,20,9,9,8,11,12,12,13,13,10,20,10,13,18,17,11,17,16,8,13,20,8,12,12,15,11,12,9,14,8,20,12,14,13,11,7,14,13,9,8,20,11,10,11,17,7,11,8,7,12,20,12,13,10,18,7,7,7,8,7,20,10,12,12,15,11,7,8,7,7,20,12,15,12,18,7,7,7,7,9,20,7,8,7,9,7,7,7,7,7,20,7,7,7,8,7,8,7,7,7,20,7,8,9,7,7,7,7,7,7,20,8,9,10,10,7,7,8,7,8,20,7,7,7,8,7,7,7,7,7,20,7,11,7,8,7,7,9,7,7,20,7,7,7,9,7,7,7,7,7,20,7,7,7,8,7,7,7,7,7,20,7,7,9,7,7,7,7,7,7,20,7,11,10,8,7,8,8,7,7,20,7,8,7,7,7,7,7,7,7,20],
+ [26,24,24,32,22,19,20,10,22,17,13,18,15,17,24,15,15,21,17,17,16,27,24,18,26,23,26,21,17,17,16,21,14,28,29,11,21,15,17,20,16,14,14,17,16,10,10,21,12,20,21,25,27,12,13,28,28,12,15,20],
+ [21,30,23,22,16,22,22,26,19,17,19,15,16,20,24,22,23,25,22,17,11,17,13,12,34,9,12,22,16,17,17,24,26,11,14,22,17,12,21,20,19,24,25,20,24,22,15,15,13,20,15,22,18,19,25,16,20,15,20,20],
+ [17,17,12,14,15,9,25,22,12,17,18,26,26,14,29,23,15,20,21,17,21,28,25,19,34,25,16,9,22,17,13,19,27,19,32,21,23,26,22,20,21,29,24,19,18,22,22,16,16,20,19,13,13,17,24,19,23,15,22,20]
+]
+;
 LEVELS.forEach((L,i)=>{if(MOVES[i])L.moves=MOVES[i]});
 /* ---------- drawings ---------- */
 const fr=(x,y,c,rr=5)=>`<circle cx="${x}" cy="${y}" r="${rr}" fill="${c}"/><circle cx="${x-rr*.35}" cy="${y-rr*.35}" r="${rr*.3}" fill="#fff" opacity=".5"/>`;
@@ -3528,14 +3658,14 @@ const GAMES={
  tinta:{n:'Tinta',area:'Atención y autocontrol',rounds:8,how:'Verás el nombre de un color pintado con otro color. Toca el color de la tinta, no lo que pone. A veces la regla cambia: lee siempre el aviso de arriba.',
   round(st,d,done){
    const ink=r(0,3);let word=ink;if(Math.random()<Math.min(.9,.3+.06*d))while(word===ink)word=r(0,3);
-   const rule=d>=8&&Math.random()<.3?'word':'ink',order=d>=5?shuffle([0,1,2,3]):[0,1,2,3],ans=rule==='ink'?ink:word;
+   const rule=d>=8&&Math.random()<(d>=12?.5:.3)?'word':'ink',order=d>=5?shuffle([0,1,2,3]):[0,1,2,3],ans=rule==='ink'?ink:word;
    st.innerHTML=`<p class="rule ${rule==='word'?'word2':''}">${rule==='ink'?'Toca el <b>color de la tinta</b>':'Toca lo que <b>dice la palabra</b>'}</p><div class="ink" style="color:${COL[ink][1]}">${COL[word][0]}</div>`;
    choose(st,`<div class="opts">${order.map(k=>`<button class="opt col" data-v="${k}"><i style="background:${COL[k][1]}"></i>${cap(COL[k][0])}</button>`).join('')}</div>`,ans,rule==='ink'?`La tinta era ${COL[ink][0].toLowerCase()}.`:`La palabra decía ${COL[word][0].toLowerCase()}.`,done);
   }}};
 const GKEYS=Object.keys(GAMES);
 const NG={
  serie:{n:'Series',area:'Razonamiento numérico',rounds:5,how:'Verás una fila de números que siguen una regla. Descubre la regla y elige el número que viene después.',
-  round(st,d,done){const t=r(0,Math.min(7,Math.floor((d+1)/2)));let s,a,why;
+  round(st,d,done){const max=Math.min(7,Math.floor((d+1)/2)),t=r(Math.max(0,max-2),max);let s,a,why;
    if(t===0){const b=r(1,9),k=r(2,5);s=[0,1,2,3].map(i=>b+k*i);a=b+4*k;why=`cada vez suma ${k}`}
    else if(t===1){const b=r(40,90),k=r(3,9);s=[0,1,2,3].map(i=>b-k*i);a=b-4*k;why=`cada vez resta ${k}`}
    else if(t===2){const b=r(1,4),k=r(2,3);s=[0,1,2,3].map(i=>b*k**i);a=b*k**4;why=`cada vez multiplica por ${k}`}
@@ -3559,7 +3689,7 @@ const NG={
    choose(st,`<div class="opts">${shuffle(opts).map(v=>`<button class="opt" data-v="${v}">${v}</button>`).join('')}</div>`,a,`Pesaba ${a}.`,done)}},
  logica:{n:'Lógica',area:'Deducción',rounds:5,how:'Lee las pistas con calma y deduce la respuesta. No hay prisa.',
   round(st,d,done){const NM=shuffle(['Ana','Luis','Pepe','Rosa','Juan','Carmen','Toni','Lola']);const t=Math.min(4,Math.floor((d-1)/2));
-   const n=t<2?3:t<4?4:5,ord=NM.slice(0,n);// ord[0] el más alto
+   const n=t===0?2:t===1?3:t<4?4:5,ord=NM.slice(0,n);// ord[0] el más alto
    const adj=pick([['mide más','mide menos','De mayor a menor altura'],['tiene más años','tiene menos años','De mayor a menor edad'],['llega antes','llega después','En orden de llegada']]);
    let cl=[];for(let i=0;i<n-1;i++)cl.push(Math.random()<.5?`${ord[i]} ${adj[0]} que ${ord[i+1]}.`:`${ord[i+1]} ${adj[1]} que ${ord[i]}.`);
    cl=shuffle(cl);const askTop=Math.random()<.5;let q,a;
@@ -3635,7 +3765,7 @@ function parejas(st,d,done){
 }
 function makeChange(d){
  const count=d<3?2:d<7?3:d<12?4:5;
- const values=shuffle(Array.from({length:d<3?9:d<7?16:30},(_,i)=>i+1)).slice(0,count+4);
+ const values=shuffle(Array.from({length:d<3?9:d<5?16:30},(_,i)=>i+1)).slice(0,count+4);
  const solution=values.slice(0,count);
  return {values:shuffle(values),solution,count,target:solution.reduce((s,v)=>s+v,0)};
 }
@@ -3772,18 +3902,26 @@ function grantLife(){
  S.lives+=gain;regen();
  if(gain===2)return 'dos vidas';
 }
-function gameMenu(){
- const tile=k=>`<button data-game="${k}">${ICON[k]}<span><b>${GAMES[k].n}</b><small>${S.lamps.includes(k)?'✓ Farol encendido':'Nivel '+Math.floor(S.ex[k].d)}</small></span></button>`;
+function gameMenu(moves=false){
+ const tile=k=>{
+  const {tier}=Challenges.status(k,S.ex[k]);
+  const note=moves?'Nivel '+tier+' · +'+Challenges.reward(tier,rescueBonus())+' mov.':
+   S.lamps.includes(k)?'✓ Farol encendido':'Nivel '+tier;
+  return `<button data-game="${k}">${ICON[k]}<span><b>${GAMES[k].n}</b><small>${note}</small></span></button>`;
+ };
  return `<div class="gameMenu">${PRUEBAS.map(tile).join('')}</div>
  <details class="otherGames"><summary>Otros juegos (${GKEYS.length-PRUEBAS.length})</summary><div class="gameMenu">${GKEYS.filter(k=>!PRUEBAS.includes(k)).map(tile).join('')}</div></details>`;
 }
 function bindGames(fn){
  document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>fn(b.dataset.game));
 }
-function pickGame(reason,onPass,after,resume){
- sheet(`<button class="x" id="x">Salir</button><h2 class="mindTitle">Juegos</h2><p class="center">Para ganar ${reason}</p>${lanterns()}${gameMenu()}`);
+function pickGame(reason,onPass,after,resume,moves=false){
+ const title=moves?'Ganar movimientos':'Juegos';
+ sheet(`<section class="gameChoices"><button class="x" id="x">Volver</button><h2 class="mindTitle">${title}</h2>
+  <p class="center">${moves?'Elige un juego. Podrás ajustar su dificultad.':'Para ganar '+reason}</p>
+  ${moves?'':lanterns()}${gameMenu(moves)}</section>`);
  $('#x').onclick=()=>leaveExercise({resume,after});
- bindGames(id=>exercise(reason,onPass,after,resume,id));
+ bindGames(id=>exercise(reason,onPass,after,resume,id,false,moves));
 }
 function leaveExercise(R){
  run=null;closeSheet();
@@ -4046,8 +4184,8 @@ const Talents=(()=>{
     ['radio','Gran onda','s-bomb','Las bombas alcanzan también las casillas a tres pasos del centro.'],
     ['cruz','Cruce','s-dynV','El cohete también alcanza las dos casillas contiguas del otro eje.'],
     ['cometa','Cometa','s-star','Al combinar dos poderes, recoge un 50 % más de gemas de objetivo.'],
-    ['yunque','Yunque','s-bomb','Una gema menos para crear bombas y estrellas.'],
-    ['fusion','Fusión','s-star','Una gema menos para crear cohetes. Empiezas los niveles difíciles con una bomba.']
+    ['yunque','Yunque','s-bomb','Bombas con 6 gemas y estrellas con 8. Si ya tienes ambas ventajas de almas, ganas un movimiento.'],
+    ['fusion','Fusión','s-star','Cohetes con 4 gemas y una bomba al empezar niveles difíciles. Si ya creas cohetes con 4, recibes uno al empezar.']
    ]},
   {id:'tiempo',name:'Tiempo',color:'#83ceff',icon:'em-tiempo',focus:'Gana jugadas',start:'Empiezas cada nivel con un movimiento más.',
    small:[
@@ -4211,6 +4349,7 @@ const Talents=(()=>{
    return {list,cost:dist.get(target)};
   };
  }
+ const invested=ids=>[...new Set(ids)].reduce((sum,id)=>sum+(byId.get(id)?.cost||0),0);
  function levels(ids){
   const out={};
   for(const id of new Set(ids)){
@@ -4227,6 +4366,32 @@ const Talents=(()=>{
   s.talents.push(...list.map(n=>n.id));
   return true;
  }
+ // Buscar en una copia para que abrir, cancelar o volver a la propuesta
+ // nunca consuma PE. Cada paso ha de conectar con un talento ya aprendido.
+ const battleRoute=['forja','tiempo','mina-botas1','cantera','prisma','taller','titan','tenacidad','fusion','yunque','seismo','eterno','instante','rescate','pureza','magnetita','margen','mina-botas2','rumbo','molde','espejo','cruz'];
+ function propose(s,goal){
+  const owned=new Set(s.talents),steps=[];
+  const need=goal-invested(s.talents);
+  let cost=0;
+  while(cost<need&&cost<s.pe){
+   const route=paths(owned);
+   const usable=n=>n&&n!==core&&!owned.has(n.id)&&n.cost<=s.pe-cost;
+   const node=battleRoute.map(id=>route(id).list[0]).find(usable)||
+    nodes.find(n=>usable(n)&&n.near.some(id=>id==='raiz'||owned.has(id)));
+   if(!node)break;
+   cost+=node.cost;steps.push(node);owned.add(node.id);
+  }
+  return {steps,cost};
+ }
+ function applyPlan(s,plan){
+  if(!plan.steps.length||plan.cost>s.pe)return false;
+  const copy={pe:s.pe,talents:[...s.talents]};
+  for(const node of plan.steps)if(!learn(copy,node.id))return false;
+  if(s.pe-copy.pe!==plan.cost)return false;
+  s.pe=copy.pe;s.talents=copy.talents;
+  if(s.aim&&s.talents.includes(s.aim))delete s.aim;
+  return true;
+ }
  function refund(s,n){
   const removed=s.talents.splice(Math.max(0,s.talents.length-n));
   const recovered=removed.reduce((sum,id)=>sum+byId.get(id).cost,0);
@@ -4234,9 +4399,11 @@ const Talents=(()=>{
   return recovered;
  }
  // La ventaja crece con la distancia recorrida y la inversión permanente.
- // Solo modifica las repeticiones. No se toca la dificultad de un nivel nuevo.
+ // Al volver de otra profundidad, la ventaja también ayuda a abrir camino.
  function echo(s,k,depth){
-  if(typeof k!=='number'||k>=s.lvl)return 1;
+  if(typeof k!=='number'||k>s.lvl)return 1;
+  if(k===s.lvl&&depth<s.rb&&s.returnAt?.[depth]===k)return 2;
+  if(k===s.lvl)return Math.min(1.9,1+.35*Math.max(0,(s.rb||0)-depth));
   const gap=s.lvl-k-1+Math.max(0,(s.rb||0)-depth)*30;
   const age=Math.min(40,gap)*(1+Math.min(1,Math.sqrt((s.peTotal||0)/220)));
   return Math.min(3.6,Math.pow(1.026,age));
@@ -4248,8 +4415,9 @@ const Talents=(()=>{
   if(a.fusion&&['H','M'].includes(L.cls))ini.push('bomb');
   if(e>=1.75)ini.push('bomb');
   if(e>=2.6)ini.push('star');
-  const extra=base.extra+(a.tiempo||0)+(a.margen&&L.cls==='N'?1:0)+(a.tenacidad&&L.bossHp?2:0)+Math.floor((e-1)*1.6);
-  const pow=[base.pow[0]-(a.fusion||0),base.pow[1]-(a.yunque||0),base.pow[2]-(a.yunque||0)];
+  if(a.fusion&&base.pow[0]===4)ini.push('dyn');
+  const extra=base.extra+(a.yunque&&base.pow[2]===8?1:0)+(a.tiempo||0)+(a.margen&&L.cls==='N'?1:0)+(a.tenacidad&&L.bossHp?2:0)+Math.floor((e-1)*1.6);
+  const pow=[a.fusion?4:base.pow[0],a.yunque?6:base.pow[1],a.yunque?8:base.pow[2]];
   const guardian=L.bossHp?(Math.max(0,Math.floor(k/10)-1)+depth)%3:0;
   return {...base,guardian,extra,pow,ini,bias:base.bias+.01*(a.caida||0),talents:a,echo:e};
  }
@@ -4264,7 +4432,7 @@ const Talents=(()=>{
   return {base:Math.round(base*(1+.2*(a.fortuna||0)+.03*(a.veta||0)))+fixed,
    rush:Math.round(rush*(1+.05*(a.sobrante||0)))};
  }
- return {schools,nodes,edges,byId,groups,gates,extras,migrate,core,paths,levels,learn,refund,echo,campaign,mental,earnings};
+ return {schools,nodes,edges,byId,groups,gates,extras,migrate,core,paths,levels,invested,learn,propose,applyPlan,refund,echo,campaign,mental,earnings};
 })();
 
 // Los objetivos son recomendaciones. Solo el jugador puede gastar PE.
@@ -5089,6 +5257,7 @@ function room(id){
 
 // Las muestras solo viven en la pestaña. Nunca leen ni escriben la partida habitual.
 const samples={
+ escudo:'Escudo de prueba',renacer:'Renacer de prueba',rescate:'Rescate de prueba',
  guia:'Práctica del primer nivel',forja:'Práctica de poderes',
  libre:'Partida de prueba',arbol:'Árbol de prueba',novato:'Primera visita',regreso:'Vuelta a la mina'
 };
@@ -5097,7 +5266,14 @@ const duel=sample==='novato'||sample==='regreso';
 const trialLevel=[10,20,30].find(k=>params.get('jefe')===String(k))||10;
 function sampleState(){
  const data={seen:true,sound:false,stars:{},pe:0,peTotal:0,talents:[]};
- if(sample==='arbol'){
+ if(sample==='escudo'){
+  data.lvl=20;data.pe=data.peTotal=26;
+ }else if(sample==='renacer'){
+  data.lvl=51;data.pe=data.peTotal=115;
+  Talents.applyPlan(data,Talents.propose(data,56));
+ }else if(sample==='rescate'){
+  data.lvl=10;data.ex={parejas:{unlocked:5,chosen:3},cambio:{unlocked:5,chosen:4}};
+ }else if(sample==='arbol'){
   data.pe=data.peTotal=95;
  }else if(sample==='forja'){
   data.lvl=21;
@@ -5124,6 +5300,12 @@ function openSample(){
  if(sample==='guia')return launchCampaign(1);
  document.querySelector('.hud').insertAdjacentHTML('beforeend',`<div class="sampleBar">
   <a href="comparar.html" aria-label="Volver a las propuestas">‹ Propuestas</a><span>${samples[sample]}</span></div>`);
+ if(sample==='escudo')return preLevel(S.lvl);
+ if(sample==='renacer')return altar();
+ if(sample==='rescate'){
+  startLevel(10,[],false);
+  G.moves=0;G.over=true;hudPlay(0);endLevel();return;
+ }
  if(sample==='forja'){
   startLevel(21,[],false);
   $('#helpline').textContent='Toca Ajustar para elegir qué crear con las nueve gemas azules.';
@@ -5790,7 +5972,8 @@ function preLevel(k,suggest=''){
  const draw=()=>{
   const po=passOpts(k),gifts=missionGifts(k,L,po),guard=po.guardian||0;
   const canBrowse=typeof k==='number'&&!duel&&S.lvl>1;
-  const recommend=L.bossHp&&!sample&&course().tree&&nextTalent(k);
+  const shield=shieldInfo(k,true),advice=!shield&&L.bossHp&&!duel&&course().tree;
+  const offer=advice&&battleOffer(k),recommend=offer?.target||advice&&nextTalent(k);
   const nm=(L.bossHp?['boss']:L.mech||[]).find(m=>MTIP[m]&&!S.seenM[m]);
   const goal={g:{...L.goals.gems},r:L.map.join('').replace(/[^123]/g,'').length,n:L.goals.gold||0};
   const chips=goalChips(goal,L).filter(([,n,id])=>id!=='b');
@@ -5805,24 +5988,26 @@ function preLevel(k,suggest=''){
      <span class="badge ${L.cls}">${CLS[L.cls]}</span><button class="x" id="x">Cerrar</button></div>
     ${duel&&k===trialLevel?`<div class="sampleTag">${samples[sample]} · ${sample==='regreso'?'63 PE invertidos':'Sin talentos'}</div>`:''}
     ${L.bossHp?guardCover(guard,L.bossHp):''}
+    ${shield?shieldView(shield):`
     ${chips.length?`<div class="goalrow plgoals">${chips.map(([s,n])=>`<div class="goal">${U(s)}${n}</div>`).join('')}</div>`:''}
     ${desc?`<p class="missionText">${desc}</p>`:''}
     <div class="missionNumbers"><b>${L.moves+po.extra} movimientos</b>${missionRecord(k,L)}</div>
     ${tip?`<div class="tip pltip">${tip}</div>`:''}
-    ${recommend?`<button id="beforeBoss" class="roadDiscovery">${attention()}<span><b>Tienes ${S.pe} ${S.pe===1?'punto':'puntos'} para mejorar</b><small>Ver ${recommend.name} antes del combate</small></span><i aria-hidden="true">›</i></button>`:''}
+    ${recommend?`<button id="beforeBoss" class="roadDiscovery">${attention()}<span><b>Tienes ${S.pe} ${S.pe===1?'punto':'puntos'} para mejorar</b><small>Ver ${recommend.name}${offer?' · '+offer.plan.cost+' PE':' antes del combate'}</small></span><i aria-hidden="true">›</i></button>`:''}
     ${gainRow(gifts.items)}
     ${powers.length?`<div class="gearLabel"><b>Mochila</b><span>Ayudas opcionales</span></div>
     <div class="boost plboost" style="--power-count:${powers.length}">${powers.map(id=>[id,BOO[id]]).map(([id,t])=>
      `<button class="bo ${sel.has(id)?'on':''}" data-b="${id}" aria-pressed="${sel.has(id)}">${U(t.s)}${t.n}<span class="n">${cta(id)}</span></button>`).join('')}</div>`:''}
     ${missionNumbers(k,L)}
-    <div class="missionPlay"><button class="btn green" id="go">Jugar</button></div>
+    <div class="missionPlay"><button class="btn green" id="go">Jugar</button></div>`}
     ${k===trialLevel?sampleSwitch():''}</section>`);
   $('#x').onclick=closeSheet;
-  if(recommend)$('#beforeBoss').onclick=()=>upgradeRoom(draw,k);
+  if(recommend)$('#beforeBoss').onclick=()=>offer?planView(k,offer,draw):upgradeRoom(draw,k);
   if(canBrowse){
    $('#levelPrev').onclick=()=>preLevel(k-1);
    $('#levelNext').onclick=()=>preLevel(k+1);
   }
+  if(shield){bindShield(k,shield,draw);return}
   document.querySelectorAll('.mission .bo').forEach(el=>el.onclick=()=>{
    const b=el.dataset.b;
    if(sel.has(b))sel.delete(b);
@@ -5831,6 +6016,7 @@ function preLevel(k,suggest=''){
    el.classList.toggle('on',sel.has(b));el.setAttribute('aria-pressed',String(sel.has(b)));el.querySelector('.n').textContent=cta(b);
   });
   $('#go').onclick=()=>{
+   if(shieldInfo(k))return draw();
    if(nm)S.seenM[nm]=1;
    const paid=[...sel];
    for(const id of paid)S.bo[id]--;
@@ -5935,7 +6121,7 @@ function victory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGold,pr
 // Acceso directo a una galería, sus marcas y los trofeos que aún se pueden lograr.
 function visitAltar(){
  if(S.lvl>ALTL||S.rb)return altar();
- lockedSheet('Renacer',ALTL,'Al superar el nivel 30 podrás bajar a una nueva profundidad. Mantendrás los talentos y podrás volver a los niveles anteriores.');
+ lockedSheet('Renacer',ALTL,'Al superar el nivel 30 podrás bajar a una nueva profundidad. Ganarás almas y podrás volver con más fuerza. El árbol y los PE empiezan de cero.');
 }
 const medalsAt=k=>S.records[goldKey(k)]<=goldTarget(k,LV(k));
 function travel(start=Math.floor((S.lvl-1)/10)){
@@ -6052,6 +6238,487 @@ const Journey=(()=>{
  return {milestones,powerSteps,powers,reward,read,village,progress,benefits,gifts,valleyKey,gameKey,preview,storage,link};
 })();
 if(typeof module!=='undefined')module.exports=Journey;
+
+// Reglas compartidas por la campaña y sus simulaciones. El nivel no mira el
+// inventario del jugador, así que mejorar nunca encarece el mismo tablero.
+const Descent=(()=>{
+ const relics=[
+  {id:'r_mov',name:'Paso firme',icon:'s-boot',price:[2,5,9,15,22],old:[1,1,2,2,3],label:n=>'+'+n+(n===1?' movimiento':' movimientos')+' por nivel.'},
+  {id:'r_pow',name:'Mano experta',icon:'s-dynH',price:[3,8,15],old:[2,3,4],label:n=>['','Cohetes con 4 gemas.','También bombas con 6.','También estrellas con 8.'][n]},
+  {id:'r_ini',name:'Bolsa del veterano',icon:'s-bomb',price:[4,9,16],old:[2,3,4],label:n=>['','Un cohete al empezar.','Un cohete y una bomba al empezar.','Los tres poderes al empezar.'][n]},
+  {id:'r_roca',name:'Martillo antiguo',icon:'s-pico',price:[4,11],old:[2,4],label:n=>'Las rocas resisten '+n+(n===1?' golpe menos.':' golpes menos.')},
+  {id:'r_suerte',name:'Olfato de minero',icon:'s-star',price:[2,6,11],old:[1,2,3],label:n=>'+'+(n*6)+' % de gemas útiles.'},
+  {id:'r_oro',name:'Fortuna',icon:'s-coin',price:[2,6],old:[1,2],label:n=>'+'+(n*25)+' % de monedas al ganar.'}
+ ];
+ const depth=s=>s.vd==null?s.rb||0:Math.min(s.rb||0,s.vd);
+ const need=30;
+ const canReset=s=>depth(s)===(s.rb||0)&&s.lvl>need;
+ const marks=[30,40,50,60,80,100,150,200];
+ const souls=won=>won<need?0:3+marks.filter(m=>won>=m).length;
+ const slots=s=>Math.min(18,2*(s.rb||0));
+ const owned=(s,t)=>Math.min(t.price.length,Math.max(0,Math.floor(s.rt?.[t.id]||0)));
+ // Una partida antigua puede tener los 18 rangos comprados. Se conservan
+ // todos y se activan por rondas, primero el primer rango de cada ventaja.
+ function active(s){
+  const on={};
+  let left=slots(s);
+  for(const id of s.preferredSouls||[]){
+   const t=relics.find(t=>t.id===id),n=on[id]||0;
+   if(left&&t&&n<Math.min(s.rb,owned(s,t))){on[t.id]=n+1;left--}
+  }
+  for(let n=1;n<=Math.min(5,s.rb||0)&&left;n++){
+   for(const t of relics)if(owned(s,t)>=n&&left&&!(on[t.id]>=n)){on[t.id]=n;left--}
+  }
+  return on;
+ }
+ // Cambiar la prioridad de las compras anteriores no devuelve ni consume almas.
+ function prioritize(s,id){
+  const t=relics.find(t=>t.id===id);
+  if(!t||!owned(s,t)||!slots(s))return false;
+  const rank=active(s)[id]||0;
+  if(rank>=Math.min(s.rb,owned(s,t)))return false;
+  const rest=(s.preferredSouls||[]).filter(key=>key!==id);
+  s.preferredSouls=[...Array(rank+1).fill(id),...rest].slice(0,slots(s));
+  return true;
+ }
+ const count=s=>relics.reduce((sum,t)=>sum+owned(s,t),0);
+ const total=on=>Object.values(on).reduce((a,b)=>a+b,0);
+ function migrate(s){
+  if(s.soulBook)return;
+  s.soulBook={...s.rt};
+  // El último nivel pendiente de una mina anterior también recibe el regreso.
+  if(!s.returnAt)s.returnAt=Object.fromEntries(Object.entries(s.dp||{})
+    .filter(([d])=>Number(d)<s.rb).map(([d,mine])=>[d,mine.lvl]));
+ }
+ function value(s){
+  let amount=0;
+  for(const t of relics)for(let i=0;i<owned(s,t);i++)
+   amount+=(i<(s.soulBook?.[t.id]||0)?t.old:t.price)[i];
+  return amount;
+ }
+ function refund(s){
+  const n=value(s);
+  s.rt={};s.soulBook={};delete s.preferredSouls;s.rp=(s.rp||0)+n;return n;
+ }
+ function offer(s,t){
+  const rank=owned(s,t),cost=t.price[rank],full=rank===t.price.length;
+  const more=rank>=(s.rb||0)||count(s)>=slots(s);
+  return {rank,cost,full,more,can:!full&&!more&&s.rp>=cost};
+ }
+ function buy(s,id){
+  const t=relics.find(t=>t.id===id);
+  if(!t)return false;
+  const o=offer(s,t);
+  if(!o.can)return false;
+  s.rp-=o.cost;s.rt[id]=o.rank+1;return true;
+ }
+ function reset(s){
+  if(!canReset(s)||s.pending)return false;
+  const won=s.lvl-1,previous=s.rb||0;
+  s.maxLvl=Math.max(s.maxLvl||0,won);
+  (s.dp??={})[previous]={lvl:s.lvl,stars:s.stars,best:s.best||{}};
+  (s.returnAt??={})[previous]=s.lvl;
+  s.rp=(s.rp||0)+souls(won);
+  s.rb=previous+1;s.vd=s.rb;s.lvl=1;s.stars={};s.best={};s.streak=0;
+  // El historial de esfuerzo y las marcas no son saldo de la nueva vuelta.
+  s.pe=0;s.talents=[];delete s.aim;delete s.trouble;
+  s.lives=5;s.lifeT=0;
+  return true;
+ }
+ // Puntos *invertidos*. Gastarlos en cualquier rama baja el mismo escudo.
+ function requirement(s,k,d=depth(s)){
+  if(typeof k!=='number'||k!==s.lvl||k%10||k<10)return 0;
+  const step=Math.floor(k/10);
+  const target=[0,d?4:0,d?12:6,d?24:18,36,56,80][step]??Math.min(360,80+24*(step-6));
+  return d<(s.rb||0)?Math.min(18,target):target;
+ }
+ // Los objetivos crecen más allá de la primera mina, también al repetirse
+ // las plantillas. El diseño original y los eventos permanecen intactos.
+ function shape(L,k,d){
+  if(!d&&k<=21)return L;
+  const band=Math.floor((k-1)/10),rise=Math.min(9,Math.max(0,band-(d?0:2)));
+  const beyond=d?Math.max(0,Math.floor((k-1)/60)):Math.max(0,Math.floor((k-131)/100));
+  const deep=Math.min(5,d);
+  if(L.bossHp){
+   const hp=d?([19,22,32,44,55,64,72,78][band]||84)+(k<=30?3:4)*(deep-1)
+    :[0,14,17,26,35,42,50,59,68,74][band+1]||Math.min(89,79+Math.floor((k-100)/10));
+   return {...L,bossHp:hp+Math.min(8,beyond*2)};
+  }
+  const goals={...L.goals},g={...goals.gems};
+  const scale=1+Math.min(.62,.045*rise+.045*deep+.06*beyond);
+  for(const c in g)g[c]=Math.ceil(g[c]*scale);
+  if(!Object.keys(g).length&&(d||k>30)){
+   // Las salas que se resolvían con un solo cohete ahora piden recoger
+   // un color a la vez que se libera el tablero.
+   const n=10+Math.min(18,rise*2+deep*2)+(k%3)*2;
+   g[(k+d*3)%L.colors]=n;
+  }
+  // La quinta sala de cada galería prepara el siguiente guardián.
+  // Una segunda veta le da otra prioridad al elegir los grupos.
+  const vein=k%10===5&&k>=(d?15:35);
+  const mid=vein||k%10===9&&k>=59;
+  if(mid){
+   const keys=Object.keys(g);
+   if(keys.length===1)g[(Number(keys[0])+2)%L.colors]=Math.min(34,12+2*rise+deep*2);
+   else for(const c of keys)g[c]=Math.ceil(g[c]*1.18);
+  }
+  if(Object.keys(g).length)goals.gems=g;
+  const map=beyond%2?L.map.map(row=>[...row].reverse().join('')):L.map;
+  return {...L,goals,map,cls:vein&&L.cls==='N'?'H':L.cls};
+ }
+ function board(L,k,d,table){
+  const a=shape(L,k,d);
+  if(!d&&k<=21)return a;
+  const index=d?(d-1)%3+1:0;
+  const row=table[index],end=row.length;
+  const cycle=d?30:100;
+  const n=k<=end?k:end-cycle+1+((k-end-1)%cycle);
+  const extra=Math.min(3,Math.max(0,Math.floor((k-end-1)/cycle)+1));
+  const moves=Math.max(7,(row[n-1]||a.moves)-extra);
+  return {...a,moves};
+ }
+ function base(s,a,activeRanks=active(s)){
+  const r=id=>activeRanks[id]||0,p=r('r_pow');
+  return {pow:[p>=1?4:5,p>=2?6:7,p>=3?8:9],rockMinus:r('r_roca'),
+   bias:.06*r('r_suerte'),extra:(a.botas||0)+r('r_mov'),ini:['dyn','bomb','star'].slice(0,r('r_ini'))};
+ }
+ // Las herramientas de la mochila no gastan turnos. Con una mochila muy
+ // grande también deben quedar gemas que resolver. Las de los talentos se suman.
+ function allowance(k,d){
+  return typeof k==='number'&&(d||k>10)?3:Infinity;
+ }
+ // Solo se cuentan los intentos terminados en el nivel que abre camino.
+ // Las repeticiones, las prácticas y los eventos no alteran las cifras.
+ function log(s,k,entry){
+  if(k!==s.lvl||typeof k!=='number')return;
+  s.pace=[...(s.pace||[]).slice(-79),{...entry,k,d:depth(s)}];
+ }
+ function report(s){
+  const list=(s.pace||[]).filter(row=>row.d===depth(s)).slice(-20);
+  const completed=list.filter(row=>!row.quit),wins=completed.filter(row=>row.win);
+  const rescued=completed.filter(row=>row.aid);
+  const trouble={};
+  for(const row of completed)if(!row.win)trouble[row.k]=(trouble[row.k]||0)+1;
+  const hardest=Object.entries(trouble).sort((a,b)=>b[1]-a[1]||Number(b[0])-Number(a[0]))[0];
+  return {list,total:completed.length,quit:list.length-completed.length,wins:wins.length,
+   rescued:rescued.length,games:rescued.filter(row=>!row.bought).length,hardest};
+ }
+ return {log,report,need,marks,canReset,souls,reset,depth,relics,slots,active,prioritize,count,total,migrate,value,refund,offer,buy,requirement,shape,board,base,allowance};
+})();
+if(typeof module!=='undefined')module.exports=Descent;
+
+// Un nivel alcanzado se conserva aunque se practique uno inferior. Los
+// valores de cada fila son parámetros de los generadores, no multiplicadores.
+const Challenges=(()=>{
+ const levels={
+  parejas:[1,3,6,9,10],ruta:[1,3,5,7,10],cambio:[1,3,5,8,12],
+  vel:[1,3,5,8,11],mem:[1,3,5,8,11],calc:[1,3,7,9,11],
+  pal:[1,4,6,8,10],tinta:[1,4,5,8,12],serie:[1,3,5,9,13],
+  balanza:[1,3,5,7,9],logica:[1,3,5,7,9],reloj:[1,3,5,7,11]
+ };
+ const prize=[3,4,5,6,8];
+ function status(id,record){
+  const steps=levels[id];
+  // Respetar la dificultad previa. El guardado de la 4.0 usaba decimales.
+  const prior=steps.reduce((n,d,i)=>record.d>=d?i+1:n,1);
+  const ceiling=Math.max(1,Math.min(5,Math.trunc(record.unlocked||prior)));
+  const tier=Math.max(1,Math.min(ceiling,Math.trunc(record.chosen||ceiling)));
+  return {ceiling,tier,d:steps[tier-1]};
+ }
+ const reward=(tier,bonus=0)=>prize[tier-1]+bonus;
+ const need=(n,tier)=>tier===5?Math.ceil(n*.8):tier===4?Math.ceil(n*.66):Math.floor(n/2)+1;
+ function record(data,id,tier,pass){
+  const before=status(id,data).ceiling;
+  const up=pass&&tier===before&&before<prize.length;
+  data.unlocked=before+Number(up);
+  data.chosen=up?tier+1:tier;
+  data.d=Math.max(data.d||1,levels[id][data.unlocked-1]);
+  return up;
+ }
+ function summary(id,tier){
+  const data={
+   parejas:['3 parejas','4 parejas','6 parejas · 2 fallos','6 parejas · 1 fallo','8 parejas · 1 fallo'],
+   ruta:['Un rubí en 3 × 3','Un rubí en 4 × 4','Dos rubíes en 4 × 4','Dos rubíes en 5 × 5','Tres rubíes en 5 × 5'],
+   cambio:['Suma dos números','Suma tres números','Tres números mayores','Suma cuatro números','Suma cinco números'],
+   mem:['3 brotes','4 brotes','5 brotes','6 brotes','8 brotes'],
+   calc:['Sumas pequeñas','Dos precios','Tres precios','Precios por kilo','Precios con céntimos'],
+   vel:['Sin distracciones','Menos tiempo','Una distracción','Dos distracciones','Cuatro distracciones'],
+   pal:['Elige entre tres','Familias y letras','Cuatro opciones','Familias parecidas','Palabras largas'],
+   tinta:['Busca la tinta','Más colores cruzados','Botones mezclados','Cambia la regla','Atención a cada regla'],
+   serie:['Sumar o restar','También multiplicar','Pasos crecientes','Dos reglas','Series combinadas'],
+   balanza:['Dos figuras','Tres figuras','Dos pesadas','Busca la diferencia','Tres pesadas'],
+   logica:['Dos personas','Tres personas','Cuatro personas','Puestos intermedios','Cinco personas'],
+   reloj:['Horas y cuartos','Minutos exactos','Una rebaja','Repartir la cuenta','Dos rebajas']
+  };
+  return data[id]?.[tier-1]||['Inicial','Fácil','Intermedio','Avanzado','Experto'][tier-1];
+ }
+ return {levels,prize,status,reward,need,record,summary};
+})();
+if(typeof module!=='undefined')module.exports=Challenges;
+
+// La misma oferta para la pantalla de derrota, el selector y la liquidación.
+// No se usa un rescate hasta que el último resultado ya se puede guardar.
+const rescueBonus=()=>cur.k!=='m'&&G.talents.rescate?2:0;
+function introExercise(){
+ const R=run,g=GAMES[R.id],d=Challenges.status(R.id,S.ex[R.id]);
+ const t=R.tier,ceiling=d.ceiling,amt=Challenges.reward(t,R.bonus);
+ R.d=Challenges.levels[R.id][t-1];
+ if(R.moves)R.reason=amt+' movimientos';
+ R.required=Challenges.need(R.n,t);
+ const unlocked=t<ceiling;
+ const hint=unlocked?'Nivel '+(t+1)+' disponible'+(R.moves?' · +'+Challenges.reward(t+1,R.bonus)+' mov.':'.'):t===5?'Has abierto todos los niveles.':
+  'Al ganar, abres el nivel '+(t+1)+(R.moves?' con +'+Challenges.reward(t+1,R.bonus)+' movimientos.':'.');
+ sheet(`<section class="exerciseIntro">
+  <div class="plhead"><h2>${g.n}</h2><button class="x" id="x">Volver</button></div>
+  <div class="intro">${ICON[R.id]}</div><p class="how">${g.how}</p>
+  <div class="tierBox">
+   <div class="tierBar">
+    <button id="easier" aria-label="Bajar dificultad" ${t===1?'disabled':''}>−</button>
+    <div aria-live="polite"><b>Nivel ${t} de 5</b><span>${Challenges.summary(R.id,t)}</span></div>
+    <button id="harder" aria-label="Subir dificultad" ${unlocked?'':'disabled'}>+</button>
+   </div>
+   <div class="tierTrack" aria-hidden="true">${Challenges.prize.map((_,i)=>`<i class="${i<t?'filled':i<ceiling?'open':''}"></i>`).join('')}</div>
+   <p class="tierPrize">${R.moves?U('s-boot')+' +'+R.reason:'Gana '+R.reason}</p>
+   <p>Acierta ${R.required} de ${R.n} rondas.</p>
+  </div>
+  <p class="tierNext">${hint}</p>
+  <button class="btn green" id="go">Empezar</button>
+ </section>`);
+ const select=n=>{
+  if(n<1||n>ceiling)return;
+  const previous=$('#ov').scrollTop;
+  R.tier=n;introExercise();
+  $('#ov').scrollTop=previous;
+  const preferred=$(n<t?'#easier':'#harder');
+  (preferred.disabled?$(n<t?'#harder':'#easier'):preferred).focus({preventScroll:true});
+ };
+ $('#easier').onclick=()=>select(t-1);
+ $('#harder').onclick=()=>select(t+1);
+ $('#go').onclick=()=>{
+  const ex=S.ex[R.id];
+  ex.chosen=t;ex.unlocked=ceiling;save();nextRound();
+ };
+ $('#x').onclick=()=>{run=null;if(R.fromHub)R.after();else pickGame(R.reason,R.onPass,R.after,R.resume,R.moves)};
+}
+function attemptRescue(){
+ const game=G,level=cur;
+ if(!game?.over||game.win||level.k==='m'&&level.mar.extra||level.extra||level.bought)return;
+ const more=n=>{
+  if(G!==game||cur!==level||!game.over||game.win||level.extra||level.bought)return;
+  if(cur.k==='m')cur.mar.extra=1;
+  else{cur.extra=1;cur.aid=n}
+  MINA.addMoves(game,n);save();hudPlay();idle();
+ };
+ pickGame('',more,null,true,true);
+}
+function outOfMoves(){
+ const used=!!(cur.extra||cur.bought);
+ const price=G.talents.canje?96:120;
+ const amount=typeof cur.k==='number'&&!DEP()&&cur.k<=10?5:3;
+ const left=MINA.goalsLeft(G),chips=goalChips(G.goal,cur.L).filter(c=>c[1]>0);
+ const near=left<=Math.max(3,Math.ceil(.15*(cur.total||0)));
+ const win=canRebirth()&&cur.k===S.lvl;
+ const eligible=typeof cur.k==='number'&&course().tree;
+ const improve=eligible&&nextTalent(cur.k);
+ const train=eligible&&!improve&&S.talents.length<Talents.nodes.length-1;
+ const exhausted=used||eligible&&attemptsHere(cur.k)>=2;
+ const suggest=win&&exhausted;
+ const bonus=rescueBonus();
+ sheet(`<section class="lastTry">
+  <h2>${near?'¡Casi lo tienes!':'Sin movimientos'}</h2>
+  <p class="center">Te quedaba por conseguir</p>
+  <div class="goalrow">${chips.map(([s,n])=>`<div class="goal">${U(s)}${n}</div>`).join('')}</div>
+  ${used?`<p class="tierNext">Ya usaste el rescate de este intento.</p>`:`
+   <button class="btn green" id="exm">Ganar movimientos<small>De ${3+bonus} a ${8+bonus} con un juego mental</small></button>
+   <button class="btn ghost" id="buy" ${S.coins<price?'disabled':''}>+${amount} movimientos por ${price} monedas<small>Tienes ${fmt(S.coins)} monedas</small></button>
+   <p class="tierNext">Elige un solo rescate por intento. Si fallas el ejercicio, puedes repetirlo.</p>`}
+  ${suggest?`<button class="roadDiscovery" id="lostAltar">${U('s-alma')}<span><b>Puedes renacer</b><small>Empieza otra mina y vuelve con más fuerza.</small></span><i aria-hidden="true">›</i></button>`:''}
+  ${improve&&exhausted?`<button class="roadLink" id="lostTree">${attention()} Preparar mejoras · ${S.pe} PE</button>`:''}
+  ${train&&exhausted&&!suggest?`<button class="roadLink" id="lostMind">Ganar puntos en Mente</button>`:''}
+  <button class="btn ${used?'green':'ghost'}" id="give">${used?'Volver a los niveles':'Terminar el intento'}<small>Pierdes una vida</small></button>${cur.k===trialLevel?sampleSwitch():''}
+ </section>`);
+ if($('#exm'))$('#exm').onclick=attemptRescue;
+ if($('#buy'))$('#buy').onclick=()=>{
+  if(used||cur.extra||cur.bought||S.coins<price||!G.over||G.win)return;
+  S.coins-=price;cur.bought=1;cur.extra=1;cur.aid=amount;MINA.addMoves(G,amount);
+  save();closeSheet();hudPlay();idle();
+ };
+ $('#give').onclick=()=>{closeSheet();lose()};
+ const leave=next=>{
+  const k=cur.k,title=next==='altar'?'Renacer':next==='mind'?'Mente':'el árbol';
+  sheet(`<h2>¿Terminar el intento?</h2><p class="center big">Perderás una vida. Podrás volver al nivel ${k}.</p>
+   <button class="btn green" id="stay">Seguir aquí</button>
+   <button class="btn ghost" id="leave">Terminar y ver ${title}</button>`);
+  $('#stay').onclick=outOfMoves;
+  $('#leave').onclick=()=>{
+   closeSheet();lose();
+   if(next==='altar')altar();
+   else if(next==='mind')mindRoom();
+   else{
+    const offer=LV(k).bossHp&&battleOffer(k);
+    if(offer)planView(k,offer,()=>preLevel(k));
+    else upgradeRoom(null,k);
+   }
+  };
+ };
+ if($('#lostMind'))$('#lostMind').onclick=()=>leave('mind');
+ if($('#lostTree'))$('#lostTree').onclick=()=>leave('tree');
+ if($('#lostAltar'))$('#lostAltar').onclick=()=>leave('altar');
+}
+
+// El primer guardián de la superficie enseña a combatir. Solo hay escudo
+// al avanzar, nunca al repetir una victoria o retomar un tablero guardado.
+function shieldInfo(k,preview=false){
+ if(typeof k!=='number'||k!==S.lvl||k%10||duel||!LV(k)?.bossHp)return null;
+ const goal=Descent.requirement(S,k),spent=Talents.invested(S.talents);
+ if(goal<=spent)return null;
+ const plan=preview?Talents.propose(S,goal):null;
+ return {goal,spent,plan,missing:Math.max(0,goal-spent-S.pe)};
+}
+function shieldView({goal,spent,plan,missing}){
+ return `<section class="shield">
+  <h3>Escudo del guardián</h3>
+  <div class="depthBar"><i style="width:${100*spent/goal}%"></i></div>
+  <b>${spent} de ${goal} PE invertidos</b>
+  <p>Para romper el escudo, invierte ${goal-spent} PE más en cualquier rama del árbol.</p>
+  <p class="shieldWallet">Tienes ${S.pe} PE${missing?'. Te faltan '+missing+'.':'.'}</p>
+  <button class="roadPlay" id="prepareShield">${missing||!plan.steps.length?'Ganar PE en Mente':'Ver mejoras recomendadas'}</button>
+  <button class="roadLink" id="manualShield">Elegir en el árbol</button>
+  ${canRebirth()?'<button class="roadLink soulLink" id="shieldAltar">Renacer y volver más fuerte</button>':''}
+ </section>`;
+}
+function bindShield(k,info,back){
+ const {plan,missing}=info;
+ const manual=()=>constellation(plan.steps[0]?.id,back);
+ $('#manualShield').onclick=manual;
+ if($('#shieldAltar'))$('#shieldAltar').onclick=()=>altar(back);
+ $('#prepareShield').onclick=()=>{
+  if(missing||!plan.steps.length){
+   const gift=mindPrize();
+   return pickGame(article(gift),()=>gift==='vida'?grantLife():void giveItem(gift,1),back);
+  }
+  planView(k,info,back);
+ };
+}
+// Tras romper el escudo se siguen proponiendo rutas de combate que se
+// pueden completar ahora. Siempre se ve el importe antes de aprenderlas.
+function battleOffer(k){
+ if(typeof k!=='number'||k!==S.lvl||k<20||!S.pe)return null;
+ const route=Talents.paths(S.talents);
+ for(const id of ['forja','tiempo','mina-botas1','titan','tenacidad','taller','fusion','yunque','eterno','rescate','seismo','acero','guardia','instante','mina-pico1','mina-mecha']){
+  const {cost,list}=route(id);
+  if(list.length&&cost<=S.pe)return {plan:{cost,steps:list},target:list.at(-1)};
+ }
+ return null;
+}
+function planView(k,{plan,target,goal,spent},back){
+  const steps=plan.steps;
+  const manual=()=>constellation(target?.id||steps[0].id,back);
+  const view=t=>`<div class="planItem">${U(t.icon)}<span><b>${t.name}</b> ${t.desc}</span><b>${t.cost} PE</b></div>`;
+  const short=steps.length<=4?steps:[steps[0],steps.at(-1)];
+  sheet(`<section class="baseRoom shieldPlan">
+   <div class="baseTop"><button id="x" class="homeBack">‹ Nivel ${k}</button><h2>Mejoras</h2></div>
+   <div class="baseBank">${U('em-raiz')}${fmt(S.pe)} PE disponibles</div>
+   ${target?`<p>${steps.length===1?'Aprende '+target.name:'Ruta a '+target.name+' · '+steps.length+' mejoras'}</p>`:`<p>Con ${steps.length===1?'esta mejora':'estas '+steps.length+' mejoras'} llegas a ${spent+plan.cost} PE invertidos y rompes el escudo.</p>`}
+   ${short.map(view).join('')}
+   ${short.length<steps.length?`<details class="roadDetails"><summary>Ver las otras ${steps.length-2} mejoras</summary>${steps.slice(1,-1).map(view).join('')}</details>`:''}
+   <button class="roadPlay" id="learnPlan">Aprender por ${plan.cost} PE</button>
+   <button class="roadLink" id="manualShield">Elegir en el árbol</button>
+  </section>`);
+  $('#x').onclick=back;
+  $('#manualShield').onclick=manual;
+  $('#learnPlan').onclick=()=>{
+   if(Talents.applyPlan(S,plan)){
+    setMax();regen();save();drawMap();winS();
+    if(target)bang('¡Mejora activa! · '+target.name);
+    else if(Talents.invested(S.talents)>=goal)bang('¡Escudo roto!');
+   }
+   back();
+  };
+}
+
+const attemptsHere=k=>S.trouble?.d===DEP()&&S.trouble.k===k?S.trouble.n:0;
+const soulText=n=>fmt(n)+(n===1?' alma':' almas');
+const metres=d=>fmt(300*(d+1))+' m';
+function altar(back=null){
+ const D=Descent,deep=S.rb,older=DEP()<deep,ok=canRebirth();
+ const won=S.lvl-1,next=D.marks.find(m=>m>won),gain=D.souls(won);
+ const on=D.active(S),space=D.slots(S),used=D.total(on),reserve=D.count(S)-used;
+ const headline=older?'Estás en una mina anterior':ok?'Baja a '+metres(deep+1):'Rumbo a '+metres(deep+1);
+ const info=older?'Vuelve a '+metres(deep)+' para seguir bajando.':ok?
+  'Ganas almas para todas las minas. Al volver a este nivel, tus golpes y gemas valdrán el doble.':
+  'Supera el nivel '+D.need+' para renacer y conseguir tus primeras mejoras de esta profundidad.';
+ const row=t=>{
+  const {cost,can,rank,full,more}=D.offer(S,t);
+  const a=on[t.id]||0,waiting=rank-a,swap=waiting&&a<deep&&used===space;
+  const action=swap?`<button class="soulBuy" data-priority="${t.id}">Activar</button>`:
+   !space?`<span class="soulPrice">${cost} ${U('s-alma')}</span>`:
+   full||more?`<small class="soulState">${a?'Activa':waiting?'Reserva':'Próximo renacer'}</small>`:
+   `<button class="soulBuy rbuy" data-r="${t.id}" aria-label="${t.name} por ${soulText(cost)}" ${can?'':'disabled'}>${cost} ${U('s-alma')}</button>`;
+  return `<div class="soulRow ${a?'has':''}">
+   ${U(t.icon)}<div><b>${t.name} <small>${a}/${t.price.length}</small></b>
+    <p>${a?t.label(a):t.label(1)}</p>
+    ${waiting?`<small>${waiting} en reserva</small>`:a&&!more&&!full?`<small>Siguiente · ${t.label(rank+1)}</small>`:''}
+   </div>${action}</div>`;
+ };
+ sheet(`<section class="soulRoom">
+  <div class="plhead"><h2>Renacer</h2><button class="x" id="x">Cerrar</button></div>
+  <div class="soulHero">
+   <div class="soulMeter">${U('s-alma')}${soulText(S.rp)}</div>
+   <h3>${headline}</h3>
+   <p>${info}</p>
+   ${older?'':ok?`<button class="roadPlay" id="reb">Renacer · +${soulText(gain)}</button>
+    <small>${next?'Si superas el '+next+', ganarás '+soulText(D.souls(next))+'.':'Has alcanzado el premio máximo.'}</small>`:
+    `<div class="depthBar"><i style="width:${100*won/D.need}%"></i></div><b>${won} de ${D.need} niveles</b>`}
+   ${deep?`<button class="roadLink" id="returnMine">${older?'Volver a '+metres(deep):'Volver a la mina de '+metres(deep-1)}</button>`:''}
+  </div>
+  <h3>Mejoras permanentes</h3>
+  <p>${space?`<b>${used} de ${space} rangos activos.</b> ${space<18?'Cada renacer abre dos huecos y permite subir un rango por mejora.':''}`:
+    'Al renacer podrás activar hasta dos mejoras distintas. Este es el precio de cada una.'}</p>
+  ${reserve?`<p class="soulReserve">Conservas ${reserve} ${reserve===1?'rango en reserva':'rangos en reserva'}. Cambia los activos sin coste. Al renacer, se activarán más.</p>`:''}
+  ${D.relics.map(row).join('')}
+  ${used?`<button class="roadLink" id="refundSouls">Recuperar ${soulText(D.value(S))} y elegir de nuevo</button>`:''}
+ </section>`);
+ const redraw=()=>altar(back);
+ const refresh=()=>{
+  const pos=$('#ov').scrollTop;
+  save();drawMap();redraw();$('#ov').scrollTop=pos;winS();
+ };
+ $('#x').onclick=back||closeSheet;
+ if($('#returnMine'))$('#returnMine').onclick=()=>{closeSheet();goDepth(older?deep:deep-1)};
+ for(const btn of document.querySelectorAll('.soulRoom .rbuy'))btn.onclick=()=>{if(D.buy(S,btn.dataset.r))refresh()};
+ for(const btn of document.querySelectorAll('[data-priority]'))btn.onclick=()=>{if(D.prioritize(S,btn.dataset.priority))refresh()};
+ if($('#refundSouls'))$('#refundSouls').onclick=()=>{
+  sheet(`<section class="soulRoom confirmSoul">
+   <h2>¿Volver a elegir?</h2>
+   <p>Retiramos todas las mejoras de almas y recuperas lo que pagaste, ${soulText(D.value(S))}.</p>
+   ${Object.keys(S.soulBook||{}).length?'<p class="soulReserve">Tus compras antiguas tenían precios más bajos. Perderás también la reserva. Para cambiar qué mejora está activa, puedes volver y pulsar Activar gratis.</p>':''}
+   <button id="no" class="roadPlay">Conservar las mejoras</button>
+   <button id="yes" class="roadLink">Devolver las mejoras y recuperar las almas</button>
+  </section>`);
+  $('#no').onclick=redraw;
+  $('#yes').onclick=()=>{D.refund(S);save();drawMap();redraw()};
+ };
+ if(ok)$('#reb').onclick=()=>{
+  sheet(`<section class="soulRoom confirmSoul">
+   <div class="soulMeter">${U('s-alma')}+${soulText(gain)}</div>
+   <h2>¿Renacer a ${metres(deep+1)}?</h2>
+   <p>Empiezas en el nivel 1 con todas las vidas. Podrás volver al nivel ${S.lvl} de esta mina con el doble de fuerza.</p>
+   <div class="soulReserve"><b>El árbol vuelve a empezar.</b>
+    <p>Se borran tus mejoras del árbol y los PE, incluidos los que no has gastado.</p>
+    <small>${fmt(Talents.invested(S.talents))} PE invertidos · ${fmt(S.pe)} PE sin gastar</small>
+   </div>
+   <p>Conservas las almas y sus mejoras, las monedas, los poderes, la mochila, los juegos de Mente, el valle y el tren.</p>
+   <button id="yes" class="roadPlay">Sí, renacer y reiniciar el árbol</button>
+   <button id="no" class="roadLink">Quedarme en esta mina</button>
+  </section>`);
+  $('#no').onclick=redraw;
+  $('#yes').onclick=()=>{
+   if(!D.reset(S))return;
+   setMax();save();closeSheet();drawMap();scrollCur();altar();rebirthFx();
+  };
+ };
+}
 
 // Tableros de presentación. Las acciones son jugadas del motor normal.
 // Se reservan las gemas de la demostración para que una ayuda no rompa el grupo.
@@ -6319,6 +6986,11 @@ function drawMap(){
  const a=course(),k=S.lvl,L=LV(k),mine=mineList().find(m=>m.a<=k&&m.b>=k),first=a.won===0;
  const chapter=Math.floor((k-1)/10),scene=chapter<3&&!DEP()?chapter:(chapter+DEP())%3;
  const showPrep=availablePowers().length>0;
+ const hasShield=!!shieldInfo(k);
+ const stuck=attemptsHere(k)>=2;
+ const reborn=canRebirth(),newDepth=S.rb&&DEP()===S.rb&&k===1;
+ const offer=reborn&&(stuck||k%10===1||k%10===0)||newDepth;
+ const soulLabel=newDepth?'Mejoras de almas':stuck?'¿Atascado? Renacer':'Renacer · +'+soulText(Descent.souls(k-1));
  const title=Journey.preview?'Partida de prueba':DEP()?'Profundidad '+DEP():'Mina Brillante';
  const ability=passOpts(k);
  const gift=ability.village?.pick?'Pico del puente':ability.village?.turn?'Movimiento del molino':ability.village?.star?BOO[bestPrize()].n+' de la cúpula':'';
@@ -6337,19 +7009,22 @@ function drawMap(){
   <div class="roadMission">
    <div class="roadTag"><span>${fresh?'Tu primera partida':DEP()?'Galería '+(chapter+1):'Niveles '+mine.a+' – '+mine.b}</span></div>
    <div class="roadGoal" role="group" aria-label="Objetivo del nivel ${k}. ${esc(goalText(L))}">${homeGoals(k,L)}</div>
-   <button id="playCurrent" class="roadPlay">${actionText(k)}<span aria-hidden="true">›</span></button>
+   <button id="playCurrent" class="roadPlay">${hasShield?`Preparar el nivel ${k}`:actionText(k)}<span aria-hidden="true">›</span></button>
    ${fresh?'<p class="roadNote">Te enseñamos a jugar paso a paso.</p>':''}
    ${!fresh?`<div class="roadChoices">
-    ${showPrep?`<button id="prepare">${U(BOO[bestPrize()].s)}Elegir poderes</button>`:''}
+    ${hasShield?`<button id="prepare">${U('em-raiz')}Ver mejoras</button>`:showPrep?`<button id="prepare">${U(BOO[bestPrize()].s)}Elegir poderes</button>`:''}
     <button data-n="viaje">${routeIcon('viaje')}Ver mapa</button>
    </div>`:''}
-   ${gift?`<p class="roadPerk">${gift} incluido en este nivel</p>`:powerOpen('dyn')&&learningLevel(k)!==5&&S.streak>=(has('racha')?2:3)?`<p class="roadPerk">Racha de ${S.streak} · Cohete de regalo</p>`:''}
+   ${offer?`<button class="roadLink soulLink" id="homeAltar">${U('s-alma')}${soulLabel}</button>`:
+     DEP()<S.rb?`<p class="roadPerk">Tus golpes y gemas valen ${ability.echo===2?'el doble':'un '+Math.round(100*(ability.echo-1))+' % más'}.</p>`:
+     gift?`<p class="roadPerk">${gift} incluido en este nivel</p>`:powerOpen('dyn')&&learningLevel(k)!==5&&S.streak>=(has('racha')?2:3)?`<p class="roadPerk">Racha de ${S.streak} · Cohete de regalo</p>`:''}
   </div>
  </section>`;
  $('#coinPill').disabled=!a.tree&&!sample;
  $('#coinPill').setAttribute('aria-label',(a.tree||sample?'Tienda. ':'')+fmt(S.coins)+' monedas');
  $('#playCurrent').onclick=()=>launchCampaign();
- if($('#prepare'))$('#prepare').onclick=()=>preLevel(k);
+ if($('#prepare'))$('#prepare').onclick=()=>hasShield?upgradeRoom(()=>preLevel(k),k):preLevel(k);
+ if($('#homeAltar'))$('#homeAltar').onclick=()=>altar();
  nav();hud();
 }
 function nav(){
@@ -6437,11 +7112,13 @@ function homeVictory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGol
   ${evTxt?`<p class="roadNote">${evTxt}</p>`:''}
   <button class="roadPlay" id="nextLevel">${next?actionText(S.lvl):'Volver al nivel '+S.lvl}<span aria-hidden="true">›</span></button>
   <button class="roadLink" id="continueMap">Ver niveles</button>
+  ${next&&k===Descent.need&&canRebirth()?`<button class="roadDiscovery" id="firstAltar">${U('s-alma')}<span><b>Ya puedes renacer</b><small>Consigue ${soulText(Descent.souls(k))} y abre otra profundidad.</small></span><i aria-hidden="true">›</i></button>`:''}
   ${first?discoveryCard(first):improve?`<button class="roadLink" id="invest">${attention()}Mejorar mi equipo · ${S.pe} PE</button>`:''}
   ${more}
  </section>`);
  $('#continueMap').onclick=backToMap;
  $('#nextLevel').onclick=()=>{backToMap();launchCampaign()};
+ if($('#firstAltar'))$('#firstAltar').onclick=()=>{backToMap();altar()};
  if($('#invest'))$('#invest').onclick=()=>{backToMap();upgradeRoom()};
  if($('#discover'))$('#discover').onclick=()=>{backToMap();visitFeature(first.id)};
  if($('#wonRail'))$('#wonRail').onclick=()=>{backToMap();openRail()};
@@ -6593,7 +7270,7 @@ function helpLevels(){
   <div class="learnList">
    <p>${U('s-g0')}<span><b>Avanza por la mina</b>Toca un grupo de dos o más gemas iguales. Cumple el objetivo de arriba antes de agotar los movimientos.</span></p>
    <p>${U('s-bomb')}<span><b>Crea poderes</b>El cohete se abre tras el nivel 4. La bomba y la estrella se ganan al vencer a los guardianes de los niveles 10 y 20.</span></p>
-   <p>${U('s-brain')}<span><b>Gana ayudas</b>Los ejercicios de Mente dan vidas, movimientos y poderes. Puedes jugar sin prisas.</span></p>
+   <p>${U('s-brain')}<span><b>Gana ayudas</b>Mente te da vidas y poderes. Si te quedas sin movimientos, puedes rescatar el intento una vez. Cuanto más difícil sea el ejercicio, más movimientos ganas.</span></p>
   </div>
   <a class="roadSecondary" href="${Journey.link('index.html?prueba=guia')}">Practicar el primer nivel</a>
   <p class="roadNote">La práctica deja tu partida intacta.</p>
@@ -6606,7 +7283,11 @@ function milestonesSheet(){
  const a=course();
  sheet(`<section class="baseRoom">
   <div class="baseTop">${levelsBack()}<h2>Tu camino</h2></div>
-  <p>Tu objetivo es superar el nivel ${S.lvl}. Estas actividades son opcionales y te dan ventajas para los niveles.</p>
+  <p>Tu objetivo es superar el nivel ${S.lvl}. Cada nueva zona te ayuda a seguir avanzando.</p>
+  ${course().tree?`<div class="learnList">
+   <p>${U('em-raiz')}<span><b>Guardianes</b>Desde el nivel 20, invierte puntos de esfuerzo (PE) en el árbol para romper los escudos. Cualquier rama sirve.</span></p>
+   <p>${U('s-alma')}<span><b>Renacer · Tras el nivel 30</b>Conservas tus minas y ganas almas. El árbol y los PE se reinician. Al volver al nivel que dejaste pendiente tendrás el doble de fuerza.</span></p>
+  </div>`:''}
   <div class="learnList">${[...Journey.milestones,...Journey.powerSteps].sort((a,b)=>a.at-b.at).map(m=>`<p>${U(m.icon)}<span><b>${m.title} · ${a[m.id]||availablePowers().includes(m.id)?'Disponible':'Tras el nivel '+m.at}</b>${m.text}</span></p>`).join('')}</div>
   <button id="nowLevel" class="roadPlay">${actionText(S.lvl)}</button>
  </section>`);
@@ -6718,7 +7399,7 @@ function load(data){let d=data&&data.stars?data:null;if(!d)try{const raw=Journey
  if(!S.homeVersion&&(S.tren.wins||S.tren.brain))S.trainKnown=true;
  if(S.homeVersion!==2&&d&&S.lvl>10)S.eventsKnown=true;
  S.homeVersion=2;
- S.rt=S.rt||{};S.rp=S.rp||0;S.rb=S.rb||0;S.inv=Object.assign({guante:0,pico:0,iman:0},S.inv);S.pets=S.pets||{};S.frames=S.frames||{};S.up=S.up||{};S.seenM=S.seenM||{};setMax()}
+ S.rt=S.rt||{};Descent.migrate(S);S.rp=S.rp||0;S.rb=S.rb||0;S.inv=Object.assign({guante:0,pico:0,iman:0},S.inv);S.pets=S.pets||{};S.frames=S.frames||{};S.up=S.up||{};S.seenM=S.seenM||{};setMax()}
 function regen(){if(S.lives>=MAXL){S.lifeT=0;return}if(!S.lifeT)S.lifeT=Date.now()+REGEN;while(S.lives<MAXL&&Date.now()>=S.lifeT){S.lives++;S.lifeT+=REGEN}if(S.lives>=MAXL)S.lifeT=0}
 function newDay(){if(S.exDay!==today()){S.exDay=today();S.exDone=0}}
 const st=k=>S.stats[k]||(S.stats[k]={a:0,w:0,wh:0,ah:0});
@@ -6840,7 +7521,7 @@ document.addEventListener('keydown',e=>{
  if($('#ov').hidden){
   if(!$('#play').hidden)pauseGame();
  }else if(!$('#railScreen')){
-  const back=$('#sheet .baseRoom #x,#sheet .mission #x,#sheet .travel #x,#sheet #stay,#sheet #resumeLevel');
+  const back=$('#sheet .soulRoom #x,#sheet .soulRoom #no,#sheet .exerciseIntro #x,#sheet .gameChoices #x,#sheet .baseRoom #x,#sheet .mission #x,#sheet .travel #x,#sheet #stay,#sheet #resumeLevel');
   if(back){e.preventDefault();back.click();if(!$('#map').hidden)$('#playCurrent')?.focus({preventScroll:true})}
  }
 });
@@ -6981,6 +7662,7 @@ function pauseGame(){
  };
 }
 function startLevel(k,boosters,helped,nInv=0){
+ if(shieldInfo(k))return preLevel(k);
  const L=k==='m'?marL(0):LV(k),po=passOpts(k);
  const lesson=learningLevel(k);
  const powerTier=availablePowers().length;
@@ -6992,7 +7674,7 @@ function startLevel(k,boosters,helped,nInv=0){
   extraMoves:po.extra,pow:po.pow,rockMinus:po.rockMinus,bias:po.bias,up:S.up||{},
   talents:po.talents,echo:po.echo,guardian:po.guardian
  });
- cur={k,L,helped,lesson,season:k==='e'?eventToken():null,extra:0,tools:toolsPerLevel(po.talents),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};
+ cur={k,L,helped,lesson,total:MINA.goalsLeft(G),season:k==='e'?eventToken():null,extra:0,tools:toolsPerLevel(po.talents),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};
  if(po.village?.pick)cur.tools.pico++;
  if(lesson===3)cur.lessonPick=toolCount('pico')>0;
  if(typeof k==='number'){
@@ -7402,7 +8084,7 @@ async function endLevel(){
   G.score=Math.round((G.score+10*left*(a.ahorro||0))*(1+.02*(a.brillo||0)));setScore(G.score);
   const frac=left/cur.L.moves,tt=starT(cur.k),score=G.score,stars=tt?(score>=tt[1]?3:score>=tt[0]?2:1):(frac>=.3?3:frac>=.12?2:1);
   S.best=S.best||{};const best=S.best[cur.k]||0,rec=cur.k!=='t'&&score>best;if(rec)S.best[cur.k]=score;
-  const k=cur.k,dbl=1,hm=cur.L.cls==='M'?3:cur.L.cls==='H'?2.5:1,levelCoins=Math.round((12+8*stars)*hm*(1+.25*rank('oro'))*(1+.5*rr('r_oro'))*dbl);
+  const k=cur.k,dbl=1,hm=cur.L.cls==='M'?3:cur.L.cls==='H'?2.5:1,levelCoins=Math.round((12+8*stars)*hm*(1+.25*rank('oro'))*(1+.25*rr('r_oro'))*dbl);
   const firstGold=typeof k==='number'&&G.used<=goldTarget(k,cur.L)&&!(S.records[goldKey(k)]<=goldTarget(k,cur.L));
   const award=Talents.earnings(a,levelCoins,rush,cur.L,stars,k<S.lvl,firstGold);
   const base=award.base+(typeof k==='number'&&Rail.finished(S.tren)>=2?10:0);rush=award.rush;S.coins+=base+rush;S.streak++;S.bestStreak=Math.max(S.bestStreak||0,S.streak);const newSt=typeof k==='number'?Math.max(0,stars-(S.stars[k]||0)):0;addPE(newSt*dbl);
@@ -7410,41 +8092,44 @@ async function endLevel(){
   let evTxt='';if(k==='d'&&S.dDone!==today()){S.dDone=today();S.rp=(S.rp||0)+1;S.coins+=50;S.stamps=(S.stamps||0)+1;evTxt='Reto del día superado: +1 alma, +50 monedas y un sello.';if(S.stamps%7===0){S.frames=S.frames||{};if(!S.frames.campeon){S.frames.campeon=1;evTxt+=' ¡7 sellos! Desbloqueas el marco de campeón (en la Tienda).'}else{S.coins+=300;evTxt+=' ¡7 sellos! +300 monedas.'}}}
   if(k==='w'&&S.wDone!==weekN()){S.wDone=weekN();S.rp=(S.rp||0)+2;S.coins+=300;S.troph=(S.troph||0)+1;evTxt='¡Jefe semanal derrotado! +2 almas, +300 monedas y un trofeo.'}
   if(k==='s'){if((S.sec||0)<10){S.sec=(S.sec||0)+1;S.rp=(S.rp||0)+1;S.coins+=60;evTxt=`Mina secreta: +1 alma y +60 monedas (${S.sec} de 10).`}else{S.coins+=30}}
-  if(typeof k==='number'){const s=st(k);s.w++;if(cur.helped||cur.extra)s.wh++;S.stars[k]=Math.max(S.stars[k]||0,stars);if(k===S.lvl)S.lvl=k+1}
+  if(typeof k==='number'){
+   rememberAttempt(true,left);const s=st(k);s.w++;if(cur.helped||cur.extra)s.wh++;S.stars[k]=Math.max(S.stars[k]||0,stars);if(k===S.lvl){delete S.trouble;S.lvl=k+1}}
   if(typeof k==='number'||EVK.includes(k))railwayEarn('wins');
   cur.settling=false;cur.closed=true;save();hud();
   victory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGold,prev});
  }
- else{const offer=G.talents.rescate?7:5,price=G.talents.canje?96:120;const left=MINA.goalsLeft(G),chips=goalChips(G.goal,cur.L).filter(c=>c[1]>0);const near=left<=Math.max(3,Math.ceil(.15*(cur.total||left+10)));
-  sheet(`<h2>${near?'¡Casi lo tienes!':'Sin movimientos'}</h2><p class="center big">Te falta:</p><div class="goalrow">${chips.map(([s,n])=>`<div class="goal">${U(s)}${n}</div>`).join('')}</div>
-   <button class="btn blue" id="exm">+${offer} movimientos<small>con un juego mental a tu ritmo</small></button>
-   ${cur.bought?'<p class="center sub">Ya compraste movimientos en este nivel. Ahora solo con un ejercicio.</p>':`<button class="btn" id="buy" ${S.coins<price?'disabled':''}>+5 movimientos<small>por ${price} monedas, una vez por nivel (tienes ${S.coins})</small></button>`}
-   <button class="btn ghost" id="give">Rendirse (pierdes una vida)</button>${cur.k===trialLevel?sampleSwitch():''}`);
-  const more=(n=5)=>{MINA.addMoves(G,n);cur.extra++;save();hudPlay();idle()};
-  $('#exm').onclick=()=>exercise(offer+' movimientos más',()=>more(offer),null,true);
-  const bb=$('#buy');if(bb)bb.onclick=()=>{S.coins-=price;cur.bought=1;hud();closeSheet();more()};
-  $('#give').onclick=()=>{closeSheet();lose()}}}
+ else outOfMoves();
+}
 function storeUnusedTools(){
  if(!has('cinturon')||!cur?.tools||cur.k==='t')return;
  for(const t in cur.tools)if(cur.tools[t]>0){S.inv[t]=(S.inv[t]||0)+1;cur.tools[t]=0}
 }
-function lose(){if(cur)cur.closed=true;if(G?.over)storeUnusedTools();const back=retBoost();S.lives=Math.max(0,S.lives-1);regen();S.streak=0;save();backToMap();if(back)setTimeout(()=>bang(`${back} ayuda${back>1?'s':''} sin usar vuelve${back>1?'n':''} a tu mochila`),300)}
+function rememberAttempt(win,left=0){
+ if(sample||!G||!cur||cur.closed)return;
+ Descent.log(S,cur.k,{win,quit:!G.over,moves:G.used,left,aid:cur.aid||0,bought:!!cur.bought,
+  pe:Talents.invested(S.talents),tools:cur.bagUsed||0});
+}
+function lose(){
+ rememberAttempt(false);
+ if(cur?.k===S.lvl&&G?.over)S.trouble={d:DEP(),k:S.lvl,n:attemptsHere(S.lvl)+1};
+ if(cur)cur.closed=true;if(G?.over)storeUnusedTools();const back=retBoost();S.lives=Math.max(0,S.lives-1);regen();S.streak=0;save();backToMap();if(back)setTimeout(()=>bang(`${back} ayuda${back>1?'s':''} sin usar vuelve${back>1?'n':''} a tu mochila`),300)}
 function backToMap(){G=null;clearTimeout(hintT);$('#play').hidden=true;$('#map').hidden=false;closeSheet();drawMap();scrollCur()}
 
 /* ---------- exercises (instead of ads) ---------- */
 let run=null;
-function exercise(reason,onPass,after,resume,id,fromHub=false){
+function exercise(reason,onPass,after,resume,id,fromHub=false,moves=false){
  newDay();
- if(!id)return pickGame(reason,onPass,after,resume);
- const g=GAMES[id];
- run={id,i:0,ok:0,n:g.rounds,d:S.ex[id].d,d0:S.ex[id].d,onPass,after,resume,reason,fromHub};
- sheet(`<h2>${g.n}</h2><div class="intro">${ICON[id]}</div><p class="center sub"><b>${g.area}</b> · nivel ${Math.floor(run.d)}</p><p class="big">${g.how}</p><p class="center">Acierta ${Math.floor(run.n/2)+1} de ${run.n} rondas para ganar <b>${reason}</b>.</p><button class="btn green" id="go">Empezar</button><button class="btn ghost" id="x">Volver</button>`);
- $('#x').onclick=()=>{run=null;if(fromHub)after();else pickGame(reason,onPass,after,resume)};$('#go').onclick=nextRound}
+ if(!id)return pickGame(reason,onPass,after,resume,moves);
+ const {tier}=Challenges.status(id,S.ex[id]);
+ run={id,i:0,ok:0,n:GAMES[id].rounds,tier,moves,bonus:moves?rescueBonus():rank('rescate')?2:0,onPass,after,resume,reason,fromHub};
+ introExercise();
+}
 function nextRound(){if(!run)return;if(run.i>=run.n)return finishEx();const tok=run;
  $('#sheet').innerHTML=`<button class="x exq" id="x">Salir</button><div class="prog" style="padding-right:70px;min-height:46px">${GAMES[run.id].n} · ronda ${run.i+1} de ${run.n}</div><div class="stage" id="stage" data-game-id="${run.id}"></div><div class="fb" id="fb" aria-live="polite"></div>`;
  $('#ov').scrollTop=0;$('.exq').onclick=()=>leaveExercise(run);
  let st=$('#stage'),tries=0;do{GAMES[run.id].round(st,Math.floor(run.d),(ok,msg)=>{if(run===tok&&st===$('#stage')&&!st.dataset.answered){st.dataset.answered=1;resEx(ok,msg)}});tries++}while(tries<6&&['serie','balanza','logica','reloj','calc'].includes(run.id)&&st.textContent===run.last&&(st.innerHTML=''||true));run.last=st.textContent}
-function resEx(ok,msg){run.i++;if(ok){run.ok++;run.d=Math.min(30,run.d+.34)}else run.d=Math.max(1,run.d-1);
+function resEx(ok,msg){
+ run.i++;if(ok)run.ok++;
  const f=$('#fb'),tok=run,last=run.i===run.n;
  // El último acierto ya cuenta si se cierra la pestaña durante el aplauso.
  if(last){
@@ -7454,7 +8139,7 @@ function resEx(ok,msg){run.i++;if(ok){run.ok++;run.d=Math.min(30,run.d+.34)}else
  f.className='fb '+(ok?'ok':'no');
  f.textContent=ok?(last?'¡Reto superado!':pick(['¡Muy bien!','¡Correcto!','¡Eso es!'])):(msg||'Esta vez no.');
  if(ok){
-  if(last&&run.ok<=run.n/2)f.textContent='¡Último acierto!';
+  if(last&&!run.result.pass)f.textContent='¡Último acierto!';
   const waitTime=last?1650:1180;
   if(!RM)f.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{delay:200,duration:280,fill:'backwards',easing:'ease-out'});
   tone(659,.18,'sine',.055,.16);tone(880,.24,'sine',.055,.27);
@@ -7464,8 +8149,10 @@ function resEx(ok,msg){run.i++;if(ok){run.ok++;run.d=Math.min(30,run.d+.34)}else
   $('#nx').onclick=()=>{if(run===tok)nextRound()};
  }
 }
-function scoreExercise(R){const s=S.ex[R.id],pct=R.ok/R.n,pass=pct>.5;
- s.d=R.d;s.plays++;if(pass)s.ok++;s.hist.push({t:today(),p:Math.round(pct*100)});if(s.hist.length>40)s.hist.shift();
+function scoreExercise(R){
+ const s=S.ex[R.id],pct=R.ok/R.n,pass=R.ok>=R.required;
+ const opened=Challenges.record(s,R.id,R.tier,pass);
+ s.plays++;if(pass)s.ok++;s.hist.push({t:today(),p:Math.round(pct*100),tier:R.tier});if(s.hist.length>40)s.hist.shift();
  let trip='',pe=2+rank('sabio');
  if(pass){
   newDay();S.exDone++;railwayEarn('brain');
@@ -7478,33 +8165,48 @@ function scoreExercise(R){const s=S.ex[R.id],pct=R.ok/R.n,pass=pct>.5;
   if(bonus.coins)trip+=' +'+bonus.coins+' monedas.';
   if(bonus.bomb){const b=powerOpen('bomb')?'bomb':bestPrize();giveItem(b,1);trip+=' +1 '+ITEMN[b]+'.'}
   if(bonus.star){const b=bestPrize();giveItem(b,1);trip+=' +1 '+ITEMN[b]+'.'}
-  R.reason=R.onPass()||R.reason;winS();
+  if(R.moves)R.onPass(Challenges.reward(R.tier,R.bonus));
+  else R.reason=R.onPass()||R.reason;
+  winS();
  }
  save();hud();
- return {pass,pe,trip};
+ return {pass,pe,trip,opened};
 }
 function finishEx(){
- const R=run,{pass,pe,trip}=R.result;run=null;
+ const R=run,{pass,pe,trip,opened}=R.result;run=null;
+ const up=opened?`<p class="tierUnlock">Nivel ${R.tier+1} disponible · +${Challenges.reward(R.tier+1,R.bonus)} movimientos al rescatar</p>`:'';
  if(R.fromHub==='starter'&&pass){
   const item=R.reward||'vida',power=powerOpen(item);
   sheet(`<section class="baseRoom">
     <div class="starterPerk">${U(prizeIcon(item))}<h2>¡Has ganado ${R.reason}!</h2>
-    <p>${R.ok} de ${R.n} aciertos · +${pe} puntos de esfuerzo</p></div>
+    <p>${R.ok} de ${R.n} aciertos · +${pe} puntos de esfuerzo</p>${up}</div>
     <button class="roadPlay" id="ok">${power?'Preparar '+article(item):actionText(S.lvl)}</button>
     <button class="roadLink" id="toMap">Ver niveles</button></section>`);
   $('#ok').onclick=()=>{closeSheet();power?preLevel(S.lvl,item):launchCampaign()};
   $('#toMap').onclick=closeSheet;return;
  }
- const d1=Math.floor(R.d),d0=Math.floor(R.d0);
- sheet(`<h2>${pass?'¡Conseguido!':R.ok>=R.n/2-1?'¡Casi!':'Esta vez no'}</h2><div class="res"><p>Aciertos: <b>${R.ok} de ${R.n}</b></p><p>${pass?`Ganas ${R.reason} y ${pe} puntos de esfuerzo.</p><p>${trip}`:'Hacía falta acertar más de la mitad. Puedes probar con otro ejercicio.'}</p><p class="sub">${d1>d0?`Subes a dificultad ${d1} en ${GAMES[R.id].n}.`:d1<d0?`El próximo será algo más fácil.`:''}</p></div>
-  ${pass?`<button class="btn green" id="ok">${R.fromHub==='rail'?'Volver al tren':R.fromHub?'Volver a Mente':'Seguir'}</button>${R.fromHub?'<button class="btn ghost" id="toMap">Ver niveles</button>':''}`:`<button class="btn blue" id="re">Probar otro ejercicio</button><button class="btn ghost" id="ok">Dejarlo</button>`}`);
+ const less=!pass&&R.tier>1;
+ sheet(`<section class="exerciseResult">
+  <h2>${pass?'¡Conseguido!':R.ok>=R.required-1?'¡Casi!':'Esta vez no'}</h2>
+  <div class="res"><p>${GAMES[R.id].n} · Nivel ${R.tier}</p><p>${R.ok} de ${R.n} aciertos</p>
+  ${pass?`<p class="tierPrize">Ganas ${R.reason} y ${pe} PE.</p><p>${trip}</p>${up}`:
+    `<p>Hacían falta ${R.required} aciertos. ${R.moves?'Conservas tu rescate.':'Puedes volver a intentarlo.'}</p>`}</div>
+  ${pass?`<button class="btn green" id="ok">${R.fromHub==='rail'?'Volver al tren':R.fromHub?'Volver a Mente':'Seguir'}</button>
+   ${R.fromHub?'<button class="btn ghost" id="toMap">Ver niveles</button>':''}`:
+   `${less?`<button class="btn green" id="tryLower">Probar el nivel ${R.tier-1}${R.moves?' · +'+Challenges.reward(R.tier-1,R.bonus)+' mov.':''}</button>`:''}
+   <button class="btn blue" id="re">Probar otro ejercicio</button><button class="btn ghost" id="ok">Volver</button>`}
+ </section>`);
  if($('#toMap'))$('#toMap').onclick=closeSheet;
- if(!pass)$('#re').onclick=()=>R.fromHub?R.after():exercise(R.reason,R.onPass,R.after,R.resume);
- $('#ok').onclick=()=>{closeSheet();if(pass&&R.fromHub==='rail')openRail();else if(R.after)R.after();else if(R.resume&&G&&G.over&&!G.win)endLevel()}}
+ if(less)$('#tryLower').onclick=()=>{
+  run={...R,i:0,ok:0,result:null,tier:R.tier-1};introExercise();
+ };
+ if(!pass)$('#re').onclick=()=>R.fromHub?R.after():pickGame(R.reason,R.onPass,R.after,R.resume,R.moves);
+ $('#ok').onclick=()=>{closeSheet();if(pass&&R.fromHub==='rail')openRail();else if(R.after)R.after();else if(R.resume&&G&&G.over&&!G.win)endLevel()};
+}
 
 /* ---------- v6: niveles sin fin, renacer, maratón, navegación, feedback ---------- */
-const APPV=window.MINA_WEB||'4.0';
-const DEP=()=>{const r=S.rb||0;return S.vd==null?r:Math.min(r,S.vd)};
+const APPV=window.MINA_WEB||'4.1';
+const DEP=()=>Descent.depth(S);
 function goDepth(d){if(d===DEP())return;S.dp=S.dp||{};S.dp[DEP()]={lvl:S.lvl,stars:S.stars,best:S.best||{}};const t=S.dp[d]||{lvl:d===0?Math.max(31,(S.maxLvl||30)+1):31,stars:{},best:{}};
  S.vd=d;S.lvl=t.lvl;S.stars=t.stars;S.best=t.best;save();drawMap();window.scrollTo(0,0);setTimeout(scrollCur,50);bang(d?`Profundidad ${d}`:'Superficie')}
 const DSET=d=>{const a=d&&typeof DEPTH!=='undefined'?DEPTH[((d-1)%3)+1]:null;return a&&a.length?a:LEVELS};
@@ -7512,7 +8214,11 @@ const EVK=['d','w','s'];
 const dayN=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),weekN=()=>Math.floor((dayN()+3)/7);
 const evPool=t=>{const o=[];if(typeof DEPTH!=='undefined')for(const d of [1,2,3])(DEPTH[d]||[]).forEach(L=>{if(t==='w'?(L.cls==='H'&&L.bossHp):L.cls==='N')o.push(L)});return o.length?o:LEVELS.slice(30).filter(L=>t==='w'?L.cls==='H':L.cls==='N')};
 function evLevel(k){if(k==='s'){const a=DSET(3),i=Math.min(a.length-1,40+((S.sec||0)%10));return a[i]}const p=evPool(k),n=k==='d'?dayN():weekN()*7+3;return p[(Math.imul(n,2654435761)>>>0)%p.length]}
-const LV=k=>{if(k==='e')return Seasons.level(Seasons.visit(S));if(k==='t')return S.custom;if(EVK.includes(k))return evLevel(k);const d=DEP(),a=DSET(d),n=a.length;if(k<=n)return a[k-1];const span=a===LEVELS?Math.min(100,n-30):Math.min(30,n),st=n-span+1;return a[st-1+((k-n-1)%span)]};
+const LV=k=>{if(k==='e')return Seasons.level(Seasons.visit(S));if(k==='t')return S.custom;if(EVK.includes(k))return evLevel(k);const d=DEP(),a=DSET(d),n=a.length;
+ const span=a===LEVELS?Math.min(100,n-30):Math.min(30,n);
+ const raw=a[k<=n?k-1:n-span+((k-n-1)%span)];
+ return raw?Descent.board(raw,k,d,CURVE):raw;
+};
 const lvTitle=k=>k==='e'?'Etapa del evento':k==='d'?'Reto del día':k==='w'?'Reto semanal':k==='s'?`Mina secreta ${Math.min(10,(S.sec||0)+1)}`:k==='t'?'Nivel de prueba':`Nivel ${k}`;
 const MNAMES=['Gruta de Amatista','Mina del Zafiro','Abismo de Rubí','Galería Esmeralda','Veta de Topacio','Cripta de Diamante','Corazón del Volcán','Lago Subterráneo','Templo Olvidado','Mina del Eco'];
 const ROM=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X'][n]||String(n);
@@ -7523,20 +8229,13 @@ function mineList(){const d=DEP(),o=d?[]:MINES.slice(0,3),top=Math.max(S.lvl,1)+
  for(let i=o.length;!o.length||o[o.length-1].b<top;i++){const L=LV(i*10+2)||{},mm=(L.mech||['rocks'])[0];seen[mm]=(seen[mm]||0)+1;o.push({n:(MECHN[mm]||'Mina')+(seen[mm]>1?' '+ROM(seen[mm]):''),a:i*10+1,b:i*10+10,mech:[...new Set([...(L.mech||[]),...((LV(i*10+7)||{}).mech||[])])]})}
  return o.filter(m=>m.a<=Math.max(S.lvl,1)+9)}
 /* renacer */
-const RTREE=[
- {id:'r_mov',n:'Paso firme',ic:'s-boot',max:5,cost:[1,1,2,2,3],d:'Más movimientos en todos los niveles.',e:r=>r?`+${r} movimiento${r>1?'s':''} en cada nivel`:'Sin movimientos extra'},
- {id:'r_pow',n:'Mano experta',ic:'s-dynH',max:3,cost:[2,3,4],d:'Los poderes salen con grupos más pequeños.',e:r=>['Cohete con 5, bomba con 7, estrella con 9','Cohete con 4','Cohete con 4 y bomba con 6','Cohete con 4, bomba con 6, estrella con 8'][r]},
- {id:'r_ini',n:'Bolsa del veterano',ic:'s-bomb',max:3,cost:[2,3,4],d:'Empiezas cada nivel con poderes puestos.',e:r=>['Nada extra al empezar','Un cohete ya puesto en el tablero en cada nivel, gratis','Cohete y bomba ya puestos, gratis','Cohete, bomba y estrella ya puestos, gratis'][r]},
- {id:'r_roca',n:'Martillo antiguo',ic:'s-pico',max:2,cost:[2,4],d:'Las rocas aguantan menos golpes.',e:r=>r?`Las rocas tienen ${r} golpe${r>1?'s':''} menos`:'Rocas normales'},
- {id:'r_suerte',n:'Olfato de minero',ic:'s-star',max:3,cost:[1,2,3],d:'Caen más gemas de las que necesitas.',e:r=>r?`+${8*r}% de gemas útiles`:'Gemas al azar'},
- {id:'r_oro',n:'Fortuna',ic:'s-coin',max:2,cost:[1,2],d:'Más monedas en todo.',e:r=>r?`+${50*r}% de monedas`:'Monedas normales'}];
-const rr=id=>(S.rt&&S.rt[id])||0;
-const RBREQ=()=>30;
-const canRebirth=()=>DEP()===(S.rb||0)&&S.lvl>RBREQ();
+const rr=id=>Descent.active(S)[id]||0;
+const canRebirth=()=>Descent.canReset(S);
 function passOpts(k){
  if(k==='e')return {pow:[5,7,9],rockMinus:0,bias:0,extra:0,ini:[],kit:true};
- if(EVK.includes(k)){const d=(LV(k)||{}).d||0;return{pow:[5,7,9],rockMinus:0,bias:0,extra:Math.min(d,3),ini:d>=1?['dyn']:[],kit:true}}const p=rr('r_pow'),ini=['dyn','bomb','star'].slice(0,rr('r_ini'));
- const base={pow:[p>=1?4:5,p>=2?6:7,p>=3?8:9],rockMinus:rr('r_roca'),bias:.08*rr('r_suerte'),extra:k==='t'?0:rank('botas')+rr('r_mov'),ini};
+ if(EVK.includes(k)){const d=(LV(k)||{}).d||0;return{pow:[5,7,9],rockMinus:0,bias:0,extra:Math.min(d,3),ini:d>=1?['dyn']:[],kit:true}}
+ const base=Descent.base(S,talents());
+ if(k==='t')base.extra=0;
  if(typeof k!=='number')return base;
  const L=LV(k),po=Rail.gear(S,k,L,Talents.campaign(S,k,DEP(),L,base));
  po.village=Journey.benefits(villageState,L);
@@ -7548,18 +8247,6 @@ function passOpts(k){
  else po.village.star=0;
  return po;
 }
-function altar(){const req=RBREQ(),ok=canRebirth(),gain=8+Math.max(0,Math.floor((S.lvl-1-req)/5)),A=n=>`${n} ${n===1?'alma':'almas'}`;
- const row=t=>{const r=rr(t.id),c=t.cost[r],can=r<t.max&&S.rp>=c;return`<div class="rnode ${r?'has':''}"><span class="orb">${U(t.ic)}</span><div class="rtx"><b>${t.n} <small>${r}/${t.max}</small></b><small>${t.e(r)}${r<t.max?` → <b>${t.e(r+1)}</b>`:''}</small></div>${r<t.max?`<button class="btn ${can?'':'ghost'} rbuy" data-r="${t.id}" ${can?'':'disabled'}>${c} ${U('s-alma')}</button>`:'<em class="mx">Máx.</em>'}</div>`};
- const pr=Math.min(1,(S.lvl-1)/req);
- sheet(`<button class="x" id="x">Cerrar</button><h2>Renacer</h2>
-  <div class="rbhead"><span class="lvbadge rb">${S.rb||0}</span><div style="flex:1"><b>${S.rb?`Renacido ${S.rb} ${S.rb>1?'veces':'vez'}`:'Aún no has renacido'}</b><div class="xp rbx"><i style="width:${pr*100}%"></i></div><small class="sub" style="margin:0;display:block">${DEP()<(S.rb||0)?'Estás en una mina anterior: baja a tu profundidad más honda para renacer.':ok?'¡Ya puedes renacer!':`Nivel ${S.lvl-1} de ${req} para poder bajar más hondo`}</small></div><div class="pts alm"><b>${S.rp||0}</b><small>${(S.rp||0)===1?'alma':'almas'}</small></div></div>
-  ${ok?`<div class="rbbox ok"><p><b>¡Puedes renacer!</b> Bajas a la profundidad ${(S.rb||0)+1}: una mina nueva, con niveles, mecánicas y jefes distintos. Ganas <b>${A(gain)}</b> y las pasivas son para siempre.</p><button class="btn" id="reb">Renacer ahora</button></div>`:''}
-  <h3 class="center" style="margin:10px 0 6px">Pasivas para siempre</h3><div class="rlist">${RTREE.map(row).join('')}</div>
-  <div class="rbbox"><p class="sub" style="margin:0">Al renacer no repites nada: bajas a una mina más profunda con niveles nuevos, más mecánicas (hielo, lava, cadenas, camaleones) y jefes más duros. Conservas el árbol, el tren, las herramientas, las monedas y las mascotas. Las almas compran pasivas para no atascarte allí abajo. También dan almas el maratón, los retos y la mina secreta.</p></div>`);
- $('#x').onclick=closeSheet;
- document.querySelectorAll('.rbuy').forEach(b=>b.onclick=()=>{const t=RTREE.find(x=>x.id===b.dataset.r),r=rr(t.id);if(r>=t.max||S.rp<t.cost[r])return;S.rp-=t.cost[r];S.rt[t.id]=r+1;save();winS();bang('¡'+t.n+'!');const sc=$('#ov').scrollTop;altar();$('#ov').scrollTop=sc});
- const b=$('#reb');if(b)b.onclick=()=>{sheet(`<h2>¿Renacer?</h2><p class="center big">Bajas a la profundidad ${(S.rb||0)+1}: niveles nuevos desde el 1, con mecánicas y jefes distintos.</p><p class="center">Conservas: árbol, herramientas, monedas, ayudas y ejercicios.<br>Ganas: <b>${A(gain)}</b>.</p><button class="btn" id="yes">Sí, renacer</button><button class="btn ghost" id="no">Todavía no</button>`);
-  $('#no').onclick=altar;$('#yes').onclick=()=>{S.maxLvl=Math.max(S.maxLvl||0,S.lvl-1);S.dp=S.dp||{};S.dp[S.rb||0]={lvl:S.lvl,stars:S.stars,best:S.best||{}};S.rb=(S.rb||0)+1;S.vd=S.rb;S.rp=(S.rp||0)+gain;S.lvl=1;S.stars={};S.best={};S.streak=0;needScroll=true;save();closeSheet();rebirthFx();altar()}}}
 function rebirthFx(){const d=document.createElement('div');d.className='rbfx';d.innerHTML=`<div><b>¡Profundidad ${S.rb}!</b><span>${S.rb*300+300} m</span></div>`;document.body.appendChild(d);winS();setTimeout(()=>d.remove(),2600)}
 /* maratón */
 const marL=t=>{const k=t<3?[12,13,16][t]:Math.min(230,31+(t-3)*4),B=LV(k),L=JSON.parse(JSON.stringify(B)),f=t<3?.5:.7;if(L.goals.gems)for(const c in L.goals.gems)L.goals.gems[c]=Math.max(5,Math.round(L.goals.gems[c]*f));L.cls='N';L.moves=t<3?B.moves:Math.max(8,Math.round(B.moves*.75));return L};
@@ -7572,8 +8259,8 @@ function marNext(){railwayEarn('wins');const t=++cur.mar.t,left=Math.min(5,G.mov
  build();applySnap(G.cells,true);hudPlay(0);$('#crackL').innerHTML='';drawIce();idle();$('#helpline').textContent=`Maratón · tramo ${t+1} · récord ${S.marBest||0}`;bang(`¡Tramo ${t+1}!${gift}`,'big');save();hud()}
 function marEnd(){const t=cur.mar.t;if(!t&&!cur.mar.paid){S.coins+=10;cur.mar.paid=true}const rec=t>(S.marBest||0),pe=rec?t-(S.marBest||0):0;if(rec){S.marBest=t;addPE(pe)}save();
  sheet(`<h2>${rec?'¡Nuevo récord!':'Fin del maratón'}</h2><div class="res"><p>Tramos superados: <b>${t}</b></p><p>Récord: <b>${S.marBest||0}</b></p>${t&&!sample?`<p>+${railCount(t,'vía')} para el tren</p>`:''}${pe?`<p>Puntos de esfuerzo: <b>+${pe}</b></p>`:''}<p>Monedas ganadas: <b>${t?t*8:10}</b></p></div>
-  ${cur.mar.extra?'':`<button class="btn blue" id="exm">+5 movimientos y sigue<small>con un ejercicio mental · solo una vez por maratón</small></button>`}<button class="btn" id="end">Terminar</button>`);
- const e=$('#exm');if(e)e.onclick=()=>exercise('5 movimientos más',()=>{cur.mar.extra=1;MINA.addMoves(G,5);hudPlay();idle()},null,true);
+  ${cur.mar.extra?'':`<button class="btn blue" id="exm">Ganar de 3 a 8 movimientos<small>Un rescate por maratón</small></button>`}<button class="btn" id="end">Terminar</button>`);
+ const e=$('#exm');if(e)e.onclick=attemptRescue;
  $('#end').onclick=()=>{closeSheet();backToMap()}}
 /* navegación inferior */
 const MARL=8,ALTL=20;
@@ -7658,16 +8345,20 @@ function ficha(other){const me=myCard();const num=v=>Number.isFinite(+v)?+v:0;
  if(other)$('#mine').onclick=()=>ficha()}
 /* tools during a level */
 let armed=null,selCell=-1;
-const toolCount=t=>(cur?.tools?.[t]||0)+(S.inv[t]||0);
-function drawTools(){const el=$('#tools');if(!el||!cur)return;el.innerHTML=directionButton()+(S.pet&&PETS[S.pet]?`<span class="petb" title="${PETS[S.pet].n}">${U(PETS[S.pet].ic)}</span>`:'')+Object.keys(TOOLS).map(t=>`<button class="tool ${armed===t?'on':''}" data-tool="${t}">${U(TOOLS[t].ic)}<span>${TOOLS[t].n}</span>${(cur.tools[t]||0)>0?`<b class="free">${cur.tools[t]} gratis</b>`:S.inv[t]>0?`<b>${S.inv[t]}</b>`:'<b>+</b>'}</button>`).join('')}
+const bagLeft=()=>Math.max(0,Descent.allowance(cur?.k,DEP())-(cur?.bagUsed||0));
+const toolCount=t=>(cur?.tools?.[t]||0)+Math.min(bagLeft(),S.inv[t]||0);
+function drawTools(){const el=$('#tools');if(!el||!cur)return;el.innerHTML=directionButton()+(S.pet&&PETS[S.pet]?`<span class="petb" title="${PETS[S.pet].n}">${U(PETS[S.pet].ic)}</span>`:'')+Object.keys(TOOLS).map(t=>`<button class="tool ${armed===t?'on':''}" data-tool="${t}">${U(TOOLS[t].ic)}<span>${TOOLS[t].n}</span>${(cur.tools[t]||0)>0?`<b class="free">${cur.tools[t]} gratis</b>`:!bagLeft()?'<b class="spent">Agotado</b>':S.inv[t]>0?`<b>${toolCount(t)}</b>`:'<b>+</b>'}</button>`).join('')}
 function disarm(){armed=null;selCell=-1;document.querySelectorAll('.pc.sel').forEach(e=>e.classList.remove('sel'));drawTools()}
 $('#tools').addEventListener('click',e=>{if(e.target.closest('#adjustPower'))return adjustPowers();const b=e.target.closest('[data-tool]');if(!b||busy||!G||G.over)return;const t=b.dataset.tool;
  if(armed===t){disarm();idle();$('#helpline').textContent='Herramienta guardada.';applyLesson();return}
+ if(!bagLeft()&&!cur.tools[t]){
+  disarm();idle();$('#helpline').textContent='Ya usaste 3 herramientas de la mochila en este intento.';return
+ }
  if(!toolCount(t)){sheet(`<h2>${TOOLS[t].n}</h2>${U(TOOLS[t].ic)}<p class="center big">${TOOLS[t].help}</p><button class="btn blue" id="ex">Gratis con un ejercicio mental</button><button class="btn" id="buy" ${S.coins<TOOLS[t].price?'disabled':''}>Comprar por ${TOOLS[t].price} monedas<small>tienes ${S.coins}</small></button><p class="sub center">En el Árbol del minero puedes conseguir uno gratis en cada nivel.</p><button class="btn ghost" id="x">Ahora no</button>`);
   $('#sheet>svg').style.cssText='width:90px;height:90px;display:block;margin:0 auto';
   $('#x').onclick=closeSheet;$('#buy').onclick=()=>{S.coins-=TOOLS[t].price;S.inv[t]++;save();closeSheet();drawTools()};$('#ex').onclick=()=>exercise('un '+TOOLS[t].n.toLowerCase(),()=>{S.inv[t]++;save()},drawTools);return}
- clearHints();armed=t;selCell=-1;drawTools();applyLesson();$('#helpline').textContent=TOOLS[t].help});
-function consume(t){if(Lessons.demos[cur.lesson]?.item)cur.freeMode=true;if(cur.tools[t]>0){cur.tools[t]--;setTimeout(()=>$('#helpline').textContent=`Usaste un ${TOOLS[t].n.toLowerCase()} gratis de este nivel.`,50)}else{S.inv[t]--;setTimeout(()=>$('#helpline').textContent=`Usaste un ${TOOLS[t].n.toLowerCase()} de tu mochila (te quedan ${S.inv[t]}).`,50)}cur.helped=true;save()}
+ clearHints();armed=t;selCell=-1;drawTools();applyLesson();$('#helpline').textContent=TOOLS[t].help+(cur.tools[t]||!Number.isFinite(bagLeft())?'':' Mochila · '+bagLeft()+' de 3 usos.');});
+function consume(t){if(Lessons.demos[cur.lesson]?.item)cur.freeMode=true;if(cur.tools[t]>0){cur.tools[t]--;setTimeout(()=>$('#helpline').textContent=`Usaste un ${TOOLS[t].n.toLowerCase()} gratis de este nivel.`,50)}else{cur.bagUsed=(cur.bagUsed||0)+1;S.inv[t]--;setTimeout(()=>$('#helpline').textContent=`Usaste un ${TOOLS[t].n.toLowerCase()} de tu mochila (te quedan ${S.inv[t]}).`,50)}cur.helped=true;save()}
 async function toolTap(i){const t=armed;
  if(t==='guante'){const p=G.cells[i];if(!p||p.k==='r'){$('#helpline').textContent='Las rocas no se pueden mover.';return}
   if(selCell<0){selCell=i;const el=PE.get(p.id);el&&el.classList.add('sel');$('#helpline').textContent='Ahora toca una pieza pegada a esa.';return}
@@ -7683,7 +8374,7 @@ async function toolTap(i){const t=armed;
 function stats(){
  const levels=Object.keys(S.stats).filter(k=>Number.isSafeInteger(+k)&&+k>0&&S.stats[k]?.a)
   .sort((a,b)=>b-a).map(k=>({k:+k,played:S.stats[k].a,won:S.stats[k].w||0}));
- const games=GKEYS.map(k=>({k,played:S.ex[k].plays,won:S.ex[k].ok,level:Math.floor(S.ex[k].d)}))
+ const games=GKEYS.map(k=>({k,played:S.ex[k].plays,won:S.ex[k].ok,level:Challenges.status(k,S.ex[k]).ceiling}))
   .sort((a,b)=>b.played-a.played);
  const total=(list,field)=>list.reduce((sum,row)=>sum+row[field],0);
  const score=(n,unit)=>`<div><b>${fmt(n)}</b><small>${unit}</small></div>`;
@@ -7693,11 +8384,12 @@ function stats(){
    <span>Nivel ${row.k}</span>${winRatio(row)}
    <div class="pageMeter" aria-hidden="true"><i style="width:${Math.min(100,100*row.won/row.played)}%"></i></div></li>`;
  const gameRow=game=>`<li class="gameEntry"><span aria-hidden="true">${ICON[game.k]}</span>
-   <span>${GAMES[game.k].n}<small>${game.played?'Nivel '+game.level:'Por probar'}</small></span>
+   <span>${GAMES[game.k].n}<small>${game.played?'Hasta el nivel '+game.level:'Por probar'}</small></span>
    ${game.played?winRatio(game):''}</li>`;
  sheet(`<section class="logbook">
   <div class="plhead"><h2>Tu progreso</h2><button class="x" id="x">Cerrar</button></div>
   <div class="stats">${score(total(levels,'won'),'Victorias en la mina')}${score(total(games,'won'),'Ejercicios superados')}</div>
+  ${Descent.report(S).list.length?`<button class="roadSecondary" id="viewPace">Últimos intentos · ${metres(DEP())}</button>`:''}
   <h3>Juegos mentales</h3>
   <p>${count?'Has probado '+count+' de los '+games.length+' juegos.':'En Mente puedes ganar vidas y poderes jugando.'}</p>
   ${count?'<small>Ejercicios superados de los que has hecho</small>':''}
@@ -7712,6 +8404,44 @@ function stats(){
  </section>`);
  $('#x').onclick=closeSheet;
  $('#logTravel').onclick=()=>travel();
+ if($('#viewPace'))$('#viewPace').onclick=paceView;
+}
+
+// El resumen solo se guarda en el dispositivo. Copiar requiere una pulsación.
+function paceView(){
+ const {list,total,wins,quit,rescued,games,hardest}=Descent.report(S);
+ const level=list.length&&list[0].k!==list.at(-1).k?'Niveles '+list[0].k+' – '+list.at(-1).k:'Nivel '+(list[0]?.k||S.lvl);
+ const label=r=>r.quit?'Salida':r.win?'Victoria':'Derrota';
+ const report=[
+  `Mina Brillante ${APPV} · ${metres(DEP())} · ${level}`,
+  `${wins} victorias en ${total} intentos completos · ${quit} salidas`,
+  `${rescued} rescates (${games} con ejercicio) · ${Talents.invested(S.talents)} PE invertidos · ${Descent.total(Descent.active(S))} rangos de almas`,
+  ...list.map(r=>`N${r.k} · ${label(r)} · ${r.moves} jugadas${r.win?', '+r.left+' sobrantes':''} · ${r.pe} PE${r.aid?' · +'+r.aid+(r.bought?' con monedas':' con ejercicio'):''}${r.tools?' · mochila × '+r.tools:''}`)
+ ].join('\n');
+ sheet(`<section class="baseRoom logbook">
+   <div class="baseTop"><button id="x" class="homeBack">‹ Progreso</button><h2>Intentos</h2></div>
+   <div class="baseBank">${metres(DEP())} · ${level}</div>
+   <h3>${total?`Victorias · ${wins} de ${total}`:'Aún no has terminado un intento'}</h3>
+   <div class="paceMarks" aria-hidden="true">${list.map(r=>`<i class="${r.quit?'quit':r.win?'win':'loss'}">${r.quit?'–':r.win?'✓':'×'}</i>`).join('')}</div>
+   <p>${rescued?`Rescates con ejercicios · ${games}<br>Rescates con monedas · ${rescued-games}`:'Sin rescates en estos intentos.'}</p>
+   ${hardest?`<p>El nivel ${hardest[0]} fue el que más costó, con ${hardest[1]} ${hardest[1]===1?'derrota':'derrotas'}.</p>`:''}
+   <small>Se muestran hasta 20 intentos. El recuento excluye las repeticiones y las salidas voluntarias.</small>
+   <details><summary>Ver cada intento</summary><ul>${list.slice().reverse().map(r=>
+    `<li><span>Nivel ${r.k}<small>${r.moves} jugadas · ${r.pe} PE</small></span><strong>${label(r)}${r.aid?`<small>+${r.aid} mov.</small>`:''}</strong></li>`).join('')}</ul></details>
+   <button id="copyPace" class="roadSecondary">Copiar resumen</button>
+   <p class="roadNote" id="copyStatus" role="status">Solo se guarda en este dispositivo.</p>
+  </section>`);
+ $('#x').onclick=stats;
+ $('#copyPace').onclick=async()=>{
+  const text=$('#copyStatus');
+  try{await navigator.clipboard.writeText(report);text.textContent='Resumen copiado.'}
+  catch{
+   const box=document.createElement('textarea');
+   box.value=report;box.readOnly=true;box.rows=5;box.style.width='100%';
+   box.setAttribute('aria-label','Resumen de intentos');
+   text.replaceChildren(box);box.select();
+  }
+ };
 }
 
 const motionPref=matchMedia('(prefers-reduced-motion: reduce)');

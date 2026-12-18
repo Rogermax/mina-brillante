@@ -67,7 +67,8 @@ function preLevel(k,suggest=''){
  const draw=()=>{
   const po=passOpts(k),gifts=missionGifts(k,L,po),guard=po.guardian||0;
   const canBrowse=typeof k==='number'&&!duel&&S.lvl>1;
-  const recommend=L.bossHp&&!sample&&course().tree&&nextTalent(k);
+  const shield=shieldInfo(k,true),advice=!shield&&L.bossHp&&!duel&&course().tree;
+  const offer=advice&&battleOffer(k),recommend=offer?.target||advice&&nextTalent(k);
   const nm=(L.bossHp?['boss']:L.mech||[]).find(m=>MTIP[m]&&!S.seenM[m]);
   const goal={g:{...L.goals.gems},r:L.map.join('').replace(/[^123]/g,'').length,n:L.goals.gold||0};
   const chips=goalChips(goal,L).filter(([,n,id])=>id!=='b');
@@ -82,24 +83,26 @@ function preLevel(k,suggest=''){
      <span class="badge ${L.cls}">${CLS[L.cls]}</span><button class="x" id="x">Cerrar</button></div>
     ${duel&&k===trialLevel?`<div class="sampleTag">${samples[sample]} · ${sample==='regreso'?'63 PE invertidos':'Sin talentos'}</div>`:''}
     ${L.bossHp?guardCover(guard,L.bossHp):''}
+    ${shield?shieldView(shield):`
     ${chips.length?`<div class="goalrow plgoals">${chips.map(([s,n])=>`<div class="goal">${U(s)}${n}</div>`).join('')}</div>`:''}
     ${desc?`<p class="missionText">${desc}</p>`:''}
     <div class="missionNumbers"><b>${L.moves+po.extra} movimientos</b>${missionRecord(k,L)}</div>
     ${tip?`<div class="tip pltip">${tip}</div>`:''}
-    ${recommend?`<button id="beforeBoss" class="roadDiscovery">${attention()}<span><b>Tienes ${S.pe} ${S.pe===1?'punto':'puntos'} para mejorar</b><small>Ver ${recommend.name} antes del combate</small></span><i aria-hidden="true">›</i></button>`:''}
+    ${recommend?`<button id="beforeBoss" class="roadDiscovery">${attention()}<span><b>Tienes ${S.pe} ${S.pe===1?'punto':'puntos'} para mejorar</b><small>Ver ${recommend.name}${offer?' · '+offer.plan.cost+' PE':' antes del combate'}</small></span><i aria-hidden="true">›</i></button>`:''}
     ${gainRow(gifts.items)}
     ${powers.length?`<div class="gearLabel"><b>Mochila</b><span>Ayudas opcionales</span></div>
     <div class="boost plboost" style="--power-count:${powers.length}">${powers.map(id=>[id,BOO[id]]).map(([id,t])=>
      `<button class="bo ${sel.has(id)?'on':''}" data-b="${id}" aria-pressed="${sel.has(id)}">${U(t.s)}${t.n}<span class="n">${cta(id)}</span></button>`).join('')}</div>`:''}
     ${missionNumbers(k,L)}
-    <div class="missionPlay"><button class="btn green" id="go">Jugar</button></div>
+    <div class="missionPlay"><button class="btn green" id="go">Jugar</button></div>`}
     ${k===trialLevel?sampleSwitch():''}</section>`);
   $('#x').onclick=closeSheet;
-  if(recommend)$('#beforeBoss').onclick=()=>upgradeRoom(draw,k);
+  if(recommend)$('#beforeBoss').onclick=()=>offer?planView(k,offer,draw):upgradeRoom(draw,k);
   if(canBrowse){
    $('#levelPrev').onclick=()=>preLevel(k-1);
    $('#levelNext').onclick=()=>preLevel(k+1);
   }
+  if(shield){bindShield(k,shield,draw);return}
   document.querySelectorAll('.mission .bo').forEach(el=>el.onclick=()=>{
    const b=el.dataset.b;
    if(sel.has(b))sel.delete(b);
@@ -108,6 +111,7 @@ function preLevel(k,suggest=''){
    el.classList.toggle('on',sel.has(b));el.setAttribute('aria-pressed',String(sel.has(b)));el.querySelector('.n').textContent=cta(b);
   });
   $('#go').onclick=()=>{
+   if(shieldInfo(k))return draw();
    if(nm)S.seenM[nm]=1;
    const paid=[...sel];
    for(const id of paid)S.bo[id]--;

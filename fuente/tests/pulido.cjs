@@ -33,7 +33,7 @@ const wk=!!process.env.WEBKIT;
    await p.evaluate(()=>document.fonts.ready);
   };
   await go('?ensayo=1');
-  assert.equal(await p.evaluate(()=>window.MINA_WEB),'4.0');
+  assert.equal(await p.evaluate(()=>window.MINA_WEB),'4.1');
   // La lección no pierde estabilidad al revelar objetivos ni al cambiar el número de cifras.
   await start(1);await tap('#playCurrent');await still();
   const first=await box('#frame');
@@ -161,7 +161,8 @@ const wk=!!process.env.WEBKIT;
   // El imán gratuito se propone sin consumirlo y la pista se borra al armarlo.
   await start(92,'hints:true');
   await ev(`startLevel(92,[],false);
-    G.ice.fill(0);G.ice[55]=1;G.goal.i=1;
+    // El nivel también pide un color desde la 4.1. Ya se ha recogido.
+    G.goal.g={};G.ice.fill(0);G.ice[55]=1;G.goal.i=1;
     for(let i=0;i<56;i++)G.cells[i]={id:G.cells[i].id,k:'g',c:i%5};
     G.cells[1].c=0;cur.tools={pico:0,guante:0,iman:1};drawTools();
     applySnap(G.cells,true);drawIce();idle();void 0`);

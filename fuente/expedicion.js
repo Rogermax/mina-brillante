@@ -48,7 +48,7 @@ function parejas(st,d,done){
 }
 function makeChange(d){
  const count=d<3?2:d<7?3:d<12?4:5;
- const values=shuffle(Array.from({length:d<3?9:d<7?16:30},(_,i)=>i+1)).slice(0,count+4);
+ const values=shuffle(Array.from({length:d<3?9:d<5?16:30},(_,i)=>i+1)).slice(0,count+4);
  const solution=values.slice(0,count);
  return {values:shuffle(values),solution,count,target:solution.reduce((s,v)=>s+v,0)};
 }
@@ -185,18 +185,26 @@ function grantLife(){
  S.lives+=gain;regen();
  if(gain===2)return 'dos vidas';
 }
-function gameMenu(){
- const tile=k=>`<button data-game="${k}">${ICON[k]}<span><b>${GAMES[k].n}</b><small>${S.lamps.includes(k)?'✓ Farol encendido':'Nivel '+Math.floor(S.ex[k].d)}</small></span></button>`;
+function gameMenu(moves=false){
+ const tile=k=>{
+  const {tier}=Challenges.status(k,S.ex[k]);
+  const note=moves?'Nivel '+tier+' · +'+Challenges.reward(tier,rescueBonus())+' mov.':
+   S.lamps.includes(k)?'✓ Farol encendido':'Nivel '+tier;
+  return `<button data-game="${k}">${ICON[k]}<span><b>${GAMES[k].n}</b><small>${note}</small></span></button>`;
+ };
  return `<div class="gameMenu">${PRUEBAS.map(tile).join('')}</div>
  <details class="otherGames"><summary>Otros juegos (${GKEYS.length-PRUEBAS.length})</summary><div class="gameMenu">${GKEYS.filter(k=>!PRUEBAS.includes(k)).map(tile).join('')}</div></details>`;
 }
 function bindGames(fn){
  document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>fn(b.dataset.game));
 }
-function pickGame(reason,onPass,after,resume){
- sheet(`<button class="x" id="x">Salir</button><h2 class="mindTitle">Juegos</h2><p class="center">Para ganar ${reason}</p>${lanterns()}${gameMenu()}`);
+function pickGame(reason,onPass,after,resume,moves=false){
+ const title=moves?'Ganar movimientos':'Juegos';
+ sheet(`<section class="gameChoices"><button class="x" id="x">Volver</button><h2 class="mindTitle">${title}</h2>
+  <p class="center">${moves?'Elige un juego. Podrás ajustar su dificultad.':'Para ganar '+reason}</p>
+  ${moves?'':lanterns()}${gameMenu(moves)}</section>`);
  $('#x').onclick=()=>leaveExercise({resume,after});
- bindGames(id=>exercise(reason,onPass,after,resume,id));
+ bindGames(id=>exercise(reason,onPass,after,resume,id,false,moves));
 }
 function leaveExercise(R){
  run=null;closeSheet();

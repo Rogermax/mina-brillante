@@ -102,7 +102,7 @@ const engine=wk?'WebKit':'Chrome';
    }
   },previous);
   await p.goto(root+(preview?'?ensayo=1':''));await checkActive(1);
-  assert.equal(await p.evaluate(()=>window.MINA_WEB),'4.0');
+  assert.equal(await p.evaluate(()=>window.MINA_WEB),'4.1');
   assert.equal(await ev('S.style'),'cielo');
   assert.deepEqual(await nav(),[]);
   assert.equal(await locate('#ov').isVisible(),false);

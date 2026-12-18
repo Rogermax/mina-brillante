@@ -48,7 +48,7 @@ await click('[data-n=mind]');await click('#mindChoose');await click('[data-rewar
 await click('[data-reward=dyn]');await solve('cambio');assert.equal(await ev('S.inv.iman'),1);assert.equal(await ev('S.trips'),1);
 await click('#dailyLink');await click('#bEx');await click('#ok');assert.equal(await ev('S.bo.star'),2);
 await ev("startLevel(12,[],false);G.over=true;G.moves=0;void endLevel()");await click('#exm');await click('[data-game=parejas]');await click('#go');await click('.exq');await click('#exm');await solve('cambio');
-assert.equal(await ev('G.moves'),5);assert.equal(await ev('G.over'),false);
+assert.equal(await ev('G.moves'),4);assert.equal(await ev('G.over'),false);
 await ev("G.over=G.win=true;G.moves=0;G.used=8;void endLevel()");
 await click('#continueMap');assert.equal(await ev("S.records['0-12']"),8);
 await click('[data-n=mind]');await click('#mindChoose');await click('[data-game=ruta]');await click('#go');

@@ -77,6 +77,7 @@ function pauseGame(){
  };
 }
 function startLevel(k,boosters,helped,nInv=0){
+ if(shieldInfo(k))return preLevel(k);
  const L=k==='m'?marL(0):LV(k),po=passOpts(k);
  const lesson=learningLevel(k);
  const powerTier=availablePowers().length;
@@ -88,7 +89,7 @@ function startLevel(k,boosters,helped,nInv=0){
   extraMoves:po.extra,pow:po.pow,rockMinus:po.rockMinus,bias:po.bias,up:S.up||{},
   talents:po.talents,echo:po.echo,guardian:po.guardian
  });
- cur={k,L,helped,lesson,season:k==='e'?eventToken():null,extra:0,tools:toolsPerLevel(po.talents),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};
+ cur={k,L,helped,lesson,total:MINA.goalsLeft(G),season:k==='e'?eventToken():null,extra:0,tools:toolsPerLevel(po.talents),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};
  if(po.village?.pick)cur.tools.pico++;
  if(lesson===3)cur.lessonPick=toolCount('pico')>0;
  if(typeof k==='number'){

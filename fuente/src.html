@@ -264,12 +264,7 @@ body:has(#play:not([hidden])) .nav{display:none}
 .node.m .ball{background:conic-gradient(from 200deg,#f3e0ff,#5a0f8a,#d6a0ff,#2a0640,#e8c8ff,#5a0f8a,#f3e0ff);box-shadow:0 6px 0 #2a0640,0 0 28px #c084fc}
 .node.m .ball::before{background:radial-gradient(circle at 38% 30%,#fff 0 8%,#c084fc 30%,#7e22ce 62%,#2e0650)}
 .rib.my{background:linear-gradient(#c084fc,#6b21a8)!important;box-shadow:0 3px 0 #2e0650!important}
-.rbhead{display:flex;gap:12px;align-items:center;margin:6px 0}.lvbadge.rb{background:radial-gradient(circle at 35% 30%,#f3e0ff,#a855f7 50%,#4c1d95);color:#fff;box-shadow:0 0 18px #c084fc}
-.rbbox{background:#0004;border:2px dashed #a98ad6;border-radius:16px;padding:10px 12px;margin:10px 0}.rbbox.ok{border:3px solid #c084fc;background:#7e22ce44;box-shadow:0 0 22px #c084fc66}
-.rlist{display:grid;gap:8px}.rnode{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#0004;border-radius:16px;padding:8px}
-.rnode .orb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 30%,#7a5aa8,#3a2060 70%);border:3px solid #6a4a98}.rnode.has .orb{border-color:#c084fc;box-shadow:0 0 14px #c084fc}.rnode .orb svg{width:32px;height:32px}
-.rtx b{display:block;font:1.05rem 'Atkinson Hyperlegible',sans-serif;font-weight:400}.rtx b small{color:#e9c8ff;font:700 .8rem 'Atkinson Hyperlegible',sans-serif}.rtx>small{display:block;color:var(--mute);line-height:1.3}.rtx>small b{display:inline;font:inherit;color:#c8f7d0}
-.rbuy{width:auto;padding:8px 12px;margin:0;display:flex;align-items:center;gap:4px}.rbuy svg{width:18px;height:18px}.mx{font-style:normal;color:var(--gold);font-weight:700}
+.mx{font-style:normal;color:var(--gold);font-weight:700}
 .rbfx{position:fixed;inset:0;z-index:70;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle,#c084fc88,#0000 60%);animation:rbf 2.6s ease-out forwards}
 .rbfx div{display:grid;justify-items:center;font:3rem 'Atkinson Hyperlegible',sans-serif;color:#fff;text-shadow:0 0 20px #c084fc,0 4px 0 #4c1d95;animation:rbz 2.6s cubic-bezier(.2,1.6,.4,1) forwards}.rbfx span{font-size:4rem;color:#f3e0ff}
 @keyframes rbf{80%{opacity:1}100%{opacity:0}}@keyframes rbz{0%{transform:scale(.2)}20%{transform:scale(1.1)}30%,100%{transform:scale(1)}}
@@ -329,7 +324,6 @@ body:has(#play:not([hidden])) .nav{display:none}
 .sheet{position:relative}.exq{position:absolute;top:12px;right:12px;margin:0;font-size:.85rem!important;padding:6px 12px!important}
 .onb{display:grid;gap:10px;margin:10px 0 16px}.oc{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;background:#0004;border-radius:18px;padding:12px}.oc svg{width:60px;height:60px}.oc b{font:1.3rem 'Atkinson Hyperlegible',sans-serif;font-weight:400}.oc p{margin:4px 0 0;font-size:1.1rem;line-height:1.3}
 .nb.lk{opacity:.55}.nb .nlk{position:absolute;top:2px;right:calc(50% - 24px);width:20px;height:20px}.nb .nlk svg{width:20px;height:20px}
-.pts.alm{border-color:#c084fc}.pts.alm b{color:#e9c8ff}.rbx i{background:linear-gradient(90deg,#a855f7,#f3e0ff)!important}
 .pc.hint{filter:drop-shadow(0 0 10px #fff27a) drop-shadow(0 0 4px #fff)}
 @media (max-height:700px){.tools button{min-height:56px!important;padding:4px 8px!important}.tools svg{width:28px!important;height:28px!important}.hud{padding:4px 0}.top{margin:6px 0}}
 .helpline{font-size:1.05rem;color:#fff;opacity:.9}
@@ -461,7 +455,7 @@ function load(data){let d=data&&data.stars?data:null;if(!d)try{const raw=Journey
  if(!S.homeVersion&&(S.tren.wins||S.tren.brain))S.trainKnown=true;
  if(S.homeVersion!==2&&d&&S.lvl>10)S.eventsKnown=true;
  S.homeVersion=2;
- S.rt=S.rt||{};S.rp=S.rp||0;S.rb=S.rb||0;S.inv=Object.assign({guante:0,pico:0,iman:0},S.inv);S.pets=S.pets||{};S.frames=S.frames||{};S.up=S.up||{};S.seenM=S.seenM||{};setMax()}
+ S.rt=S.rt||{};Descent.migrate(S);S.rp=S.rp||0;S.rb=S.rb||0;S.inv=Object.assign({guante:0,pico:0,iman:0},S.inv);S.pets=S.pets||{};S.frames=S.frames||{};S.up=S.up||{};S.seenM=S.seenM||{};setMax()}
 function regen(){if(S.lives>=MAXL){S.lifeT=0;return}if(!S.lifeT)S.lifeT=Date.now()+REGEN;while(S.lives<MAXL&&Date.now()>=S.lifeT){S.lives++;S.lifeT+=REGEN}if(S.lives>=MAXL)S.lifeT=0}
 function newDay(){if(S.exDay!==today()){S.exDay=today();S.exDone=0}}
 const st=k=>S.stats[k]||(S.stats[k]={a:0,w:0,wh:0,ah:0});
@@ -524,7 +518,7 @@ document.addEventListener('keydown',e=>{
  if($('#ov').hidden){
   if(!$('#play').hidden)pauseGame();
  }else if(!$('#railScreen')){
-  const back=$('#sheet .baseRoom #x,#sheet .mission #x,#sheet .travel #x,#sheet #stay,#sheet #resumeLevel');
+  const back=$('#sheet .soulRoom #x,#sheet .soulRoom #no,#sheet .exerciseIntro #x,#sheet .gameChoices #x,#sheet .baseRoom #x,#sheet .mission #x,#sheet .travel #x,#sheet #stay,#sheet #resumeLevel');
   if(back){e.preventDefault();back.click();if(!$('#map').hidden)$('#playCurrent')?.focus({preventScroll:true})}
  }
 });
@@ -799,7 +793,7 @@ async function endLevel(){
   G.score=Math.round((G.score+10*left*(a.ahorro||0))*(1+.02*(a.brillo||0)));setScore(G.score);
   const frac=left/cur.L.moves,tt=starT(cur.k),score=G.score,stars=tt?(score>=tt[1]?3:score>=tt[0]?2:1):(frac>=.3?3:frac>=.12?2:1);
   S.best=S.best||{};const best=S.best[cur.k]||0,rec=cur.k!=='t'&&score>best;if(rec)S.best[cur.k]=score;
-  const k=cur.k,dbl=1,hm=cur.L.cls==='M'?3:cur.L.cls==='H'?2.5:1,levelCoins=Math.round((12+8*stars)*hm*(1+.25*rank('oro'))*(1+.5*rr('r_oro'))*dbl);
+  const k=cur.k,dbl=1,hm=cur.L.cls==='M'?3:cur.L.cls==='H'?2.5:1,levelCoins=Math.round((12+8*stars)*hm*(1+.25*rank('oro'))*(1+.25*rr('r_oro'))*dbl);
   const firstGold=typeof k==='number'&&G.used<=goldTarget(k,cur.L)&&!(S.records[goldKey(k)]<=goldTarget(k,cur.L));
   const award=Talents.earnings(a,levelCoins,rush,cur.L,stars,k<S.lvl,firstGold);
   const base=award.base+(typeof k==='number'&&Rail.finished(S.tren)>=2?10:0);rush=award.rush;S.coins+=base+rush;S.streak++;S.bestStreak=Math.max(S.bestStreak||0,S.streak);const newSt=typeof k==='number'?Math.max(0,stars-(S.stars[k]||0)):0;addPE(newSt*dbl);
@@ -807,41 +801,44 @@ async function endLevel(){
   let evTxt='';if(k==='d'&&S.dDone!==today()){S.dDone=today();S.rp=(S.rp||0)+1;S.coins+=50;S.stamps=(S.stamps||0)+1;evTxt='Reto del día superado: +1 alma, +50 monedas y un sello.';if(S.stamps%7===0){S.frames=S.frames||{};if(!S.frames.campeon){S.frames.campeon=1;evTxt+=' ¡7 sellos! Desbloqueas el marco de campeón (en la Tienda).'}else{S.coins+=300;evTxt+=' ¡7 sellos! +300 monedas.'}}}
   if(k==='w'&&S.wDone!==weekN()){S.wDone=weekN();S.rp=(S.rp||0)+2;S.coins+=300;S.troph=(S.troph||0)+1;evTxt='¡Jefe semanal derrotado! +2 almas, +300 monedas y un trofeo.'}
   if(k==='s'){if((S.sec||0)<10){S.sec=(S.sec||0)+1;S.rp=(S.rp||0)+1;S.coins+=60;evTxt=`Mina secreta: +1 alma y +60 monedas (${S.sec} de 10).`}else{S.coins+=30}}
-  if(typeof k==='number'){const s=st(k);s.w++;if(cur.helped||cur.extra)s.wh++;S.stars[k]=Math.max(S.stars[k]||0,stars);if(k===S.lvl)S.lvl=k+1}
+  if(typeof k==='number'){
+   rememberAttempt(true,left);const s=st(k);s.w++;if(cur.helped||cur.extra)s.wh++;S.stars[k]=Math.max(S.stars[k]||0,stars);if(k===S.lvl){delete S.trouble;S.lvl=k+1}}
   if(typeof k==='number'||EVK.includes(k))railwayEarn('wins');
   cur.settling=false;cur.closed=true;save();hud();
   victory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGold,prev});
  }
- else{const offer=G.talents.rescate?7:5,price=G.talents.canje?96:120;const left=MINA.goalsLeft(G),chips=goalChips(G.goal,cur.L).filter(c=>c[1]>0);const near=left<=Math.max(3,Math.ceil(.15*(cur.total||left+10)));
-  sheet(`<h2>${near?'¡Casi lo tienes!':'Sin movimientos'}</h2><p class="center big">Te falta:</p><div class="goalrow">${chips.map(([s,n])=>`<div class="goal">${U(s)}${n}</div>`).join('')}</div>
-   <button class="btn blue" id="exm">+${offer} movimientos<small>con un juego mental a tu ritmo</small></button>
-   ${cur.bought?'<p class="center sub">Ya compraste movimientos en este nivel. Ahora solo con un ejercicio.</p>':`<button class="btn" id="buy" ${S.coins<price?'disabled':''}>+5 movimientos<small>por ${price} monedas, una vez por nivel (tienes ${S.coins})</small></button>`}
-   <button class="btn ghost" id="give">Rendirse (pierdes una vida)</button>${cur.k===trialLevel?sampleSwitch():''}`);
-  const more=(n=5)=>{MINA.addMoves(G,n);cur.extra++;save();hudPlay();idle()};
-  $('#exm').onclick=()=>exercise(offer+' movimientos más',()=>more(offer),null,true);
-  const bb=$('#buy');if(bb)bb.onclick=()=>{S.coins-=price;cur.bought=1;hud();closeSheet();more()};
-  $('#give').onclick=()=>{closeSheet();lose()}}}
+ else outOfMoves();
+}
 function storeUnusedTools(){
  if(!has('cinturon')||!cur?.tools||cur.k==='t')return;
  for(const t in cur.tools)if(cur.tools[t]>0){S.inv[t]=(S.inv[t]||0)+1;cur.tools[t]=0}
 }
-function lose(){if(cur)cur.closed=true;if(G?.over)storeUnusedTools();const back=retBoost();S.lives=Math.max(0,S.lives-1);regen();S.streak=0;save();backToMap();if(back)setTimeout(()=>bang(`${back} ayuda${back>1?'s':''} sin usar vuelve${back>1?'n':''} a tu mochila`),300)}
+function rememberAttempt(win,left=0){
+ if(sample||!G||!cur||cur.closed)return;
+ Descent.log(S,cur.k,{win,quit:!G.over,moves:G.used,left,aid:cur.aid||0,bought:!!cur.bought,
+  pe:Talents.invested(S.talents),tools:cur.bagUsed||0});
+}
+function lose(){
+ rememberAttempt(false);
+ if(cur?.k===S.lvl&&G?.over)S.trouble={d:DEP(),k:S.lvl,n:attemptsHere(S.lvl)+1};
+ if(cur)cur.closed=true;if(G?.over)storeUnusedTools();const back=retBoost();S.lives=Math.max(0,S.lives-1);regen();S.streak=0;save();backToMap();if(back)setTimeout(()=>bang(`${back} ayuda${back>1?'s':''} sin usar vuelve${back>1?'n':''} a tu mochila`),300)}
 function backToMap(){G=null;clearTimeout(hintT);$('#play').hidden=true;$('#map').hidden=false;closeSheet();drawMap();scrollCur()}
 
 /* ---------- exercises (instead of ads) ---------- */
 let run=null;
-function exercise(reason,onPass,after,resume,id,fromHub=false){
+function exercise(reason,onPass,after,resume,id,fromHub=false,moves=false){
  newDay();
- if(!id)return pickGame(reason,onPass,after,resume);
- const g=GAMES[id];
- run={id,i:0,ok:0,n:g.rounds,d:S.ex[id].d,d0:S.ex[id].d,onPass,after,resume,reason,fromHub};
- sheet(`<h2>${g.n}</h2><div class="intro">${ICON[id]}</div><p class="center sub"><b>${g.area}</b> · nivel ${Math.floor(run.d)}</p><p class="big">${g.how}</p><p class="center">Acierta ${Math.floor(run.n/2)+1} de ${run.n} rondas para ganar <b>${reason}</b>.</p><button class="btn green" id="go">Empezar</button><button class="btn ghost" id="x">Volver</button>`);
- $('#x').onclick=()=>{run=null;if(fromHub)after();else pickGame(reason,onPass,after,resume)};$('#go').onclick=nextRound}
+ if(!id)return pickGame(reason,onPass,after,resume,moves);
+ const {tier}=Challenges.status(id,S.ex[id]);
+ run={id,i:0,ok:0,n:GAMES[id].rounds,tier,moves,bonus:moves?rescueBonus():rank('rescate')?2:0,onPass,after,resume,reason,fromHub};
+ introExercise();
+}
 function nextRound(){if(!run)return;if(run.i>=run.n)return finishEx();const tok=run;
  $('#sheet').innerHTML=`<button class="x exq" id="x">Salir</button><div class="prog" style="padding-right:70px;min-height:46px">${GAMES[run.id].n} · ronda ${run.i+1} de ${run.n}</div><div class="stage" id="stage" data-game-id="${run.id}"></div><div class="fb" id="fb" aria-live="polite"></div>`;
  $('#ov').scrollTop=0;$('.exq').onclick=()=>leaveExercise(run);
  let st=$('#stage'),tries=0;do{GAMES[run.id].round(st,Math.floor(run.d),(ok,msg)=>{if(run===tok&&st===$('#stage')&&!st.dataset.answered){st.dataset.answered=1;resEx(ok,msg)}});tries++}while(tries<6&&['serie','balanza','logica','reloj','calc'].includes(run.id)&&st.textContent===run.last&&(st.innerHTML=''||true));run.last=st.textContent}
-function resEx(ok,msg){run.i++;if(ok){run.ok++;run.d=Math.min(30,run.d+.34)}else run.d=Math.max(1,run.d-1);
+function resEx(ok,msg){
+ run.i++;if(ok)run.ok++;
  const f=$('#fb'),tok=run,last=run.i===run.n;
  // El último acierto ya cuenta si se cierra la pestaña durante el aplauso.
  if(last){
@@ -851,7 +848,7 @@ function resEx(ok,msg){run.i++;if(ok){run.ok++;run.d=Math.min(30,run.d+.34)}else
  f.className='fb '+(ok?'ok':'no');
  f.textContent=ok?(last?'¡Reto superado!':pick(['¡Muy bien!','¡Correcto!','¡Eso es!'])):(msg||'Esta vez no.');
  if(ok){
-  if(last&&run.ok<=run.n/2)f.textContent='¡Último acierto!';
+  if(last&&!run.result.pass)f.textContent='¡Último acierto!';
   const waitTime=last?1650:1180;
   if(!RM)f.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{delay:200,duration:280,fill:'backwards',easing:'ease-out'});
   tone(659,.18,'sine',.055,.16);tone(880,.24,'sine',.055,.27);
@@ -861,8 +858,10 @@ function resEx(ok,msg){run.i++;if(ok){run.ok++;run.d=Math.min(30,run.d+.34)}else
   $('#nx').onclick=()=>{if(run===tok)nextRound()};
  }
 }
-function scoreExercise(R){const s=S.ex[R.id],pct=R.ok/R.n,pass=pct>.5;
- s.d=R.d;s.plays++;if(pass)s.ok++;s.hist.push({t:today(),p:Math.round(pct*100)});if(s.hist.length>40)s.hist.shift();
+function scoreExercise(R){
+ const s=S.ex[R.id],pct=R.ok/R.n,pass=R.ok>=R.required;
+ const opened=Challenges.record(s,R.id,R.tier,pass);
+ s.plays++;if(pass)s.ok++;s.hist.push({t:today(),p:Math.round(pct*100),tier:R.tier});if(s.hist.length>40)s.hist.shift();
  let trip='',pe=2+rank('sabio');
  if(pass){
   newDay();S.exDone++;railwayEarn('brain');
@@ -875,33 +874,48 @@ function scoreExercise(R){const s=S.ex[R.id],pct=R.ok/R.n,pass=pct>.5;
   if(bonus.coins)trip+=' +'+bonus.coins+' monedas.';
   if(bonus.bomb){const b=powerOpen('bomb')?'bomb':bestPrize();giveItem(b,1);trip+=' +1 '+ITEMN[b]+'.'}
   if(bonus.star){const b=bestPrize();giveItem(b,1);trip+=' +1 '+ITEMN[b]+'.'}
-  R.reason=R.onPass()||R.reason;winS();
+  if(R.moves)R.onPass(Challenges.reward(R.tier,R.bonus));
+  else R.reason=R.onPass()||R.reason;
+  winS();
  }
  save();hud();
- return {pass,pe,trip};
+ return {pass,pe,trip,opened};
 }
 function finishEx(){
- const R=run,{pass,pe,trip}=R.result;run=null;
+ const R=run,{pass,pe,trip,opened}=R.result;run=null;
+ const up=opened?`<p class="tierUnlock">Nivel ${R.tier+1} disponible · +${Challenges.reward(R.tier+1,R.bonus)} movimientos al rescatar</p>`:'';
  if(R.fromHub==='starter'&&pass){
   const item=R.reward||'vida',power=powerOpen(item);
   sheet(`<section class="baseRoom">
     <div class="starterPerk">${U(prizeIcon(item))}<h2>¡Has ganado ${R.reason}!</h2>
-    <p>${R.ok} de ${R.n} aciertos · +${pe} puntos de esfuerzo</p></div>
+    <p>${R.ok} de ${R.n} aciertos · +${pe} puntos de esfuerzo</p>${up}</div>
     <button class="roadPlay" id="ok">${power?'Preparar '+article(item):actionText(S.lvl)}</button>
     <button class="roadLink" id="toMap">Ver niveles</button></section>`);
   $('#ok').onclick=()=>{closeSheet();power?preLevel(S.lvl,item):launchCampaign()};
   $('#toMap').onclick=closeSheet;return;
  }
- const d1=Math.floor(R.d),d0=Math.floor(R.d0);
- sheet(`<h2>${pass?'¡Conseguido!':R.ok>=R.n/2-1?'¡Casi!':'Esta vez no'}</h2><div class="res"><p>Aciertos: <b>${R.ok} de ${R.n}</b></p><p>${pass?`Ganas ${R.reason} y ${pe} puntos de esfuerzo.</p><p>${trip}`:'Hacía falta acertar más de la mitad. Puedes probar con otro ejercicio.'}</p><p class="sub">${d1>d0?`Subes a dificultad ${d1} en ${GAMES[R.id].n}.`:d1<d0?`El próximo será algo más fácil.`:''}</p></div>
-  ${pass?`<button class="btn green" id="ok">${R.fromHub==='rail'?'Volver al tren':R.fromHub?'Volver a Mente':'Seguir'}</button>${R.fromHub?'<button class="btn ghost" id="toMap">Ver niveles</button>':''}`:`<button class="btn blue" id="re">Probar otro ejercicio</button><button class="btn ghost" id="ok">Dejarlo</button>`}`);
+ const less=!pass&&R.tier>1;
+ sheet(`<section class="exerciseResult">
+  <h2>${pass?'¡Conseguido!':R.ok>=R.required-1?'¡Casi!':'Esta vez no'}</h2>
+  <div class="res"><p>${GAMES[R.id].n} · Nivel ${R.tier}</p><p>${R.ok} de ${R.n} aciertos</p>
+  ${pass?`<p class="tierPrize">Ganas ${R.reason} y ${pe} PE.</p><p>${trip}</p>${up}`:
+    `<p>Hacían falta ${R.required} aciertos. ${R.moves?'Conservas tu rescate.':'Puedes volver a intentarlo.'}</p>`}</div>
+  ${pass?`<button class="btn green" id="ok">${R.fromHub==='rail'?'Volver al tren':R.fromHub?'Volver a Mente':'Seguir'}</button>
+   ${R.fromHub?'<button class="btn ghost" id="toMap">Ver niveles</button>':''}`:
+   `${less?`<button class="btn green" id="tryLower">Probar el nivel ${R.tier-1}${R.moves?' · +'+Challenges.reward(R.tier-1,R.bonus)+' mov.':''}</button>`:''}
+   <button class="btn blue" id="re">Probar otro ejercicio</button><button class="btn ghost" id="ok">Volver</button>`}
+ </section>`);
  if($('#toMap'))$('#toMap').onclick=closeSheet;
- if(!pass)$('#re').onclick=()=>R.fromHub?R.after():exercise(R.reason,R.onPass,R.after,R.resume);
- $('#ok').onclick=()=>{closeSheet();if(pass&&R.fromHub==='rail')openRail();else if(R.after)R.after();else if(R.resume&&G&&G.over&&!G.win)endLevel()}}
+ if(less)$('#tryLower').onclick=()=>{
+  run={...R,i:0,ok:0,result:null,tier:R.tier-1};introExercise();
+ };
+ if(!pass)$('#re').onclick=()=>R.fromHub?R.after():pickGame(R.reason,R.onPass,R.after,R.resume,R.moves);
+ $('#ok').onclick=()=>{closeSheet();if(pass&&R.fromHub==='rail')openRail();else if(R.after)R.after();else if(R.resume&&G&&G.over&&!G.win)endLevel()};
+}
 
 /* ---------- v6: niveles sin fin, renacer, maratón, navegación, feedback ---------- */
-const APPV=window.MINA_WEB||'4.0';
-const DEP=()=>{const r=S.rb||0;return S.vd==null?r:Math.min(r,S.vd)};
+const APPV=window.MINA_WEB||'4.1';
+const DEP=()=>Descent.depth(S);
 function goDepth(d){if(d===DEP())return;S.dp=S.dp||{};S.dp[DEP()]={lvl:S.lvl,stars:S.stars,best:S.best||{}};const t=S.dp[d]||{lvl:d===0?Math.max(31,(S.maxLvl||30)+1):31,stars:{},best:{}};
  S.vd=d;S.lvl=t.lvl;S.stars=t.stars;S.best=t.best;save();drawMap();window.scrollTo(0,0);setTimeout(scrollCur,50);bang(d?`Profundidad ${d}`:'Superficie')}
 const DSET=d=>{const a=d&&typeof DEPTH!=='undefined'?DEPTH[((d-1)%3)+1]:null;return a&&a.length?a:LEVELS};
@@ -909,7 +923,11 @@ const EVK=['d','w','s'];
 const dayN=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),weekN=()=>Math.floor((dayN()+3)/7);
 const evPool=t=>{const o=[];if(typeof DEPTH!=='undefined')for(const d of [1,2,3])(DEPTH[d]||[]).forEach(L=>{if(t==='w'?(L.cls==='H'&&L.bossHp):L.cls==='N')o.push(L)});return o.length?o:LEVELS.slice(30).filter(L=>t==='w'?L.cls==='H':L.cls==='N')};
 function evLevel(k){if(k==='s'){const a=DSET(3),i=Math.min(a.length-1,40+((S.sec||0)%10));return a[i]}const p=evPool(k),n=k==='d'?dayN():weekN()*7+3;return p[(Math.imul(n,2654435761)>>>0)%p.length]}
-const LV=k=>{if(k==='e')return Seasons.level(Seasons.visit(S));if(k==='t')return S.custom;if(EVK.includes(k))return evLevel(k);const d=DEP(),a=DSET(d),n=a.length;if(k<=n)return a[k-1];const span=a===LEVELS?Math.min(100,n-30):Math.min(30,n),st=n-span+1;return a[st-1+((k-n-1)%span)]};
+const LV=k=>{if(k==='e')return Seasons.level(Seasons.visit(S));if(k==='t')return S.custom;if(EVK.includes(k))return evLevel(k);const d=DEP(),a=DSET(d),n=a.length;
+ const span=a===LEVELS?Math.min(100,n-30):Math.min(30,n);
+ const raw=a[k<=n?k-1:n-span+((k-n-1)%span)];
+ return raw?Descent.board(raw,k,d,CURVE):raw;
+};
 const lvTitle=k=>k==='e'?'Etapa del evento':k==='d'?'Reto del día':k==='w'?'Reto semanal':k==='s'?`Mina secreta ${Math.min(10,(S.sec||0)+1)}`:k==='t'?'Nivel de prueba':`Nivel ${k}`;
 const MNAMES=['Gruta de Amatista','Mina del Zafiro','Abismo de Rubí','Galería Esmeralda','Veta de Topacio','Cripta de Diamante','Corazón del Volcán','Lago Subterráneo','Templo Olvidado','Mina del Eco'];
 const ROM=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X'][n]||String(n);
@@ -920,20 +938,13 @@ function mineList(){const d=DEP(),o=d?[]:MINES.slice(0,3),top=Math.max(S.lvl,1)+
  for(let i=o.length;!o.length||o[o.length-1].b<top;i++){const L=LV(i*10+2)||{},mm=(L.mech||['rocks'])[0];seen[mm]=(seen[mm]||0)+1;o.push({n:(MECHN[mm]||'Mina')+(seen[mm]>1?' '+ROM(seen[mm]):''),a:i*10+1,b:i*10+10,mech:[...new Set([...(L.mech||[]),...((LV(i*10+7)||{}).mech||[])])]})}
  return o.filter(m=>m.a<=Math.max(S.lvl,1)+9)}
 /* renacer */
-const RTREE=[
- {id:'r_mov',n:'Paso firme',ic:'s-boot',max:5,cost:[1,1,2,2,3],d:'Más movimientos en todos los niveles.',e:r=>r?`+${r} movimiento${r>1?'s':''} en cada nivel`:'Sin movimientos extra'},
- {id:'r_pow',n:'Mano experta',ic:'s-dynH',max:3,cost:[2,3,4],d:'Los poderes salen con grupos más pequeños.',e:r=>['Cohete con 5, bomba con 7, estrella con 9','Cohete con 4','Cohete con 4 y bomba con 6','Cohete con 4, bomba con 6, estrella con 8'][r]},
- {id:'r_ini',n:'Bolsa del veterano',ic:'s-bomb',max:3,cost:[2,3,4],d:'Empiezas cada nivel con poderes puestos.',e:r=>['Nada extra al empezar','Un cohete ya puesto en el tablero en cada nivel, gratis','Cohete y bomba ya puestos, gratis','Cohete, bomba y estrella ya puestos, gratis'][r]},
- {id:'r_roca',n:'Martillo antiguo',ic:'s-pico',max:2,cost:[2,4],d:'Las rocas aguantan menos golpes.',e:r=>r?`Las rocas tienen ${r} golpe${r>1?'s':''} menos`:'Rocas normales'},
- {id:'r_suerte',n:'Olfato de minero',ic:'s-star',max:3,cost:[1,2,3],d:'Caen más gemas de las que necesitas.',e:r=>r?`+${8*r}% de gemas útiles`:'Gemas al azar'},
- {id:'r_oro',n:'Fortuna',ic:'s-coin',max:2,cost:[1,2],d:'Más monedas en todo.',e:r=>r?`+${50*r}% de monedas`:'Monedas normales'}];
-const rr=id=>(S.rt&&S.rt[id])||0;
-const RBREQ=()=>30;
-const canRebirth=()=>DEP()===(S.rb||0)&&S.lvl>RBREQ();
+const rr=id=>Descent.active(S)[id]||0;
+const canRebirth=()=>Descent.canReset(S);
 function passOpts(k){
  if(k==='e')return {pow:[5,7,9],rockMinus:0,bias:0,extra:0,ini:[],kit:true};
- if(EVK.includes(k)){const d=(LV(k)||{}).d||0;return{pow:[5,7,9],rockMinus:0,bias:0,extra:Math.min(d,3),ini:d>=1?['dyn']:[],kit:true}}const p=rr('r_pow'),ini=['dyn','bomb','star'].slice(0,rr('r_ini'));
- const base={pow:[p>=1?4:5,p>=2?6:7,p>=3?8:9],rockMinus:rr('r_roca'),bias:.08*rr('r_suerte'),extra:k==='t'?0:rank('botas')+rr('r_mov'),ini};
+ if(EVK.includes(k)){const d=(LV(k)||{}).d||0;return{pow:[5,7,9],rockMinus:0,bias:0,extra:Math.min(d,3),ini:d>=1?['dyn']:[],kit:true}}
+ const base=Descent.base(S,talents());
+ if(k==='t')base.extra=0;
  if(typeof k!=='number')return base;
  const L=LV(k),po=Rail.gear(S,k,L,Talents.campaign(S,k,DEP(),L,base));
  po.village=Journey.benefits(villageState,L);
@@ -945,18 +956,6 @@ function passOpts(k){
  else po.village.star=0;
  return po;
 }
-function altar(){const req=RBREQ(),ok=canRebirth(),gain=8+Math.max(0,Math.floor((S.lvl-1-req)/5)),A=n=>`${n} ${n===1?'alma':'almas'}`;
- const row=t=>{const r=rr(t.id),c=t.cost[r],can=r<t.max&&S.rp>=c;return`<div class="rnode ${r?'has':''}"><span class="orb">${U(t.ic)}</span><div class="rtx"><b>${t.n} <small>${r}/${t.max}</small></b><small>${t.e(r)}${r<t.max?` → <b>${t.e(r+1)}</b>`:''}</small></div>${r<t.max?`<button class="btn ${can?'':'ghost'} rbuy" data-r="${t.id}" ${can?'':'disabled'}>${c} ${U('s-alma')}</button>`:'<em class="mx">Máx.</em>'}</div>`};
- const pr=Math.min(1,(S.lvl-1)/req);
- sheet(`<button class="x" id="x">Cerrar</button><h2>Renacer</h2>
-  <div class="rbhead"><span class="lvbadge rb">${S.rb||0}</span><div style="flex:1"><b>${S.rb?`Renacido ${S.rb} ${S.rb>1?'veces':'vez'}`:'Aún no has renacido'}</b><div class="xp rbx"><i style="width:${pr*100}%"></i></div><small class="sub" style="margin:0;display:block">${DEP()<(S.rb||0)?'Estás en una mina anterior: baja a tu profundidad más honda para renacer.':ok?'¡Ya puedes renacer!':`Nivel ${S.lvl-1} de ${req} para poder bajar más hondo`}</small></div><div class="pts alm"><b>${S.rp||0}</b><small>${(S.rp||0)===1?'alma':'almas'}</small></div></div>
-  ${ok?`<div class="rbbox ok"><p><b>¡Puedes renacer!</b> Bajas a la profundidad ${(S.rb||0)+1}: una mina nueva, con niveles, mecánicas y jefes distintos. Ganas <b>${A(gain)}</b> y las pasivas son para siempre.</p><button class="btn" id="reb">Renacer ahora</button></div>`:''}
-  <h3 class="center" style="margin:10px 0 6px">Pasivas para siempre</h3><div class="rlist">${RTREE.map(row).join('')}</div>
-  <div class="rbbox"><p class="sub" style="margin:0">Al renacer no repites nada: bajas a una mina más profunda con niveles nuevos, más mecánicas (hielo, lava, cadenas, camaleones) y jefes más duros. Conservas el árbol, el tren, las herramientas, las monedas y las mascotas. Las almas compran pasivas para no atascarte allí abajo. También dan almas el maratón, los retos y la mina secreta.</p></div>`);
- $('#x').onclick=closeSheet;
- document.querySelectorAll('.rbuy').forEach(b=>b.onclick=()=>{const t=RTREE.find(x=>x.id===b.dataset.r),r=rr(t.id);if(r>=t.max||S.rp<t.cost[r])return;S.rp-=t.cost[r];S.rt[t.id]=r+1;save();winS();bang('¡'+t.n+'!');const sc=$('#ov').scrollTop;altar();$('#ov').scrollTop=sc});
- const b=$('#reb');if(b)b.onclick=()=>{sheet(`<h2>¿Renacer?</h2><p class="center big">Bajas a la profundidad ${(S.rb||0)+1}: niveles nuevos desde el 1, con mecánicas y jefes distintos.</p><p class="center">Conservas: árbol, herramientas, monedas, ayudas y ejercicios.<br>Ganas: <b>${A(gain)}</b>.</p><button class="btn" id="yes">Sí, renacer</button><button class="btn ghost" id="no">Todavía no</button>`);
-  $('#no').onclick=altar;$('#yes').onclick=()=>{S.maxLvl=Math.max(S.maxLvl||0,S.lvl-1);S.dp=S.dp||{};S.dp[S.rb||0]={lvl:S.lvl,stars:S.stars,best:S.best||{}};S.rb=(S.rb||0)+1;S.vd=S.rb;S.rp=(S.rp||0)+gain;S.lvl=1;S.stars={};S.best={};S.streak=0;needScroll=true;save();closeSheet();rebirthFx();altar()}}}
 function rebirthFx(){const d=document.createElement('div');d.className='rbfx';d.innerHTML=`<div><b>¡Profundidad ${S.rb}!</b><span>${S.rb*300+300} m</span></div>`;document.body.appendChild(d);winS();setTimeout(()=>d.remove(),2600)}
 /* maratón */
 const marL=t=>{const k=t<3?[12,13,16][t]:Math.min(230,31+(t-3)*4),B=LV(k),L=JSON.parse(JSON.stringify(B)),f=t<3?.5:.7;if(L.goals.gems)for(const c in L.goals.gems)L.goals.gems[c]=Math.max(5,Math.round(L.goals.gems[c]*f));L.cls='N';L.moves=t<3?B.moves:Math.max(8,Math.round(B.moves*.75));return L};
@@ -969,8 +968,8 @@ function marNext(){railwayEarn('wins');const t=++cur.mar.t,left=Math.min(5,G.mov
  build();applySnap(G.cells,true);hudPlay(0);$('#crackL').innerHTML='';drawIce();idle();$('#helpline').textContent=`Maratón · tramo ${t+1} · récord ${S.marBest||0}`;bang(`¡Tramo ${t+1}!${gift}`,'big');save();hud()}
 function marEnd(){const t=cur.mar.t;if(!t&&!cur.mar.paid){S.coins+=10;cur.mar.paid=true}const rec=t>(S.marBest||0),pe=rec?t-(S.marBest||0):0;if(rec){S.marBest=t;addPE(pe)}save();
  sheet(`<h2>${rec?'¡Nuevo récord!':'Fin del maratón'}</h2><div class="res"><p>Tramos superados: <b>${t}</b></p><p>Récord: <b>${S.marBest||0}</b></p>${t&&!sample?`<p>+${railCount(t,'vía')} para el tren</p>`:''}${pe?`<p>Puntos de esfuerzo: <b>+${pe}</b></p>`:''}<p>Monedas ganadas: <b>${t?t*8:10}</b></p></div>
-  ${cur.mar.extra?'':`<button class="btn blue" id="exm">+5 movimientos y sigue<small>con un ejercicio mental · solo una vez por maratón</small></button>`}<button class="btn" id="end">Terminar</button>`);
- const e=$('#exm');if(e)e.onclick=()=>exercise('5 movimientos más',()=>{cur.mar.extra=1;MINA.addMoves(G,5);hudPlay();idle()},null,true);
+  ${cur.mar.extra?'':`<button class="btn blue" id="exm">Ganar de 3 a 8 movimientos<small>Un rescate por maratón</small></button>`}<button class="btn" id="end">Terminar</button>`);
+ const e=$('#exm');if(e)e.onclick=attemptRescue;
  $('#end').onclick=()=>{closeSheet();backToMap()}}
 /* navegación inferior */
 const MARL=8,ALTL=20;
@@ -1055,16 +1054,20 @@ function ficha(other){const me=myCard();const num=v=>Number.isFinite(+v)?+v:0;
  if(other)$('#mine').onclick=()=>ficha()}
 /* tools during a level */
 let armed=null,selCell=-1;
-const toolCount=t=>(cur?.tools?.[t]||0)+(S.inv[t]||0);
-function drawTools(){const el=$('#tools');if(!el||!cur)return;el.innerHTML=directionButton()+(S.pet&&PETS[S.pet]?`<span class="petb" title="${PETS[S.pet].n}">${U(PETS[S.pet].ic)}</span>`:'')+Object.keys(TOOLS).map(t=>`<button class="tool ${armed===t?'on':''}" data-tool="${t}">${U(TOOLS[t].ic)}<span>${TOOLS[t].n}</span>${(cur.tools[t]||0)>0?`<b class="free">${cur.tools[t]} gratis</b>`:S.inv[t]>0?`<b>${S.inv[t]}</b>`:'<b>+</b>'}</button>`).join('')}
+const bagLeft=()=>Math.max(0,Descent.allowance(cur?.k,DEP())-(cur?.bagUsed||0));
+const toolCount=t=>(cur?.tools?.[t]||0)+Math.min(bagLeft(),S.inv[t]||0);
+function drawTools(){const el=$('#tools');if(!el||!cur)return;el.innerHTML=directionButton()+(S.pet&&PETS[S.pet]?`<span class="petb" title="${PETS[S.pet].n}">${U(PETS[S.pet].ic)}</span>`:'')+Object.keys(TOOLS).map(t=>`<button class="tool ${armed===t?'on':''}" data-tool="${t}">${U(TOOLS[t].ic)}<span>${TOOLS[t].n}</span>${(cur.tools[t]||0)>0?`<b class="free">${cur.tools[t]} gratis</b>`:!bagLeft()?'<b class="spent">Agotado</b>':S.inv[t]>0?`<b>${toolCount(t)}</b>`:'<b>+</b>'}</button>`).join('')}
 function disarm(){armed=null;selCell=-1;document.querySelectorAll('.pc.sel').forEach(e=>e.classList.remove('sel'));drawTools()}
 $('#tools').addEventListener('click',e=>{if(e.target.closest('#adjustPower'))return adjustPowers();const b=e.target.closest('[data-tool]');if(!b||busy||!G||G.over)return;const t=b.dataset.tool;
  if(armed===t){disarm();idle();$('#helpline').textContent='Herramienta guardada.';applyLesson();return}
+ if(!bagLeft()&&!cur.tools[t]){
+  disarm();idle();$('#helpline').textContent='Ya usaste 3 herramientas de la mochila en este intento.';return
+ }
  if(!toolCount(t)){sheet(`<h2>${TOOLS[t].n}</h2>${U(TOOLS[t].ic)}<p class="center big">${TOOLS[t].help}</p><button class="btn blue" id="ex">Gratis con un ejercicio mental</button><button class="btn" id="buy" ${S.coins<TOOLS[t].price?'disabled':''}>Comprar por ${TOOLS[t].price} monedas<small>tienes ${S.coins}</small></button><p class="sub center">En el Árbol del minero puedes conseguir uno gratis en cada nivel.</p><button class="btn ghost" id="x">Ahora no</button>`);
   $('#sheet>svg').style.cssText='width:90px;height:90px;display:block;margin:0 auto';
   $('#x').onclick=closeSheet;$('#buy').onclick=()=>{S.coins-=TOOLS[t].price;S.inv[t]++;save();closeSheet();drawTools()};$('#ex').onclick=()=>exercise('un '+TOOLS[t].n.toLowerCase(),()=>{S.inv[t]++;save()},drawTools);return}
- clearHints();armed=t;selCell=-1;drawTools();applyLesson();$('#helpline').textContent=TOOLS[t].help});
-function consume(t){if(Lessons.demos[cur.lesson]?.item)cur.freeMode=true;if(cur.tools[t]>0){cur.tools[t]--;setTimeout(()=>$('#helpline').textContent=`Usaste un ${TOOLS[t].n.toLowerCase()} gratis de este nivel.`,50)}else{S.inv[t]--;setTimeout(()=>$('#helpline').textContent=`Usaste un ${TOOLS[t].n.toLowerCase()} de tu mochila (te quedan ${S.inv[t]}).`,50)}cur.helped=true;save()}
+ clearHints();armed=t;selCell=-1;drawTools();applyLesson();$('#helpline').textContent=TOOLS[t].help+(cur.tools[t]||!Number.isFinite(bagLeft())?'':' Mochila · '+bagLeft()+' de 3 usos.');});
+function consume(t){if(Lessons.demos[cur.lesson]?.item)cur.freeMode=true;if(cur.tools[t]>0){cur.tools[t]--;setTimeout(()=>$('#helpline').textContent=`Usaste un ${TOOLS[t].n.toLowerCase()} gratis de este nivel.`,50)}else{cur.bagUsed=(cur.bagUsed||0)+1;S.inv[t]--;setTimeout(()=>$('#helpline').textContent=`Usaste un ${TOOLS[t].n.toLowerCase()} de tu mochila (te quedan ${S.inv[t]}).`,50)}cur.helped=true;save()}
 async function toolTap(i){const t=armed;
  if(t==='guante'){const p=G.cells[i];if(!p||p.k==='r'){$('#helpline').textContent='Las rocas no se pueden mover.';return}
   if(selCell<0){selCell=i;const el=PE.get(p.id);el&&el.classList.add('sel');$('#helpline').textContent='Ahora toca una pieza pegada a esa.';return}

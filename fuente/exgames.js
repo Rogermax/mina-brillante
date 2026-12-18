@@ -114,14 +114,14 @@ const GAMES={
  tinta:{n:'Tinta',area:'Atención y autocontrol',rounds:8,how:'Verás el nombre de un color pintado con otro color. Toca el color de la tinta, no lo que pone. A veces la regla cambia: lee siempre el aviso de arriba.',
   round(st,d,done){
    const ink=r(0,3);let word=ink;if(Math.random()<Math.min(.9,.3+.06*d))while(word===ink)word=r(0,3);
-   const rule=d>=8&&Math.random()<.3?'word':'ink',order=d>=5?shuffle([0,1,2,3]):[0,1,2,3],ans=rule==='ink'?ink:word;
+   const rule=d>=8&&Math.random()<(d>=12?.5:.3)?'word':'ink',order=d>=5?shuffle([0,1,2,3]):[0,1,2,3],ans=rule==='ink'?ink:word;
    st.innerHTML=`<p class="rule ${rule==='word'?'word2':''}">${rule==='ink'?'Toca el <b>color de la tinta</b>':'Toca lo que <b>dice la palabra</b>'}</p><div class="ink" style="color:${COL[ink][1]}">${COL[word][0]}</div>`;
    choose(st,`<div class="opts">${order.map(k=>`<button class="opt col" data-v="${k}"><i style="background:${COL[k][1]}"></i>${cap(COL[k][0])}</button>`).join('')}</div>`,ans,rule==='ink'?`La tinta era ${COL[ink][0].toLowerCase()}.`:`La palabra decía ${COL[word][0].toLowerCase()}.`,done);
   }}};
 const GKEYS=Object.keys(GAMES);
 const NG={
  serie:{n:'Series',area:'Razonamiento numérico',rounds:5,how:'Verás una fila de números que siguen una regla. Descubre la regla y elige el número que viene después.',
-  round(st,d,done){const t=r(0,Math.min(7,Math.floor((d+1)/2)));let s,a,why;
+  round(st,d,done){const max=Math.min(7,Math.floor((d+1)/2)),t=r(Math.max(0,max-2),max);let s,a,why;
    if(t===0){const b=r(1,9),k=r(2,5);s=[0,1,2,3].map(i=>b+k*i);a=b+4*k;why=`cada vez suma ${k}`}
    else if(t===1){const b=r(40,90),k=r(3,9);s=[0,1,2,3].map(i=>b-k*i);a=b-4*k;why=`cada vez resta ${k}`}
    else if(t===2){const b=r(1,4),k=r(2,3);s=[0,1,2,3].map(i=>b*k**i);a=b*k**4;why=`cada vez multiplica por ${k}`}
@@ -145,7 +145,7 @@ const NG={
    choose(st,`<div class="opts">${shuffle(opts).map(v=>`<button class="opt" data-v="${v}">${v}</button>`).join('')}</div>`,a,`Pesaba ${a}.`,done)}},
  logica:{n:'Lógica',area:'Deducción',rounds:5,how:'Lee las pistas con calma y deduce la respuesta. No hay prisa.',
   round(st,d,done){const NM=shuffle(['Ana','Luis','Pepe','Rosa','Juan','Carmen','Toni','Lola']);const t=Math.min(4,Math.floor((d-1)/2));
-   const n=t<2?3:t<4?4:5,ord=NM.slice(0,n);// ord[0] el más alto
+   const n=t===0?2:t===1?3:t<4?4:5,ord=NM.slice(0,n);// ord[0] el más alto
    const adj=pick([['mide más','mide menos','De mayor a menor altura'],['tiene más años','tiene menos años','De mayor a menor edad'],['llega antes','llega después','En orden de llegada']]);
    let cl=[];for(let i=0;i<n-1;i++)cl.push(Math.random()<.5?`${ord[i]} ${adj[0]} que ${ord[i+1]}.`:`${ord[i+1]} ${adj[1]} que ${ord[i]}.`);
    cl=shuffle(cl);const askTop=Math.random()<.5;let q,a;

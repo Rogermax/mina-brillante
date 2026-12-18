@@ -70,7 +70,7 @@ function helpLevels(){
   <div class="learnList">
    <p>${U('s-g0')}<span><b>Avanza por la mina</b>Toca un grupo de dos o más gemas iguales. Cumple el objetivo de arriba antes de agotar los movimientos.</span></p>
    <p>${U('s-bomb')}<span><b>Crea poderes</b>El cohete se abre tras el nivel 4. La bomba y la estrella se ganan al vencer a los guardianes de los niveles 10 y 20.</span></p>
-   <p>${U('s-brain')}<span><b>Gana ayudas</b>Los ejercicios de Mente dan vidas, movimientos y poderes. Puedes jugar sin prisas.</span></p>
+   <p>${U('s-brain')}<span><b>Gana ayudas</b>Mente te da vidas y poderes. Si te quedas sin movimientos, puedes rescatar el intento una vez. Cuanto más difícil sea el ejercicio, más movimientos ganas.</span></p>
   </div>
   <a class="roadSecondary" href="${Journey.link('index.html?prueba=guia')}">Practicar el primer nivel</a>
   <p class="roadNote">La práctica deja tu partida intacta.</p>
@@ -83,7 +83,11 @@ function milestonesSheet(){
  const a=course();
  sheet(`<section class="baseRoom">
   <div class="baseTop">${levelsBack()}<h2>Tu camino</h2></div>
-  <p>Tu objetivo es superar el nivel ${S.lvl}. Estas actividades son opcionales y te dan ventajas para los niveles.</p>
+  <p>Tu objetivo es superar el nivel ${S.lvl}. Cada nueva zona te ayuda a seguir avanzando.</p>
+  ${course().tree?`<div class="learnList">
+   <p>${U('em-raiz')}<span><b>Guardianes</b>Desde el nivel 20, invierte puntos de esfuerzo (PE) en el árbol para romper los escudos. Cualquier rama sirve.</span></p>
+   <p>${U('s-alma')}<span><b>Renacer · Tras el nivel 30</b>Conservas tus minas y ganas almas. El árbol y los PE se reinician. Al volver al nivel que dejaste pendiente tendrás el doble de fuerza.</span></p>
+  </div>`:''}
   <div class="learnList">${[...Journey.milestones,...Journey.powerSteps].sort((a,b)=>a.at-b.at).map(m=>`<p>${U(m.icon)}<span><b>${m.title} · ${a[m.id]||availablePowers().includes(m.id)?'Disponible':'Tras el nivel '+m.at}</b>${m.text}</span></p>`).join('')}</div>
   <button id="nowLevel" class="roadPlay">${actionText(S.lvl)}</button>
  </section>`);

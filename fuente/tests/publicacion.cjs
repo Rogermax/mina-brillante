@@ -1,4 +1,4 @@
-// Prueba local con el mismo prefijo que Pages. VERSION_ANTERIOR puede apuntar a las webs 2.6, 3.7, 3.8 o 3.9 exportadas.
+// Prueba local con el mismo prefijo que Pages. VERSION_ANTERIOR puede apuntar a las webs 2.6, 3.7, 3.8, 3.9 o 4.0 exportadas.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
@@ -38,16 +38,16 @@ const server=http.createServer((req,res)=>{
    const state=await p.evaluate(async()=>{
     for(let i=0;i<80;i++){
      const keys=await caches.keys(),reg=await navigator.serviceWorker.getRegistration();
-     if(keys.includes('mina-4.0')&&!keys.some(k=>['mina-2.6','mina-3.7','mina-3.8','mina-3.9'].includes(k))&&
+     if(keys.includes('mina-4.1')&&!keys.some(k=>['mina-2.6','mina-3.7','mina-3.8','mina-3.9','mina-4.0'].includes(k))&&
        reg.active?.state==='activated'&&reg.active===navigator.serviceWorker.controller){
-      const cache=await caches.open('mina-4.0'),html=await cache.match('index.html');
-      if(await cache.match('fuente/tren/arte/cobre.webp')&&await cache.match('valle.html')&&(await html?.text())?.includes('window.MINA_WEB="4.0"'))return 'ready';
+      const cache=await caches.open('mina-4.1'),html=await cache.match('index.html');
+      if(await cache.match('fuente/tren/arte/cobre.webp')&&await cache.match('valle.html')&&(await html?.text())?.includes('window.MINA_WEB="4.1"'))return 'ready';
      }
      await new Promise(resolve=>setTimeout(resolve,65));
     }
     return (await caches.keys()).join(',');
    });
-   assert.equal(state,'ready','La caché de 4.0 debe contener la campaña y sus paisajes');
+   assert.equal(state,'ready','La caché de 4.1 debe contener la campaña y sus paisajes');
   };
   const verify=(state,oldAllowed=false)=>{
    for(const [key,v] of Object.entries(fixture)){
@@ -59,7 +59,7 @@ const server=http.createServer((req,res)=>{
    }
   };
   const checkApp=async()=>{
-   await p.waitForFunction(()=>window.MINA_WEB==='4.0');
+   await p.waitForFunction(()=>window.MINA_WEB==='4.1');
    assert.match(await p.locator('#playCurrent').innerText(),/Jugar el nivel 41/);
    assert.equal(await p.locator('.node.cur').getAttribute('data-l'),'41');
    const current=await p.evaluate(()=>window.__ev('S'));
@@ -105,10 +105,28 @@ const server=http.createServer((req,res)=>{
    await click('[data-rail=close]');await click('#goValley');await p.waitForSelector('#railNav');
    assert.equal(await p.evaluate(()=>localStorage.getItem(KEY)),before.valley);
    assert.deepEqual(errors,[]);
-   console.log('OK · Actualización de '+version+' a 4.0 con cortes de conexión, cielo, tren y nivel 41.');
+   console.log('OK · Actualización de '+version+' a 4.1 con cortes de conexión, cielo, tren y nivel 41.');
    return;
   }
-  let interrupted;
+  let interrupted,deep;
+  if(serving!==app&&version==='4.0'){
+   // Nivel 200 superado, primer renacimiento, las seis compras al máximo
+   // y un tablero en marcha con el rescate ya aplicado.
+   deep=await p.evaluate(()=>window.__ev(`(()=>{
+    S.sound=false;S.rb=S.vd=1;S.lvl=61;S.maxLvl=200;
+    S.dp={0:{lvl:201,stars:{200:3},best:{200:15200}}};
+    S.rp=0;S.rt=Object.fromEntries(RTREE.map(t=>[t.id,t.max]));
+    S.pe=S.peTotal=200;Talents.learn(S,'tiempo');
+    S.ex.parejas.d=10.4;
+    startLevel(61,[],false);
+    MINA.tap(G,MINA.scored(G)[0].i);
+    cur.extra=1;G.moves+=5;
+    const copy=JSON.stringify(stateForDisk());
+    backToMap();
+    return JSON.parse(copy);
+   })()`));
+   assert.equal(deep.pending.level.extra,1);
+  }
   if(serving!==app&&version==='3.9'){
    // Crea una partida real de la versión antigua antes de reemplazar sus archivos.
    interrupted=await p.evaluate(()=>window.__ev(`(()=>{
@@ -122,7 +140,7 @@ const server=http.createServer((req,res)=>{
    assert.equal(interrupted.pending.game.board.L.bossHp,31);
   }
   if(serving!==app){
-   assert(['2.6','3.9'].includes(version));
+   assert(['2.6','3.9','4.0'].includes(version));
    await p.evaluate(state=>window.__ev('load('+JSON.stringify(state)+');save()'),fixture);
    serving=app;
    console.log('La versión '+version+' ha creado la partida y su caché.');
@@ -165,6 +183,23 @@ const server=http.createServer((req,res)=>{
   await click('#info');await click('[data-do=askReset]');await click('[data-do=reset]');
   verify(JSON.parse(await old()),true);
   await p.goto(root);await checkApp();
+  if(deep){
+   await p.goto(root+'valle.html');
+   await p.evaluate(s=>localStorage.setItem('mina-brillante-v1',JSON.stringify(s)),deep);
+   await p.goto(root);await click('#resumeLevel');
+   const view=()=>p.evaluate(()=>window.__ev(`({
+    board:MINA.snapshot(G),k:cur.k,extra:cur.extra,old:S.dp[0],rt:S.rt,pe:S.pe,ids:S.talents,
+    active:Descent.total(Descent.active(S)),paid:Descent.value(S),max:Challenges.status('parejas',S.ex.parejas).ceiling
+   })`));
+   const state=await view();
+   assert.deepEqual(state,{board:deep.pending.game,k:61,extra:1,old:deep.dp[0],rt:deep.rt,pe:deep.pe,ids:deep.talents,active:2,paid:42,max:5});
+   await p.evaluate(()=>window.__ev('save()'));await p.reload();await click('#resumeLevel');
+   assert.deepEqual(await view(),state);
+   await p.evaluate(()=>window.__ev('G.over=true;G.moves=0;void endLevel()'));
+   await p.waitForSelector('#give');
+   assert.equal(await p.locator('#exm,#buy').count(),0);
+   console.log('OK · Actualización 4.0 con nivel 201, 600 m, 42 almas, rescate y tablero intactos.');
+  }
   if(interrupted){
    const initial=interrupted.pending.game.board;
    // Salir antes de cargar el guardado. La campaña guarda al pasar a segundo plano.

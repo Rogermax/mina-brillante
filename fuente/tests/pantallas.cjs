@@ -30,7 +30,11 @@ const {chromium,webkit}=require('playwright');
     for(const size of [1,3]){
      for(const k of [1,2,3,4,5,6,8,10,11,15,20,21,30,31,40,60]){
       if(G)backToMap();load({...fresh(),style:S.style,lvl:k,inv:{pico:1},talents:k>=6?['forja','rumbo','molde']:[],size,sound:false});applySize();drawMap();
-      startLevel(k,[],false);fitBoard();check(k+'-'+size);
+      const need=Descent.requirement(S,k);S.pe=need+10;
+      Talents.applyPlan(S,Talents.propose(S,need));
+      startLevel(k,[],false);
+      if(!G||cur.k!==k)throw Error('No se abrió '+k);
+      fitBoard();check(k+'-'+size);
       const frame=rect('#frame');
       const tip=$('#helpline'),h=tip.textContent;
       tip.textContent=k<6?'Toca dos gemas del mismo color para juntarlas.':'Rompe el hielo con grupos junto a las gemas congeladas o con un poder. El número indica los golpes que faltan.';
@@ -39,11 +43,30 @@ const {chromium,webkit}=require('playwright');
       tip.textContent=h;
      }
     }
+    if(G)backToMap();
+    for(const size of [1,3]){
+     load({...fresh(),style:'cielo',lvl:61,rb:1,size,pe:26,sound:false});
+     applySize();drawMap();
+     const overlap=rect('#homeAltar').bottom-rect('#nav').top;
+     if(overlap>1)result.push(['Renacer',size,overlap]);
+     for(const id of GKEYS){
+      S.ex[id].unlocked=5;
+      const pos=[];
+      for(let t=1;t<=5;t++){
+       S.ex[id].chosen=t;exercise('una bomba',()=>{},null,false,id,true,false);
+       if($('#ov').scrollWidth>innerWidth+2||$('#sheet').scrollWidth>rect('#sheet').width+2)result.push([id,t,size,'ancho']);
+       pos.push(rect('#easier').top);
+       if(innerHeight>=568&&rect('#go').bottom>innerHeight+1)result.push([id,t,size,'Empezar']);
+      }
+      if(Math.max(...pos)-Math.min(...pos)>1)result.push([id,size,'selector inestable']);
+     }
+     run=null;closeSheet();
+    }
     return result;
   })()`);
   assert.deepEqual(result,[],width+' × '+height+' · '+JSON.stringify(result.slice(0,6)));
  }
  assert.deepEqual(errors,[]);
- console.log('OK · Tablero y pistas en 14 pantallas, con dos tamaños de letra y 16 niveles.');
+ console.log('OK · Tablero y pistas en 14 pantallas, con dos tamaños de letra y 16 niveles. Renacer y 12 selectores de dificultad.');
  }finally{await b.close()}
 })().catch(err=>{console.error(err);process.exitCode=1})

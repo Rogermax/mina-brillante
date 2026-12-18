@@ -15,12 +15,20 @@ const root='http://127.0.0.1:'+(Number(process.argv[2])||8000)+'/';
    let seed=38127;
    Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
   });
+  // El modo rápido solo acorta la espera de las animaciones en esta pestaña.
+  if(process.env.RAPIDO)await p.addInitScript(()=>{
+   const real=window.setTimeout;
+   window.setTimeout=(cb,ms,...a)=>real(cb,Math.min(ms,14),...a);
+  });
   await p.goto(root+'mina.html?tren=1');
   const ev=s=>p.evaluate(s=>window.__ev(s),s);
   await ev('S.sound=false;S.hints=false');
   const results=await ev('('+journey.toString()+')()');
   console.log(results);
   assert.equal(results.wins,120);
+  assert(results.rescues<=results.wins+results.losses);
+  assert(results.invested>=224);
+  assert(results.losses<100);
   assert.equal(results.spent,4355);
   assert.equal(results.built,24);
   assert.equal(results.wins,results.level-1);
@@ -29,18 +37,35 @@ const root='http://127.0.0.1:'+(Number(process.argv[2])||8000)+'/';
   await p.reload();
   assert.deepEqual(await ev('[S.lvl,S.tren.built,S.tren.wins,S.coins]'),[121,24,0,results.balance]);
   console.log('OK · Partida nueva hasta la cumbre y recuperación al volver a abrir.');
+  if(process.env.PROFUNDO){
+   const go=sel=>p.locator(sel).click();
+   await go('#homeAltar');await go('#reb');await go('#yes');
+   assert.deepEqual(await ev('[S.lvl,S.pe,S.talents.length,S.rb,S.dp[0].lvl,S.rp]'),[1,0,0,1,121,9]);
+   await go('[data-r=r_mov]');await go('[data-r=r_pow]');await go('#x');
+   assert.deepEqual(await ev('[S.rp,Descent.total(Descent.active(S)),S.tren.built]'),[4,2,24]);
+   const second=await ev('('+journey.toString()+')(true)');
+   console.log(second);assert.equal(second.wins,60);assert.equal(second.level,61);
+   assert(second.rescues<=second.wins+second.losses);
+   assert(second.invested>=80);assert.equal(second.shield,10);
+   await p.reload();
+   assert.deepEqual(await ev('[S.rb,DEP(),S.lvl,S.tren.built,S.dp[0].lvl]'),[1,1,61,24,121]);
+   await go('#homeAltar');await go('#returnMine');
+   assert.deepEqual(await ev('[DEP(),S.lvl,passOpts(S.lvl).echo]'),[0,121,2]);
+   assert.deepEqual(errors,[]);
+   console.log('OK · 60 niveles a 600 m, primer escudo sin PE y vuelta al 121 con doble fuerza.');
+  }
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});
 
-async function journey(){
- let wins=0,moves=0,exercises=0,spent=0,rescues=0;
+async function journey(deep=false){
+ let wins=0,moves=0,exercises=0,spent=0,rescues=0,losses=0,shield=0;
  const click=sel=>{
   const b=document.querySelector(sel);
   if(!b||b.disabled)throw Error('Falta '+sel+' en el nivel '+S.lvl+' · '+document.querySelector('#sheet').innerText.slice(0,200));
   b.click();
  };
  const until=async selector=>{
-  for(let i=0;i<160;i++){
+  for(let i=0;i<420;i++){
    if(document.querySelector(selector))return;
    await new Promise(resolve=>setTimeout(resolve,35));
   }
@@ -57,16 +82,39 @@ async function journey(){
   }
   await until('#ok');click('#ok');exercises++;
  };
- const learn=['espejo','tiempo','forja','cantera','margen','taller','seismo','fusion','instante','magnetita','biblioteca','pureza','titan'];
- while(S.tren.built<Rail.total){
-  const {q,win,mind:missing,gold}=Rail.status(S);
+ // El gasto y las ayudas proceden de esta partida. Un fallo obliga a
+ // volver a intentarlo y, cuando se agotan las vidas, a ganar otra en Mente.
+ while(deep?wins<60:S.tren.built<Rail.total){
+  const {q,win,mind:missing,gold}=deep?{win:true}:Rail.status(S);
   if(win||gold){
-   while(learn.length&&Talents.learn(S,learn[0]))learn.shift();
+   if(!S.lives){training('vida',!deep);await mind();if(deep)closeSheet();continue}
+   if(losses>=100)throw Error('Demasiados intentos en '+S.lvl);
+   if(S.lvl>=4&&(!deep||shield)){
+    const goal=Math.min(440,Math.round((S.lvl-1)*2.65));
+    const plan=Talents.propose(S,goal);
+    if(plan.steps.length&&Talents.applyPlan(S,plan)){setMax();save();hud()}
+   }
    if(wins>159)throw Error('Demasiadas partidas para pagar el tren');
-   click('[data-rail=play]');if(!G)click('.mission #go');
+   click(deep?'#playCurrent':'[data-rail=play]');
+   if(!G&&$('#prepareShield')){
+    if(deep&&!shield){
+     if(S.talents.length)throw Error('Se invirtieron PE antes del escudo');
+     shield=S.lvl;
+    }
+    click('#prepareShield');
+    if($('#learnPlan'))click('#learnPlan');
+    else{await mind();closeSheet();if(!deep)openRail();continue}
+   }
+   if(!G){
+    if(LV(S.lvl).bossHp)for(const id of ['star','bomb','dyn'])if(S.bo[id])click('.mission [data-b='+id+']');
+    click('.mission #go');
+   }
    for(let i=0;i<150;i++){
     if(G.over){
      if(G.win)break;
+     if(cur.extra){
+      click('#give');losses++;if(!deep)openRail();break;
+     }
      click('#exm');await mind();rescues++;
     }else{
      const lit=Lessons.target(MINA,G,cur.lesson);
@@ -75,8 +123,11 @@ async function journey(){
      await hitTile(next.i);moves++;
     }
    }
+   if(!G)continue;
    if(!G.win)throw Error('El recorrido no ha superado el nivel '+S.lvl+' en '+G.used+' jugadas. Objetivos restantes '+JSON.stringify(G.goal));
-   await until('#wonRail');click('.roadDetails summary');click('#wonRail');wins++;
+   if(deep){await until('#continueMap');click('#continueMap')}
+   else{await until('#wonRail');click('.roadDetails summary');click('#wonRail')}
+   wins++;
    if(wins%10===0)console.log(wins+' niveles · '+moves+' jugadas · '+S.tren.built+' obras · '+S.coins+' monedas');
    continue;
   }
@@ -92,5 +143,5 @@ async function journey(){
   if(S.coins<0)throw Error('Saldo negativo');
   click('.rwRight [data-rail=work]');
  }
- return {level:S.lvl,built:S.tren.built,wins,moves,exercises,rescues,signals:S.tren.brain,spent,balance:S.coins,talents:S.talents.length};
+ return {level:S.lvl,built:S.tren.built,wins,losses,moves,exercises,rescues,shield,invested:Talents.invested(S.talents),signals:S.tren.brain,spent,balance:S.coins,talents:S.talents.length};
 }

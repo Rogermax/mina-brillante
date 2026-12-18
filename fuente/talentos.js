@@ -49,8 +49,8 @@ const Talents=(()=>{
     ['radio','Gran onda','s-bomb','Las bombas alcanzan también las casillas a tres pasos del centro.'],
     ['cruz','Cruce','s-dynV','El cohete también alcanza las dos casillas contiguas del otro eje.'],
     ['cometa','Cometa','s-star','Al combinar dos poderes, recoge un 50 % más de gemas de objetivo.'],
-    ['yunque','Yunque','s-bomb','Una gema menos para crear bombas y estrellas.'],
-    ['fusion','Fusión','s-star','Una gema menos para crear cohetes. Empiezas los niveles difíciles con una bomba.']
+    ['yunque','Yunque','s-bomb','Bombas con 6 gemas y estrellas con 8. Si ya tienes ambas ventajas de almas, ganas un movimiento.'],
+    ['fusion','Fusión','s-star','Cohetes con 4 gemas y una bomba al empezar niveles difíciles. Si ya creas cohetes con 4, recibes uno al empezar.']
    ]},
   {id:'tiempo',name:'Tiempo',color:'#83ceff',icon:'em-tiempo',focus:'Gana jugadas',start:'Empiezas cada nivel con un movimiento más.',
    small:[
@@ -214,6 +214,7 @@ const Talents=(()=>{
    return {list,cost:dist.get(target)};
   };
  }
+ const invested=ids=>[...new Set(ids)].reduce((sum,id)=>sum+(byId.get(id)?.cost||0),0);
  function levels(ids){
   const out={};
   for(const id of new Set(ids)){
@@ -230,6 +231,32 @@ const Talents=(()=>{
   s.talents.push(...list.map(n=>n.id));
   return true;
  }
+ // Buscar en una copia para que abrir, cancelar o volver a la propuesta
+ // nunca consuma PE. Cada paso ha de conectar con un talento ya aprendido.
+ const battleRoute=['forja','tiempo','mina-botas1','cantera','prisma','taller','titan','tenacidad','fusion','yunque','seismo','eterno','instante','rescate','pureza','magnetita','margen','mina-botas2','rumbo','molde','espejo','cruz'];
+ function propose(s,goal){
+  const owned=new Set(s.talents),steps=[];
+  const need=goal-invested(s.talents);
+  let cost=0;
+  while(cost<need&&cost<s.pe){
+   const route=paths(owned);
+   const usable=n=>n&&n!==core&&!owned.has(n.id)&&n.cost<=s.pe-cost;
+   const node=battleRoute.map(id=>route(id).list[0]).find(usable)||
+    nodes.find(n=>usable(n)&&n.near.some(id=>id==='raiz'||owned.has(id)));
+   if(!node)break;
+   cost+=node.cost;steps.push(node);owned.add(node.id);
+  }
+  return {steps,cost};
+ }
+ function applyPlan(s,plan){
+  if(!plan.steps.length||plan.cost>s.pe)return false;
+  const copy={pe:s.pe,talents:[...s.talents]};
+  for(const node of plan.steps)if(!learn(copy,node.id))return false;
+  if(s.pe-copy.pe!==plan.cost)return false;
+  s.pe=copy.pe;s.talents=copy.talents;
+  if(s.aim&&s.talents.includes(s.aim))delete s.aim;
+  return true;
+ }
  function refund(s,n){
   const removed=s.talents.splice(Math.max(0,s.talents.length-n));
   const recovered=removed.reduce((sum,id)=>sum+byId.get(id).cost,0);
@@ -237,9 +264,11 @@ const Talents=(()=>{
   return recovered;
  }
  // La ventaja crece con la distancia recorrida y la inversión permanente.
- // Solo modifica las repeticiones. No se toca la dificultad de un nivel nuevo.
+ // Al volver de otra profundidad, la ventaja también ayuda a abrir camino.
  function echo(s,k,depth){
-  if(typeof k!=='number'||k>=s.lvl)return 1;
+  if(typeof k!=='number'||k>s.lvl)return 1;
+  if(k===s.lvl&&depth<s.rb&&s.returnAt?.[depth]===k)return 2;
+  if(k===s.lvl)return Math.min(1.9,1+.35*Math.max(0,(s.rb||0)-depth));
   const gap=s.lvl-k-1+Math.max(0,(s.rb||0)-depth)*30;
   const age=Math.min(40,gap)*(1+Math.min(1,Math.sqrt((s.peTotal||0)/220)));
   return Math.min(3.6,Math.pow(1.026,age));
@@ -251,8 +280,9 @@ const Talents=(()=>{
   if(a.fusion&&['H','M'].includes(L.cls))ini.push('bomb');
   if(e>=1.75)ini.push('bomb');
   if(e>=2.6)ini.push('star');
-  const extra=base.extra+(a.tiempo||0)+(a.margen&&L.cls==='N'?1:0)+(a.tenacidad&&L.bossHp?2:0)+Math.floor((e-1)*1.6);
-  const pow=[base.pow[0]-(a.fusion||0),base.pow[1]-(a.yunque||0),base.pow[2]-(a.yunque||0)];
+  if(a.fusion&&base.pow[0]===4)ini.push('dyn');
+  const extra=base.extra+(a.yunque&&base.pow[2]===8?1:0)+(a.tiempo||0)+(a.margen&&L.cls==='N'?1:0)+(a.tenacidad&&L.bossHp?2:0)+Math.floor((e-1)*1.6);
+  const pow=[a.fusion?4:base.pow[0],a.yunque?6:base.pow[1],a.yunque?8:base.pow[2]];
   const guardian=L.bossHp?(Math.max(0,Math.floor(k/10)-1)+depth)%3:0;
   return {...base,guardian,extra,pow,ini,bias:base.bias+.01*(a.caida||0),talents:a,echo:e};
  }
@@ -267,6 +297,6 @@ const Talents=(()=>{
   return {base:Math.round(base*(1+.2*(a.fortuna||0)+.03*(a.veta||0)))+fixed,
    rush:Math.round(rush*(1+.05*(a.sobrante||0)))};
  }
- return {schools,nodes,edges,byId,groups,gates,extras,migrate,core,paths,levels,learn,refund,echo,campaign,mental,earnings};
+ return {schools,nodes,edges,byId,groups,gates,extras,migrate,core,paths,levels,invested,learn,propose,applyPlan,refund,echo,campaign,mental,earnings};
 })();
 if(typeof module!=='undefined')module.exports=Talents;

@@ -5,18 +5,23 @@ Pensado para jugadores mayores, con texto grande, sin prisas y en español.
 
 [Jugar a Mina Brillante](https://rogermax.github.io/mina-brillante/) · [Probar el inicio en otra partida](https://rogermax.github.io/mina-brillante/?ensayo=1) · [Practicar solo el primer nivel](https://rogermax.github.io/mina-brillante/?prueba=guia) · [Probar los poderes de Forja](https://rogermax.github.io/mina-brillante/?prueba=forja)
 
+**Pruebas rápidas de la 4.1** · [Guardián del nivel 20](https://rogermax.github.io/mina-brillante/?prueba=escudo) · [Renacer desde el 51](https://rogermax.github.io/mina-brillante/?prueba=renacer) · [Elegir dificultad y movimientos](https://rogermax.github.io/mina-brillante/?prueba=rescate)
+
+Las tres demostraciones usan datos de ejemplo en memoria. Puedes aceptar un renacimiento en la prueba sin cambiar tu partida habitual.
+
 La pantalla principal muestra **el nivel actual**. Al ganar se puede jugar el siguiente directamente. Las primeras cuatro partidas enseñan a recoger rubíes, combinar otros colores, romper rocas y bajar oro. Los demás lugares son opcionales.
 
 | Al superar | Se abre | Qué aporta a los niveles |
 | --- | --- | --- |
 | 2 | Mente | Parejas recomienda una vida si te falta alguna o un pico si tienes todas. Al avanzar, puedes ganar los poderes que ya hayas descubierto. |
-| 3 | Mejoras | El primer talento sugerido añade un movimiento a cada nivel. Las mejoras permanentes están en un único árbol. También se abre la tienda. |
+| 3 | Mejoras | El primer talento sugerido añade un movimiento a cada nivel. Los talentos se reúnen en un árbol que vuelve a empezar al renacer. También se abre la tienda. |
 | 4 | Cohete | En el nivel 5 aprenderás a crearlo con cinco gemas iguales y a limpiar una línea. |
 | 5 | Valle | El puente da un pico en niveles con rocas. El molino añade un movimiento en niveles con oro. La cúpula coloca el mejor poder disponible contra los guardianes. |
 | 7 | Valle → Tren | Cada victoria aporta una vía desde el principio. Los juegos mentales dan señales. Invierte las monedas de los niveles para montar el tren y ganar mejoras permanentes. |
 | 10 | Bomba | Vence al primer guardián. En el siguiente nivel, toca siete gemas juntas para crear una bomba. |
 | 12 | Eventos | Cada semana hay tres etapas sin perder vidas. Sus poderes, puntos y monedas se reciben en la partida principal. |
-| 20 | Estrella | Vence al segundo guardián. Con nueve gemas juntas podrás recoger todas las de un color. |
+| 20 | Estrella | Invierte 6 PE en el árbol y vence al segundo guardián. Con nueve gemas juntas podrás recoger todas las de un color. |
+| 30 | Renacer | Empieza otra mina, gana almas y vuelve con doble fuerza al nivel que dejaste pendiente. |
 
 En **Menú → Cómo jugar** se puede repetir la práctica y consultar los hitos. **Ver mapa** permite volver a una mina anterior. **Mente → Más juegos** reúne Mosaico, Acueductos y Astrolabio.
 
@@ -33,7 +38,8 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 | `fuente/src.html` | La campaña de `index.html` contiene la interfaz, el mapa, la tienda, los retos y renacer (HTML+CSS+JS). Tiene marcadores `/*ENGINE*/`, `/*LEVELS*/`, `/*MOVES*/`, `/*EXGAMES*/` que rellena el build. |
 | `fuente/engine.js` | Motor del tablero (gemas, poderes, hielo, cadenas, lava, jefe, daño por intensidad). Se usa en el juego y en Node para simular. |
 | `fuente/levels.js`, `moves.json`, `stars.json` | Niveles 1-30 hechos a mano, sus movimientos y umbrales de estrellas. |
-| `fuente/exgames.js` | Ejercicios mentales que sustituyen a los anuncios. |
+| `fuente/exgames.js`, `fuente/expedicion.js` y `fuente/camino/retos.js` | Ejercicios mentales, dificultades y recompensas. |
+| `fuente/camino/profundidad.js` y `fuente/gen2/curva.cjs` | Economía de almas y reglas de campaña compartidas entre el juego y las simulaciones. |
 | `fuente/gen/` | Generador antiguo de niveles (`gen/out/<n>.json`, nivel 31+ de la profundidad 0 si no hay versión gen2) y bot "listo" `gen/strong.js`. |
 | `fuente/gen2/` | Generador actual: `gen2.js` crea niveles, `cal2.js` los calibra con el bot. Salida en `gen2/out/<profundidad>_<nivel>.json`. |
 | `fuente/web/build_web.py` | Genera la web publicada en la raíz del repo. |
@@ -42,11 +48,11 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 ## Construir y publicar la web
 
 ```bash
-python3 fuente/web/build_web.py 4.0      # versión que verá el jugador
+python3 fuente/web/build_web.py 4.1      # versión que verá el jugador
 git status --short
 # Revisa los cambios y añade las fuentes modificadas junto con la web generada.
 git add index.html valle.html mina.html sw.js manifest.webmanifest icon-192.png icon-512.png .nojekyll
-git commit -m "Mina Brillante 4.0" && git push origin main
+git commit -m "Mina Brillante 4.1" && git push origin main
 ```
 
 `build_web.py` llama a `fuente/build.py` (que junta todo en `fuente/index.html`, ignorado por git), mete las fuentes tipográficas en línea, añade PWA (manifest + `sw.js` red-primero) y escribe el resultado en la raíz. Requiere Python 3 con Pillow (`pip install pillow`).
@@ -56,7 +62,7 @@ Para probar en local, ejecuta `python3 -m http.server 8000 --bind 127.0.0.1` en 
 
 ## Niveles y calibrado
 
-Los niveles generados se calibran con el bot de `fuente/gen/strong.js`. Los dos primeros guardianes están ajustados a mano para poder vencerlos con los poderes aprendidos en la campaña. Si regeneras `0_10.json` o `0_20.json` revisa los movimientos y la resistencia, y ejecuta `node fuente/tests/aprendizaje.cjs` antes de publicar.
+Los tableros originales se calibraron con el bot de `fuente/gen/strong.js`. Los dos primeros guardianes están ajustados a mano para poder vencerlos con los poderes aprendidos en la campaña. Si regeneras `0_10.json` o `0_20.json` revisa los movimientos y la resistencia, y ejecuta `node fuente/tests/aprendizaje.cjs` antes de publicar.
 
 ```bash
 cd fuente/gen2
@@ -65,7 +71,9 @@ node cal2.js <profundidad> <nivel>    # p. ej. node cal2.js 1 12  → gen2/out/1
 
 - Profundidad 0: niveles 1-30 a mano (10, 20 y 30 son jefes de gen2) y 31-230 generados.
 - Profundidades 1-3: niveles 1-60 cada una (en el juego, `DEPTH`).
-- Tras recalibrar, reconstruir y publicar la web como arriba.
+- Las reglas de campaña de la 4.1 se aplican después de generar los tableros base. Para recalcular la tabla fija de movimientos desde la raíz, ejecuta `node fuente/gen2/curva.cjs 80`. Guarda `fuente/gen2/curva.json` con los cambios, reconstruye y vuelve a comprobar la web. El archivo admite una ruta de salida alternativa como segundo argumento.
+- `node fuente/tests/equilibrio.cjs 48` valida los 410 tableros. Compara 48 partidas por perfil en los 389 tableros posteriores a las lecciones de la superficie y en las minas profundas. El bot elige la mejor jugada el 90 % de las veces y en el resto elige entre las cuatro primeras. Mide el combate sin aplicar el requisito del escudo. La última columna añade una sola ayuda de 8 movimientos al perfil con equipo.
+- `node fuente/tests/aprendizaje.cjs` comprueba por separado la introducción y los primeros guardianes.
 
 ## APK Android (solo si cambia el marco nativo)
 
@@ -108,7 +116,7 @@ La paleta de la barra superior o **Más → Cambiar aspecto** permite elegir ent
 
 - En **Árbol** hay seis ramas, 425 talentos que se pueden aprender y un centro. Aprenderlo todo cuesta 1.100 puntos de esfuerzo. Desde la 4.0 los antiguos oficios forman parte del mismo mapa.
 - Elige un punto para ver la ruta de menor coste. Si incluye varios talentos, confirma la ruta. **Deshacer** devuelve la última compra individual. **Recuperar PE** devuelve los puntos del árbol. La lista muestra también los talentos menores. Las compras se guardan por identificador estable en `S.talents`.
-- El motor de la campaña recibe las ventajas al iniciar un nivel. El multiplicador de regreso crece con la distancia entre el nivel repetido y la frontera alcanzada y con el esfuerzo acumulado. Se limita a 3,6 y solo se usa en niveles ya superados. Los efectos de daño y recogida fraccionarios se acumulan dentro del nivel. Los talentos de tiempo devuelven un máximo de seis movimientos por partida, además de las ayudas iniciales. Los poderes de los juegos mentales conservan el progreso por separado.
+- El motor de la campaña recibe las ventajas al iniciar un nivel. El multiplicador de regreso crece con la distancia entre el nivel repetido y la frontera alcanzada y con el esfuerzo acumulado. Se limita a 3,6. La 4.1 añade una ventaja al avanzar en minas anteriores. Los efectos de daño y recogida fraccionarios se acumulan dentro del nivel. Los talentos de tiempo devuelven un máximo de seis movimientos por partida, además de las ayudas iniciales. Los poderes de los juegos mentales conservan el progreso por separado.
 - `fuente/talentos.js` define efectos, grafo, costes y progresión. `fuente/constelaciones.js` y `fuente/constelaciones.css` implementan las vistas de mapa y lista. Para comprobar costes y efectos, usa `node fuente/tests/talentos.cjs`. Para medir dificultad con el bot sin herramientas, ejecuta `node fuente/tests/progresion.cjs 120`. La cifra indica las partidas por nivel y perfil. Las tasas del bot no predicen las de una persona.
 - Con Playwright y el servidor local de la raíz, `node fuente/tests/arbol.cjs 8000` y `node fuente/tests/movil.cjs 8000` prueban la interfaz con perfiles desechables.
 
@@ -194,3 +202,34 @@ Los móviles en horizontal utilizan una segunda columna para controles. Las pant
 - Con Playwright y el servidor local de la raíz, ejecuta `node fuente/tests/pulido.cjs 8000` para comprobar las transiciones, las compras y los poderes, y `node fuente/tests/ejercicios.cjs 8000` para comprobar los doce juegos en cinco pantallas y seis dificultades. `node fuente/tests/pantallas.cjs 8000` compara la posición del tablero en 14 pantallas y dos tamaños de letra. Puedes anteponer `WEBKIT=1` a las tres pruebas.
 - `VERSION_ANTERIOR=/ruta/a/web-3.9 node fuente/tests/publicacion.cjs` verifica la actualización de una partida durante el combate del nivel 10.
 - `node fuente/tests/recorrido.cjs 8000` juega desde el inicio hasta terminar las 24 obras del tren, incluidos los puzles y las señales de Mente. Al volver a abrir la partida, se comprueban el nivel 121, las obras y el saldo.
+
+## 4.1 · Escudos, renacimiento y rescates
+
+**Preparar un guardián.** En la superficie, el primer combate sirve de práctica. A partir del segundo se necesitan PE invertidos en el árbol. Antes de gastar se ven los talentos y el precio. También se puede elegir cualquier otra rama o jugar en Mente para reunir puntos. No se cobra por entrar al combate ni se exige gastar dos veces para repetir una victoria. Cada nivel tiene movimientos y objetivos fijos. Comprar una mejora conserva esa base.
+
+| Guardián | 10 | 20 | 30 | 40 | 50 | 60 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| PE invertidos en la superficie | 0 | 6 | 18 | 36 | 56 | 80 |
+| PE invertidos en la mina más profunda tras renacer | 4 | 12 | 24 | 36 | 56 | 80 |
+
+Desde el 70, cada guardián añade 24 PE al requisito hasta un máximo de 360. En minas anteriores el límite baja a 18. Desde el nivel 11 de la superficie y en las minas más profundas puedes usar hasta tres herramientas de la mochila por intento, además de las que recibes gratis para ese tablero.
+
+**Renacer.** Tras superar el nivel 30 de la mina más profunda puedes seguir avanzando o renacer. El premio sube de 4 almas en el 30 a 11 en el 200. Cada renacimiento abre dos huecos, hasta 18, y permite un rango más por mejora. Los 18 rangos cuestan 150 almas en total. Las mejoras de almas y del árbol que reducen el tamaño de los grupos tienen mínimos de 4, 6 y 8 gemas.
+
+Al confirmar, empiezas en el nivel 1 de la siguiente profundidad con el árbol vacío, cero PE disponibles y todas las vidas. Se conservan las minas, los récords, el historial de esfuerzo, las monedas, los poderes, las herramientas, las mascotas, el progreso de Mente, el valle, el tren y las almas. En **Ver mapa** puedes cambiar de profundidad. Hasta superarlo, el nivel pendiente de cada mina anterior recibe el doble de daño y de recogida de gemas.
+
+**Partidas anteriores.** Actualizar mantiene el tablero en curso, los talentos y el saldo. Si se compraron más rangos de almas de los que caben, se guardan en reserva y se pueden activar por turnos sin pagar. Al devolver compras antiguas se recupera su precio original, incluidas las 42 almas de una colección completa de la 4.0. El aviso previo explica que al comprar de nuevo se aplican los precios actuales.
+
+**Juegos de Mente.** Cada uno de los doce juegos tiene cinco dificultades con recompensas de 3, 4, 5, 6 y 8 movimientos. El talento Rescate añade dos en la mina. Ganar en la dificultad más alta disponible abre la siguiente. Bajarla conserva las que ya se han abierto. Solo se puede cobrar un rescate por intento, con un ejercicio o con monedas. Fallar o salir del ejercicio permite volver a probarlo. En Maratón se permite un rescate por carrera.
+
+**Medir la dificultad.** En **Menú → Tu progreso → Últimos intentos** se ven hasta 20 intentos recientes en la profundidad actual, los rescates con ejercicios o monedas y el nivel con más derrotas. La partida guarda los últimos 80 intentos de avanzar entre todas las profundidades. El resumen se copia únicamente cuando lo solicita el jugador. Repetir un nivel superado y salir voluntariamente quedan fuera de la tasa de victoria.
+
+### Pruebas de la 4.1
+
+- `node fuente/tests/renacer.cjs` verifica las compras, los precios originales, las reservas, los escudos, la progresión de los ejercicios y los registros de intentos.
+- Con servidor local en el puerto 8000, `node fuente/tests/retos.cjs 8000` prueba las rutas de compra, la confirmación, el regreso, la dificultad de Parejas, la salida de un ejercicio y la recuperación del rescate. `WEBKIT=1` usa WebKit. `node fuente/tests/pantallas.cjs 8000` comprueba los selectores y el tablero en 14 tamaños.
+- `VERSION_ANTERIOR=/ruta/a/web-4.0 node fuente/tests/publicacion.cjs` parte de una partida con el nivel 200 superado, 600 m, 42 almas gastadas y una partida a medias. Comprueba el cambio de versión, dos recargas y el modo sin conexión.
+- `RAPIDO=1 node fuente/tests/recorrido.cjs 8000` recorre los 120 niveles y las 24 obras del tren con las recompensas que gana el propio jugador simulado. Solo se acortan las esperas de las animaciones en la pestaña de prueba.
+- `RAPIDO=1 PROFUNDO=1 node fuente/tests/recorrido.cjs 8000` continúa la misma partida. Renace, activa dos rangos, reserva los PE hasta encontrar el primer escudo a 600 m, completa 60 niveles y regresa al 121 de la superficie.
+
+Con la semilla 38127, ese recorrido de referencia necesitó 39 rescates y 10 reintentos para 120 victorias en la superficie. La segunda mina necesitó 14 rescates y 6 reintentos para 60 victorias con 158 PE invertidos. El jugador simulado siempre elige la mejor jugada que propone el motor y resuelve todas las parejas. Para ajustar el juego con partidas humanas, conviene consultar los intentos recientes en el propio dispositivo.

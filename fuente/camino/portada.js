@@ -51,6 +51,11 @@ function drawMap(){
  const a=course(),k=S.lvl,L=LV(k),mine=mineList().find(m=>m.a<=k&&m.b>=k),first=a.won===0;
  const chapter=Math.floor((k-1)/10),scene=chapter<3&&!DEP()?chapter:(chapter+DEP())%3;
  const showPrep=availablePowers().length>0;
+ const hasShield=!!shieldInfo(k);
+ const stuck=attemptsHere(k)>=2;
+ const reborn=canRebirth(),newDepth=S.rb&&DEP()===S.rb&&k===1;
+ const offer=reborn&&(stuck||k%10===1||k%10===0)||newDepth;
+ const soulLabel=newDepth?'Mejoras de almas':stuck?'¿Atascado? Renacer':'Renacer · +'+soulText(Descent.souls(k-1));
  const title=Journey.preview?'Partida de prueba':DEP()?'Profundidad '+DEP():'Mina Brillante';
  const ability=passOpts(k);
  const gift=ability.village?.pick?'Pico del puente':ability.village?.turn?'Movimiento del molino':ability.village?.star?BOO[bestPrize()].n+' de la cúpula':'';
@@ -69,19 +74,22 @@ function drawMap(){
   <div class="roadMission">
    <div class="roadTag"><span>${fresh?'Tu primera partida':DEP()?'Galería '+(chapter+1):'Niveles '+mine.a+' – '+mine.b}</span></div>
    <div class="roadGoal" role="group" aria-label="Objetivo del nivel ${k}. ${esc(goalText(L))}">${homeGoals(k,L)}</div>
-   <button id="playCurrent" class="roadPlay">${actionText(k)}<span aria-hidden="true">›</span></button>
+   <button id="playCurrent" class="roadPlay">${hasShield?`Preparar el nivel ${k}`:actionText(k)}<span aria-hidden="true">›</span></button>
    ${fresh?'<p class="roadNote">Te enseñamos a jugar paso a paso.</p>':''}
    ${!fresh?`<div class="roadChoices">
-    ${showPrep?`<button id="prepare">${U(BOO[bestPrize()].s)}Elegir poderes</button>`:''}
+    ${hasShield?`<button id="prepare">${U('em-raiz')}Ver mejoras</button>`:showPrep?`<button id="prepare">${U(BOO[bestPrize()].s)}Elegir poderes</button>`:''}
     <button data-n="viaje">${routeIcon('viaje')}Ver mapa</button>
    </div>`:''}
-   ${gift?`<p class="roadPerk">${gift} incluido en este nivel</p>`:powerOpen('dyn')&&learningLevel(k)!==5&&S.streak>=(has('racha')?2:3)?`<p class="roadPerk">Racha de ${S.streak} · Cohete de regalo</p>`:''}
+   ${offer?`<button class="roadLink soulLink" id="homeAltar">${U('s-alma')}${soulLabel}</button>`:
+     DEP()<S.rb?`<p class="roadPerk">Tus golpes y gemas valen ${ability.echo===2?'el doble':'un '+Math.round(100*(ability.echo-1))+' % más'}.</p>`:
+     gift?`<p class="roadPerk">${gift} incluido en este nivel</p>`:powerOpen('dyn')&&learningLevel(k)!==5&&S.streak>=(has('racha')?2:3)?`<p class="roadPerk">Racha de ${S.streak} · Cohete de regalo</p>`:''}
   </div>
  </section>`;
  $('#coinPill').disabled=!a.tree&&!sample;
  $('#coinPill').setAttribute('aria-label',(a.tree||sample?'Tienda. ':'')+fmt(S.coins)+' monedas');
  $('#playCurrent').onclick=()=>launchCampaign();
- if($('#prepare'))$('#prepare').onclick=()=>preLevel(k);
+ if($('#prepare'))$('#prepare').onclick=()=>hasShield?upgradeRoom(()=>preLevel(k),k):preLevel(k);
+ if($('#homeAltar'))$('#homeAltar').onclick=()=>altar();
  nav();hud();
 }
 function nav(){
@@ -169,11 +177,13 @@ function homeVictory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGol
   ${evTxt?`<p class="roadNote">${evTxt}</p>`:''}
   <button class="roadPlay" id="nextLevel">${next?actionText(S.lvl):'Volver al nivel '+S.lvl}<span aria-hidden="true">›</span></button>
   <button class="roadLink" id="continueMap">Ver niveles</button>
+  ${next&&k===Descent.need&&canRebirth()?`<button class="roadDiscovery" id="firstAltar">${U('s-alma')}<span><b>Ya puedes renacer</b><small>Consigue ${soulText(Descent.souls(k))} y abre otra profundidad.</small></span><i aria-hidden="true">›</i></button>`:''}
   ${first?discoveryCard(first):improve?`<button class="roadLink" id="invest">${attention()}Mejorar mi equipo · ${S.pe} PE</button>`:''}
   ${more}
  </section>`);
  $('#continueMap').onclick=backToMap;
  $('#nextLevel').onclick=()=>{backToMap();launchCampaign()};
+ if($('#firstAltar'))$('#firstAltar').onclick=()=>{backToMap();altar()};
  if($('#invest'))$('#invest').onclick=()=>{backToMap();upgradeRoom()};
  if($('#discover'))$('#discover').onclick=()=>{backToMap();visitFeature(first.id)};
  if($('#wonRail'))$('#wonRail').onclick=()=>{backToMap();openRail()};
