@@ -12,7 +12,21 @@ const assert=require('node:assert/strict');
   await p.evaluate(async()=>{await caches.open('otra-aplicacion');await caches.open('mina-2.0')});
   await p.goto(root+'comparar.html?v=3.4#tableros');
   await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
-  await p.waitForFunction(async()=>!!navigator.serviceWorker.controller&&!!(await caches.match('fuente/web/tablero-cielo.png')));
+  // Las imágenes de la página pueden cargarse antes de que el trabajador
+  // termine de guardar la comparativa y los demás paisajes.
+  await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  const missing=await p.evaluate(async()=>{
+   const samples=['comparar.html','fuente/panorama.webp','fuente/caverna.webp','fuente/mapa.webp',
+    'fuente/cielo.webp',...['cobre','mapa','cielo'].map(name=>'fuente/web/tablero-'+name+'.png')];
+   const deadline=performance.now()+15000;
+   while(true){
+    const files=await Promise.all(samples.map(key=>caches.match(key)));
+    const pending=samples.filter((key,i)=>!files[i]);
+    if(!pending.length||performance.now()>=deadline)return pending;
+    await new Promise(resolve=>setTimeout(resolve,100));
+   }
+  });
+  assert.deepEqual(missing,[],'La comparativa debe estar guardada antes de cortar la conexión');
   const keys=await p.evaluate(()=>caches.keys());
   assert(keys.includes('otra-aplicacion'));assert(!keys.includes('mina-2.0'));
   await c.setOffline(true);
