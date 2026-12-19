@@ -17,7 +17,7 @@ const {chromium}=require('playwright');
   assert.equal(await p.locator('#still').count(),0);await tap('#hints');
   assert(await ev('!RM&&!S.hints'));
   await ev('S.still=true;save()');
-  await tap('.startOver summary');await tap('#reset');await tap('#keepSave');
+  await tap('#mData');await tap('#reset');await tap('#keepSave');
   await p.reload();assert.deepEqual(await ev('[S.sound,S.hints,RM,S.size,S.coins]'),[false,false,false,3,150]);
   await tap('#playCurrent');
   const i=await ev('Lessons.target(MINA,G,1)[0]');

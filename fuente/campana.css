@@ -225,11 +225,10 @@ body .bang,body .bang.big{top:26%;-webkit-text-stroke:0;white-space:normal;width
 @media(max-height:700px){.travelGrid button{min-height:57px}.travel .guardCover{min-height:77px;max-width:320px}.travelNav{margin-block:5px}}
 @media(max-width:350px){.travelGrid{gap:4px}#replayGold svg{width:26px}.travelNav{gap:4px}.travelGrid button small{font-size:13px}}
 /* En ventanas anchas los indicadores acompañan al tablero sin restarle altura. */
-.runBrand,.runTitle{display:none}
+.runTitle{display:none}
 @media(min-width:850px) and (min-height:611px) and (orientation:landscape){
  body:has(#play:not([hidden])) :is(main.wrap,.hud .wrap){max-width:1020px;padding-inline:24px}
  body:has(#play:not([hidden])) .hud .wrap{position:relative}
- body:has(#play:not([hidden])) .runBrand{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font:700 16px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;color:var(--gold)}
  .runBrand svg{width:64px;height:40px}
  #play:not([hidden]){--wide-play:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,41%,416px);grid-template-rows:auto auto auto;gap:0 36px;align-content:center;align-items:center;min-height:calc(100dvh - var(--top-bar,64px));padding-block:20px;isolation:isolate}
  #play #frame{grid-area:1/1/4/2;justify-self:center;align-self:center;margin:0}

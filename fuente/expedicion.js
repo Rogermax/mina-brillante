@@ -155,28 +155,20 @@ function lanterns(){
  return `<div class="lanterns"><div>${[0,1,2].map(i=>`<span class="${S.lamps[i]?'lit':''}">${U('s-lamp')}</span>`).join('')}</div>
  <div><b>Expedición ${S.trips+1} · ${S.lamps.length}/3</b><br>Tres juegos distintos te dan un imán.</div></div>`;
 }
-function training(reward=mindPrize(),fromRail=false){
+function training(reward=mindPrize(),fromRail=false,id=preferredGame()){
  regen();newDay();
  const pool=availablePowers();
- const items={vida:{s:'s-heart',n:'Vida'},...Object.fromEntries(pool.map(id=>[id,BOO[id]]))};
- if(!pool.length)items.pico={s:'s-pico',n:'Pico'};
- if(!items[reward]||reward==='vida'&&S.lives>=MAXL)reward=mindPrize();
- const reason=article(reward);
- sheet(`<button class="x" id="x">Cerrar</button><h2 class="mindTitle">Mente</h2>
-  ${fromRail?'<div class="railPrompt">Completa un reto para ganar una señal para el tren y el premio que elijas.</div>':''}
-  ${lanterns()}
-  <h3 class="mindSub">¿Qué quieres ganar?</h3>
-  <div class="rewards" style="--count:${Object.keys(items).length}">${Object.entries(items).map(([id,it])=>`<button data-reward="${id}" aria-pressed="${id===reward}" ${id==='vida'&&S.lives>=MAXL?'disabled':''}>${U(it.s)}<span>${it.n}<small>${id==='vida'?S.lives+'/'+MAXL:'× '+(S.bo[id]??S.inv[id])}</small></span></button>`).join('')}</div>
-  <h3 class="mindSub">Elige un juego</h3>
-  ${gameMenu()}
-  <button class="btn ghost" id="dailyLink">Cofre del día · ${S.chest===today()?'abierto':Math.min(3,S.exDone)+'/3'}</button>`);
- $('#x').onclick=fromRail?openRail:closeSheet;
- $('#dailyLink').onclick=dailyPrize;
- document.querySelectorAll('[data-reward]').forEach(b=>b.onclick=()=>training(b.dataset.reward,fromRail));
- bindGames(id=>exercise(reason,()=>{
-  if(reward!=='vida')giveItem(reward,1);
-  else return grantLife();
- },()=>training(reward,fromRail),false,id,fromRail?'rail':true));
+ if(reward==='vida'?S.lives>=MAXL:reward!=='pico'&&!pool.includes(reward))reward=mindPrize();
+ exercise(article(reward),()=>reward==='vida'?grantLife():void giveItem(reward,1),fromRail?openRail:closeSheet,false,id,fromRail?'rail':'starter',false,reward);
+}
+function choosePrize(R){
+ const pool=availablePowers(),items=['vida',...pool.length?pool:['pico']];
+ sheet(`<section class="baseRoom prizeList">
+  <div class="plhead"><h2>Elige tu premio</h2><button class="x" id="x">Volver</button></div>
+  ${items.map(id=>`<button data-reward="${id}" aria-pressed="${id===R.reward}" ${id==='vida'&&S.lives>=MAXL?'disabled':''}>${U(prizeIcon(id))}<b>${id==='vida'?'Vida':(BOO[id]||TOOLS[id]).n}</b><span>${id==='vida'?S.lives+'/'+MAXL:'× '+(S.bo[id]??S.inv[id])}</span></button>`).join('')}
+ </section>`);
+ $('#x').onclick=introExercise;
+ document.querySelectorAll('[data-reward]').forEach(b=>b.onclick=()=>training(b.dataset.reward,R.fromHub==='rail',R.id));
 }
 function grantLife(){
  regen();
@@ -185,31 +177,27 @@ function grantLife(){
  S.lives+=gain;regen();
  if(gain===2)return 'dos vidas';
 }
-function gameMenu(moves=false){
- const tile=k=>{
+function chooseExercise(R){
+ const rescue=R.moves&&cur.k!=='m';
+ const list=[...PRUEBAS,...GKEYS.filter(k=>!PRUEBAS.includes(k))];
+ const game=k=>{
   const {tier}=Challenges.status(k,S.ex[k]);
-  const note=moves?'Nivel '+tier+' · +'+Challenges.reward(tier,rescueBonus())+' mov.':
-   S.lamps.includes(k)?'✓ Farol encendido':'Nivel '+tier;
-  return `<button data-game="${k}">${ICON[k]}<span><b>${GAMES[k].n}</b><small>${note}</small></span></button>`;
+  const name={ruta:'Vagoneta',reloj:'Reloj',calc:'Mercado',cambio:'Suma'}[k]||GAMES[k].n;
+  return `<button data-game="${k}" aria-pressed="${k===R.id}">${ICON[k]}<span>${name}${R.moves?`<small>+${Challenges.reward(tier,R.bonus)} mov.</small>`:''}</span></button>`;
  };
- return `<div class="gameMenu">${PRUEBAS.map(tile).join('')}</div>
- <details class="otherGames"><summary>Otros juegos (${GKEYS.length-PRUEBAS.length})</summary><div class="gameMenu">${GKEYS.filter(k=>!PRUEBAS.includes(k)).map(tile).join('')}</div></details>`;
-}
-function bindGames(fn){
- document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>fn(b.dataset.game));
-}
-function pickGame(reason,onPass,after,resume,moves=false){
- const title=moves?'Ganar movimientos':'Juegos';
- sheet(`<section class="gameChoices"><button class="x" id="x">Volver</button><h2 class="mindTitle">${title}</h2>
-  <p class="center">${moves?'Elige un juego. Podrás ajustar su dificultad.':'Para ganar '+reason}</p>
-  ${moves?'':lanterns()}${gameMenu(moves)}</section>`);
- $('#x').onclick=()=>leaveExercise({resume,after});
- bindGames(id=>exercise(reason,onPass,after,resume,id,false,moves));
+ sheet(`<section class="gameChoices">
+  <div class="plhead"><h2>Elige un juego</h2><button class="x" id="x">Volver</button></div>
+  <div class="pickGrid">${list.map(game).join('')}</div>
+  ${rescue?`<button class="roadSecondary" id="buy" ${S.coins<movesPrice()?'disabled':''}>+${movesCount()} mov. por ${movesPrice()} monedas</button>`:''}
+ </section>`);
+ $('#x').onclick=introExercise;
+ if(rescue)$('#buy').onclick=payRescue;
+ document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>exercise(R.reason,R.onPass,R.after,R.resume,b.dataset.game,R.fromHub,R.moves,R.reward));
 }
 function leaveExercise(R){
  run=null;closeSheet();
  if(R.resume&&G&&G.over&&!G.win)endLevel();
- else if(R.after)R.after();
+ else if(R.fromHub!=='life'&&R.after)R.after();
 }
 
 // Número de jugadas para el trofeo, sin cambiar los movimientos de la partida.

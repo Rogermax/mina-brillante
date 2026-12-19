@@ -38,7 +38,7 @@ const assert=require('node:assert/strict');
   assert(await p.locator('.atDetails').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
   await tap('#atStep');await tap('#atBuy');assert.equal(await ev('S.pe'),1);
   await tap('#x');await p.goto(root);
-  await ev('S.lvl=5;drawMap()');await tap('[data-n=viaje]');await tap('[data-visit="1"]');await tap('#go');await shot('partida');
+  await ev('S.lvl=5;drawMap()');await tap('#homeMenu');await tap('[data-n=viaje]');await tap('[data-visit="1"]');await tap('#go');await shot('partida');
   assert.equal(await p.locator('#tiles button').count(),30);
   await tap('.tile[data-i="'+await ev('MINA.scored(G)[0].i')+'"]');
   assert.equal(await ev('G.used'),1);

@@ -8,28 +8,32 @@ function shieldInfo(k,preview=false){
  return {goal,spent,plan,missing:Math.max(0,goal-spent-S.pe)};
 }
 function shieldView({goal,spent,plan,missing}){
+ const needs=spent+plan.cost<goal;
+ const text=needs?'Te faltan '+Math.max(missing,1)+' PE para mejorar.':
+  plan.steps.length===1?'Aprende '+plan.steps[0].name+' para romperlo.':
+  'Aprende '+plan.steps.length+' mejoras para romperlo.';
  return `<section class="shield">
   <h3>Escudo del guardián</h3>
   <div class="depthBar"><i style="width:${100*spent/goal}%"></i></div>
   <b>${spent} de ${goal} PE invertidos</b>
-  <p>Para romper el escudo, invierte ${goal-spent} PE más en cualquier rama del árbol.</p>
-  <p class="shieldWallet">Tienes ${S.pe} PE${missing?'. Te faltan '+missing+'.':'.'}</p>
-  <button class="roadPlay" id="prepareShield">${missing||!plan.steps.length?'Ganar PE en Mente':'Ver mejoras recomendadas'}</button>
+  <p>${text}</p>
+  <button class="roadPlay" id="prepareShield">${needs?'Ganar PE jugando':'Mejorar por '+plan.cost+' PE'}</button>
   <button class="roadLink" id="manualShield">Elegir en el árbol</button>
-  ${canRebirth()?'<button class="roadLink soulLink" id="shieldAltar">Renacer y volver más fuerte</button>':''}
  </section>`;
 }
 function bindShield(k,info,back){
- const {plan,missing}=info;
- const manual=()=>constellation(plan.steps[0]?.id,back);
- $('#manualShield').onclick=manual;
- if($('#shieldAltar'))$('#shieldAltar').onclick=()=>altar(back);
+ const {plan,goal,spent}=info;
+ $('#manualShield').onclick=()=>constellation(plan.steps[0]?.id,back);
  $('#prepareShield').onclick=()=>{
-  if(missing||!plan.steps.length){
+  if(spent+plan.cost<goal){
    const gift=mindPrize();
-   return pickGame(article(gift),()=>gift==='vida'?grantLife():void giveItem(gift,1),back);
+   return exercise(article(gift),()=>gift==='vida'?grantLife():void giveItem(gift,1),back,false,preferredGame(),'shield');
   }
-  planView(k,info,back);
+  if(Talents.applyPlan(S,plan)){
+   setMax();regen();save();hud();
+   return roadSuccess('em-raiz','¡Escudo roto!',back);
+  }
+  back();
  };
 }
 // Tras romper el escudo se siguen proponiendo rutas de combate que se
@@ -43,17 +47,14 @@ function battleOffer(k){
  }
  return null;
 }
-function planView(k,{plan,target,goal,spent},back){
+function planView(k,{plan,target},back){
   const steps=plan.steps;
-  const manual=()=>constellation(target?.id||steps[0].id,back);
-  const view=t=>`<div class="planItem">${U(t.icon)}<span><b>${t.name}</b> ${t.desc}</span><b>${t.cost} PE</b></div>`;
-  const short=steps.length<=4?steps:[steps[0],steps.at(-1)];
+  const manual=()=>constellation(target.id,back);
   sheet(`<section class="baseRoom shieldPlan">
    <div class="baseTop"><button id="x" class="homeBack">‹ Nivel ${k}</button><h2>Mejoras</h2></div>
-   <div class="baseBank">${U('em-raiz')}${fmt(S.pe)} PE disponibles</div>
-   ${target?`<p>${steps.length===1?'Aprende '+target.name:'Ruta a '+target.name+' · '+steps.length+' mejoras'}</p>`:`<p>Con ${steps.length===1?'esta mejora':'estas '+steps.length+' mejoras'} llegas a ${spent+plan.cost} PE invertidos y rompes el escudo.</p>`}
-   ${short.map(view).join('')}
-   ${short.length<steps.length?`<details class="roadDetails"><summary>Ver las otras ${steps.length-2} mejoras</summary>${steps.slice(1,-1).map(view).join('')}</details>`:''}
+   <div class="starterPerk">${U(target.icon)}<h3>${target.name}</h3>
+    <p>${target.desc}</p>
+    <small>${steps.length>1?steps.length+' mejoras · ':''}Tienes ${fmt(S.pe)} PE</small></div>
    <button class="roadPlay" id="learnPlan">Aprender por ${plan.cost} PE</button>
    <button class="roadLink" id="manualShield">Elegir en el árbol</button>
   </section>`);
@@ -62,8 +63,7 @@ function planView(k,{plan,target,goal,spent},back){
   $('#learnPlan').onclick=()=>{
    if(Talents.applyPlan(S,plan)){
     setMax();regen();save();drawMap();winS();
-    if(target)bang('¡Mejora activa! · '+target.name);
-    else if(Talents.invested(S.talents)>=goal)bang('¡Escudo roto!');
+    bang('¡Mejora activa! · '+target.name);
    }
    back();
   };

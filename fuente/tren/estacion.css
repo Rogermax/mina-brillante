@@ -1,14 +1,6 @@
 /* El ferrocarril del valle */
-.railWin,.railPrompt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;background:linear-gradient(#292847,#1d1b37);box-shadow:inset 0 1px 0 #ffffff0f;color:#fff4d7;border:1px solid #9487b6;border-radius:22px;font-weight:700;line-height:1.13}
-.railWin svg{width:30px;height:30px;flex:none}
 #railScreen:focus{outline:none}
 #railScreen :is(button,a):focus-visible{outline:3px solid #a6ebff;outline-offset:3px}
-.railWin,.railPrompt{width:100%;margin:12px auto 5px;padding:10px 12px;border-radius:13px;font-size:max(17px,.93rem);line-height:1.25;color:#ffdf9a}
-.railWin{text-align:left;gap:12px}
-.railWin span{flex:1}
-.railWin i{font:32px/1 Georgia,serif}
-.railWin small{display:block;font-size:.92em;color:#e3e3fc}
-.railPrompt{text-align:center}
 #ov:has(#railScreen){background:radial-gradient(ellipse at 30% 0%,#1a1739e0,#060917f5);padding:max(15px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overscroll-behavior:contain}
 #sheet:has(#railScreen){width:min(100%,560px);padding:0;border-radius:22px;border:1px solid #c1a671;box-shadow:0 20px 70px #030411cc,inset 0 0 0 4px #0f112966;background:radial-gradient(125% 80% at 20% 5%,#3b3059aa,transparent 80%),linear-gradient(148deg,#21213e,#101329);color:#f7f4ff}
 #railScreen{--paper:#ffedc8;--light:#ffda90;--slate:#cfcde7;--faint:#a498c34d;--book:Georgia,serif;padding:14px 18px 20px;font:1rem/1.32 'Atkinson Hyperlegible',Arial,sans-serif}
@@ -90,7 +82,7 @@
 .rwMeter span{display:block;color:#ceefea;line-height:1.2}
 .rwTools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(hover:hover){
- .rwPlace:not(:disabled):hover,.rwBtn:not(:disabled):hover,.railWin:hover,.rwSquare:not(:disabled):hover{filter:brightness(1.15)}
+ .rwPlace:not(:disabled):hover,.rwBtn:not(:disabled):hover,.rwSquare:not(:disabled):hover{filter:brightness(1.15)}
 }
 @media(min-width:820px){
  #sheet:has(#railScreen){width:min(100%,1080px)}
@@ -171,8 +163,6 @@
 .rwAtlas .rwBtn.soft{margin:9px auto 0}
 @media(max-width:365px){.rwRide{gap:7px}}
 
-.railWin.available{background:linear-gradient(112deg,#493541,#302439);border-color:#e7ba75;box-shadow:inset 0 0 0 2px #ce92541c}
-.railWin.available small{color:#fff3d4}
 @media(min-width:560px) and (max-width:710px) and (max-height:530px) and (orientation:landscape){
  .rwRide{gap:4px}
  .rwRide .rwBtn{font-size:16px;padding-inline:1px}
@@ -185,3 +175,83 @@
 .rwFinishes span{margin-left:auto;display:flex;align-items:center;color:#ffdf9a;font-size:max(.94rem,16px);white-space:nowrap;gap:4px;flex:none}
 .rwFinishes svg{width:26px;height:26px}
 @media(max-width:365px){.rwFinishes button{padding-inline:7px;gap:7px}.rwFinishes i{width:29px;height:29px}}
+
+/* El taller siempre da un único siguiente paso. */
+.rwProgress{font-size:clamp(17px,4.7vw,1.04rem);text-align:center;margin:10px auto;color:var(--light);font-weight:bold}
+.rwSimple .rwRight,.rwBuilt .rwRight,.rwSwitch .rwRight,.rwCard .rwRight{text-align:center}
+.railLinks{display:flex;justify-content:center;gap:7px}
+.railLinks .rwBtn.light{width:auto;flex:1}
+.rwSwitch .rwTools,.rwSwitch #trackComplete{margin-top:9px}
+.rwSwitch .rwTools .rwBtn,.rwSwitch #trackComplete .rwBtn{margin:0}
+.rwSwitch #trackComplete:empty,.rwSwitch.finished .rwTools{display:none}
+.rwSwitch #switchGrid{width:min(100%,49svh,510px)}
+.rwSwitch .rwMeter{padding:7px;line-height:1.13}
+.rwSwitch .rwMeter span:empty{display:none}
+.rwTop.quickTop{grid-template-columns:1fr auto}
+.rwTop.quickTop span{text-align:left}
+.rwCard .rwReward,.rwSimple .rwReward{line-height:1.15;text-align:left}
+@media(max-width:819px){
+ #railScreen .rwTop{padding-bottom:9px}
+ #railScreen .rwLeft:has(#switchGrid){margin:0 auto 9px}
+ #railScreen .rwScene{max-height:28svh}
+ #railScreen .rwPhoto{aspect-ratio:2.4}
+ #railScreen .rwPlaces{margin:6px auto 10px}
+ #railScreen .rwPlace>span:last-child{padding:7px 9px;line-height:1.12}
+ #railScreen .rwTip{text-align:center}
+ .rwPaint .rwLeft .rwLocation{margin:0 auto 10px;padding:8px 0}
+ .rwPaint .rwLeft .rwLocation h2{display:none}
+}
+@media(max-height:700px),(max-width:375px){
+ #railScreen :is(.rwRight,.rwLeft,.rwPlace) :is(.rwBtn,.rwTip,.rwDesc,.rwOver,.rwReward,.rwMeter,.rwRide,.rwLocation span,.rwProgress),.rwAtlas .rwBtn{font-size:17px}
+ #railScreen .rwTop .rwBtn{font-size:16px;min-width:0;padding:4px 10px}
+ #railScreen .rwTop span{font-size:19px}
+ #railScreen .rwLeft p,#railScreen .rwRight p,#railScreen .rwReward{line-height:1.13;margin:6px auto}
+ #railScreen :is(.rwRight,.rwLeft,.rwPlace) :is(h2,h3){font-size:23px;margin:5px auto;line-height:1.09}
+ #railScreen .rwReward{padding:8px}
+ #railScreen .rwReward svg{width:32px;height:32px}
+ #railScreen .rwBtn{margin-top:6px;padding:7px;min-height:44px}
+ #railScreen .rwTop .rwBtn,#railScreen .rwSwitch .rwBtn{margin-top:0}
+ #railScreen .rwProgress{margin:8px auto}
+ .rwSwitch #switchGrid{width:min(100%,44svh)}
+ .rwSwitch .rwMeter{padding:5px}
+ .rwSwitch .rwMeter b,.rwSwitch .rwMeter span{display:inline}
+ .rwSwitch .rwMeter span:not(:empty):before{content:' · '}
+ #railScreen .rwCard .rwLeft,#railScreen .rwBuilt .rwLeft{margin-bottom:5px}
+ #railScreen .rwCard .rwRide{margin-top:5px}
+ #railScreen .rwCard .rwScene,#railScreen .rwPaint .rwScene{max-height:22svh}
+ .rwPaint .rwFinishes{gap:6px;margin:6px auto}
+ .rwPaint .rwFinishes span{font-size:17px}
+ .rwPaint .rwFinishes svg{width:21px;height:21px}
+ .rwPaint .rwFinishes button{font-size:16px;padding:5px;line-height:1.09}
+ #railScreen .rwAtlas .rwPhoto{aspect-ratio:2.5;max-height:12svh}
+ #railScreen .rwPlace b{font-size:17px}
+ #railScreen .rwPlace small{font-size:15px}
+}
+@media(min-width:550px) and (orientation:landscape) and (max-height:610px){
+ #ov:has(#railScreen){padding:5px max(8px,env(safe-area-inset-right)) 5px max(8px,env(safe-area-inset-left))}
+ #sheet:has(#railScreen){width:min(100%,940px)}
+ #railScreen{padding:6px 11px}
+ #railScreen .rwTop{margin:0 auto 7px;padding:0;border:0}
+ #railScreen .rwLayout{display:grid;grid-template-columns:1fr 1.05fr;gap:12px;align-items:center}
+ #railScreen .rwRight{border:none;padding:0}
+ #railScreen .rwLeft{position:relative;top:0;width:100%;margin:0}
+ #railScreen .rwScene{aspect-ratio:1.7;max-height:51svh}
+ #railScreen .rwSwitch #switchGrid{width:min(100%,calc(100svh - 87px))}
+ #railScreen .rwSwitch .rwLeft{margin:0}
+ #railScreen .rwSwitch .rwMeter{min-height:50px;align-content:center}
+ #railScreen .rwSwitch .rwTools{gap:6px}
+ #railScreen .rwPlaces{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:3px auto}
+ #railScreen .rwAtlas .rwPhoto{aspect-ratio:3.3;max-height:calc(50svh - 118px)}
+ #railScreen .rwAtlas .rwPlace span:last-child{padding:4px 6px}
+ #railScreen .rwAtlas .rwPlace small{font-size:14px}
+ #railScreen .rwCard .rwScene{max-height:calc(100svh - 202px)}
+ #railScreen .rwPaint .rwScene{max-height:54svh}
+ #railScreen .rwPaint .rwFinishes{gap:4px;margin:0 auto}
+ #railScreen .rwPaint .rwFinishes button{min-height:44px;gap:6px;padding:3px 5px}
+ #railScreen .rwPaint .rwFinishes i{width:26px;height:26px}
+ #railScreen .rwPaint .rwBtn{font-size:16px;padding:5px}
+ #railScreen .rwSimple .rwReward{margin:4px auto;padding:5px 7px}
+ #railScreen .railLinks .rwBtn{margin:0 auto}
+ #railScreen .rwPaint .rwLocation{margin:0 auto;padding:5px 0}
+ #railScreen .rwPaint .rwLocation h2{display:none}
+}

@@ -44,12 +44,12 @@ const Mosaic=(()=>{
 function mosaic(){
  const m=S.mosaic||(S.mosaic=Mosaic.fresh());
  if(!S.mosaicKnown){
-  sheet(`<button class="x" id="x">Cerrar</button><h2 class="mindTitle">Mosaico</h2>
+  sheet(`<section class="baseRoom moWelcome">
+   <div class="plhead"><h2>Mosaico</h2><button class="x" id="x">Cerrar</button></div>
    <div class="moExample">${[1,2,3,4,5,1].map(i=>U('s-g'+(i-1))).join('')}</div>
-   <p class="big">Completa filas o columnas de seis gemas. Puedes mezclar colores.</p>
-   <p>Elige una pieza y toca un punto del tablero. La parte marcada de la pieza irá justo ahí. Mantén el dedo para ver cómo encaja y suelta para colocarla.</p>
-   <p>Si completas varias líneas a la vez, ganas más puntos. Cada cinco líneas ganas un punto de esfuerzo para Mejoras${!sample&&course().train?' y una señal para el tren':''}.</p>
-   <button class="btn green" id="moStart">Jugar sin gastar vidas</button>`);
+   <p>Elige una pieza y toca un punto para colocarla.</p>
+   <p>Completa filas o columnas de seis gemas de cualquier color.</p>
+   <button class="roadPlay" id="moStart">Jugar sin gastar vidas</button></section>`);
   $('#x').onclick=closeSheet;
   $('#moStart').onclick=()=>{S.mosaicKnown=true;save();mosaic()};
   return;
@@ -64,21 +64,21 @@ function mosaic(){
    const width=1+Math.max(...offsets.map(([x])=>x))-min;
    return `<span class="moMini" style="--w:${width}">${offsets.map(([x,y],j)=>`<i class="${j?'':'anchor'}" style="grid-area:${y+1}/${x-min+1}">${U('s-g'+id%5)}</i>`).join('')}</span>`;
   };
-  sheet(`<div class="mo"><button id="x" class="x">Salir</button><h2 class="mindTitle">Mosaico</h2>
+  sheet(`<div class="mo"><div class="plhead"><h2>Mosaico</h2><button id="x" class="x">Salir</button></div>
    <div class="moStats"><b>${fmt(m.score)} puntos</b><span>Récord ${fmt(S.mosaicBest||0)}</span></div>
    <div class="moMeter"><span>${m.cleared} líneas</span>${[0,1,2,3,4].map(i=>`<i class="${i<(S.mosaicLines||0)%5?'on':''}"></i>`).join('')}<span>+1 PE</span></div>
    <div class="moGrid">${m.board.map((v,i)=>{
     const valid=!stuck&&Mosaic.cells(m.board,m.tray[selected],i);
     return `<button data-at="${i}" aria-label="Fila ${Math.floor(i/6)+1}, columna ${i%6+1}${v?', ocupada':''}" ${valid?'':'disabled'}>${v?U('s-g'+(v-1)):valid?'<i></i>':''}</button>`;
    }).join('')}</div>
-   <div class="moTray">${m.tray.map((k,i)=>`<button data-slot="${i}" aria-label="Pieza ${i+1}, ${k===null?0:Mosaic.shapes[k].length} gemas" aria-pressed="${selected===i}" ${can(i)?'':'disabled'}>${mini(k)}</button>`).join('')}</div>
-   <div id="moHint" role="status">${(stuck?'No caben más piezas.': 'Toca un punto para colocar la pieza.')}</div>
-   ${stuck&&!m.rescued?'<button class="btn green" id="moHelp">Ganar 3 gemas sueltas<small>Supera un juego mental para continuar</small></button>':''}
+   <div class="moTray" ${stuck?'hidden':''}>${m.tray.map((k,i)=>`<button data-slot="${i}" aria-label="Pieza ${i+1}, ${k===null?0:Mosaic.shapes[k].length} gemas" aria-pressed="${selected===i}" ${can(i)?'':'disabled'}>${mini(k)}</button>`).join('')}</div>
+   <div id="moHint" role="status">${(stuck?'No caben más piezas.': 'Toca un punto del tablero.')}</div>
+   ${stuck&&!m.rescued?'<button class="btn green" id="moHelp">Ganar 3 gemas con Mente</button>':''}
    <div class="routeActions"><button class="btn ghost" id="moUndo" ${S.mosaicUndo?'':'disabled'}>Deshacer</button><button class="btn blue" id="moReset">Reiniciar</button></div></div>`);
   $('#x').onclick=closeSheet;
   $('#moUndo').onclick=()=>{S.mosaic=S.mosaicUndo;S.mosaicUndo=null;save();mosaic()};
   $('#moReset').onclick=()=>{
-   sheet(`<h2>¿Empezar de nuevo?</h2><p class="center big">Conservas el récord y las líneas que llevas para el próximo punto de esfuerzo.</p><button class="btn green" id="x">Seguir aquí</button><button class="btn ghost" id="yes">Vaciar tablero</button>`);
+   sheet(`<h2>¿Empezar de nuevo?</h2><p class="center big">Conservas el récord y las líneas ganadas.</p><button class="btn green" id="x">Seguir aquí</button><button class="btn ghost" id="yes">Vaciar tablero</button>`);
    $('#x').onclick=mosaic;$('#yes').onclick=()=>{S.mosaic=Mosaic.fresh();S.mosaicUndo=null;save();mosaic()};
   };
   if($('#moHelp'))$('#moHelp').onclick=()=>exercise('tres gemas sueltas',()=>{
@@ -118,7 +118,7 @@ function mosaic(){
        {duration:520});
      });
     }
-    $('#moHint').textContent=`${n===1?'¡Una línea!':'¡'+n+' líneas!'} +${next.score-m.score} puntos${pe?(sample||!course().train?' · +1 PE':' · +1 PE y una señal para el tren'):''}`;
+    $('#moHint').textContent=`${n===1?'¡Una línea!':'¡'+n+' líneas!'} +${next.score-m.score} puntos${pe?(sample||!course().train?' · +1 PE':' · +1 PE y 1 señal'):''}`;
    }else tone(490);
   });
  }

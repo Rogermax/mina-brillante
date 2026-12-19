@@ -47,7 +47,7 @@ const wk=!!process.env.WEBKIT;
   await act('work');
   const reloadTrain=async()=>{
    await p.reload();await p.waitForSelector('#playCurrent');
-   await tap('#goValley');await tap('#railNav');await p.waitForSelector('#railScreen');
+   await tap('#homeMenu');await tap('#goValley');await tap('#railNav');await p.waitForSelector('#railScreen');
   };
   const winLevel=async()=>{
    if(await p.locator('.mission #go').isVisible())await tap('.mission #go');
@@ -63,26 +63,25 @@ const wk=!!process.env.WEBKIT;
     if(!point)break;
     await p.touchscreen.tap(...point);
    }
-   await tap('.roadDetails summary');
-   await p.waitForSelector('#wonRail');
+   await p.waitForSelector('#continueMap');
    assert.equal(await ev('G.win'),true);
-   assert.match(await p.locator('#wonRail').innerText(),/\+1 vía/);
+   assert.equal(await p.locator('.roadDetails,#wonRail').count(),0);
   };
   await act('play');await winLevel();await snap('victoria');
   assert.deepEqual(await ev('[S.lvl,S.tren.wins]'),[2,1]);
   const start=await ev('S.coins');
-  await tap('#wonRail');
+  await tap('#continueMap');await tap('#homeMenu');await tap('[data-n=train]');
   await snap('cobro');
   await act('build');
   assert.deepEqual(await ev('[S.lvl,S.coins,S.tren.built,S.tren.wins]'),[2,start-30,1,0]);
   await snap('montaje');await reloadTrain();
   await p.waitForSelector('#railScreen');
   assert.equal(await ev('S.tren.built'),1);
-  await act('past');await tap('[data-visit="1"]');await winLevel();await tap('#wonRail');
+  await act('past');await tap('[data-visit="1"]');await winLevel();await tap('#continueMap');await tap('#homeMenu');await tap('[data-n=train]');
   assert.deepEqual(await ev('[S.lvl,S.tren.wins]'),[2,1]);
   await act('build');await act('work','.rwRight');await snap('cabina');
   console.log('Primer nivel, repetición y cobro verificados.');
-  await act('mind');await tap('[data-reward=pico]');await tap('[data-game=parejas]');await tap('#go');
+  await act('mind');await tap('#changePrize');await tap('[data-reward=pico]');assert.equal(await ev('run.id'),'parejas');await tap('#go');
   for(let turn=0;turn<3;turn++){
    await p.waitForFunction(i=>__ev('run.i')===i&&document.querySelector('#stage:not([data-answered]) .puzzle'),turn);
    const pairs=await p.locator('.puzzle button').evaluateAll(bs=>{
@@ -98,7 +97,7 @@ const wk=!!process.env.WEBKIT;
   assert.deepEqual(await ev('[S.tren.brain,S.inv.pico]'),[1,1]);
   assert.equal(await p.locator('#railScreen').count(),1);
   const state=await ev('JSON.stringify(S.tren)');
-  await act('close');await tap('#goValley');await p.waitForSelector('.trainWindow');await snap('valle-progreso');
+  await act('close');await tap('#homeMenu');await tap('#goValley');await p.waitForSelector('.trainWindow');await snap('valle-progreso');
   assert.match(await p.locator('.story').innerText(),/La cabina/);
   assert.equal(await p.evaluate(()=>s.coins),wallet);
   assert.equal(await p.evaluate(()=>s.sky),'aurora');
@@ -149,7 +148,7 @@ const wk=!!process.env.WEBKIT;
   await ev('Rail.earn(S,"wins",3);Rail.earn(S,"brain");save();openRail()');
   await act('build');await reloadTrain();
   assert.deepEqual(await ev('[S.coins,S.bo.dyn,S.tren.trips,S.tren.built]'),[70,1,1,24]);
-  await act('close');await tap('#goValley');await p.waitForSelector('.trainWindow');
+  await act('close');await tap('#homeMenu');await tap('#goValley');await p.waitForSelector('.trainWindow');
   await snap('valle-final');
   await tap('.trainWindow');await p.waitForSelector('.rwRide');
   await snap('viaje');

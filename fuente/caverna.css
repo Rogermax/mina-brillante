@@ -11,21 +11,12 @@ body{background:#06151a;isolation:isolate}
 .landscape::before{content:'';margin:auto;width:min(100%,660px);background:linear-gradient(#00141a77,#00141a0a 26%,#00141a40 82%,#00141aca),var(--cave) center/cover;box-shadow:0 0 96px 46px #001115}
 .landscape::after{content:'';background:#03141900;transition:background .3s}
 body:has(#play:not([hidden])) .landscape::after{background:#04161eb5}
-.hud,.nav{background:#06191eee;border:0;box-shadow:0 1px #e6c08465,0 6px 22px #0004}
-.hud .pill,.fbb{border:1px solid #d5bd845c;background:#07171ebf;box-shadow:inset 0 1px 5px #0004;font-weight:700}
+.hud{background:#06191eee;border:0;box-shadow:0 1px #e6c08465,0 6px 22px #0004}
+.hud .pill{border:1px solid #d5bd845c;background:#07171ebf;box-shadow:inset 0 1px 5px #0004;font-weight:700}
 .hud #lifePill{flex-direction:row;gap:8px;align-items:center;padding:4px 12px}
 .hud .lvn,.hud #coins{font-weight:bold;font-variant-numeric:tabular-nums}
 .hud #coins{color:#ffe8b4}
 .coinp .plus{border-radius:50%;font-weight:700;color:#1c211d;background:var(--brass)}
-.fbb{color:var(--gold);filter:sepia(.4)}
-.nav{box-shadow:0 -1px #f6d79a77,0 -10px 24px #0004;padding-inline:max(6px,calc((100vw - 580px)/2));background:linear-gradient(#122b2ffb,#06171c)}
-.nav .nb,.nav .nb[data-n=mind]{border-radius:12px;background:none;color:#f4efe3;box-shadow:none;font-size:clamp(14px,4vw,.95rem);font-weight:400}
-.nav .nb[data-n=mind]{background:linear-gradient(#b07a371a,#e8b56025);color:#ffdc94;box-shadow:inset 0 0 0 1px #f3cb7c66}
-.nav .nb[data-n=more]::before{display:none}
-.nav .nb>svg{display:block;stroke:#e9c98d;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:30px;height:30px}
-.nav .nb.lk{opacity:.79}
-.nav .nb .dot{background:#f9c473;border:2px solid #16262a;animation:none;width:12px;height:12px}
-.nav .nb:active{background:#ffe5a41f}
 .brand{font:bold .82rem 'Atkinson Hyperlegible',sans-serif;letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px;color:#ffe5b2;margin-top:19px;text-shadow:0 1px 5px black}
 .brand svg{width:53px;height:30px}
 #map{padding-bottom:calc(100px + env(safe-area-inset-bottom))}

@@ -1,46 +1,80 @@
-// La misma oferta para la pantalla de derrota, el selector y la liquidación.
-// No se usa un rescate hasta que el último resultado ya se puede guardar.
+// Desde la derrota se empieza con un solo toque. Conservamos el último juego
+// elegido y su dificultad. Elegir otro o bajar el nivel nunca usa el rescate.
 const rescueBonus=()=>cur.k!=='m'&&G.talents.rescate?2:0;
+const preferredGame=()=>GKEYS.includes(S.mindGame)?S.mindGame:
+ GKEYS.filter(k=>S.ex[k].plays).sort((a,b)=>S.ex[b].plays-S.ex[a].plays)[0]||'parejas';
+const movesPrice=()=>G.talents.canje?96:120;
+const movesCount=()=>typeof cur.k==='number'&&!DEP()&&cur.k<=10?5:3;
+const briefRule={
+ parejas:'Recuerda las cartas y busca las parejas.',
+ ruta:'Recoge los rubíes y llega al cofre.',
+ cambio:'Elige fichas que sumen la cantidad pedida.',
+ vel:'Mira la cruz y recuerda dónde sale la fruta.',
+ mem:'Toca los brotes en el mismo orden.',
+ calc:'Calcula el precio de la compra.',
+ pal:'Busca la palabra que cumple la pista.',
+ tinta:'Sigue la regla que aparece sobre la palabra.',
+ serie:'Elige el número que sigue.',
+ balanza:'Compara el peso de las figuras.',
+ logica:'Lee las pistas y elige una respuesta.',
+ reloj:'Resuelve la pregunta de la tarjeta.'
+};
 function introExercise(){
  const R=run,g=GAMES[R.id],d=Challenges.status(R.id,S.ex[R.id]);
  const t=R.tier,ceiling=d.ceiling,amt=Challenges.reward(t,R.bonus);
  R.d=Challenges.levels[R.id][t-1];
  if(R.moves)R.reason=amt+' movimientos';
  R.required=Challenges.need(R.n,t);
- const unlocked=t<ceiling;
- const hint=unlocked?'Nivel '+(t+1)+' disponible'+(R.moves?' · +'+Challenges.reward(t+1,R.bonus)+' mov.':'.'):t===5?'Has abierto todos los niveles.':
-  'Al ganar, abres el nivel '+(t+1)+(R.moves?' con +'+Challenges.reward(t+1,R.bonus)+' movimientos.':'.');
- sheet(`<section class="exerciseIntro">
-  <div class="plhead"><h2>${g.n}</h2><button class="x" id="x">Volver</button></div>
-  <div class="intro">${ICON[R.id]}</div><p class="how">${g.how}</p>
-  <div class="tierBox">
-   <div class="tierBar">
-    <button id="easier" aria-label="Bajar dificultad" ${t===1?'disabled':''}>−</button>
-    <div aria-live="polite"><b>Nivel ${t} de 5</b><span>${Challenges.summary(R.id,t)}</span></div>
-    <button id="harder" aria-label="Subir dificultad" ${unlocked?'':'disabled'}>+</button>
+ const rescue=R.moves&&cur.k!=='m',life=R.fromHub==='life',prize=R.reward;
+ const heading=rescue?'Sin movimientos':life?(S.lives?'Otra vida':'Sin vidas'):R.fromHub==='shield'?'Gana PE':R.fromHub==='road'?'El tren':'Mente';
+ const note=life?'Otra vida en '+Math.ceil(Math.max(0,S.lifeT-Date.now())/60000)+' min.':R.fromHub==='shield'?'Cada reto superado da 2 PE o más.':'';
+ const reward=R.moves?'Jugar · +'+R.reason:life?'Ganar una vida':R.fromHub==='shield'?'Ganar PE jugando':R.fromHub==='road'?'Ganar una señal':'Jugar';
+ const next=t===5?'Nivel máximo':(t<ceiling?'Disponible el ':'Gana para abrir el ')+(t+1)+' · +'+Challenges.reward(t+1,R.bonus)+' mov.';
+ sheet(`<section class="exerciseIntro briefGame ${rescue?'rescuing':''}">
+   <div class="gameInfo">
+    <div class="plhead"><h2>${heading}</h2>${rescue?'':`<button class="x" id="x">${R.fromHub==='road'?'Saltar':'Volver'}</button>`}</div>
+    ${note?`<p class="gameNote">${note}</p>`:''}
+    <div class="gameTitle">${ICON[R.id]}<b>${g.n}</b></div>
+    <p class="how">${briefRule[R.id]}</p>
+    <p class="gameNote">Acierta ${R.required} de ${R.n} rondas.</p>
+    <button class="roadLink" id="changeGame">${rescue?'Otro juego o monedas':'Cambiar juego'} ›</button>
    </div>
-   <div class="tierTrack" aria-hidden="true">${Challenges.prize.map((_,i)=>`<i class="${i<t?'filled':i<ceiling?'open':''}"></i>`).join('')}</div>
-   <p class="tierPrize">${R.moves?U('s-boot')+' +'+R.reason:'Gana '+R.reason}</p>
-   <p>Acierta ${R.required} de ${R.n} rondas.</p>
-  </div>
-  <p class="tierNext">${hint}</p>
-  <button class="btn green" id="go">Empezar</button>
+   <div class="gameActions">
+    <div class="tierBox">
+     <div class="tierBar">
+      ${ceiling>1?`<button id="easier" aria-label="Bajar dificultad" ${t===1?'disabled':''}>−</button>`:''}
+      <div aria-live="polite"><b>Nivel ${t} de 5</b><span>${Challenges.summary(R.id,t)}</span></div>
+      ${ceiling>1?`<button id="harder" aria-label="Subir dificultad" ${t===ceiling?'disabled':''}>+</button>`:''}
+     </div>
+     ${R.moves?`<p class="nextPrize">${next}</p>`:''}
+    </div>
+    ${prize?`<button class="roadLink" id="changePrize">${U(prizeIcon(prize))}Gana ${article(prize)} ›</button>`:
+     !R.moves&&!life&&R.fromHub!=='road'&&R.fromHub!=='shield'?`<p>Gana ${R.reason}</p>`:''}
+    <button class="roadPlay" id="go">${reward}</button>
+    ${rescue?'<button class="roadLink" id="give">Terminar · Pierdes una vida</button>':''}
+    ${R.fromHub==='starter'?'<button class="roadLink" id="moreGames">Más juegos y cofre ›</button>':''}
+   </div>
  </section>`);
  const select=n=>{
   if(n<1||n>ceiling)return;
-  const previous=$('#ov').scrollTop;
   R.tier=n;introExercise();
-  $('#ov').scrollTop=previous;
   const preferred=$(n<t?'#easier':'#harder');
   (preferred.disabled?$(n<t?'#harder':'#easier'):preferred).focus({preventScroll:true});
  };
- $('#easier').onclick=()=>select(t-1);
- $('#harder').onclick=()=>select(t+1);
+ if(ceiling>1){
+  $('#easier').onclick=()=>select(t-1);
+  $('#harder').onclick=()=>select(t+1);
+ }
  $('#go').onclick=()=>{
   const ex=S.ex[R.id];
+  S.mindGame=R.fromHub==='road'?preferredGame():R.id;
   ex.chosen=t;ex.unlocked=ceiling;save();nextRound();
  };
- $('#x').onclick=()=>{run=null;if(R.fromHub)R.after();else pickGame(R.reason,R.onPass,R.after,R.resume,R.moves)};
+ $('#changeGame').onclick=()=>chooseExercise(R);
+ if(prize)$('#changePrize').onclick=()=>choosePrize(R);
+ if($('#moreGames'))$('#moreGames').onclick=()=>{run=null;miniRoom()};
+ if(rescue)$('#give').onclick=()=>{run=null;closeSheet();lose()};
+ else $('#x').onclick=()=>leaveExercise(R);
 }
 function attemptRescue(){
  const game=G,level=cur;
@@ -51,59 +85,38 @@ function attemptRescue(){
   else{cur.extra=1;cur.aid=n}
   MINA.addMoves(game,n);save();hudPlay();idle();
  };
- pickGame('',more,null,true,true);
+ exercise('',more,null,true,preferredGame(),'rescue',true);
+}
+function payRescue(){
+ const price=movesPrice(),amount=movesCount();
+ if(!run?.moves||cur.k==='m'||cur.extra||cur.bought||S.coins<price||!G.over||G.win)return;
+ run=null;
+ S.coins-=price;cur.bought=1;cur.extra=1;cur.aid=amount;MINA.addMoves(G,amount);
+ save();closeSheet();hudPlay();idle();
 }
 function outOfMoves(){
- const used=!!(cur.extra||cur.bought);
- const price=G.talents.canje?96:120;
- const amount=typeof cur.k==='number'&&!DEP()&&cur.k<=10?5:3;
- const left=MINA.goalsLeft(G),chips=goalChips(G.goal,cur.L).filter(c=>c[1]>0);
- const near=left<=Math.max(3,Math.ceil(.15*(cur.total||0)));
- const win=canRebirth()&&cur.k===S.lvl;
- const eligible=typeof cur.k==='number'&&course().tree;
- const improve=eligible&&nextTalent(cur.k);
- const train=eligible&&!improve&&S.talents.length<Talents.nodes.length-1;
- const exhausted=used||eligible&&attemptsHere(cur.k)>=2;
- const suggest=win&&exhausted;
- const bonus=rescueBonus();
- sheet(`<section class="lastTry">
-  <h2>${near?'¡Casi lo tienes!':'Sin movimientos'}</h2>
-  <p class="center">Te quedaba por conseguir</p>
+ if(!cur.extra&&!cur.bought)return attemptRescue();
+ const k=cur.k;
+ const chips=goalChips(G.goal,cur.L).filter(c=>c[1]>0);
+ const stuck=typeof k==='number'&&k===S.lvl&&attemptsHere(k)>=1;
+ const reborn=stuck&&canRebirth();
+ const hint=stuck&&course().tree&&(reborn?'Renacer':nextTalent(k)?'Mejorar mi equipo':'Ganar PE jugando');
+ sheet(`<section class="lastTry briefLoss">
+  <h2>${MINA.goalsLeft(G)<=3?'¡Casi lo tienes!':'Fin del intento'}</h2>
   <div class="goalrow">${chips.map(([s,n])=>`<div class="goal">${U(s)}${n}</div>`).join('')}</div>
-  ${used?`<p class="tierNext">Ya usaste el rescate de este intento.</p>`:`
-   <button class="btn green" id="exm">Ganar movimientos<small>De ${3+bonus} a ${8+bonus} con un juego mental</small></button>
-   <button class="btn ghost" id="buy" ${S.coins<price?'disabled':''}>+${amount} movimientos por ${price} monedas<small>Tienes ${fmt(S.coins)} monedas</small></button>
-   <p class="tierNext">Elige un solo rescate por intento. Si fallas el ejercicio, puedes repetirlo.</p>`}
-  ${suggest?`<button class="roadDiscovery" id="lostAltar">${U('s-alma')}<span><b>Puedes renacer</b><small>Empieza otra mina y vuelve con más fuerza.</small></span><i aria-hidden="true">›</i></button>`:''}
-  ${improve&&exhausted?`<button class="roadLink" id="lostTree">${attention()} Preparar mejoras · ${S.pe} PE</button>`:''}
-  ${train&&exhausted&&!suggest?`<button class="roadLink" id="lostMind">Ganar puntos en Mente</button>`:''}
-  <button class="btn ${used?'green':'ghost'}" id="give">${used?'Volver a los niveles':'Terminar el intento'}<small>Pierdes una vida</small></button>${cur.k===trialLevel?sampleSwitch():''}
+  <p>Has gastado el rescate y una vida.</p>
+  ${hint?`<button class="roadSecondary" id="stuckHelp">${reborn?U('s-alma'):attention()} ${hint}</button>`:''}
+  <button class="roadPlay" id="retry">Volver a jugar</button>
+  <button class="roadLink" id="give">Volver al inicio</button>
+  ${k===trialLevel?sampleSwitch():''}
  </section>`);
- if($('#exm'))$('#exm').onclick=attemptRescue;
- if($('#buy'))$('#buy').onclick=()=>{
-  if(used||cur.extra||cur.bought||S.coins<price||!G.over||G.win)return;
-  S.coins-=price;cur.bought=1;cur.extra=1;cur.aid=amount;MINA.addMoves(G,amount);
-  save();closeSheet();hudPlay();idle();
+ const leave=()=>{closeSheet();lose()};
+ $('#give').onclick=leave;
+ $('#retry').onclick=()=>{leave();typeof k==='number'?launchCampaign(k):preLevel(k)};
+ if(hint)$('#stuckHelp').onclick=()=>{
+  leave();
+  if(reborn)altar();
+  else if(nextTalent(k))upgradeRoom(null,k);
+  else mindRoom();
  };
- $('#give').onclick=()=>{closeSheet();lose()};
- const leave=next=>{
-  const k=cur.k,title=next==='altar'?'Renacer':next==='mind'?'Mente':'el árbol';
-  sheet(`<h2>¿Terminar el intento?</h2><p class="center big">Perderás una vida. Podrás volver al nivel ${k}.</p>
-   <button class="btn green" id="stay">Seguir aquí</button>
-   <button class="btn ghost" id="leave">Terminar y ver ${title}</button>`);
-  $('#stay').onclick=outOfMoves;
-  $('#leave').onclick=()=>{
-   closeSheet();lose();
-   if(next==='altar')altar();
-   else if(next==='mind')mindRoom();
-   else{
-    const offer=LV(k).bossHp&&battleOffer(k);
-    if(offer)planView(k,offer,()=>preLevel(k));
-    else upgradeRoom(null,k);
-   }
-  };
- };
- if($('#lostMind'))$('#lostMind').onclick=()=>leave('mind');
- if($('#lostTree'))$('#lostTree').onclick=()=>leave('tree');
- if($('#lostAltar'))$('#lostAltar').onclick=()=>leave('altar');
 }

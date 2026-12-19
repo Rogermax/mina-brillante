@@ -5,25 +5,28 @@ Pensado para jugadores mayores, con texto grande, sin prisas y en español.
 
 [Jugar a Mina Brillante](https://rogermax.github.io/mina-brillante/) · [Probar el inicio en otra partida](https://rogermax.github.io/mina-brillante/?ensayo=1) · [Practicar solo el primer nivel](https://rogermax.github.io/mina-brillante/?prueba=guia) · [Probar los poderes de Forja](https://rogermax.github.io/mina-brillante/?prueba=forja)
 
-**Pruebas rápidas de la 4.1** · [Guardián del nivel 20](https://rogermax.github.io/mina-brillante/?prueba=escudo) · [Renacer desde el 51](https://rogermax.github.io/mina-brillante/?prueba=renacer) · [Elegir dificultad y movimientos](https://rogermax.github.io/mina-brillante/?prueba=rescate)
+**Pruebas rápidas de la 4.2** · [Guardián del nivel 20](https://rogermax.github.io/mina-brillante/?prueba=escudo) · [Renacer desde el 51](https://rogermax.github.io/mina-brillante/?prueba=renacer) · [Elegir dificultad y movimientos](https://rogermax.github.io/mina-brillante/?prueba=rescate)
 
 Las tres demostraciones usan datos de ejemplo en memoria. Puedes aceptar un renacimiento en la prueba sin cambiar tu partida habitual.
 
-La pantalla principal muestra **el nivel actual**. Al ganar se puede jugar el siguiente directamente. Las primeras cuatro partidas enseñan a recoger rubíes, combinar otros colores, romper rocas y bajar oro. Los demás lugares son opcionales.
+En la **versión 4.2**, toca **Jugar el nivel** para entrar en la mina. Al ganar hay un único botón dorado. Normalmente abre el nivel siguiente. Algunas victorias ofrecen un ejercicio, una mejora o una obra. En ese caso, **Seguir al nivel** permite saltarla sin gastar nada. El saldo y el coste se ven antes de aceptar.
 
 | Al superar | Se abre | Qué aporta a los niveles |
 | --- | --- | --- |
-| 2 | Mente | Parejas recomienda una vida si te falta alguna o un pico si tienes todas. Al avanzar, puedes ganar los poderes que ya hayas descubierto. |
+| 2 | Mente | Encuentra tres parejas para llevarte un pico al nivel 3. En Mente puedes ganar vidas, herramientas y poderes. |
 | 3 | Mejoras | El primer talento sugerido añade un movimiento a cada nivel. Los talentos se reúnen en un árbol que vuelve a empezar al renacer. También se abre la tienda. |
 | 4 | Cohete | En el nivel 5 aprenderás a crearlo con cinco gemas iguales y a limpiar una línea. |
 | 5 | Valle | El puente da un pico en niveles con rocas. El molino añade un movimiento en niveles con oro. La cúpula coloca el mejor poder disponible contra los guardianes. |
-| 7 | Valle → Tren | Cada victoria aporta una vía desde el principio. Los juegos mentales dan señales. Invierte las monedas de los niveles para montar el tren y ganar mejoras permanentes. |
+| 7 | Tren | Cada victoria aporta una vía desde el principio. Los juegos mentales dan señales. Invierte las monedas de los niveles para montar el tren y ganar mejoras permanentes. |
 | 10 | Bomba | Vence al primer guardián. En el siguiente nivel, toca siete gemas juntas para crear una bomba. |
 | 12 | Eventos | Cada semana hay tres etapas sin perder vidas. Sus poderes, puntos y monedas se reciben en la partida principal. |
+| 17 | Topo minero | Si tienes 350 monedas y ninguna mascota, puedes adoptar un topo. Rompe hasta dos obstáculos al empezar. |
 | 20 | Estrella | Invierte 6 PE en el árbol y vence al segundo guardián. Con nueve gemas juntas podrás recoger todas las de un color. |
 | 30 | Renacer | Empieza otra mina, gana almas y vuelve con doble fuerza al nivel que dejaste pendiente. |
 
-En **Menú → Cómo jugar** se puede repetir la práctica y consultar los hitos. **Ver mapa** permite volver a una mina anterior. **Mente → Más juegos** reúne Mosaico, Acueductos y Astrolabio.
+**Si faltan movimientos**, toca Jugar para ganar más. Cambia la dificultad con − y +. Cada ejercicio conserva los niveles que has desbloqueado. Para elegir otro reto o pagar con monedas, toca **Otro juego o monedas**.
+
+En **Menú** puedes volver al mapa, abrir la tienda o visitar el valle y el tren cuando estén disponibles. **Mejoras** recomienda un talento y deja consultar el árbol completo. **Mente → Más juegos y cofre** reúne Mosaico, Acueductos y Astrolabio. En **Ajustes → Cómo jugar** puedes repetir la práctica y consultar los hitos.
 
 Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o IA) se hace aquí.
 
@@ -34,7 +37,7 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 | `index.html`, `valle.html`, `mina.html`, `sw.js`, `manifest.webmanifest`, `icon-*.png`, `.nojekyll` (raíz) | **Web publicada.** GitHub Pages sirve la raíz de `main`. Las genera el script. Edita las fuentes. |
 | `fuente/camino/` | Inicio, tutorial, desbloqueos, mapas semanales e ilustración de las minas. Las dos páginas comparten `avance.js`. |
 | `fuente/tren/` | Reglas de la línea, ilustraciones de las estaciones, tren en SVG, taller y puzles de vías. El valle y la campaña comparten las reglas y el dibujo. |
-| `fuente/valle/` | Obras opcionales. La plantilla, el arte y los puzles se compilan en `valle.html` con `fuente/web/valle.py`. |
+| `fuente/valle/` | Obras opcionales. La campaña y el valle comparten `obras.css`, `arte/ruina.webp` y `arte/valle.webp`. Conserva las rutas de las imágenes al publicar. |
 | `fuente/src.html` | La campaña de `index.html` contiene la interfaz, el mapa, la tienda, los retos y renacer (HTML+CSS+JS). Tiene marcadores `/*ENGINE*/`, `/*LEVELS*/`, `/*MOVES*/`, `/*EXGAMES*/` que rellena el build. |
 | `fuente/engine.js` | Motor del tablero (gemas, poderes, hielo, cadenas, lava, jefe, daño por intensidad). Se usa en el juego y en Node para simular. |
 | `fuente/levels.js`, `moves.json`, `stars.json` | Niveles 1-30 hechos a mano, sus movimientos y umbrales de estrellas. |
@@ -48,11 +51,11 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 ## Construir y publicar la web
 
 ```bash
-python3 fuente/web/build_web.py 4.1      # versión que verá el jugador
+python3 fuente/web/build_web.py 4.2      # versión que verá el jugador
 git status --short
 # Revisa los cambios y añade las fuentes modificadas junto con la web generada.
 git add index.html valle.html mina.html sw.js manifest.webmanifest icon-192.png icon-512.png .nojekyll
-git commit -m "Mina Brillante 4.1" && git push origin main
+git commit -m "Mina Brillante 4.2" && git push origin main
 ```
 
 `build_web.py` llama a `fuente/build.py` (que junta todo en `fuente/index.html`, ignorado por git), mete las fuentes tipográficas en línea, añade PWA (manifest + `sw.js` red-primero) y escribe el resultado en la raíz. Requiere Python 3 con Pillow (`pip install pillow`).
@@ -222,7 +225,7 @@ Al confirmar, empiezas en el nivel 1 de la siguiente profundidad con el árbol v
 
 **Juegos de Mente.** Cada uno de los doce juegos tiene cinco dificultades con recompensas de 3, 4, 5, 6 y 8 movimientos. El talento Rescate añade dos en la mina. Ganar en la dificultad más alta disponible abre la siguiente. Bajarla conserva las que ya se han abierto. Solo se puede cobrar un rescate por intento, con un ejercicio o con monedas. Fallar o salir del ejercicio permite volver a probarlo. En Maratón se permite un rescate por carrera.
 
-**Medir la dificultad.** En **Menú → Tu progreso → Últimos intentos** se ven hasta 20 intentos recientes en la profundidad actual, los rescates con ejercicios o monedas y el nivel con más derrotas. La partida guarda los últimos 80 intentos de avanzar entre todas las profundidades. El resumen se copia únicamente cuando lo solicita el jugador. Repetir un nivel superado y salir voluntariamente quedan fuera de la tasa de victoria.
+**Medir la dificultad.** En **Menú → Progreso → Últimos intentos** se ven hasta 20 intentos recientes en la profundidad actual, los rescates con ejercicios o monedas y el nivel con más derrotas. La partida guarda los últimos 80 intentos de avanzar entre todas las profundidades. El resumen se copia únicamente cuando lo solicita el jugador. Repetir un nivel superado y salir voluntariamente quedan fuera de la tasa de victoria.
 
 ### Pruebas de la 4.1
 
@@ -233,3 +236,20 @@ Al confirmar, empiezas en el nivel 1 de la siguiente profundidad con el árbol v
 - `RAPIDO=1 PROFUNDO=1 node fuente/tests/recorrido.cjs 8000` continúa la misma partida. Renace, activa dos rangos, reserva los PE hasta encontrar el primer escudo a 600 m, completa 60 niveles y regresa al 121 de la superficie.
 
 Con la semilla 38127, ese recorrido de referencia necesitó 39 rescates y 10 reintentos para 120 victorias en la superficie. La segunda mina necesitó 14 rescates y 6 reintentos para 60 victorias con 158 PE invertidos. El jugador simulado siempre elige la mejor jugada que propone el motor y resuelve todas las parejas. Para ajustar el juego con partidas humanas, conviene consultar los intentos recientes en el propio dispositivo.
+
+## 4.2 · Descubrir las mejoras jugando
+
+- `fuente/camino/paseo.js` decide qué ofrecer después de una victoria. Solo avanzar en la campaña cuenta para `roadWins`. Las repeticiones conservan los premios de la mina. Una partida antigua puede recibir una recomendación desde su primera victoria tras actualizar.
+- El botón de la propuesta especifica la acción. El puente usa materiales del valle. El tren y las mascotas usan monedas. El árbol usa puntos de esfuerzo. Si falta una señal del tren, el ejercicio permite conseguirla y continuar con la pieza. Renacer requiere confirmación.
+- Las ganancias del molino y la cúpula se guardan al resolver su prueba. Si se aplaza la construcción se conservan las piezas. Las pantallas de victoria muestran cómo quedan las obras y el tren.
+- La ficha de comparación entre jugadores se retiró. Menú → Progreso conserva las marcas de la partida y los últimos intentos. El árbol completo sigue siendo un mapa ampliable.
+
+### Pruebas de la 4.2
+
+Desde la raíz, sirve la web en el puerto 8000. Los recorridos de navegador usan Playwright y un perfil aislado. Añade `WEBKIT=1` para repetir las pruebas compatibles con el segundo motor.
+
+- `ENSAYO=1 node fuente/tests/camino.cjs 8000` juega desde los dos rubíes hasta la llegada al 13 y recorre las etapas del evento.
+- `node fuente/tests/paseo.cjs 8000` simula el final de 61 niveles para comprobar los botones de las victorias, los premios, los ejercicios y los saltos. Prueba también una partida en el nivel 201 con y sin talentos.
+- `node fuente/tests/pantallas.cjs 8000` comprueba 14 tamaños, dos escalas de texto, los niveles, la tienda, el tren, las salas y las dificultades de rescate.
+- `VERSION_ANTERIOR=/ruta/a/web-4.1 node fuente/tests/publicacion.cjs` ensaya la actualización con una partida avanzada y un tablero pendiente. `node fuente/tests/offline.cjs 8000` comprueba los recursos del valle y el uso sin conexión.
+- `RAPIDO=1 PROFUNDO=1 node fuente/tests/recorrido.cjs 8000` juega 120 niveles, completa las 24 piezas del tren y tras renacer recorre 60 niveles más. Usa las reglas y los premios reales del juego.

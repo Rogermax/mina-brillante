@@ -89,29 +89,28 @@ function memoryBoard(r){
 }
 function challenge(){
  const id=selected,q=V.sites[id],r=rounds.get(id),g=r.board;
- let desc=q.task,status='',controls='',board='';
+ let desc=['Toca grupos de dos o más rubíes.','Gira los tubos hasta llevar agua a todos.','Memoriza las gemas y ocúltalas.'][id],status='',controls='',board='';
  if(id===0){
   board=gemBoard(r);status=`${ic('s-g0')} ${Math.max(g.goal.g[0],0)} por recoger <span>${g.moves} ${g.moves===1?'jugada':'jugadas'}</span>`;
   if(g.over&&!g.win){
-   desc='Puedes ganar cinco movimientos con una suma o volver a intentarlo gratis.';
+   desc='Suma para ganar cinco jugadas.';
    controls=action('again','Repetir prueba','quiet');
-  }else if(g.used&&g.cells.some(c=>c.k==='p'))desc='Toca un poder para activarlo, o sigue recogiendo rubíes.';
+  }else if(g.used&&g.cells.some(c=>c.k==='p'))desc='Toca un poder para activarlo.';
  }else if(id===1){
   board=pipesBoard(r);status=`${ic('i-mill')} ${Rooms.flood(g).size} de 9 con agua`;
  }else{
   board=memoryBoard(r);status=`${ic('i-glass')} ${r.matched.length/2} de 4 parejas`;
   if(r.study)controls=action('hideCards','Ocultar y jugar','primary');
-  else desc=r.shown.length===2?'Esas dos son distintas. Toca otra carta para seguir.':'Toca dos gemas iguales para formar una pareja. Tómate tu tiempo.';
+  else desc=r.shown.length===2?'Son distintas. Toca otra carta.':'Toca dos gemas iguales.';
  }
  const help=id===0&&g.over?'Ganar 5 jugadas':id===1?'Encajar un tramo':id===2?'Ver las cartas':'Pista y 5 jugadas';
  return frame(`<div class="scene game game${id}">${board}</div>`,
-  `<p class="eyebrow">${q.short} · ${q.object}</p><h1>${q.level}</h1>
+  `<h1>${q.level}</h1>
    <div class="score">${status}</div>
    <p class="description" id="tip">${desc}</p>
-   <div class="prize">${ic('i-'+q.icon)}<span>${q.object}</span>${amount(q.earn,true)}</div>
    <div class="buttons">${controls}
-   ${id!==2||!r.study?action('help',ic('s-brain')+help+' · Mente',id===0&&g.over?'primary':'soft'):''}
-   ${action('mine','Volver a excavar','textButton')}</div>`);
+   ${id!==2||!r.study?action('help',ic('s-brain')+help,id===0&&g.over?'primary':'soft'):''}
+   </div>`);
 }
 function move(i){
  const r=rounds.get(selected);if(!r||page!=='reto')return;

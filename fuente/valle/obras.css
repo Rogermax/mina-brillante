@@ -1,0 +1,11 @@
+/* El valle y el premio en la campaña muestran exactamente las mismas obras. */
+:root{--ruin:url('fuente/valle/arte/ruina.webp');--renew:url('fuente/valle/arte/valle.webp')}
+.layers,.layers i{position:absolute;inset:0;pointer-events:none}
+.layers i{background:var(--renew) center/100% 100%}
+.layers .layer0{clip-path:polygon(21% 47%,48% 46%,59% 46%,68% 47%,67% 54%,61% 56%,58% 64%,59% 75%,67% 84%,61% 95%,44% 88%,41% 78%,34% 72%,22% 64%)}
+.layers .layer1{clip-path:polygon(72% 45%,90% 43%,99% 54%,100% 76%,83% 86%,67% 83%,59% 75%,59% 63%,65% 55%)}
+.layers .layer2{clip-path:polygon(30% 0,87% 0%,87% 43%,70% 45%,58% 44%,50% 45%,30% 44%)}
+@media(prefers-reduced-motion:no-preference){
+@keyframes restoreLight{from{opacity:0;filter:brightness(.7)}58%{opacity:1;filter:brightness(1.48) saturate(1.16)}to{opacity:1;filter:none}}
+.lightUp{animation:restoreLight 1.15s ease-out}
+}

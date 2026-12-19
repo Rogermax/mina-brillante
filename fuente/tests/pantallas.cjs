@@ -47,26 +47,58 @@ const {chromium,webkit}=require('playwright');
     for(const size of [1,3]){
      load({...fresh(),style:'cielo',lvl:61,rb:1,size,pe:26,sound:false});
      applySize();drawMap();
-     const overlap=rect('#homeAltar').bottom-rect('#nav').top;
-     if(overlap>1)result.push(['Renacer',size,overlap]);
+     const panel=name=>{
+      const o=$('#ov'),sheet=$('#sheet');
+      const dx=Math.max(o.scrollWidth-o.clientWidth,sheet.scrollWidth-sheet.clientWidth);
+      const dy=o.scrollHeight-o.clientHeight;
+      if(o.hidden||dx>1||dy>1)result.push([name,size,dx,dy]);
+     };
+     moreSheet();panel('Menú');closeSheet();
+     upgradeRoom();panel('Mejora');closeSheet();
+     travel();panel('Mapa');closeSheet();
+     opts();panel('Ajustes');closeSheet();
+     stats();panel('Progreso');closeSheet();
+     seasonRoom();panel('Evento');closeSheet();
+     altar();panel('Renacer');closeSheet();
+     S.coins=25000;shop();panel('Tienda');
+     for(const option of [...$('#shopType').options].slice(1)){
+      const picker=$('#shopType');
+      picker.value=option.value;picker.dispatchEvent(new Event('change'));
+      panel('Tienda '+option.textContent);
+     }
+     closeSheet();
+     S.tren=Rail.load({built:9,brain:3,wins:23});
+     openRail();panel('Taller');
+     railwaySheet(railAtlas());panel('Ruta');
+     railwaySheet(railPaint(2));panel('Pintura');
+     S.tren=Rail.load({wins:20,built:23,brain:6});
+     openSwitchboard();panel('Vías');closeSheet();
+     S.rooms={agua:{level:30,stars:50},astro:{level:30,stars:50}};
+     room('agua');panel('Acueductos');room('astro');panel('Astrolabio');closeSheet();
+     S.mosaicKnown=true;mosaic();panel('Mosaico');closeSheet();
+     S.mosaic.board=Array.from({length:36},(_,i)=>(i+Math.floor(i/6))%2);
+     S.mosaic.tray=[1,3,9];mosaic();panel('Mosaico sin huecos');closeSheet();
+     startLevel(61,[],false);G.moves=0;G.over=true;
+     attemptRescue();panel('Rescate');$('#changeGame').click();panel('Elegir ejercicio');
      for(const id of GKEYS){
       S.ex[id].unlocked=5;
       const pos=[];
       for(let t=1;t<=5;t++){
-       S.ex[id].chosen=t;exercise('una bomba',()=>{},null,false,id,true,false);
+       S.ex[id].chosen=t;exercise('',()=>{},null,true,id,'rescue',true);
+       panel('Rescate '+id+' '+t);
        if($('#ov').scrollWidth>innerWidth+2||$('#sheet').scrollWidth>rect('#sheet').width+2)result.push([id,t,size,'ancho']);
        pos.push(rect('#easier').top);
        if(innerHeight>=568&&rect('#go').bottom>innerHeight+1)result.push([id,t,size,'Empezar']);
       }
       if(Math.max(...pos)-Math.min(...pos)>1)result.push([id,size,'selector inestable']);
      }
-     run=null;closeSheet();
+     run=null;backToMap();
     }
     return result;
   })()`);
   assert.deepEqual(result,[],width+' × '+height+' · '+JSON.stringify(result.slice(0,6)));
  }
  assert.deepEqual(errors,[]);
- console.log('OK · Tablero y pistas en 14 pantallas, con dos tamaños de letra y 16 niveles. Renacer y 12 selectores de dificultad.');
+ console.log('OK · Tablero y pistas en 14 pantallas, con dos tamaños de letra y 16 niveles. Menú, mejoras, renacer, tienda, tren, salas y 12 rescates sin scroll.');
  }finally{await b.close()}
 })().catch(err=>{console.error(err);process.exitCode=1})

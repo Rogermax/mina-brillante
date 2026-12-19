@@ -24,7 +24,7 @@ const {pathToFileURL}=require('node:url');
   for(const [suffix,selector] of [
    ['estilo=cobre','[data-l="1"]'],['estilo=mapa','[data-l="1"]'],['estilo=cielo','[data-l="1"]'],
    ['juego=mosaico','#moStart'],['juego=agua','#roomBoard .canal'],['juego=astro','#roomBoard .tessera'],
-   ['prueba=arbol','#atWorld'],['juego=mente','[data-game=parejas]']
+   ['prueba=arbol','#atWorld'],['juego=mente','.exerciseIntro #go']
   ]){
    await home();await tap(`a[href$="${suffix}"]`);
    await page.waitForSelector(selector,{state:'attached'});

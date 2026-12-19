@@ -33,7 +33,7 @@ const wk=!!process.env.WEBKIT;
    await p.evaluate(()=>document.fonts.ready);
   };
   await go('?ensayo=1');
-  assert.equal(await p.evaluate(()=>window.MINA_WEB),'4.1');
+  assert.equal(await p.evaluate(()=>window.MINA_WEB),'4.2');
   // La lección no pierde estabilidad al revelar objetivos ni al cambiar el número de cifras.
   await start(1);await tap('#playCurrent');await still();
   const first=await box('#frame');
@@ -64,14 +64,14 @@ const wk=!!process.env.WEBKIT;
   await p.emulateMedia({reducedMotion:'reduce'});await p.waitForFunction(()=>window.__ev('RM'));
   // La primera visita al jefe ofrece gastar puntos. Las ayudas elegidas siguen al regresar.
   await start(10,'pe:0,bo:{dyn:2}');
-  assert.equal(await p.locator('#nav .canLearn').count(),0);
+  await tap('#homeMenu');assert.equal(await p.locator('.menuGrid .canLearn').count(),0);await tap('#x');
   await tap('#playCurrent');assert.equal(await p.locator('#beforeBoss').count(),0);
   await tap('#x');await start(10,'pe:10,peTotal:10,bo:{dyn:2}');
-  assert.equal(await p.locator('#nav .canLearn').count(),1);
+  await tap('#homeMenu');assert.equal(await p.locator('.menuGrid .canLearn').count(),1);await tap('#x');
   await tap('#playCurrent');assert(await el('#levelNext').isDisabled());
   await tap('#levelPrev');assert.equal(await el('.mission h2').innerText(),'Nivel 9');
   await tap('#levelNext');await tap('[data-b=dyn]');await tap('#beforeBoss');await tap('#starterBuy');
-  await tap('#perkPlay');assert.equal(await el('[data-b=dyn]').getAttribute('aria-pressed'),'true');
+  await el('.mission #go').waitFor();assert.equal(await el('[data-b=dyn]').getAttribute('aria-pressed'),'true');
   await tap('#x');await ev('preLevel(1)');
   assert(await el('#levelPrev').isDisabled());await tap('#levelNext');assert.equal(await el('.mission h2').innerText(),'Nivel 2');
   await tap('#x');
@@ -90,7 +90,7 @@ const wk=!!process.env.WEBKIT;
     assert(Math.max(...report.bottom)-Math.min(...report.bottom)<1,'Alineación del imán');
     assert(report.overflow<2,'Tienda a '+width);
     if(width===390&&lvl===11)await shot('tienda');
-    await ev('training()');
+    await ev('training()');await tap('#changePrize');
     assert.deepEqual(await ev('Object.keys(BOO).filter(id=>document.querySelector("[data-reward="+id+"]"))'),items);
     await ev('preLevel(S.lvl)');
     assert.deepEqual(await ev('Object.keys(BOO).filter(id=>document.querySelector("[data-b="+id+"]"))'),items);
@@ -98,12 +98,12 @@ const wk=!!process.env.WEBKIT;
    }
   }
   await start(21,'pe:10,peTotal:10');
-  await tap('[data-n=tree]');await tap('#toTree');
+  await tap('#homeMenu');await tap('[data-n=tree]');await tap('#toTree');
   await tap('#atSuggest');assert(await el('#atBuy').isVisible());assert.equal(await ev('S.pe'),10);
   await p.selectOption('#atSchool','2');await tap('#atView');await tap('[data-list=molde]');
   await tap('#atBuy');await tap('#atBuy');
   assert.deepEqual(await ev('[S.pe,S.talents]'),[0,['forja','rumbo','molde']]);
-  await tap('#x');assert.equal(await p.locator('#nav .canLearn').count(),0);
+  await tap('#x');await tap('#homeMenu');assert.equal(await p.locator('.menuGrid .canLearn').count(),0);await tap('#x');
   await ev('startLevel(21,[],false)');await still();await shot('estrella');
   await tap('#adjustPower');await tap('[data-axis=dynV]');await tap('[data-choice=dyn]');await shot('ajustar');
   await tap('#setPower');assert.equal(await ev('G.used'),0);
@@ -127,7 +127,7 @@ const wk=!!process.env.WEBKIT;
   for(const [width,height,d] of [[320,568,10],[390,844,1]]){
    await p.setViewportSize({width,height});
    await start(3,'size:'+(width===320?3:1)+',ex:{parejas:{d:'+d+',plays:0,ok:0,hist:[]}}');
-   await tap('[data-n=mind]');await tap('#tryPairs');await tap('#go');
+   await tap('#homeMenu');await tap('[data-n=mind]');assert.equal(await ev('run.id'),'parejas');await tap('#go');
    for(let round=0;round<3;round++){
     await p.waitForFunction(i=>window.__ev('run.i')===i&&document.querySelector('#stage:not([data-answered]) .memorySet'),round);
     const grid='.memorySet';

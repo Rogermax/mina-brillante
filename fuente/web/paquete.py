@@ -8,45 +8,43 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[2]
 FILES = (
     "index.html", "mina.html", "valle.html", "comparar.html", "icon-192.png", "icon-512.png", "manifest.webmanifest", "sw.js",
+    "fuente/valle/arte/ruina.webp", "fuente/valle/arte/valle.webp",
     "fuente/tren/arte/cobre.webp", "fuente/tren/arte/jardin.webp", "fuente/tren/arte/aurora.webp",
     "fuente/caverna.webp", "fuente/mapa.webp", "fuente/cielo.webp", "fuente/panorama.webp",
     "fuente/web/tablero-cobre.png", "fuente/web/tablero-mapa.png", "fuente/web/tablero-cielo.png",
 )
 GUIDE = """MINA BRILLANTE
 
-Descomprime la carpeta y abre index.html. Jugar el nivel te lleva al
-tablero de gemas. En Menú, Cómo jugar, puedes repetir la práctica.
+Descomprime la carpeta y abre index.html. Toca Jugar el nivel y después
+uno de los dos rubíes iluminados.
 
-Empieza tocando uno de los dos rubíes iluminados.
-Tras el nivel 2 puedes ganar vidas y picos con los juegos de Mente.
-Tras el 3, usa tus puntos en el árbol de Mejoras. La exclamación
-indica que tienes puntos suficientes para aprender algo.
-Tras el 4 se abre el cohete. Toca cinco gemas juntas para crearlo.
-Tras el 5 aparece el Valle. Usa los materiales del valle para obtener
-ventajas en niveles con rocas, pepitas de oro y guardianes.
-Tras el 7, dentro del Valle, el tren usa las vías de las victorias,
-las señales de Mente y las monedas de los niveles.
-Al ganar al guardián del nivel 10 consigues la bomba y al del 20,
-la estrella. Con Puntería y Elección de la rama Forja podrás orientar
-los cohetes y elegir qué poder crear.
-Tras el 12 se abre Eventos con un mapa de tres etapas cada semana.
+El botón dorado te lleva al siguiente paso. Cuando aparece una mejora
+o una obra, puedes elegir Seguir al nivel para saltarla sin gastar.
+Tras el nivel 2, busca tres parejas para ganar un pico. Tras el 3
+puedes invertir tus puntos en un movimiento más para cada nivel.
+El cohete se abre en el nivel 4, la bomba en el 10 y la estrella en el 20.
 
-En el nivel 20 hacen falta 6 PE invertidos para romper el escudo.
-Puedes elegir tus mejoras o revisar la ruta recomendada.
-Si te quedas sin movimientos, prueba un juego de Mente. Al subir
-la dificultad se ganan 3, 4, 5, 6 u 8 movimientos. Puedes bajar
-de nivel cuando quieras. Se cobra un rescate por intento.
+Las victorias ofrecen el puente y las piezas del tren. Las obras del
+valle usan materiales. El tren y las mascotas se pagan con monedas.
+Los eventos semanales dan premios sin gastar vidas.
 
-Tras el nivel 30, Menú → Renacer abre una mina nueva. El árbol
-y los puntos disponibles vuelven a cero. Las almas se conservan.
-Si vuelves al nivel pendiente de la mina anterior, tus golpes
-y gemas de objetivo cuentan el doble. Puedes consultar los últimos
-intentos en Menú → Tu progreso.
+Si te faltan movimientos, juega el ejercicio propuesto o elige otro.
+Los botones − y + cambian la dificultad. Puedes ganar 3, 4, 5, 6 u 8
+movimientos por intento, más las ventajas del árbol.
+
+En el nivel 20 necesitas 6 puntos invertidos en Mejoras. Puedes aceptar
+la propuesta o elegir en el árbol. Si te atascas tras el nivel 30,
+Menú → Renacer abre una mina nueva. Se reinician el árbol y los puntos
+disponibles. Conservas las almas. Al volver al nivel pendiente de la
+mina anterior, tus golpes y gemas de objetivo cuentan el doble.
+
+En Menú → Ajustes puedes cambiar el aspecto o repetir la práctica.
+En Menú → Progreso puedes consultar tus últimos intentos.
 
 Para compartir el progreso entre Valle y Niveles y conservar el juego
 sin conexión, usa la web publicada o sirve la carpeta con un servidor
 local. Algunos navegadores aíslan el guardado de cada archivo local.
-Observatorio es el aspecto inicial. Puedes cambiarlo en Menú.
+Observatorio es el aspecto inicial.
 
 Abre comparar.html para explorar los otros paisajes, probar el árbol
 con 95 puntos, ajustar los poderes o comparar el mismo guardián antes

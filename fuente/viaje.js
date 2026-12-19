@@ -12,18 +12,16 @@ function travel(start=Math.floor((S.lvl-1)/10)){
   const mine=mines[page],levels=Array.from({length:mine.b-mine.a+1},(_,i)=>mine.a+i);
   const gold=levels.filter(medalsAt).length;
   const stars=levels.reduce((n,k)=>n+(S.stars[k]||0),0);
-  const guard=(page+DEP())%3;
   const target=levels.find(k=>k<current&&!medalsAt(k));
   const depth=d=>d?'Profundidad '+d:'Superficie';
   const record=target&&S.records[goldKey(target)];
-  sheet(`<section class="travel">
+  sheet(`<section class="travel shortTravel">
    <div class="plhead"><h2>Mapa de niveles</h2><button class="x" id="x">Cerrar</button></div>
    <div class="travelNav">
     <button id="prevMine" aria-label="Mina anterior" ${page?'':'disabled'}>‹</button>
     <select id="jumpMine" aria-label="Elegir mina">${mines.map((m,i)=>`<option value="${i}" ${i===page?'selected':''}>${m.a}–${m.b} · ${m.n}</option>`).join('')}</select>
     <button id="nextMine" aria-label="Mina siguiente" ${page===mines.length-1?'disabled':''}>›</button>
    </div>
-   <div class="guardCover guard${guard}"><small>Guardián · ${mine.b}</small><span>${GUARDS[guard].name}</span></div>
    <div class="travelRecord"><span>★ ${stars} / ${3*levels.length}</span><span>${U('s-trofeo')} ${gold} / ${levels.length}</span></div>
    <div class="travelGrid">
    ${levels.map(k=>{
@@ -34,21 +32,16 @@ function travel(start=Math.floor((S.lvl-1)/10)){
    }).join('')}
    </div>
    ${target?`<button id="replayGold" data-visit="${target}">
-    ${U('s-trofeo')}<span><b>Ve a por el oro del nivel ${target}</b>
-    <small>${record!=null?'Tu marca es '+record+'. ':''}Gana en ${goldTarget(target,LV(target))} jugadas o menos para conseguir 2 PE.</small></span><i>›</i>
+    ${U('s-trofeo')}<span><b>Oro del nivel ${target}</b>
+    <small>${record!=null?'Tu marca es '+record+'. ':''}Gana en ${goldTarget(target,LV(target))} jugadas o menos.</small></span><i>›</i>
    </button>`:gold===levels.length?' <p class="bestMark">¡Todos los trofeos de esta mina!</p>':
     '<p class="center sub">Vuelve con tus mejoras para batir tus récords.</p>'}
-   <button id="backFrontier" class="btn green">Continuar · Nivel ${current}</button>
-   <div class="travelMore" ${S.rb||course().won>=20?'':'hidden'}>
-    ${S.rb?`<select id="jumpDepth" aria-label="Cambiar profundidad">${Array.from({length:S.rb+1},(_,d)=>`<option value="${d}" ${d===DEP()?'selected':''}>${depth(d)}</option>`).join('')}</select>`:''}
-    <button id="travelAltar" class="btn ghost" ${S.rb||course().won>=20?'':'hidden'}>Renacer ${canRebirth()?'· Disponible':S.rb?'':'· Nivel 30'}</button>
-   </div>
+   ${S.rb?`<div class="travelMore"><select id="jumpDepth" aria-label="Cambiar profundidad">${Array.from({length:S.rb+1},(_,d)=>`<option value="${d}" ${d===DEP()?'selected':''}>${depth(d)} · ${metres(d)}</option>`).join('')}</select></div>`:''}
   </section>`);
   $('#x').onclick=closeSheet;
   $('#prevMine').onclick=()=>{page--;draw()};
   $('#nextMine').onclick=()=>{page++;draw()};
   $('#jumpMine').onchange=e=>{page=+e.target.value;draw()};
-  $('#travelAltar').onclick=visitAltar;
   const depths=$('#jumpDepth');
   if(depths)depths.onchange=()=>{goDepth(+depths.value);travel()};
   const go=k=>{
@@ -56,7 +49,6 @@ function travel(start=Math.floor((S.lvl-1)/10)){
    document.querySelector(`.node[data-l="${k}"]`)?.scrollIntoView({block:'center'});
    preLevel(k);
   };
-  $('#backFrontier').onclick=()=>go(current);
   for(const b of document.querySelectorAll('[data-visit]'))b.onclick=()=>go(+b.dataset.visit);
  }
  draw();

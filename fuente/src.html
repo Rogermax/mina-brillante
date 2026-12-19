@@ -246,16 +246,7 @@ textarea#oc{min-height:80px}
 .q .fg{width:30px;height:30px}
 .clues{background:#fff;color:#1e1b4b;border-radius:16px;padding:10px 14px;margin:8px 0;font-size:1.15rem;line-height:1.35}.clues p{margin:6px 0}
 
-/* v6 */
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px max(6px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-bottom,0px));background:linear-gradient(#3a1278f2,#22093ff8);border-top:3px solid #ffb3e1;box-shadow:0 -6px 20px #0008}
-body:has(#play:not([hidden])) .nav{display:none}
-#map{padding-bottom:90px}
-.nb{position:relative;display:grid;justify-items:center;gap:2px;background:none;border:0;color:#fff;font:700 .78rem 'Atkinson Hyperlegible',sans-serif;padding:4px 0;min-height:56px;border-radius:14px}
-.nb svg{width:32px;height:32px;filter:drop-shadow(0 2px 0 #0006)}.nb:active{background:#fff2}
-.nb .dot{position:absolute;top:2px;right:calc(50% - 22px);width:14px;height:14px;border-radius:50%;background:#ff4f7a;border:2px solid #fff;animation:pulse2 1.2s infinite}
-@keyframes pulse2{50%{transform:scale(1.25)}}
 .hudr{display:flex;gap:8px;align-items:center}
-.fbb{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#0007;padding:6px;display:grid;place-items:center}.fbb svg{width:28px;height:28px}
 .fbov{position:fixed;inset:0;z-index:60;background:#0009;display:grid;place-items:end center;padding:10px}
 .fbsh{width:min(540px,100%);max-height:92vh;overflow:auto;background:linear-gradient(#4a2290,#2e1260);border:3px solid var(--gold);border-radius:22px;padding:14px;margin-bottom:env(safe-area-inset-bottom,0px)}
 .fbsh h2{margin:0 0 8px}.fbimg{display:block;max-height:34vh;max-width:100%;margin:0 auto 10px;border-radius:12px;border:2px solid #fff6}
@@ -323,7 +314,6 @@ body:has(#play:not([hidden])) .nav{display:none}
 .tool b small{font-size:.7rem}.tool b.free{background:#2fbf6a!important;color:#fff!important}
 .sheet{position:relative}.exq{position:absolute;top:12px;right:12px;margin:0;font-size:.85rem!important;padding:6px 12px!important}
 .onb{display:grid;gap:10px;margin:10px 0 16px}.oc{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;background:#0004;border-radius:18px;padding:12px}.oc svg{width:60px;height:60px}.oc b{font:1.3rem 'Atkinson Hyperlegible',sans-serif;font-weight:400}.oc p{margin:4px 0 0;font-size:1.1rem;line-height:1.3}
-.nb.lk{opacity:.55}.nb .nlk{position:absolute;top:2px;right:calc(50% - 24px);width:20px;height:20px}.nb .nlk svg{width:20px;height:20px}
 .pc.hint{filter:drop-shadow(0 0 10px #fff27a) drop-shadow(0 0 4px #fff)}
 @media (max-height:700px){.tools button{min-height:56px!important;padding:4px 8px!important}.tools svg{width:28px!important;height:28px!important}.hud{padding:4px 0}.top{margin:6px 0}}
 .helpline{font-size:1.05rem;color:#fff;opacity:.9}
@@ -374,9 +364,7 @@ body:has(#play:not([hidden])) .nav{display:none}
 <div class="landscape" aria-hidden="true"></div>
 <header class="hud"><div class="wrap">
  <div class="pill" id="lifePill" role="button" tabindex="0" ><span class="hearts" id="hearts"></span><small id="lifeT"></small></div>
- <div id="runLabel"></div>
- <div class="runBrand" aria-hidden="true"><svg viewBox="0 0 100 48"><use href="#orbit"/></svg>Mina Brillante</div>
- <div class="hudr"><button class="pill coinp" id="coinPill" aria-label="Tienda"><svg><use href="#s-coin"/></svg><span id="coins">0</span><i class="plus">+</i></button><button class="fbb" id="styles" title="Cambiar aspecto" aria-label="Cambiar aspecto"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18h1a2 2 0 0 0 2-2c0-1.6-2-2.2-1.3-3.8.8-1.9 4.1-.6 5.9-2.4C23.8 8.6 17.8 3 12 3Z"/><g fill="currentColor" stroke="none"><circle cx="7" cy="12" r="1.25"/><circle cx="10" cy="8" r="1.25"/><circle cx="15" cy="8" r="1.25"/></g></svg></button></div>
+ <div class="hudr"><button class="pill coinp" id="coinPill" aria-label="Tienda"><svg><use href="#s-coin"/></svg><span id="coins">0</span><i class="plus">+</i></button></div>
  <button id="homeMenu" type="button" data-n="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menú</button>
 </div>
 </header>
@@ -399,7 +387,6 @@ body:has(#play:not([hidden])) .nav{display:none}
   <p class="helpline" id="helpline" role="status" aria-live="polite">Toca 2 o más gemas iguales que se toquen.</p>
  </section>
 </main>
-<nav class="nav" id="nav" aria-label="Secciones del juego"></nav>
 <div class="ov" id="ov" hidden><div class="sheet" id="sheet" tabindex="-1"></div></div>
 
 <script>
@@ -451,6 +438,7 @@ function load(data){let d=data&&data.stars?data:null;if(!d)try{const raw=Journey
  if(!d||d.pe===undefined){S.peTotal=Object.values(S.stars).reduce((a,b)=>a+b,0)+2*GKEYS.reduce((a,k)=>a+S.ex[k].ok,0);S.pe=S.peTotal}
  Talents.migrate(S);
  delete S.still;
+ if(!Number.isSafeInteger(S.roadWins)||S.roadWins<0)S.roadWins=0;
  S.tren=Rail.load(S.tren);
  if(!S.homeVersion&&(S.tren.wins||S.tren.brain))S.trainKnown=true;
  if(S.homeVersion!==2&&d&&S.lvl>10)S.eventsKnown=true;
@@ -465,7 +453,7 @@ const st=k=>S.stats[k]||(S.stats[k]={a:0,w:0,wh:0,ah:0});
 
 /* ---------- HUD ---------- */
 function hud(){regen();$('#lifePill').classList.toggle('regenerating',S.lives<MAXL);$('#hearts').innerHTML=`<svg><use href="#${S.lives?'s-heart':'s-heart0'}"/></svg><b class="lvn">${S.lives}/${MAXL}</b>`;
- const t=S.lifeT?Math.max(0,S.lifeT-Date.now()):0;$('#lifeT').textContent=S.lives>=MAXL?'llenas':`+1 en ${Math.floor(t/60000)}:${String(Math.floor(t/1000)%60).padStart(2,'0')}`;
+ const t=S.lifeT?Math.max(0,S.lifeT-Date.now()):0;$('#lifeT').textContent=S.lives>=MAXL?'':`+1 en ${Math.floor(t/60000)}:${String(Math.floor(t/1000)%60).padStart(2,'0')}`;
  $('#coins').textContent=S.coins.toLocaleString('es-ES')}
 
 /* ---------- map ---------- */
@@ -495,7 +483,7 @@ let sheetClose=null;
 function sheet(html,onClose){
  const panel=$('#sheet'),layer=$('#ov');
  panel.innerHTML=html;layer.hidden=false;layer.scrollTop=0;sheetClose=onClose||null;
- for(const el of document.querySelectorAll('header.hud,main.wrap,#nav'))el.inert=true;
+ for(const el of document.querySelectorAll('header.hud,main.wrap'))el.inert=true;
  // El taller gestiona su propio foco y las teclas de su diálogo.
  if(panel.querySelector('#railScreen')){
   panel.removeAttribute('role');panel.removeAttribute('aria-modal');panel.removeAttribute('aria-label');
@@ -508,7 +496,7 @@ function sheet(html,onClose){
 let needScroll=false;
 function closeSheet(){
  $('#ov').hidden=true;
- for(const el of document.querySelectorAll('header.hud,main.wrap,#nav'))el.inert=false;
+ for(const el of document.querySelectorAll('header.hud,main.wrap'))el.inert=false;
  const c=sheetClose;sheetClose=null;c&&c();
  if(!$('#map').hidden){drawMap();if(needScroll){needScroll=false;scrollCur()}}
  hud();
@@ -518,7 +506,7 @@ document.addEventListener('keydown',e=>{
  if($('#ov').hidden){
   if(!$('#play').hidden)pauseGame();
  }else if(!$('#railScreen')){
-  const back=$('#sheet .soulRoom #x,#sheet .soulRoom #no,#sheet .exerciseIntro #x,#sheet .gameChoices #x,#sheet .baseRoom #x,#sheet .mission #x,#sheet .travel #x,#sheet #stay,#sheet #resumeLevel');
+  const back=$('#sheet .roadGame #x,#sheet .simpleWin #continueMap,#sheet .soulRoom #x,#sheet .soulRoom #no,#sheet .exerciseIntro #x,#sheet .gameChoices #x,#sheet .baseRoom #x,#sheet .mission #x,#sheet .travel #x,#sheet #stay,#sheet #resumeLevel,#sheet #x');
   if(back){e.preventDefault();back.click();if(!$('#map').hidden)$('#playCurrent')?.focus({preventScroll:true})}
  }
 });
@@ -534,47 +522,57 @@ function setScore(v){const e=$('#score');if(!e||!cur)return;e.textContent=fmt(v)
 function ptsPop(x,y,txt,delay=0,cls=''){setTimeout(()=>{const el=document.createElement('div');el.className='ppop '+cls;el.textContent=txt;el.style.left=x+'px';el.style.top=y+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),1050)},delay)}
 function ptsAtCell(i,d,delay){if(cur.lesson&&cur.lesson<=5)return;const b=$('#board').getBoundingClientRect(),[cx,cy]=ctr(i);ptsPop(b.left+cx,b.top+cy,'+'+fmt(d),delay)}
 function retBoost(){if(!cur||!cur.invIds||!cur.invIds.length||!G)return 0;const ids=new Set(cur.invIds);let n=0;for(const c of G.cells)if(c&&c.k==='p'&&ids.has(c.id)){S.bo[c.p.startsWith('dyn')?'dyn':c.p]++;n++}cur.invIds=[];save();return n}
-const PETS={topo:{n:'Topo minero',ic:'s-topo',p:350,d:'Al empezar cada nivel rompe 2 obstáculos: rocas, cadenas, lava o hielo.'},buho:{n:'Lechuza sabia',ic:'s-buho',p:900,d:'Cada 6 movimientos convierte una gema en un cohete.'},dragon:{n:'Dragón',ic:'s-dragon',p:1500,d:'En los niveles difíciles y contra jefes empiezas con una bomba.'}};
+const PETS={topo:{n:'Topo minero',ic:'s-topo',p:350,d:'Rompe 2 obstáculos al empezar.'},buho:{n:'Lechuza sabia',ic:'s-buho',p:900,d:'Un cohete cada 6 jugadas.'},dragon:{n:'Dragón',ic:'s-dragon',p:1500,d:'Bomba en niveles difíciles y jefes.'}};
 const FRAMES={base:{n:'Clásico',p:0},oro:{n:'Oro',p:400},cristal:{n:'Cristal',p:600},lava:{n:'Volcán',p:800},campeon:{n:'Campeón',p:-1}};
-const UPS={pico:{n:'Pico de acero',ic:'s-pico',p:700,d:'El pico golpea también las 4 casillas de alrededor.'},iman:{n:'Imán potente',ic:'s-iman',p:900,d:'El imán pinta una zona de 5×5 en vez de 3×3.'}};
+const UPS={pico:{n:'Pico de acero',ic:'s-pico',p:700,d:'Golpea 4 casillas vecinas.'},iman:{n:'Imán potente',ic:'s-iman',p:900,d:'Pinta una zona de 5 × 5.'}};
 function shopExtra(redraw){S.pets=S.pets||{};S.frames=S.frames||{};S.up=S.up||{};
  const pet=Object.keys(PETS).filter(id=>id==='topo'||S.pets[id]||powerOpen(id==='dragon'?'bomb':'dyn')).map(k=>{const o=PETS[k],own=S.pets[k],on=S.pet===k;return`<div class="it wide">${U(o.ic)}<div><b>${o.n}</b><small>${o.d}</small></div>${on?'<em class="mx">Contigo</em>':own?`<button data-pet="${k}" class="use">Llevar</button>`:`<button data-pet="${k}" ${S.coins<o.p?'disabled':''}>${U('s-coin')}${fmt(o.p)}</button>`}</div>`}).join('');
  const fr=Object.keys(FRAMES).map(k=>{const o=FRAMES[k],own=k==='base'||S.frames[k],on=(S.frame||'base')===k;return`<div class="it"><span class="fsw fr-${k}"></span><b>${o.n}</b>${on?'<em class="mx">Puesto</em>':own?`<button data-fr="${k}" class="use">Poner</button>`:o.p<0?'<small>Con 7 sellos de retos</small>':`<button data-fr="${k}" ${S.coins<o.p?'disabled':''}>${U('s-coin')}${o.p}</button>`}</div>`}).join('');
  const up=Object.keys(UPS).map(k=>{const o=UPS[k];return`<div class="it wide">${U(o.ic)}<div><b>${o.n}</b><small>${o.d}</small></div>${S.up[k]?'<em class="mx">Tuyo</em>':`<button data-up="${k}" ${S.coins<o.p?'disabled':''}>${U('s-coin')}${o.p}</button>`}</div>`}).join('');
- const sec=S.secOpen?'<p class="sub center">La mina secreta ya está abierta. Entra desde Eventos, en Otros retos.</p>':`<div class="it wide">${U('s-lock')}<div><b>Mina secreta</b><small>10 niveles durísimos. Cada uno superado da 1 alma.</small></div><button data-sec="1" ${S.coins<1500?'disabled':''}>${U('s-coin')}1.500</button></div>`;
- const html=`<h3 class="shh">Mascotas</h3><div class="shop one">${pet}</div><h3 class="shh">Mejoras para siempre</h3><div class="shop one">${up}</div><h3 class="shh">Marcos del tablero</h3><div class="shop">${fr}</div><h3 class="shh">Mina secreta</h3><div class="shop one">${sec}</div>`;
+ const sec=S.secOpen?'<p class="sub center">Mina secreta abierta en Eventos.</p>':`<div class="it wide">${U('s-lock')}<div><b>Mina secreta</b><small>10 retos con almas de premio.</small></div><button data-sec="1" ${S.coins<1500?'disabled':''}>${U('s-coin')}1.500</button></div>`;
+ const pages={
+  Mascotas:`<div class="shop one">${pet}</div>`,
+  Equipo:`<div class="shop one">${up}${sec}</div>`,
+  Marcos:`<div class="shop frames">${fr}</div>`
+ };
  const bind=()=>{const buy=(p,f)=>{if(S.coins<p)return;S.coins-=p;f();save();hud();winS();redraw()};
   document.querySelectorAll('[data-pet]').forEach(b=>b.onclick=()=>{const k=b.dataset.pet;if(S.pets[k]){S.pet=k;save();redraw()}else buy(PETS[k].p,()=>{S.pets[k]=1;S.pet=k})});
   document.querySelectorAll('[data-fr]').forEach(b=>b.onclick=()=>{const k=b.dataset.fr;if(k==='base'||S.frames[k]){S.frame=k;save();redraw()}else buy(FRAMES[k].p,()=>{S.frames[k]=1;S.frame=k})});
   document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const k=b.dataset.up;buy(UPS[k].p,()=>{S.up[k]=1})});
   document.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>buy(1500,()=>{S.secOpen=1}))};
- return{html,bind}}
+ return{pages,bind}}
 function shop(back){const powers=availablePowers();const it=[...powers.map(b=>({k:b,n:BOO[b].n,s:BOO[b].s,p:BOO[b].price,have:()=>S.bo[b],give:()=>S.bo[b]++})),
   ...Object.keys(TOOLS).map(t=>({k:t,n:TOOLS[t].n,s:TOOLS[t].ic,p:TOOLS[t].price,tip:{guante:'cambia 2 piezas',pico:'rompe una pieza',iman:'pinta su color'}[t],have:()=>S.inv[t]||0,give:()=>S.inv[t]=(S.inv[t]||0)+1})),
   {k:'vida',n:'Vida',s:'s-heart',p:100,have:()=>S.lives+'/'+MAXL,give:()=>{S.lives=Math.min(MAXL,S.lives+1);regen()},off:()=>S.lives>=MAXL}];
  const cards=items=>`<div class="shop supplies" style="--supply:${items.length}">${items.map(o=>`<div class="it">
-   ${U(o.s)}<b>${o.n}</b>${o.tip?`<small>${o.tip}</small>`:''}<small>Tienes ${o.have()}</small>
+   ${U(o.s)}<b>${o.n}</b><small>${o.k==='vida'?'':'× '}${o.have()}</small>
    <button data-item="${o.k}" data-i="${it.indexOf(o)}" aria-label="Comprar ${o.n} por ${o.p} monedas" ${S.coins<o.p||o.off?.()?'disabled':''}>${U('s-coin')}${o.p}</button>
   </div>`).join('')}</div>`;
- const draw=(y=0)=>{
-  const ex=shopExtra(()=>draw($('#ov').scrollTop));
-  sheet(`<button class="x" id="x">Cerrar</button><h2>Tienda</h2><p class="center big" style="margin:6px 0 0">Tienes <b>${fmt(S.coins)}</b> monedas</p>
-   ${powers.length?`<h3 class="shh">Poderes</h3>${cards(it.slice(0,powers.length))}`:''}
-   <h3 class="shh">Herramientas</h3>${cards(it.slice(powers.length,-1))}
-   ${cards(it.slice(-1))}${ex.html}`);
-  ex.bind();$('#ov').scrollTop=y;
+ let group=0;
+ const draw=()=>{
+  const ex=shopExtra(draw),labels=[powers.length?'Poderes y ayudas':'Ayudas',...Object.keys(ex.pages)];
+  sheet(`<section class="littleShop">
+   <div class="plhead"><h2>Tienda</h2><b>${U('s-coin')}${fmt(S.coins)}</b><button class="x" id="x">Cerrar</button></div>
+   <select id="shopType" aria-label="Sección de la tienda">${labels.map((n,i)=>`<option value="${i}" ${group===i?'selected':''}>${n}</option>`).join('')}</select>
+   ${group?ex.pages[labels[group]]:`<div class="shopTools">
+    ${powers.length?cards(it.slice(0,powers.length)):''}
+    ${cards(it.slice(powers.length,-1))}${cards(it.slice(-1))}
+   </div>`}
+  </section>`);
+  $('#shopType').onchange=e=>{group=Number(e.target.value);draw()};
+  ex.bind();
   $('#x').onclick=()=>{closeSheet();back&&back()};
   document.querySelectorAll('.shop button[data-i]').forEach(bt=>bt.onclick=()=>{
    const o=it[+bt.dataset.i];if(S.coins<o.p||o.off?.())return;
    S.coins-=o.p;o.give();save();hud();tone(880,.12,'triangle',.1);
-   if(G&&cur)drawTools();draw($('#ov').scrollTop);
+   if(G&&cur)drawTools();draw();
   });
  };draw();
 }
-function noLives(then){regen();const t=S.lifeT?Math.max(0,S.lifeT-Date.now()):0;
- sheet(`<h2>${S.lives?'Recupera una vida':'Sin vidas'}</h2>${U('s-heart0')}<p class="center big">La próxima vida llega en ${Math.ceil(t/60000)} minutos.</p><p class="center">O consíguela ahora con un juego mental a tu ritmo.</p><button class="btn blue" id="ex">Ganar una vida</button><button class="btn ghost" id="x">Esperar</button>`);
- $('#sheet>svg').style.cssText='width:90px;height:90px;display:block;margin:0 auto';
- $('#ex').onclick=()=>exercise('una vida',grantLife,then);$('#x').onclick=closeSheet}
+function noLives(then){
+ regen();
+ exercise('una vida',grantLife,then,false,preferredGame(),'life');
+}
 
 /* ---------- board ---------- */
 let G=null,cur=null,busy=false,cell=50,PE=new Map(),hintT=0,gseq=0,gApplied=0;
@@ -716,7 +714,7 @@ async function play(frames){busy=true;clearHints();let combo=0,lastFly=0;
 let lastGoal=null;
 function updGoals(goal){goal=goal||G.goal;const chips=goalChips(goal,cur.L);
  $('#goals').innerHTML=chips.map(([s,n,id])=>id==='b'?guardChip(n):`<div class="goal ${n<=0?'done':''}" data-g="${id}">${U(s)}<span>${n<=0?'✓':n}</span></div>`).join('');
- if(typeof cur.k==='number'&&!cur.lesson&&(cur.k>5||cur.k<S.lvl||S.rb)){
+ if(typeof cur.k==='number'&&cur.k<S.lvl&&!cur.lesson){
   const limit=goldTarget(cur.k,cur.L);
   if(!cur.L.bossHp)$('#goals').insertAdjacentHTML('beforeend',`<div class="goal goldCounter" ${G.used>limit?'style="visibility:hidden"':''} aria-label="Oro, ${G.used} jugadas de ${limit}">${U('s-trofeo')}${G.used}/${limit}</div>`);
  }
@@ -802,7 +800,10 @@ async function endLevel(){
   if(k==='w'&&S.wDone!==weekN()){S.wDone=weekN();S.rp=(S.rp||0)+2;S.coins+=300;S.troph=(S.troph||0)+1;evTxt='¡Jefe semanal derrotado! +2 almas, +300 monedas y un trofeo.'}
   if(k==='s'){if((S.sec||0)<10){S.sec=(S.sec||0)+1;S.rp=(S.rp||0)+1;S.coins+=60;evTxt=`Mina secreta: +1 alma y +60 monedas (${S.sec} de 10).`}else{S.coins+=30}}
   if(typeof k==='number'){
-   rememberAttempt(true,left);const s=st(k);s.w++;if(cur.helped||cur.extra)s.wh++;S.stars[k]=Math.max(S.stars[k]||0,stars);if(k===S.lvl){delete S.trouble;S.lvl=k+1}}
+   rememberAttempt(true,left);const s=st(k);s.w++;if(cur.helped||cur.extra)s.wh++;S.stars[k]=Math.max(S.stars[k]||0,stars);if(k===S.lvl){
+    cur.advanced=true;S.roadWins=(S.roadWins||0)+1;
+    delete S.trouble;S.lvl=k+1;
+   }}
   if(typeof k==='number'||EVK.includes(k))railwayEarn('wins');
   cur.settling=false;cur.closed=true;save();hud();
   victory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGold,prev});
@@ -826,17 +827,18 @@ function backToMap(){G=null;clearTimeout(hintT);$('#play').hidden=true;$('#map')
 
 /* ---------- exercises (instead of ads) ---------- */
 let run=null;
-function exercise(reason,onPass,after,resume,id,fromHub=false,moves=false){
+function exercise(reason,onPass,after,resume,id=preferredGame(),fromHub=false,moves=false,reward=null){
  newDay();
- if(!id)return pickGame(reason,onPass,after,resume,moves);
  const {tier}=Challenges.status(id,S.ex[id]);
- run={id,i:0,ok:0,n:GAMES[id].rounds,tier,moves,bonus:moves?rescueBonus():rank('rescate')?2:0,onPass,after,resume,reason,fromHub};
+ run={id,i:0,ok:0,n:GAMES[id].rounds,tier,moves,bonus:moves?rescueBonus():rank('rescate')?2:0,onPass,after,resume,reason,fromHub,reward};
  introExercise();
 }
 function nextRound(){if(!run)return;if(run.i>=run.n)return finishEx();const tok=run;
  $('#sheet').innerHTML=`<button class="x exq" id="x">Salir</button><div class="prog" style="padding-right:70px;min-height:46px">${GAMES[run.id].n} · ronda ${run.i+1} de ${run.n}</div><div class="stage" id="stage" data-game-id="${run.id}"></div><div class="fb" id="fb" aria-live="polite"></div>`;
  $('#ov').scrollTop=0;$('.exq').onclick=()=>leaveExercise(run);
  let st=$('#stage'),tries=0;do{GAMES[run.id].round(st,Math.floor(run.d),(ok,msg)=>{if(run===tok&&st===$('#stage')&&!st.dataset.answered){st.dataset.answered=1;resEx(ok,msg)}});tries++}while(tries<6&&['serie','balanza','logica','reloj','calc'].includes(run.id)&&st.textContent===run.last&&(st.innerHTML=''||true));run.last=st.textContent}
+const quickPrize=R=>R.moves||['shield','life','road'].includes(R.fromHub);
+const prizeMessage=R=>R.moves?'+'+R.reason:R.fromHub==='shield'?'+'+R.result.pe+' PE':'Ganas '+R.reason+'.';
 function resEx(ok,msg){
  run.i++;if(ok)run.ok++;
  const f=$('#fb'),tok=run,last=run.i===run.n;
@@ -850,12 +852,18 @@ function resEx(ok,msg){
  if(ok){
   if(last&&!run.result.pass)f.textContent='¡Último acierto!';
   const waitTime=last?1650:1180;
+  if(last&&run.result.pass&&quickPrize(run))f.textContent='¡Muy bien! '+prizeMessage(run);
   if(!RM)f.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{delay:200,duration:280,fill:'backwards',easing:'ease-out'});
   tone(659,.18,'sine',.055,.16);tone(880,.24,'sine',.055,.27);
   setTimeout(()=>{if(run===tok)nextRound()},waitTime);
  }else{
   f.insertAdjacentHTML('beforeend','<button class="btn blue" id="nx" style="margin-top:10px">'+(last?'Ver resultado':'Siguiente')+'</button>');
-  $('#nx').onclick=()=>{if(run===tok)nextRound()};
+  $('#nx').onclick=()=>{
+   if(run!==tok)return;
+   if(!last||!tok.result.pass||!quickPrize(tok))return nextRound();
+   f.className='fb ok';f.textContent='¡Reto superado! '+prizeMessage(tok);
+   setTimeout(()=>{if(run===tok)nextRound()},1650);
+  };
  }
 }
 function scoreExercise(R){
@@ -883,38 +891,45 @@ function scoreExercise(R){
 }
 function finishEx(){
  const R=run,{pass,pe,trip,opened}=R.result;run=null;
- const up=opened?`<p class="tierUnlock">Nivel ${R.tier+1} disponible · +${Challenges.reward(R.tier+1,R.bonus)} movimientos al rescatar</p>`:'';
- if(R.fromHub==='starter'&&pass){
-  const item=R.reward||'vida',power=powerOpen(item);
-  sheet(`<section class="baseRoom">
-    <div class="starterPerk">${U(prizeIcon(item))}<h2>¡Has ganado ${R.reason}!</h2>
-    <p>${R.ok} de ${R.n} aciertos · +${pe} puntos de esfuerzo</p>${up}</div>
-    <button class="roadPlay" id="ok">${power?'Preparar '+article(item):actionText(S.lvl)}</button>
-    <button class="roadLink" id="toMap">Ver niveles</button></section>`);
-  $('#ok').onclick=()=>{closeSheet();power?preLevel(S.lvl,item):launchCampaign()};
-  $('#toMap').onclick=closeSheet;return;
+ if(pass&&quickPrize(R)){
+  closeSheet();if(R.after)R.after();return;
  }
- const less=!pass&&R.tier>1;
+ const next=opened?`<p class="tierUnlock">Nuevo nivel ${R.tier+1} · +${Challenges.reward(R.tier+1,R.bonus)} mov.</p>`:'';
+ if(pass){
+  const hub=R.fromHub==='starter',power=hub&&powerOpen(R.reward);
+  const title=R.fromHub==='rail'?'Volver al tren':hub?(power?'Usar '+article(R.reward):actionText(S.lvl)):'Seguir';
+  sheet(`<section class="exerciseResult">
+   <h2>¡Lo has conseguido!</h2>
+   ${R.reward?U(prizeIcon(R.reward)):''}
+   <p>Ganas ${R.reason} y ${pe} PE.</p>
+   ${R.fromHub==='rail'?'<p>+1 señal para el tren</p>':''}${trip.includes('completa!')?'<p>¡También ganas un imán!</p>':''}${next}
+   <button class="roadPlay" id="ok">${title}</button>
+   ${hub?'<button class="roadLink" id="toMap">Volver al inicio</button>':''}
+  </section>`);
+  if(hub)$('#toMap').onclick=closeSheet;
+  $('#ok').onclick=()=>{
+   closeSheet();
+   if(hub)return power?preLevel(S.lvl,R.reward):launchCampaign();
+   if(R.after)R.after();
+  };
+  return;
+ }
+ const less=R.tier>1;
  sheet(`<section class="exerciseResult">
-  <h2>${pass?'¡Conseguido!':R.ok>=R.required-1?'¡Casi!':'Esta vez no'}</h2>
-  <div class="res"><p>${GAMES[R.id].n} · Nivel ${R.tier}</p><p>${R.ok} de ${R.n} aciertos</p>
-  ${pass?`<p class="tierPrize">Ganas ${R.reason} y ${pe} PE.</p><p>${trip}</p>${up}`:
-    `<p>Hacían falta ${R.required} aciertos. ${R.moves?'Conservas tu rescate.':'Puedes volver a intentarlo.'}</p>`}</div>
-  ${pass?`<button class="btn green" id="ok">${R.fromHub==='rail'?'Volver al tren':R.fromHub?'Volver a Mente':'Seguir'}</button>
-   ${R.fromHub?'<button class="btn ghost" id="toMap">Ver niveles</button>':''}`:
-   `${less?`<button class="btn green" id="tryLower">Probar el nivel ${R.tier-1}${R.moves?' · +'+Challenges.reward(R.tier-1,R.bonus)+' mov.':''}</button>`:''}
-   <button class="btn blue" id="re">Probar otro ejercicio</button><button class="btn ghost" id="ok">Volver</button>`}
+  <h2>${R.ok>=R.required-1?'¡Casi!':'Esta vez no'}</h2>
+  <p>${R.ok} de ${R.required} aciertos necesarios.</p>
+  ${R.moves?'<p>Conservas el rescate.</p>':''}
+  <button class="roadPlay" id="${less?'tryLower':'re'}">${less?'Probar el nivel '+(R.tier-1)+(R.moves?' · +'+Challenges.reward(R.tier-1,R.bonus)+' mov.':''):'Probar otra vez'}</button>
+  <button class="roadLink" id="ok">Volver</button>
  </section>`);
- if($('#toMap'))$('#toMap').onclick=closeSheet;
- if(less)$('#tryLower').onclick=()=>{
-  run={...R,i:0,ok:0,result:null,tier:R.tier-1};introExercise();
+ $(less?'#tryLower':'#re').onclick=()=>{
+  run={...R,i:0,ok:0,result:null,tier:Math.max(1,R.tier-1)};introExercise();
  };
- if(!pass)$('#re').onclick=()=>R.fromHub?R.after():pickGame(R.reason,R.onPass,R.after,R.resume,R.moves);
- $('#ok').onclick=()=>{closeSheet();if(pass&&R.fromHub==='rail')openRail();else if(R.after)R.after();else if(R.resume&&G&&G.over&&!G.win)endLevel()};
+ $('#ok').onclick=()=>leaveExercise(R);
 }
 
 /* ---------- v6: niveles sin fin, renacer, maratón, navegación, feedback ---------- */
-const APPV=window.MINA_WEB||'4.1';
+const APPV=window.MINA_WEB||'4.2';
 const DEP=()=>Descent.depth(S);
 function goDepth(d){if(d===DEP())return;S.dp=S.dp||{};S.dp[DEP()]={lvl:S.lvl,stars:S.stars,best:S.best||{}};const t=S.dp[d]||{lvl:d===0?Math.max(31,(S.maxLvl||30)+1):31,stars:{},best:{}};
  S.vd=d;S.lvl=t.lvl;S.stars=t.stars;S.best=t.best;save();drawMap();window.scrollTo(0,0);setTimeout(scrollCur,50);bang(d?`Profundidad ${d}`:'Superficie')}
@@ -933,7 +948,7 @@ const MNAMES=['Gruta de Amatista','Mina del Zafiro','Abismo de Rubí','Galería 
 const ROM=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X'][n]||String(n);
 const MECHN={ice:'Caverna Helada',chain:'Galería de Cadenas',lava:'Río de Lava',cham:'Gruta Camaleón',gold:'Veta de Oro',rocks:'Cantera Profunda'};
 const MECHI={ice:'s-ice',chain:'s-k',lava:'s-lava',cham:'s-cham',gold:'s-n',rocks:'s-r3',boss:'s-boss'};
-const MTIP={ice:'Rompe el hielo con grupos junto a las gemas congeladas o con un poder. El número indica los golpes que faltan.',chain:'Cadenas: esas gemas no caen. Haz explotar gemas a su lado, o usa un poder, para soltarlas.',lava:'Lava: si en un movimiento no apagas ninguna, se extiende. Haz explotar gemas a su lado para apagarla.',cham:'Gemas camaleón: brillan con arcoíris y cambian de color en cada movimiento. ¡Aprovecha el momento!',boss:'Jefe: golpéalo haciendo explotar gemas a su lado (los grupos de 5 o más golpean doble) o con poderes, que pegan más fuerte: cohete x2, bomba x3 al lado, estrella x5 al lado y combos hasta x5. El suelo agrietado te dice lo fuerte que fue el golpe. Cada 3 movimientos te lanza rocas.'};
+const MTIP={ice:'Rompe el hielo con grupos a su lado.',chain:'Toca grupos junto a las cadenas para soltarlas.',lava:'Toca grupos junto a la lava antes de que se extienda.',cham:'Las gemas arcoíris cambian de color en cada jugada.',boss:'Toca grupos junto al guardián. Con cinco gemas haces doble daño.'};
 function mineList(){const d=DEP(),o=d?[]:MINES.slice(0,3),top=Math.max(S.lvl,1)+10,seen={};o.forEach(m=>m.mech=['rocks']);
  for(let i=o.length;!o.length||o[o.length-1].b<top;i++){const L=LV(i*10+2)||{},mm=(L.mech||['rocks'])[0];seen[mm]=(seen[mm]||0)+1;o.push({n:(MECHN[mm]||'Mina')+(seen[mm]>1?' '+ROM(seen[mm]):''),a:i*10+1,b:i*10+10,mech:[...new Set([...(L.mech||[]),...((LV(i*10+7)||{}).mech||[])])]})}
  return o.filter(m=>m.a<=Math.max(S.lvl,1)+9)}
@@ -971,38 +986,26 @@ function marEnd(){const t=cur.mar.t;if(!t&&!cur.mar.paid){S.coins+=10;cur.mar.pa
   ${cur.mar.extra?'':`<button class="btn blue" id="exm">Ganar de 3 a 8 movimientos<small>Un rescate por maratón</small></button>`}<button class="btn" id="end">Terminar</button>`);
  const e=$('#exm');if(e)e.onclick=attemptRescue;
  $('#end').onclick=()=>{closeSheet();backToMap()}}
-/* navegación inferior */
+/* Actividades opcionales */
 const MARL=8,ALTL=20;
 function lockedSheet(t,l,d){sheet(`<button class="x" id="x">Cerrar</button><h2>${t}</h2><div class="res"><p class="big">Se abre al superar el <b>nivel ${l}</b>.</p><p>${d}</p></div>`);$('#x').onclick=closeSheet}
-function chestSheet(){const dd=S.dDone===today(),wd=S.wDone===weekN(),sn=(S.stamps||0)%7,ok=typeof DEPTH!=='undefined'&&DEPTH[1]&&DEPTH[1].length;
- sheet(`<button class="x" id="x">Cerrar</button><h2>Otros retos</h2>
- <div class="evc">${U('s-cal')}<div><b>Reto del día</b><div class="sub">${dd?'¡Hecho hoy! Mañana hay otro distinto.':'Un nivel especial distinto cada día. Premio: 1 alma, 50 monedas y un sello.'}</div><div class="sellos">${Array.from({length:7},(_,i)=>`<i class="${i<sn||(dd&&sn===0&&S.stamps)?'on':''}">${U('s-sello')}</i>`).join('')}</div><small class="sub">Con 7 sellos: ${(S.frames||{}).campeon?'300 monedas':'el marco de campeón'}</small>${dd?'':'<button class="btn green" id="evD">Jugar el reto del día</button>'}</div></div>
- <div class="evc">${U('s-trofeo')}<div><b>Reto semanal</b><div class="sub">${wd?'¡Jefe derrotado esta semana! El lunes llega otro.':'Un jefe especial cada semana. Premio: 2 almas, 300 monedas y un trofeo.'}</div><small class="sub">Tus trofeos: ${S.troph||0}</small>${wd?'':'<button class="btn" id="evW">Luchar contra el jefe semanal</button>'}</div></div>
- <div class="daily" id="daily"></div>
- <div class="evc">${U('s-dynH')}<div><b>Maratón</b><div class="sub">Tramos cada vez más difíciles. Récord de ${S.marBest||0}.</div><button class="btn blue" id="evM" ${S.lvl>MARL||S.rb?'':'disabled'}>${S.lvl>MARL||S.rb?'Jugar maratón':'Supera el nivel '+MARL}</button></div></div>
- <div class="evc">${U('s-lock')}<div><b>Mina secreta</b>${S.secOpen?`<div class="sub">${(S.sec||0)>=10?'¡Completada! Puedes volver por monedas.':`Nivel ${(S.sec||0)+1} de 10. Cada nivel superado da 1 alma.`}</div><button class="btn blue" id="evS">Entrar</button>`:'<div class="sub">Diez niveles durísimos con almas de premio. Se abre en la Tienda por 1.500 monedas.</div>'}</div></div>`);
- $('#x').onclick=closeSheet;drawDaily();
- $('#evM').onclick=maraton;const go=k=>{closeSheet();setTimeout(()=>preLevel(k),60)};
- const a=$('#evD');if(a)a.onclick=()=>go('d');const b=$('#evW');if(b)b.onclick=()=>go('w');const c=$('#evS');if(c)c.onclick=()=>go('s')}
-function moreSheet(){
- const a=course();
- sheet(`<section class="baseRoom">
-   <div class="baseTop">${levelsBack()}<h2>Menú</h2></div>
-   <div class="homeOptions">
-    ${Journey.preview?'<a id="trialExit" class="roadSecondary" href="index.html">Salir de la prueba y volver a mi partida</a>':''}
-    <button id="mWhy">Cómo jugar</button>
-    <button id="mOpts">Ajustes</button>
-    <button id="mStyle">Cambiar aspecto</button>
-    <button id="mStats" ${a.won?'':'hidden'}>Tu progreso</button>
-    <button id="mCard" ${a.tree?'':'hidden'}>Ficha del minero</button>
-    <button id="mAltar" ${a.won>=30?'':'hidden'}>Renacer</button>
-    <button id="mWork" ${a.events||S.custom?'':'hidden'}>Taller de niveles</button>
-    <button id="mFb">Enviar una opinión</button>
-   </div><p class="roadNote">Mina Brillante · ${APPV}</p></section>`);
- $('#x').onclick=closeSheet;$('#mCard').onclick=()=>ficha();$('#mAltar').onclick=visitAltar;
- $('#mStats').onclick=stats;$('#mStyle').onclick=styleMenu;$('#mOpts').onclick=opts;
- $('#mWork').onclick=work;$('#mWhy').onclick=helpLevels;
- $('#mFb').onclick=()=>{closeSheet();setTimeout(feedback,250)};
+function chestSheet(){
+ const dd=S.dDone===today(),wd=S.wDone===weekN(),mar=S.lvl>MARL||S.rb;
+ const row=(id,icon,label,award,disabled=false)=>`<button class="otherTask" id="${id}" ${disabled?'disabled':''}>
+  ${U(icon)}<span><b>${label}</b><small>${award}</small></span>${disabled?'':'<i>›</i>'}</button>`;
+ sheet(`<section class="baseRoom otherTasks">
+   <div class="plhead"><h2>Otros retos</h2><button class="x" id="x">Cerrar</button></div>
+   <div class="taskList">
+   ${row('evD','s-cal','Reto del día',dd?'Completado':'1 alma · 50 monedas · 1 sello',dd)}
+   ${row('evW','s-trofeo','Jefe semanal',wd?'Completado':'2 almas · 300 monedas',wd)}
+   ${row('evM','s-dynH','Maratón',mar?'Récord de '+(S.marBest||0)+' tramos':'Supera el nivel '+MARL,!mar)}
+   ${row('evS',S.secOpen?'s-g4':'s-lock','Mina secreta',S.secOpen?((S.sec||0)>=10?'Completada':'Nivel '+((S.sec||0)+1)+' de 10'):'Se abre en la tienda',!S.secOpen)}
+   ${row('dailyLink','s-chest','Cofre del día',S.chest===today()?'Abierto':Math.min(3,S.exDone)+' de 3 ejercicios')}
+   </div>
+ </section>`);
+ $('#x').onclick=closeSheet;$('#dailyLink').onclick=dailyPrize;
+ $('#evM').onclick=maraton;
+ for(const k of ['d','w','s'])$('#ev'+k.toUpperCase()).onclick=()=>preLevel(k);
 }
 $('#coinPill').onclick=()=>{if(G&&!$('#play').hidden&&(busy||G.over))return;shop()};
 document.addEventListener('click',e=>{const b=e.target.closest('.dsb');if(b)goDepth(+b.dataset.d)});
@@ -1020,52 +1023,59 @@ function feedback(){let img='';try{if(AND&&AND.capture)img=AND.capture()||''}cat
   window.__fbDone=(ok,m)=>{if(ok){$('#fbm').textContent='¡Enviado! Gracias.';setTimeout(()=>o.remove(),1200)}else{$('#fbm').textContent=m||'No se pudo enviar.';$('#fbs').disabled=false}};
   try{if(AND&&AND.hasToken&&AND.hasToken())AND.sendIssue(title,body,img);else if(AND&&AND.share){AND.share('Mina Brillante · opinión\n\n'+body,img);window.__fbDone(true)}else if(navigator.share){navigator.share({title:'Mina Brillante · opinión',text:body}).then(()=>window.__fbDone(true),()=>window.__fbDone(false,'Cancelado'))}else{navigator.clipboard.writeText(body).then(()=>window.__fbDone(true),()=>window.__fbDone(false,'Copia el texto a mano.'))}}catch(e){window.__fbDone(false,String(e))}}}
 
-/* ---------- skill tree, tools, miner card ---------- */
+/* ---------- skill tree, tools ---------- */
 const rank=id=>talents()[id]||0;
 const has=id=>rank(id)>0;
 function setMax(){MAXL=5+rank('vida');S.lives=Math.min(S.lives,MAXL)}
-const lvlOf=(pt=S.peTotal)=>1+Math.floor(Math.sqrt(pt/2));
 function addPE(n){if(n<=0)return;S.pe+=n;S.peTotal+=n}
 const giveItem=(t,n)=>{if(S.bo[t]!==undefined)S.bo[t]+=n;else S.inv[t]=(S.inv[t]||0)+n};
 const toolsPerLevel=(a={})=>({guante:rank('guante')+(a.bolsa||0),pico:rank('pico')+(a.troquel||0),iman:rank('iman')+(a.magnetita||0)});
 const TOOLS={guante:{n:'Guante',ic:'s-guante',price:150,help:'Toca una pieza y después una vecina para cambiarlas.'},pico:{n:'Pico',ic:'s-pico',price:100,help:'Toca la pieza o la roca que quieres romper.'},iman:{n:'Imán',ic:'s-iman',price:300,help:'Toca una gema: las piezas de alrededor se vuelven de su color y formas un grupo enorme.'}};
 const ITEMN={dyn:'cohete',bomb:'bomba',star:'estrella',guante:'guante',pico:'pico',iman:'imán'};
-const MEDAL=[[3,'Bronce','#d08a4e'],[6,'Plata','#cfd8e6'],[10,'Oro','#ffd23f'],[15,'Diamante','#8fe8ff']];
 const TIPS={1:'Toca un grupo de dos o más gemas iguales.',3:'Rompe las rocas tocando grupos a su lado.',4:'Toca grupos debajo del oro para que baje.',6:'Un cohete limpia una fila o una columna.',8:'Si dos cohetes se tocan, activa uno para formar una cruz.'};
-function myCard(){return{n:(S.name||'Minero').slice(0,20),lv:lvlOf(),pt:S.peTotal,st:Object.values(S.stars).reduce((a,b)=>a+b,0),nv:Math.max(0,S.lvl-1),ex:GKEYS.reduce((a,k)=>a+S.ex[k].ok,0),tr:(S.tree||[]).length+S.talents.length,md:Object.fromEntries(GKEYS.map(k=>[k,Math.floor(S.ex[k].d)])),rb:S.bestStreak||0,rn:S.rb||0,mx:Math.max(S.maxLvl||0,S.lvl-1),mb:S.marBest||0}}
-const encCard=c=>'MINA1-'+btoa(unescape(encodeURIComponent(JSON.stringify(c))));
-function decCard(s){try{const m=String(s).trim().match(/MINA1-([A-Za-z0-9+/=]+)/);if(!m)return null;const c=JSON.parse(decodeURIComponent(escape(atob(m[1]))));return c&&typeof c==='object'&&c.md?c:null}catch(e){return null}}
-function ficha(other){const me=myCard();const num=v=>Number.isFinite(+v)?+v:0;
- const rows=[['Renacimientos','rn'],['Nivel máximo alcanzado','mx'],['Récord en maratón','mb'],['Nivel de minero','lv'],['Puntos de esfuerzo','pt'],[S.rb?'Estrellas (esta vuelta)':'Estrellas','st'],['Niveles superados','nv'],['Ejercicios superados','ex'],['Habilidades del árbol','tr'],['Mejor racha','rb'],...GKEYS.map(k=>['Nivel en '+GAMES[k].n,'md.'+k])];
- const get=(c,key)=>key.startsWith('md.')?num((c.md||{})[key.slice(3)]):num(c[key]);
- const table=other?`<div class="scroll"><table class="cmp"><thead><tr><th></th><th>${esc(me.n)}</th><th>${esc(String(other.n||'Otro').slice(0,20))}</th></tr></thead><tbody>${rows.map(([l,k])=>{const a=get(me,k),b=get(other,k);return`<tr><td>${l}</td><td class="${a>b?'win':''}">${a}</td><td class="${b>a?'win':''}">${b}</td></tr>`}).join('')}</tbody></table></div>`:
-  `<div class="card2"><span class="lvbadge big">${me.lv}</span><div><b class="nm">${esc(me.n)}</b><br>Nivel de minero ${me.lv} · ${me.pt} puntos de esfuerzo</div></div>
-   <div class="stats">${rows.slice(0,8).filter(([l,k])=>k!=='mx'||me.mx).map(([l,k])=>`<div><b>${get(me,k)}</b><small>${l}</small></div>`).join('')}</div>
-   <div class="medals small">${GKEYS.map(k=>{const d=me.md[k],m=MEDAL.filter(x=>d>=x[0]).pop();return`<div class="medal"><span class="mc" style="--m:${m?m[2]:'#5a3d8a'}">${ICON[k]}</span><small>${GAMES[k].n} ${d}</small></div>`}).join('')}</div>`;
- sheet(`<button class="x" id="x">Cerrar</button><h2>Ficha del minero</h2>
-  <label class="lab" for="nm">Tu nombre</label><input id="nm" maxlength="20" value="${esc(S.name||'')}" placeholder="Minero">
-  ${table}
-  <button class="btn blue" id="cp">Copiar mi código para compartir</button><p class="sub center" id="cpm" aria-live="polite"></p>
-  <label class="lab" for="oc">Código de otra persona</label><textarea id="oc" placeholder="Pega aquí el código MINA1-…"></textarea>
-  <button class="btn" id="cmp">Comparar</button>${other?'<button class="btn ghost" id="mine">Ver solo mi ficha</button>':''}`);
- $('#x').onclick=closeSheet;$('#nm').onchange=()=>{S.name=$('#nm').value.trim();save()};
- $('#cp').onclick=()=>{S.name=$('#nm').value.trim();save();const code=encCard(myCard());$('#oc').value=$('#oc').value;navigator.clipboard?.writeText(code).then(()=>$('#cpm').textContent='Copiado. Envíalo por WhatsApp a quien quieras.',()=>{$('#cpm').textContent='Copia este código: '+code})||($('#cpm').textContent='Copia este código: '+code)};
- $('#cmp').onclick=()=>{const c=decCard($('#oc').value);if(!c){$('#cpm').textContent='Ese código no es válido.';return}ficha(c)};
- if(other)$('#mine').onclick=()=>ficha()}
 /* tools during a level */
 let armed=null,selCell=-1;
 const bagLeft=()=>Math.max(0,Descent.allowance(cur?.k,DEP())-(cur?.bagUsed||0));
 const toolCount=t=>(cur?.tools?.[t]||0)+Math.min(bagLeft(),S.inv[t]||0);
-function drawTools(){const el=$('#tools');if(!el||!cur)return;el.innerHTML=directionButton()+(S.pet&&PETS[S.pet]?`<span class="petb" title="${PETS[S.pet].n}">${U(PETS[S.pet].ic)}</span>`:'')+Object.keys(TOOLS).map(t=>`<button class="tool ${armed===t?'on':''}" data-tool="${t}">${U(TOOLS[t].ic)}<span>${TOOLS[t].n}</span>${(cur.tools[t]||0)>0?`<b class="free">${cur.tools[t]} gratis</b>`:!bagLeft()?'<b class="spent">Agotado</b>':S.inv[t]>0?`<b>${toolCount(t)}</b>`:'<b>+</b>'}</button>`).join('')}
+function drawTools(){
+ const el=$('#tools');if(!el||!cur)return;
+ const list=Object.keys(TOOLS).filter(t=>toolCount(t)>0);
+ // El hueco de la herramienta no mueve el tablero al usar el último pico.
+ if(cur.lessonPick&&!list.includes('pico'))list.push('pico');
+ const more=bagLeft()&&list.length<3;
+ el.innerHTML=directionButton()+list.map(t=>`<button class="tool ${armed===t?'on':''}" data-tool="${t}" ${toolCount(t)?'':'disabled'} aria-pressed="${armed===t}">
+   ${U(TOOLS[t].ic)}<span>${TOOLS[t].n}</span>${cur.tools[t]?`<b class="free">${cur.tools[t]} gratis</b>`:`<b>${toolCount(t)}</b>`}</button>`).join('')+
+  (more?`<button class="tool" id="openTools">${U('s-chest')}<span>${list.length?'Más':'Ayudas'}</span></button>`:'');
+}
+function toolBag(t){
+ const list=['pico','guante','iman'].filter(id=>!toolCount(id));
+ if(!list.includes(t))t=list[0];
+ if(!t||!bagLeft())return;
+ const tool=TOOLS[t],name=tool.n.toLowerCase();
+ sheet(`<section class="baseRoom toolBag">
+  <div class="plhead"><h2>Ayudas</h2><button class="x" id="x">Cerrar</button></div>
+  <div class="modeOptions">${list.map(id=>`<button data-choose="${id}" aria-pressed="${t===id}">${U(TOOLS[id].ic)}${TOOLS[id].n}</button>`).join('')}</div>
+  <p>${tool.help}</p>
+  <button class="roadPlay" id="ex">Jugar por un ${name}</button>
+  <button class="roadLink" id="buy" ${S.coins<tool.price?'disabled':''}>Comprar por ${tool.price} monedas</button>
+ </section>`);
+ $('#x').onclick=()=>{closeSheet();idle()};
+ document.querySelectorAll('[data-choose]').forEach(b=>b.onclick=()=>toolBag(b.dataset.choose));
+ $('#buy').onclick=()=>{
+  if(S.coins<tool.price||!G||G.over||!bagLeft()||toolCount(t))return;
+  S.coins-=tool.price;S.inv[t]++;save();closeSheet();drawTools();idle();
+ };
+ $('#ex').onclick=()=>exercise('un '+name,()=>{S.inv[t]++;save()},()=>{drawTools();idle()});
+}
 function disarm(){armed=null;selCell=-1;document.querySelectorAll('.pc.sel').forEach(e=>e.classList.remove('sel'));drawTools()}
-$('#tools').addEventListener('click',e=>{if(e.target.closest('#adjustPower'))return adjustPowers();const b=e.target.closest('[data-tool]');if(!b||busy||!G||G.over)return;const t=b.dataset.tool;
+$('#tools').addEventListener('click',e=>{if(!G||busy||G.over)return;
+ if(e.target.closest('#openTools')){disarm();clearHints();return toolBag()}
+ if(e.target.closest('#adjustPower'))return adjustPowers();const b=e.target.closest('[data-tool]');if(!b||busy||!G||G.over)return;const t=b.dataset.tool;
  if(armed===t){disarm();idle();$('#helpline').textContent='Herramienta guardada.';applyLesson();return}
  if(!bagLeft()&&!cur.tools[t]){
   disarm();idle();$('#helpline').textContent='Ya usaste 3 herramientas de la mochila en este intento.';return
  }
- if(!toolCount(t)){sheet(`<h2>${TOOLS[t].n}</h2>${U(TOOLS[t].ic)}<p class="center big">${TOOLS[t].help}</p><button class="btn blue" id="ex">Gratis con un ejercicio mental</button><button class="btn" id="buy" ${S.coins<TOOLS[t].price?'disabled':''}>Comprar por ${TOOLS[t].price} monedas<small>tienes ${S.coins}</small></button><p class="sub center">En el Árbol del minero puedes conseguir uno gratis en cada nivel.</p><button class="btn ghost" id="x">Ahora no</button>`);
-  $('#sheet>svg').style.cssText='width:90px;height:90px;display:block;margin:0 auto';
-  $('#x').onclick=closeSheet;$('#buy').onclick=()=>{S.coins-=TOOLS[t].price;S.inv[t]++;save();closeSheet();drawTools()};$('#ex').onclick=()=>exercise('un '+TOOLS[t].n.toLowerCase(),()=>{S.inv[t]++;save()},drawTools);return}
+ if(!toolCount(t))return toolBag(t);
  clearHints();armed=t;selCell=-1;drawTools();applyLesson();$('#helpline').textContent=TOOLS[t].help+(cur.tools[t]||!Number.isFinite(bagLeft())?'':' Mochila · '+bagLeft()+' de 3 usos.');});
 function consume(t){if(Lessons.demos[cur.lesson]?.item)cur.freeMode=true;if(cur.tools[t]>0){cur.tools[t]--;setTimeout(()=>$('#helpline').textContent=`Usaste un ${TOOLS[t].n.toLowerCase()} gratis de este nivel.`,50)}else{cur.bagUsed=(cur.bagUsed||0)+1;S.inv[t]--;setTimeout(()=>$('#helpline').textContent=`Usaste un ${TOOLS[t].n.toLowerCase()} de tu mochila (te quedan ${S.inv[t]}).`,50)}cur.helped=true;save()}
 async function toolTap(i){const t=armed;

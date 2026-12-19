@@ -1,7 +1,7 @@
 // El saldo, las cargas del tren y la partida pertenecen al mismo guardado de campaña.
 const Rail=(()=>{
  const zones=[
-  {name:'Taller del valle',small:'Taller',cargo:'La locomotora',gift:'Un movimiento más en cada nivel de la campaña.',icon:'s-boot',
+  {name:'Taller del valle',small:'Taller',cargo:'La locomotora',gift:'+1 movimiento en cada nivel.',icon:'s-boot',
    tale:'La vieja locomotora lleva años parada. Al colocar el farol, el tren volverá a cruzar el río.',
    after:'El eco de la caldera vuelve a oírse en el valle. Al caer la tarde, el farol se refleja en el río bajo el puente.',
    pieces:[
@@ -10,7 +10,7 @@ const Rail=(()=>{
     ['La cabina','Una palanca junto a la ventana permite invertir la marcha.',2,1,65],
     ['El farol','La lente de la cúpula iluminará el primer viaje nocturno.',2,1,80]
    ]},
-  {name:'Cañón de Cobre',small:'Cañón',cargo:'La vagoneta',gift:'Diez monedas más por cada victoria de la campaña.',icon:'s-coin',
+  {name:'Cañón de Cobre',small:'Cañón',cargo:'La vagoneta',gift:'+10 monedas por nivel ganado.',icon:'s-coin',
    tale:'El puente de piedra sigue en pie. En la otra orilla, la fundición espera su primera carga de mineral.',
    after:'El primer cargamento ha llegado a la otra orilla. Con el cobre del cañón han forjado una campana para el taller.',
    pieces:[
@@ -19,7 +19,7 @@ const Rail=(()=>{
     ['Freno de montaña','Las zapatas de madera permiten bajar la pendiente sin embalarse.',3,1,115],
     ['Carga de cobre','Lleva las primeras piedras de cobre a la fundición.',4,1,145]
    ]},
-  {name:'Lago de Cristal',small:'Lago',cargo:'La cisterna',gift:'Un punto de esfuerzo adicional por cada ejercicio de Mente superado.',icon:'s-brain',
+  {name:'Lago de Cristal',small:'Lago',cargo:'La cisterna',gift:'+1 PE al superar un ejercicio de Mente.',icon:'s-brain',
    tale:'La corriente del lago mueve una vieja estación de bombeo. Sus cristales iluminan las galerías más profundas.',
    after:'Los cristales iluminan la estación de bombeo. La cisterna lleva agua del lago a las terrazas de la montaña.',
    pieces:[
@@ -28,7 +28,7 @@ const Rail=(()=>{
     ['Bomba de agua','Un sistema de válvulas aprovecha la corriente subterránea.',4,1,155],
     ['Agua luminosa','Llena el depósito para regar los jardines de la montaña.',5,1,180]
    ]},
-  {name:'Jardines del Alba',small:'Jardines',cargo:'El invernadero',gift:'Una bomba al empezar los niveles que vuelvas a jugar.',icon:'s-bomb',
+  {name:'Jardines del Alba',small:'Jardines',cargo:'El invernadero',gift:'Una bomba al repetir un nivel.',icon:'s-bomb',
    tale:'Los canales de mármol aún funcionan. Una jardinera ha reservado las últimas semillas de la flor del alba.',
    after:'Han florecido los últimos semilleros. Las flores viajan bajo los arcos de vidrio hasta el puerto.',
    pieces:[
@@ -37,7 +37,7 @@ const Rail=(()=>{
     ['Techo de vidrio','Los paneles dejan pasar la luz y guardan el calor.',6,1,205],
     ['Flores del alba','Lleva un jardín entero hasta el puerto.',6,1,225]
    ]},
-  {name:'Puerto del Farol',small:'Puerto',cargo:'El correo',gift:'Un cohete al empezar cada combate contra un guardián de la campaña.',icon:'s-dynH',
+  {name:'Puerto del Farol',small:'Puerto',cargo:'El correo',gift:'Un cohete contra cada guardián.',icon:'s-dynH',
    tale:'El farero guarda sacos de cartas de los pueblos de la costa. Hace un invierno que no llega correo a la cumbre.',
    after:'Una familia del faro acaba de recibir su primera carta de la cumbre. El correo vuelve a cruzar la cordillera.',
    pieces:[
@@ -46,7 +46,7 @@ const Rail=(()=>{
     ['Buzones de latón','Cada casillero lleva el sello de una aldea de la sierra.',7,1,260],
     ['Las cartas del norte','Recoge los últimos sobres antes de subir al puerto de montaña.',8,2,290]
    ]},
-  {name:'Cumbre Boreal',small:'Cumbre',cargo:'El observatorio',gift:'Dos movimientos más en la campaña. Se suman al que ganaste en el taller.',icon:'em-raiz',
+  {name:'Cumbre Boreal',small:'Cumbre',cargo:'El observatorio',gift:'+2 movimientos más en cada nivel.',icon:'em-raiz',
    tale:'Las cartas traen el dibujo de un cielo antiguo. Hay que alinear un telescopio móvil antes de la próxima aurora.',
    after:'Desde el telescopio del tren se ve una estrella justo encima del taller. El camino de vuelta ya está iluminado.',
    pieces:[

@@ -1,0 +1,602 @@
+/* Un único punto de entrada para todo lo que queda fuera de los niveles. */
+.menuGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.menuGrid :is(button,a){
+ display:flex;align-items:center;gap:10px;position:relative;
+ border:1px solid var(--line);border-radius:16px;background:var(--card);
+ padding:8px 10px;min-height:clamp(54px,8.8svh,78px);color:var(--ink);
+ font-weight:bold;text-decoration:none;text-align:left;font-size:clamp(18px,4.7vw,1.08rem);line-height:1.13
+}
+.menuGrid svg{width:clamp(30px,8.5vw,41px);height:clamp(30px,8.5vw,41px);flex:none}
+.menuGrid .routeIcon{color:var(--gold);stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.menuGrid .canLearn{position:absolute;top:-4px;right:-3px}
+.menuGrid :is(button,a):active{transform:scale(.97)}
+.oneMenu>small{display:block;color:var(--mute);font-size:16px;margin:15px auto 0;text-align:center}
+.oneMenu #trialExit{display:flex;margin-top:8px;font-size:18px}
+@media(max-width:389px),(max-height:620px){
+ .menuGrid{gap:7px}
+ .menuGrid :is(button,a){gap:5px;border-radius:12px;padding:5px 6px;font-size:clamp(16px,5vw,19px)}
+ .menuGrid svg{width:28px;height:28px}
+ .oneMenu>small{margin-top:9px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ .sheet:has(.oneMenu){width:min(820px,100%);padding:10px 12px}
+ .oneMenu .baseTop{margin-bottom:8px;padding:0;border:none}
+ .oneMenu #trialExit,.oneMenu>small{position:absolute;top:10px;right:13px;width:auto;margin:0}
+ .oneMenu>small{top:22px}
+ .sheet:has(.oneMenu){position:relative}
+ .menuGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .menuGrid :is(button,a){min-height:clamp(46px,16svh,74px)}
+}
+
+.simpleWin .victoryHero{position:relative;padding-top:29px}
+.simpleWin #continueMap{position:absolute;left:9px;top:8px;z-index:1;min-height:44px;background:#0d152dda;color:#fff4d8;border:1px solid #e6d09d87;font-size:18px;padding:5px 12px}
+.winGift{display:flex;align-items:center;text-align:left;gap:14px;padding:17px 14px;border:1px solid var(--line);border-radius:18px;margin:12px auto 18px;background:linear-gradient(130deg,#d9aa6120,transparent 58%),var(--card)}
+.winGift h3{margin:0;color:var(--gold);font:700 1.24rem/1.12 var(--book);text-wrap:balance}
+.winGift p,.roadWater p{margin:5px 0 0;font-size:1.04rem;line-height:1.2;text-wrap:pretty}
+.winGift>svg{width:clamp(50px,14vw,76px);height:clamp(50px,14vw,76px);filter:drop-shadow(0 3px 4px #0005);flex:none}
+.winActions .roadPlay,.baseRoom #buildSite{font-size:clamp(20px,5.6vw,1.26rem);padding-inline:10px}
+.winActions .roadLink{margin-top:11px;font-size:1.03rem;color:var(--ink)}
+.roadSuccess{text-align:center;padding:22px 4px}
+.roadSuccess>svg{width:110px;height:110px;filter:drop-shadow(0 5px 15px #f4cf7059);margin-bottom:13px}
+.roadSuccess:has(.rwScene,.roadVillage){padding:0}
+.roadSuccess :is(.rwScene,.roadVillage){margin:0 auto 18px;width:min(100%,65svh);box-shadow:0 0 0 1px var(--line),0 6px 16px #0004}
+.roadVillage{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:3/2;background:var(--ruin) center/100% 100%}
+.roadSuccess p{margin:16px 0 0;color:var(--mute);font-size:1.06rem}
+.roadWater{text-align:center}
+.roadWater #waterCount{margin:12px auto;color:var(--gold);font-weight:bold}
+.roadWater .roomFrame{width:min(100%,48svh,410px)}
+@media(prefers-reduced-motion:no-preference){
+ .roadSuccess>svg{animation:earned .5s ease-out both}
+}
+@media(max-width:375px),(max-height:680px){
+ .simpleWin .victoryHero{padding:42px 6px 11px}
+ .simpleWin #continueMap{font-size:16px;padding:4px 9px;top:5px;left:6px}
+ .winGift{gap:9px;margin:7px auto 12px;padding:12px 9px}
+ .winGift p{font-size:clamp(17px,5.3vw,20px)}
+ .winGift h3{font-size:clamp(21px,5.9vw,24px)}
+ .winActions .roadPay{margin:8px auto;font-size:clamp(17px,5.3vw,20px)}
+ .winActions .roadLink{margin-top:6px;min-height:44px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #sheet:has(.simpleWin){width:min(920px,100%);padding:0}
+ .simpleWin{display:grid;grid-template-columns:37% 63%;align-items:center}
+ .simpleWin .victoryHero{margin:0;border-bottom:0;border-right:1px solid #bd975d;align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-height:230px;padding:56px 10px 12px}
+ .simpleWin .victoryStars{gap:1px}
+ .simpleWin .victoryStars i{width:41px;height:41px}
+ .simpleWin .victoryStars i:nth-child(2){height:52px;width:52px}
+ .winActions{padding:8px 12px}
+ .winActions .roadPay{margin:0 auto 6px;font-size:17px}
+ .winActions .roadPay svg{height:28px;width:28px}
+ .winActions .roadLink{font-size:18px;margin:4px 0 0;min-height:44px}
+ .winActions .roadPlay{min-height:46px;font-size:20px;padding:9px}
+ .winGift{padding:9px 10px;gap:7px;margin:6px auto 10px}
+ .winGift h3{font-size:21px}
+ .winGift p{font-size:17px;line-height:1.1}
+ .winGift>svg{width:42px;height:42px}
+ .roadWater{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px}
+ .roadWater .roomFrame{width:min(100%,75svh);margin:auto}
+ .roadSuccess{padding:0}
+ .roadSuccess:has(.rwScene,.roadVillage){display:grid;grid-template-columns:52% 1fr;column-gap:13px;align-items:end}
+ .roadSuccess :is(.rwScene,.roadVillage){grid-row:1/3;align-self:center;width:100%;margin:0}
+ .roadSuccess:has(.rwScene,.roadVillage) p{align-self:start;margin:5px 0}
+ .roadSuccess:has(.rwScene,.roadVillage) h2{font-size:clamp(22px,4vw,27px);line-height:1.13}
+ .roadSuccess>svg{width:74px;height:74px;margin:0}
+}
+
+.brief .missionAim{text-align:center}
+.brief .playTip{line-height:1.2;font-size:1.06rem;margin:10px auto;text-wrap:pretty}
+.brief .turns{display:flex;align-items:center;justify-content:center;gap:7px;line-height:1.16;color:var(--gold);font-weight:bold;font-size:1.04rem}
+.brief .turns svg{width:32px;height:32px;flex-shrink:0}
+.brief .missionActions{margin-top:12px}
+.brief .plhead .x{margin-left:auto}
+.mission.brief #beforeBoss{display:flex;gap:7px;align-items:center;justify-content:center;margin:6px auto;min-height:44px;background:var(--card);border:1px solid var(--line);font-size:clamp(17px,4.4vw,1.04rem);padding:6px}
+.mission.brief .boost{margin:10px auto 14px}
+.brief .plboost .bo{min-height:50px}
+.brief .shield .roadPlay{margin-top:12px}
+@media(max-height:700px),(max-width:375px){
+ #sheet:has(.brief){padding:10px}
+ .brief .guardCover{max-width:355px;min-height:87px}
+ .brief .guardCover small{font-size:18px}
+ .brief .playTip{margin:7px auto;font-size:clamp(17px,5vw,20px)}
+ .brief .missionActions{margin-top:5px}
+ .brief .turns{font-size:clamp(18px,5.5vw,20px)}
+ .brief .turns svg{height:28px;width:28px}
+ .brief .roadPlay{font-size:21px;padding:9px;min-height:50px}
+ .mission.brief .boost{margin:7px auto 10px}
+ .mission.brief .plhead{margin-bottom:6px;flex-wrap:nowrap}
+ .mission.brief .plhead .x{font-size:17px}
+ .mission.brief .plhead:has(.levelArrow) h2{flex:1}
+}
+@media(min-width:550px) and (orientation:landscape) and (max-height:610px){
+ #sheet:has(.roadGame #stage) .roadGame{display:contents}
+ .roadGame .plhead{grid-area:1/2}
+ .roadGame .plhead h2{font-size:23px}
+ .roadGame #fb{grid-column:2}
+ .oneMenu .baseTop{justify-content:flex-start;gap:16px}
+ .oneMenu .baseTop h2{font-size:26px;margin:0}
+ #ov:has(.mission.brief){padding:5px max(8px,env(safe-area-inset-right)) 5px max(8px,env(safe-area-inset-left))}
+ #sheet:has(.brief){width:min(100%,850px);padding:8px 11px 11px}
+ .brief .missionBody{display:grid;grid-template-columns:1fr 1.07fr;align-items:center;gap:12px}
+ .brief .missionActions{margin:0}
+ .brief .playTip{font-size:17px;margin:6px auto;line-height:1.13}
+ .brief .guardCover{min-height:82px;margin:2px auto}
+ .brief .guardCover span{font-size:21px}
+ .brief .turns{font-size:17px}
+ .brief .turns svg{width:24px;height:24px}
+ .brief .shield{padding:9px;font-size:17px}
+ .brief .shield p{margin:4px auto;font-size:17px}
+ .brief .shield .depthBar{height:7px;margin:5px auto}
+ #sheet .brief .shield h3{margin:0 auto 5px;font-size:22px}
+ .brief .shield .roadPlay{margin-top:7px;min-height:45px;padding:7px;font-size:19px}
+ .brief .shield .roadLink{font-size:17px;min-height:44px;padding:4px}
+ .mission.brief .plhead:has(.levelArrow) h2{flex:none}
+ .mission.brief .plhead{justify-content:flex-start;gap:14px}
+}
+
+/* Un rescate ofrece la última dificultad jugada. Las demás opciones
+   ocupan su propia pantalla y nunca empujan el botón principal. */
+.briefGame .plhead{flex-wrap:nowrap}
+#sheet .briefGame.rescuing .plhead h2{text-align:center}
+.gameTitle{display:flex;align-items:center;justify-content:center;gap:12px;margin:17px auto 8px;line-height:1.04;font-size:1.29rem}
+.gameTitle svg{width:64px;height:64px}
+.briefGame .how{font-size:1.08rem;line-height:1.16;max-width:21em;text-wrap:balance}
+.gameNote,.nextPrize{color:var(--mute);font-size:1rem;margin:5px auto;line-height:1.15}
+#sheet .briefGame .tierBox{margin:8px auto 14px;padding:12px}
+.briefGame .tierBar>div:only-child{grid-column:1/-1}
+.briefGame .tierBar span{margin-top:3px}
+.briefGame .tierBar>div:only-child span{min-height:1.16em}
+.briefGame .tierBox p{margin:7px auto 0}
+.briefGame .roadLink,.briefLoss .roadLink{font-size:1.02rem;min-height:46px;padding:6px;line-height:1.14;margin-top:5px}
+.briefGame .roadPlay,.briefLoss .roadPlay,.exerciseResult .roadPlay{padding-inline:7px;font-size:clamp(20px,5.5vw,1.22rem)}
+.briefGame :is(#give,#moreGames){color:var(--ink);margin-top:11px}
+.briefGame #changePrize{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:13px;font-weight:bold}
+#changePrize svg,.briefLoss #stuckHelp svg{height:32px;width:32px}
+.briefLoss #stuckHelp{gap:9px;margin:10px auto 14px}
+.exerciseResult>svg{width:64px;height:64px;margin-top:7px}
+.pickGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:14px auto 0}
+.pickGrid button,.prizeList [data-reward]{display:flex;align-items:center;text-align:left;gap:8px;padding:6px 8px;min-height:clamp(54px,8.6svh,78px);font-size:clamp(17px,4.45vw,1.05rem);line-height:1.12;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+.pickGrid button[aria-pressed=true],.prizeList [aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.pickGrid small{display:block;color:var(--gold);font-size:.92em;font-weight:400}
+.pickGrid svg,.prizeList svg{width:clamp(30px,8.5vw,44px);height:clamp(30px,8.5vw,44px);flex:none}
+.gameChoices #buy{font-size:1.02rem;min-height:51px;line-height:1.14;padding:7px}
+.prizeList [data-reward]{width:100%;margin-top:9px;min-height:68px;font-size:1.13rem;gap:14px}
+.prizeList [data-reward] span{margin-left:auto;color:var(--gold)}
+.prizeList [data-reward]:disabled,.gameChoices #buy:disabled{opacity:.55}
+@media(max-height:700px),(max-width:365px){
+ .gameTitle{margin:7px auto 5px;gap:8px;font-size:clamp(21px,5.9vw,24px)}
+ .gameTitle svg{width:43px;height:43px}
+ .briefGame .how{font-size:clamp(17px,5.3vw,20px);margin:5px auto}
+ .gameNote,#sheet .briefGame .nextPrize{font-size:clamp(16px,5vw,18px)}
+ .briefGame :is(.plhead .x,.roadLink),.briefLoss .roadLink{font-size:clamp(17px,5vw,20px);min-height:44px;margin:2px auto}
+ #sheet .briefGame .tierBox{margin:5px auto 10px;padding:7px}
+ .briefGame .tierBar{min-height:51px;grid-template-columns:44px 1fr 44px}
+ .briefGame .tierBar button{min-height:44px}
+ .briefGame .tierBar b{font-size:20px}
+ .briefGame .tierBar span{font-size:17px}
+ .briefGame :is(#give,#moreGames){margin-top:6px}
+ .briefGame #changePrize{margin-bottom:9px}
+ .briefGame .roadPlay,.briefLoss .roadPlay{min-height:50px;padding:8px 6px}
+ #sheet :is(.gameChoices,.prizeList) .plhead{flex-wrap:nowrap}
+ #sheet :is(.gameChoices,.prizeList) .plhead h2{font-size:24px}
+ #sheet :is(.gameChoices,.prizeList,.briefGame) .plhead .x{padding:5px 10px;font-size:17px;flex-shrink:0;margin-left:auto}
+ .pickGrid{gap:6px;margin-top:8px}
+ .pickGrid button{min-height:49px;gap:5px;font-size:clamp(16px,4.9vw,19px);padding:4px 5px}
+ .pickGrid svg{width:27px;height:27px}
+ .gameChoices #buy{font-size:18px;min-height:46px}
+}
+@media(min-width:550px) and (orientation:landscape) and (max-height:610px){
+ #sheet .oneMenu .baseTop h2{flex:none;font-size:26px}
+ #sheet:has(:is(.gameChoices,.briefGame,.prizeList)){width:min(100%,850px);padding:9px 10px}
+ #ov:has(:is(.gameChoices,.briefGame,.prizeList,.briefLoss,.exerciseResult)){padding:5px max(8px,env(safe-area-inset-right)) 5px max(8px,env(safe-area-inset-left))}
+ #sheet .briefGame .plhead h2{font-size:clamp(23px,4vw,27px)}
+ #sheet .briefGame .plhead .x{margin:0}
+ #sheet .briefGame .tierBox{margin:0 auto 7px}
+ .briefGame .gameInfo .plhead{margin:0}
+ .briefGame .gameActions>p,.briefGame .gameInfo .how,.gameNote{margin:5px auto;font-size:17px}
+ .briefGame .roadPlay{min-height:46px;font-size:19px}
+ .briefGame .roadLink{font-size:17px;padding:3px}
+ .briefGame #changePrize{margin-bottom:6px}
+ .briefGame .tierBar{min-height:45px}
+ .briefGame .gameTitle{font-size:21px}
+ .briefGame .gameTitle svg{width:36px;height:36px}
+ .pickGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px}
+ .pickGrid button{font-size:16px;min-height:clamp(46px,15.2svh,74px);gap:4px}
+ .pickGrid svg{width:24px;height:24px}
+ .gameChoices #buy{margin:6px auto 0;min-height:44px;padding:4px}
+ .prizeList{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .prizeList .plhead{grid-column:1/-1}
+ .prizeList [data-reward]{margin:0}
+ .exerciseResult>svg{width:44px;height:44px}
+ .exerciseResult p,.briefLoss p,.briefLoss .goalrow{font-size:17px;margin:5px auto}
+ .exerciseResult .roadPlay,.briefLoss .roadPlay,.briefLoss #stuckHelp{margin:6px 0;min-height:46px;padding:6px}
+ .briefLoss #give,.exerciseResult .roadLink{min-height:44px;margin:0;padding:4px}
+}
+
+/* Un objetivo a la vez. La barra de la mina se queda en el inicio. */
+body:has(#play:not([hidden])) header.hud{display:none}
+#play:not(.learning) #scorebox{display:none}
+#play:not(.learning) .top .runTitle{display:block;grid-area:1/1;min-width:0}
+#play:not(.learning) .runTitle h2{color:var(--ink);font:clamp(23px,6.6vw,1.8rem)/1.07 var(--book);margin:0;text-wrap:balance}
+#play:not(.learning) .runTitle small{display:none}
+#play:not(.learning) .top{grid-template-columns:1fr auto 1fr}
+#play:not(.learning) .top #movesbox{grid-area:1/2;display:grid;place-items:center;gap:0;line-height:1.04;padding:5px 12px}
+#play:not(.learning) .top #movesbox small{font-size:clamp(14px,4.1vw,.94rem)}
+#play:not(.learning) .top #goals{grid-area:2/1/3/4}
+#play #tools:empty{min-height:0}
+#play #tools #openTools:only-child{max-width:220px;min-height:54px;padding:8px 18px;display:flex;align-items:center;flex-direction:row;gap:8px;font-size:1.07rem}
+#play #tools #openTools:only-child svg{width:37px;height:37px}
+#play #tools #openTools:not(:only-child){color:var(--mute)}
+.toolBag .modeOptions{margin-top:14px}
+.toolBag .modeOptions button{font-size:clamp(16px,4.6vw,1rem)}
+.toolBag p{min-height:3lh;align-content:center}
+.toolBag #buy:disabled{opacity:.55}
+@media (orientation:portrait),(max-width:559px),(min-height:611px) and (max-width:849px){
+ main.wrap:has(#play:not([hidden])){padding-top:0}
+ #play:not(.learning,[hidden]){min-height:100svh;justify-content:center;padding-block:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom))}
+ #play:not(.learning) .top{margin:0 auto 13px;width:100%;row-gap:14px}
+ #play:not(.learning) #helpline{margin-top:13px;font-size:clamp(18px,4.9vw,1.13rem);max-width:24em;line-height:1.17}
+}
+@media(max-height:700px) and (orientation:portrait){
+ #play:not(.learning,[hidden]){padding-block:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-bottom))}
+ #play:not(.learning) .top{margin:0 0 6px;row-gap:6px}
+ #play:not(.learning) #helpline{margin:5px auto 0;font-size:clamp(17px,4.7vw,19px);line-height:1.12}
+ #play:not(.learning) .top #movesbox{padding:3px 6px}
+ #play:not(.learning) .top #movesbox b{font-size:24px}
+ #play #tools #openTools:only-child{min-height:48px;padding-block:4px;font-size:19px}
+}
+@media(max-width:359px){
+ #play:not(.learning) .runTitle h2{font-size:21px}
+}
+@media(orientation:landscape) and (min-width:560px) and (max-height:610px){
+ body:has(#map:not([hidden])){--head:56px}
+ #play:not(.learning) .top{row-gap:6px}
+ #play:not(.learning) .top #movesbox{padding:2px 6px;min-width:0}
+ #play:not(.learning) .top #movesbox small{font-size:14px}
+ #play:not(.learning) .runTitle h2{font-size:clamp(19px,3.8vw,25px)}
+ #play:not(.learning) #helpline{margin:0 auto;min-height:3lh;line-height:1.12}
+ #play #tools #openTools:only-child{min-height:45px;padding-block:4px;font-size:18px}
+ .toolBag{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;align-items:center}
+ .toolBag .plhead{grid-column:1/-1}
+ .toolBag p,.toolBag .modeOptions{margin:4px 0;font-size:17px}
+ .toolBag .roadPlay,.toolBag .roadLink{font-size:18px;min-height:48px;padding-inline:5px}
+ .briefLoss #stuckHelp{font-size:17px;min-height:44px;margin:4px auto;padding:5px}
+}
+@media(orientation:landscape) and (min-width:850px) and (min-height:611px){
+ #play:not(.learning) .top{grid-template-columns:1fr auto}
+ #play:not(.learning) .top .runTitle{grid-area:1/1}
+ #play:not(.learning) .top #bQuit{grid-area:1/2}
+ #play:not(.learning) .top #movesbox{grid-area:3/1/4/3;min-height:62px;display:flex;justify-content:center;gap:8px}
+ #play:not(.learning) .top #goals{grid-area:2/1/3/3}
+ #play:not(.learning) .runTitle small{display:block}
+}
+
+.flipBar{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:8px;align-items:center;margin:10px auto 13px}
+.flipBar b{font-size:clamp(18px,5.1vw,1.14rem);line-height:1.13;color:var(--gold);text-align:center}
+.flipBar button,.settingsLinks button{display:grid;place-items:center;min-height:46px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font:32px/1 var(--book)}
+.flipBar button:disabled{opacity:.35}
+.settings .switches{margin:12px auto}
+.settings .pref{padding:7px 5px}
+.settingsLinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.settingsLinks button{font:700 clamp(17px,4.7vw,1rem)/1.15 'Atkinson Hyperlegible',sans-serif}
+.settings .seg button{min-height:46px}
+.baseRoom #reset{color:var(--no)}
+#sheet .howTo .learnList p{padding:10px 0;margin:5px auto;line-height:1.15}
+#sheet .howTo .learnList svg{width:44px;height:44px}
+@media(max-height:700px),(max-width:375px){
+ #sheet .howTo .learnList p{font-size:clamp(17px,4.8vw,20px);padding:7px 0;gap:8px}
+ #sheet .howTo .learnList svg{width:32px;height:32px}
+ .howTo :is(.roadLink,.roadSecondary,.roadPlay){font-size:18px;line-height:1.12;min-height:46px;margin:6px 0;padding:5px}
+ #sheet :is(.settings,.howTo) .plhead h2{font-size:24px}
+ #sheet .howTo .baseTop h2{font-size:23px}
+ .howTo .baseTop{gap:6px;margin-bottom:6px;padding-bottom:7px}
+ .howTo .homeBack{font-size:17px}
+ .settings .pref{font-size:19px;padding:4px}
+ .settings h3{font-size:20px;margin-top:6px}
+ .settings .seg button{font-size:16px}
+ .settings .plhead .x,.howTo .plhead .x{font-size:17px;padding-inline:8px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #sheet:has(:is(.settings,.howTo,.briefLoss)){width:min(100%,800px);padding:8px 10px}
+ #ov:has(:is(.settings,.howTo)){padding-block:6px}
+ .settings,.howTo{display:grid;grid-template-columns:1fr 1fr;gap:6px 15px;align-items:center}
+ .settings .plhead,.howTo .plhead,.howTo .baseTop{grid-column:1/-1;margin:0;padding:0;border-bottom:0}
+ .settings .switches{grid-area:2/2/5/3;width:100%;margin:0}
+ .settings h3{margin:0;font-size:17px}
+ .settings .pref{font-size:17px;padding:4px}
+ .settingsLinks{margin:0;gap:5px}
+ .settings .seg{margin:0}
+ .settings .seg button,.settingsLinks button{min-height:44px;font-size:16px}
+ .howTo .learnList{grid-area:2/1/5/2}
+ #sheet .howTo .learnList p{padding:3px 0;line-height:1.06;font-size:16px}
+ #sheet .howTo .learnList b{margin:0}
+ .howTo .flipBar{margin:0;width:100%}
+}
+
+.onePerk .baseBank,.onePerk .starterPerk small,.shieldPlan .starterPerk small{font-size:1.04rem;color:var(--mute)}
+.onePerk .starterPerk p,.shieldPlan .starterPerk p{line-height:1.18}
+.shortAltar .altarChoices{margin:14px auto 0}
+.shortAltar .altarChoices small{display:block;color:var(--mute);margin:10px auto 0;font-size:.95rem}
+.soulPicks .soulRow{min-height:110px}
+.soulPicks .reserveNote{color:var(--mute)}
+.soulPicks .soulRow b small{font-size:.9em}
+.shortTravel .travelMore select{width:100%;margin:0}
+.shortTravel .travelGrid button{font-size:clamp(17px,5.6vw,1.3rem)}
+.shortTravel .travelGrid button small{font-size:clamp(14px,4vw,.9rem)}
+.shortTravel #replayGold{margin-bottom:8px}
+.otherRoom .gallery{gap:9px}
+.otherRoom .gallery button{min-height:clamp(72px,11svh,100px);padding:10px 12px}
+.otherRoom #dailyLink{margin:6px auto 12px}
+@media(max-height:700px),(max-width:375px){
+ #sheet :is(.shortAltar,.soulPicks,.confirmSoul,.shortTravel,.onePerk,.shieldPlan,.otherRoom) :is(.x,.homeBack){font-size:17px;padding:4px 10px;min-height:44px}
+ #sheet :is(.onePerk,.shieldPlan,.otherRoom) .baseTop{gap:6px;margin-bottom:8px;padding-bottom:8px}
+ #sheet :is(.onePerk,.shieldPlan,.otherRoom) .baseTop h2,#sheet .shortTravel h2,#sheet .confirmSoul h2{font-size:clamp(22px,6.6vw,28px)}
+ #sheet :is(.onePerk,.shieldPlan) .starterPerk{margin:8px auto;padding:10px}
+ #sheet :is(.onePerk,.shieldPlan) .starterPerk>svg{width:58px;height:58px}
+ #sheet :is(.onePerk,.shieldPlan) .starterPerk h3{font-size:25px}
+ #sheet :is(.onePerk,.shieldPlan) .starterPerk p{font-size:19px;margin:6px auto 10px}
+ #sheet :is(.onePerk,.shieldPlan) .baseBank{font-size:20px}
+ #sheet :is(.onePerk,.shieldPlan,.shortAltar,.soulPicks,.confirmSoul,.otherRoom) :is(.roadPlay,.roadSecondary,.roadLink){font-size:clamp(18px,5vw,20px);padding:7px;min-height:46px;line-height:1.1;margin:7px auto 0}
+ .otherRoom .gallery{margin-top:8px}
+ .otherRoom .gallery button{padding:7px 10px}
+ .otherRoom .gallery span{font-size:16px;line-height:1.09;max-width:95%}
+ .otherRoom .gallery strong{font-size:21px}
+ .shortAltar .soulHero,.soulRoom.confirmSoul .soulReserve{padding:9px;margin:8px auto}
+ #sheet :is(.confirmSoul,.shortAltar,.soulPicks) :is(p,b,small){font-size:clamp(17px,5vw,20px);line-height:1.15}
+ .soulPicks .soulRow{min-height:94px;padding-block:9px}
+ .shortTravel .travelGrid{gap:4px;margin-bottom:7px}
+ .shortTravel .travelGrid button{min-height:58px;padding-inline:0}
+ .shortTravel #replayGold{font-size:17px;gap:6px;padding:8px}
+ .shortTravel #replayGold small{font-size:16px}
+ .shortTravel .travelRecord{font-size:18px;margin-bottom:8px}
+ .shortTravel select{font-size:17px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #ov:has(:is(.onePerk,.shieldPlan,.otherRoom,.shortTravel,.soulRoom)){padding:5px max(8px,env(safe-area-inset-right)) 5px max(8px,env(safe-area-inset-left))}
+ #sheet:has(:is(.onePerk,.shieldPlan,.otherRoom,.shortTravel,.soulRoom)){padding:9px 10px;width:min(100%,850px)}
+ #sheet :is(.onePerk,.shieldPlan,.otherRoom,.shortTravel,.soulRoom) :is(.baseTop,.plhead){margin:0;padding:0;border-bottom:0}
+ .onePerk,.shieldPlan,.otherRoom,.shortTravel{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;align-items:center}
+ :is(.onePerk,.shieldPlan,.otherRoom) .baseTop{grid-column:1/-1}
+ #sheet :is(.onePerk,.shieldPlan) .starterPerk{grid-area:2/1/5/2;margin:0;padding:10px}
+ #sheet :is(.onePerk,.shieldPlan) .starterPerk>svg{width:40px;height:40px;margin-bottom:5px}
+ #sheet :is(.onePerk,.shieldPlan) .starterPerk :is(p,small){font-size:17px;line-height:1.1;margin:4px auto}
+ #sheet .onePerk .starterPerk:has(#starterBuy){display:contents}
+ .onePerk .starterPerk:has(#starterBuy)>svg{grid-area:2/1;justify-self:center}
+ .onePerk .starterPerk:has(#starterBuy) h3{grid-area:3/1}
+ .onePerk .starterPerk:has(#starterBuy) p{grid-area:4/1}
+ .otherRoom .gallery{grid-area:2/1/5/2;gap:6px}
+ .otherRoom .gallery button{min-height:51px;height:clamp(54px,22svh,90px)}
+ .otherRoom .gallery span{font-size:0}
+ .otherRoom .gallery strong{font-size:20px}
+ .otherRoom .gallery small{font-size:15px}
+ .shortTravel .plhead{grid-column:1/-1}
+ .shortTravel .travelNav,.shortTravel .travelMore,.shortTravel .travelGrid,.shortTravel .travelRecord,.shortTravel p{margin:0}
+ .shortTravel .travelNav{grid-area:2/1}
+ .shortTravel .travelGrid{grid-area:3/1/6/2}
+ .shortTravel .travelRecord{grid-area:2/2}
+ .shortTravel .travelGrid button{min-height:53px;font-size:17px}
+ .shortTravel .travelGrid button small{font-size:13px}
+ .shortTravel select{font-size:16px}
+ .shortTravel #replayGold{font-size:17px;margin:0}
+ .shortTravel #replayGold svg{width:28px;height:28px}
+ .shortAltar .altarBody,.soulPicks .ownedSouls,.soulRoom.confirmSoul{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;align-items:center}
+ .soulRoom.confirmSoul h2{grid-column:1/-1}
+ .shortAltar .altarChoices,.shortAltar .soulHero,.soulPicks .soulRow,.soulRoom.confirmSoul p,.soulRoom.confirmSoul .soulReserve{margin:3px 0}
+ .soulPicks .soulRow{grid-template-columns:minmax(0,1fr) auto;gap:5px;min-height:0;padding:6px}
+ .soulPicks .soulRow>svg{display:none}
+ .soulRoom.soulPicks .soulRow :is(small,b,p){font-size:16px;line-height:1.08}
+ .soulPicks .flipBar{margin:4px auto}
+ .soulRoom.soulPicks .reserveNote{font-size:16px;margin:2px auto}
+ .soulRoom.soulPicks #refundSouls{margin:0 auto}
+ .soulRoom.confirmSoul .soulReserve{grid-area:2/2/4/3}
+ .soulRoom.confirmSoul #no{grid-column:2}
+ .soulRoom.confirmSoul #yes{grid-column:1}
+}
+
+/* Las ayudas que se usan en la mina van siempre juntas. */
+.littleShop .plhead,.otherTasks .plhead{flex-wrap:nowrap}
+.littleShop .plhead b{display:flex;align-items:center;gap:4px;font-size:clamp(17px,4.7vw,1.1rem);color:var(--gold)}
+.littleShop .plhead svg{height:28px;width:28px;flex-shrink:0}
+#shopType{display:block;width:100%;margin:12px auto;font:inherit;font-weight:bold;font-size:clamp(18px,4.9vw,1.1rem);min-height:48px;border:1px solid var(--line);border-radius:13px;color:var(--ink);background-color:var(--card)}
+.littleShop .shop .it{font-size:clamp(16px,4.6vw,1.04rem);line-height:1.13}
+.littleShop .it>svg{width:49px;height:49px}
+.littleShop .it button{padding-inline:3px;line-height:1.1;font-size:clamp(17px,4.7vw,1rem)}
+.littleShop .it small{margin:3px auto 6px;font-size:.95em}
+.littleShop .it.wide{min-height:88px;padding:8px;gap:7px}
+.littleShop .shop .it.wide button{min-width:76px;width:auto;padding-inline:8px}
+.littleShop .shop .it.wide .mx{font-size:.92em;color:var(--gold)}
+.littleShop .frames .it .fsw{margin:5px auto 9px}
+.littleShop .frames .it b{margin-bottom:6px}
+.littleShop .shop:last-child{margin-bottom:0}
+.seasonChoices .seasonPrize{font-size:1.05rem;padding:10px 12px;line-height:1.14;justify-content:center;margin:10px auto 15px}
+.seasonChoices .roadPlay{font-size:clamp(19px,5vw,1.12rem);line-height:1.15;padding-inline:10px}
+.seasonChoices p{margin:12px auto}
+.otherTask{display:flex;width:100%;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:left;color:var(--ink);font-size:1.04rem}
+.otherTask svg{width:44px;height:44px;flex:none}
+.otherTask small{display:block;margin-top:3px;line-height:1.12;color:var(--mute)}
+.otherTask i{margin-left:auto;font:1.5rem/1 var(--book);color:var(--gold)}
+.otherTask:disabled{opacity:.68}
+.taskList{display:grid;gap:9px;margin-top:15px}
+@media(max-height:700px),(max-width:375px){
+ #sheet :is(.littleShop,.styleRoom,.otherTasks,.seasonal) .plhead h2{font-size:24px}
+ #sheet :is(.littleShop,.styleRoom,.otherTasks,.seasonal) .plhead .x{padding:4px 8px;min-height:44px;font-size:17px}
+ .littleShop .plhead{justify-content:space-between;gap:3px}
+ .littleShop .plhead b{font-size:17px;gap:2px}
+ .littleShop .plhead .x{margin-left:0}
+ .littleShop .plhead svg{width:22px;height:22px}
+ #shopType{margin:8px auto;min-height:44px;font-size:18px}
+ .littleShop .shop{margin:7px auto;gap:5px}
+ .littleShop .shop .it:not(.wide){padding:6px 4px 4px}
+ .littleShop .it>svg{width:36px;height:36px;margin-bottom:3px}
+ .littleShop .it:not(.wide) small{margin:1px auto 4px;font-size:16px}
+ .littleShop .it.wide{padding:6px 5px}
+ .littleShop .shop .it.wide>svg{width:32px;height:32px}
+ .littleShop .shop .it.wide button{min-width:68px;padding-inline:3px;font-size:16px}
+ .styleRoom .styles{gap:9px;margin-top:8px}
+ .styleRoom .styles button{height:clamp(103px,22svh,148px);min-height:94px;padding:10px}
+ .styleRoom .styles b{font-size:23px}
+ .styleRoom .styles .tallas svg{width:26px;height:26px}
+ .seasonChoices p,.seasonChoices .seasonPrize{font-size:18px}
+ .seasonal .seasonChoices .roadLink,.seasonal .homeBack{font-size:18px}
+ .seasonWin :is(.roadPlay,.roadLink,.roadSecondary){padding:7px 8px;font-size:18px;min-height:46px}
+ .seasonWin .starterPerk{margin:7px auto;padding:10px}
+ .seasonWin .starterPerk svg{height:55px;width:55px}
+ .seasonWin .starterPerk p{font-size:17px;margin:6px auto}
+ .seasonWin .starterPerk h3{font-size:23px}
+ .otherTask{font-size:18px;padding:8px}
+ .otherTask svg{width:34px;height:34px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #ov:has(:is(.littleShop,.styleRoom,.seasonal,.seasonWin,.otherTasks)){padding:5px max(8px,env(safe-area-inset-right)) 5px max(8px,env(safe-area-inset-left))}
+ #sheet:has(:is(.littleShop,.styleRoom,.seasonal,.seasonWin,.otherTasks)){width:min(100%,865px);padding:9px}
+ .littleShop{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:8px}
+ .littleShop .plhead,#shopType{margin:0}
+ .littleShop .shopTools,.littleShop>.shop{grid-column:1/-1;margin:0}
+ .littleShop .shopTools{display:grid;grid-template-columns:1fr minmax(110px,21%);gap:7px}
+ .littleShop .shopTools .shop{margin:0;width:100%}
+ .littleShop .shopTools .shop:not(:last-child){grid-column:1}
+ .littleShop .shopTools .shop:last-child{grid-column:2;grid-row:1/3}
+ .littleShop .shopTools .shop:last-child .it{display:flex;justify-content:center;flex-direction:column}
+ .littleShop .shopTools .shop:not(:last-child) .it,.littleShop .frames .it{display:grid;grid-template-columns:auto 1fr;gap:2px;align-items:center;justify-items:center;min-height:83px;padding:4px}
+ .littleShop .shopTools .shop:not(:last-child) .it>svg{grid-area:1/1/3/2}
+ .littleShop .shopTools .shop:not(:last-child) .it>button{grid-column:1/-1;margin:1px auto 0}
+ .littleShop .it>svg,.littleShop .shopTools .shop:not(:last-child) .it>svg{width:27px;height:27px;margin:0}
+ .littleShop .it b,.littleShop .it:not(.wide) small{font-size:16px;margin:0}
+ .littleShop .frames .it{grid-template-columns:1fr;gap:3px}
+ .littleShop .frames .it .fsw{display:none}
+ .littleShop .shop.one{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .littleShop .shop .it.wide{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:6px 5px;gap:5px}
+ .littleShop .shop .it.wide>svg{width:31px;height:31px}
+ .littleShop .shop .it.wide :is(button,.mx){margin:auto 0 0;width:100%}
+ .littleShop .shop .it.wide small{font-size:16px;margin:6px auto 0}
+ .styleRoom .styles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .styleRoom .styles button{position:relative;min-height:146px;padding:8px}
+ .styleRoom .styles .tallas{gap:1px}
+ .styleRoom .styles i{position:absolute;top:7px;right:6px}
+ .styleRoom .styles b{font-size:21px}
+ .seasonBody,.seasonWin,.taskList{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-items:center}
+ .seasonal .baseTop{margin:0;padding:0;border:none}
+ .seasonBody .seasonArt{margin:0;aspect-ratio:1.4}
+ .seasonBody .seasonChoices p,.seasonChoices .seasonPrize{margin:6px auto;font-size:17px;line-height:1.13}
+ .seasonChoices .seasonPrize{padding:6px}
+ .seasonChoices .seasonPrize svg{width:36px;height:36px}
+ .seasonBody .seasonChoices button{margin:4px auto;min-height:44px;font-size:18px;line-height:1.12;padding:5px}
+ .seasonWin .starterPerk{grid-area:1/1/4/2}
+ .seasonWin .roadKicker{display:none}
+ .seasonWin :is(.roadPlay,.roadLink,.roadSecondary){margin:0}
+ #sheet .seasonWin h2{font-size:24px}
+ .seasonWin #continueMap{grid-column:2}
+ .taskList{margin-top:7px}
+ .otherTask{font-size:17px;padding:5px;gap:6px;min-height:56px}
+ .otherTask small{font-size:16px}
+ .otherTask svg{width:29px;height:29px}
+ #sheet .soulRoom.soulPicks .soulRow :is(small,b,p){font-size:16px;line-height:1.08}
+ #sheet .soulRoom .reserveNote{font-size:16px}
+ #sheet .soulRoom.confirmSoul :is(p,b){font-size:17px;line-height:1.11}
+ #sheet .soulRoom.confirmSoul #yes{font-size:17px}
+}
+
+.shortBook .bookLinks{display:grid;grid-template-columns:1fr;gap:8px;margin:12px auto}
+.shortBook .bookLinks button,.paceRoom button{margin:0;line-height:1.13;font-size:clamp(18px,4.7vw,1.08rem);padding:7px;min-height:51px}
+.shortBook .stats{align-items:stretch}
+.shortBook .stats div{padding:9px}
+.bookPage ul{margin:5px auto 0}
+.bookPage li{text-align:left;min-height:63px}
+.paceRoom .paceOptions{margin-top:11px}
+.paceRoom #copyStatus:empty{margin:0}
+.paceRoom #copyStatus{font-size:17px}
+@media(max-height:700px),(max-width:375px){
+ #sheet :is(.shortBook,.bookPage,.paceRoom) h2{font-size:25px}
+ .shortBook .plhead .x,.bookPage .plhead .x,.paceRoom .homeBack{font-size:17px;min-height:44px;padding:4px 10px}
+ #sheet .shortBook .stats small,.shortBook p,.bookPage :is(li,strong),.paceRoom .baseBank,.paceRoom p{font-size:17px}
+ .shortBook .stats div{padding:6px}
+ .shortBook .stats div b{font-size:25px}
+ .shortBook .bookLinks button,.paceRoom button{min-height:46px}
+ #sheet .bookPage li small{font-size:16px}
+ .paceRoom h3{margin:10px auto;font-size:20px}
+ .paceRoom .baseTop{gap:7px;padding-bottom:7px;margin-bottom:8px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #sheet:has(:is(.shortBook,.bookPage,.paceRoom)){width:min(100%,800px);padding:9px}
+ #ov:has(:is(.shortBook,.bookPage,.paceRoom)){padding-block:5px}
+ .shortBook,.paceRoom{display:grid;grid-template-columns:1fr 1.1fr;gap:6px 12px;align-items:center}
+ .shortBook .plhead,.paceRoom .baseTop{margin:0;padding:0;grid-column:1/-1;border:0}
+ .shortBook .bookLinks{grid-area:2/2/5/3;margin:0}
+ .shortBook .stats{align-self:end}
+ .shortBook p{align-self:start}
+ #sheet .bookPage ul{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+ .bookPage ul li{min-height:60px;padding:6px 0}
+ .bookPage .flipBar{margin:5px auto}
+ .paceRoom .paceMarks{margin:6px auto}
+}
+@media(max-width:389px) and (orientation:portrait){
+ body:has(#map:not([hidden])) .hud .pill{font-size:18px}
+ body:has(#map:not([hidden])) .hud #lifePill.regenerating{padding-inline:6px}
+}
+
+/* El alto disponible depende también de las vidas y de la zona segura del móvil. */
+body:has(#map:not([hidden])){min-height:100svh;display:flex;flex-direction:column}
+body:has(#map:not([hidden])) main.wrap{display:flex;width:100%;flex:1}
+#map{min-height:0;flex:1;min-width:0}
+body:has(#play:not([hidden])) header.hud:has(.sampleBar){display:block;padding:0}
+body:has(#play:not([hidden])) header.hud:has(.sampleBar) .wrap{display:none}
+body:has(#play:not([hidden])) .sampleBar{margin:0 auto}
+#play:not(.learning) #tools{min-height:76px}
+#play #tools .tool:disabled{opacity:.55}
+@media(max-height:700px){#play:not(.learning) #tools{min-height:60px}}
+@media(max-height:365px) and (orientation:landscape){#play:not(.learning) #tools{min-height:49px}}
+
+/* Misma columna de juego para las tres salas opcionales. */
+.salon .roomFrame{width:min(100%,calc((100svh - 354px) * var(--ratio)))}
+.roomResult .roadLink,.roomResult .roadPlay{margin-top:5px}
+.roomResult .roomStars{line-height:1.1}
+.roomResult p{text-align:center;margin:10px auto}
+#sheet:has(.mo){padding:12px}
+.mo .plhead{display:flex;align-items:center;margin:0}
+.mo .plhead .x,.moWelcome .plhead .x{margin-left:auto}
+.mo .moStats,.mo .moMeter{line-height:1.16}
+.mo .moGrid{max-width:none;width:min(100%,calc(100svh - 396px))}
+.mo .moTray[hidden]{display:none}
+.mo .moTray{min-height:100px}
+.mo .moMini{grid-template-columns:repeat(var(--w),clamp(16px,5.4vw,25px))}
+.mo .moTray button{min-height:0}
+.mo #moHint{min-height:2lh}
+.mo #moHelp{margin:8px auto;font-size:1.04rem}
+.moWelcome p{margin:10px auto;line-height:1.18}
+@media(max-height:790px),(max-width:380px){
+ #ov:has(:is(.mo,.moWelcome,.salon,.roomResult)){padding:5px max(7px,env(safe-area-inset-right)) 5px max(7px,env(safe-area-inset-left))}
+ #sheet:has(.mo,.salon){padding:7px 9px}
+ .salon .roomFrame{width:min(100%,calc((100svh - 257px) * var(--ratio)));margin:5px auto}
+ #sheet .salon .roomBar button,.mo .routeActions button{font-size:17px;margin:0;min-height:44px;padding:4px}
+ #sheet .salonHead h2,#sheet .mo h2{font-size:24px;margin:0}
+ .salon .salonHead .x,#sheet .mo .x,#sheet .moWelcome .x{font-size:17px;min-height:44px;padding:4px 10px}
+ .salon .salonHead small,.salon .roomMeter,.mo .moStats,.mo .moMeter{font-size:17px}
+ .salon .roomMeter{margin-top:5px}
+ .salon .roomMessage,.mo #moHint{font-size:17px;line-height:1.15;margin:4px auto;min-height:2lh}
+ .mo .moGrid{width:min(100%,calc(100svh - 302px));margin-block:4px;padding:4px;gap:2px}
+ .mo .moTray{min-height:76px}
+ .mo .moMini{grid-template-columns:repeat(var(--w),min(5.5vw,19px))}
+ .mo .routeActions{margin:4px auto 0}
+ .mo #moHelp{font-size:18px;margin:6px auto}
+ .roomResult .roomWin{padding:10px;margin:0}
+ .roomResult .roomStars{font-size:31px}
+ .roomResult :is(p,.roadLink,.roadPlay){font-size:18px;margin:3px auto}
+ .roomResult :is(.roadLink,.roadPlay){min-height:44px}
+}
+@media(min-width:540px) and (max-height:510px) and (orientation:landscape){
+ #sheet:has(.salon,.mo,.roomResult){max-width:940px;width:min(100%,940px);padding:9px}
+ .salon,.mo,.roomResult{display:grid;grid-template-columns:1fr 1fr;column-gap:13px;align-items:center;max-width:none;align-content:center}
+ .salon>:not(.roomFrame),.mo>:not(.moGrid){grid-column:2}
+ .salon .roomFrame,.mo .moGrid{grid-column:1;grid-row:1/8;margin:auto}
+ .salon .roomFrame{width:min(100%,calc((100svh - 50px) * var(--ratio)))}
+ .mo .moGrid{width:min(100%,calc(100svh - 45px))}
+ .mo .moTray{min-height:70px;margin-top:3px;align-self:stretch}
+ .mo .moMini{grid-template-columns:repeat(var(--w),18px)}
+ .mo .moTray button{padding:1px}
+ .mo #moHint{margin:2px auto}
+ .mo .routeActions{width:100%;margin:0}
+ .mo .routeActions button{margin:0;min-height:44px;padding:4px}
+ .moWelcome .moExample{max-width:244px;margin:auto;padding-top:0}
+ .moWelcome p{font-size:17px;margin:6px auto}
+ .moWelcome .roadPlay{font-size:19px;min-height:44px}
+ .roomResult .roomWin{padding:22px 4px}
+}

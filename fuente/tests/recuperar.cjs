@@ -30,7 +30,7 @@ const {chromium}=require('playwright');
   const remaining=await ev('[S.lives,S.bo.dyn]');
   assert.equal(remaining[0],4);
   await page.reload();assert.equal(await ev('G'),null);assert.deepEqual(await ev('[S.lives,S.bo.dyn]'),remaining);
-  await ev('startLevel(10,[],false);G.moves=0;G.over=true;save()');await page.reload();await tap('#buy');
+  await ev('startLevel(10,[],false);G.moves=0;G.over=true;save()');await page.reload();await tap('#changeGame');await tap('#buy');
   await page.reload();await tap('#resumeLevel');assert.deepEqual(await ev('[G.moves,S.coins,cur.bought]'),[5,30,1]);
   await ev("G.over=G.win=true;G.moves=5;G.used=8;save();void endLevel()");
   await page.waitForSelector('#collectRush');await page.reload();await tap('#collectRush');await tap('#continueMap');

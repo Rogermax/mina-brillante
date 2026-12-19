@@ -24,13 +24,18 @@ const {chromium}=require('playwright');
   }
   await ev('S.lvl=3;drawMap();S.sound=false;S.size=3;applySize();S.stats={1:{a:3,w:1},2:{a:4,w:2}};S.ex.parejas.plays=11;S.ex.parejas.ok=8;S.pe=52;save()');
   for(const style of ['mapa','cobre','cielo']){
-   await tap('#homeMenu');await tap('#mStyle');await tap(`[data-style-for="${style}"]`);
+   await tap('#homeMenu');await tap('#mOpts');await tap('#mStyle');await tap(`[data-style-for="${style}"]`);
    await p.reload();await check(style);assert.equal(await ev('S.pe'),52);
    await tap('[data-n=more]');await tap('#mStats');
    assert.deepEqual(await p.locator('.logbook .stats b').allTextContents(),['3','8']);
-   assert.match(await p.locator('.logbook .gameEntry').first().innerText(),/Parejas/);
-   await tap('.logbook details summary');
-   assert.equal(await p.locator('.logbook .gameEntry').count(),12);
+   await tap('#logGames');assert.match(await p.locator('.logbook .gameEntry').first().innerText(),/Parejas/);
+   const games=[];
+   for(let page=0;page<3;page++){
+    games.push(...await p.locator('.logbook .gameEntry').allTextContents());
+    if(page<2)await tap('.flipBar button:last-child');
+   }
+   assert.equal(new Set(games).size,12);
+   await tap('#x');
    assert(await p.locator('#sheet').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'El cuaderno debe caber con letra grande');
    await tap('#logTravel');await tap('#x');
   }

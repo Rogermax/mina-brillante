@@ -39,9 +39,9 @@ const root='http://127.0.0.1:'+(Number(process.argv[2])||8000)+'/';
   console.log('OK · Partida nueva hasta la cumbre y recuperación al volver a abrir.');
   if(process.env.PROFUNDO){
    const go=sel=>p.locator(sel).click();
-   await go('#homeAltar');await go('#reb');await go('#yes');
+   await go('#homeMenu');await go('#mAltar');await go('#reb');await go('#yes');
    assert.deepEqual(await ev('[S.lvl,S.pe,S.talents.length,S.rb,S.dp[0].lvl,S.rp]'),[1,0,0,1,121,9]);
-   await go('[data-r=r_mov]');await go('[data-r=r_pow]');await go('#x');
+   await go('[data-r=r_mov]');await go('[data-r=r_pow]');await go('#x');await go('#x');
    assert.deepEqual(await ev('[S.rp,Descent.total(Descent.active(S)),S.tren.built]'),[4,2,24]);
    const second=await ev('('+journey.toString()+')(true)');
    console.log(second);assert.equal(second.wins,60);assert.equal(second.level,61);
@@ -49,7 +49,7 @@ const root='http://127.0.0.1:'+(Number(process.argv[2])||8000)+'/';
    assert(second.invested>=80);assert.equal(second.shield,10);
    await p.reload();
    assert.deepEqual(await ev('[S.rb,DEP(),S.lvl,S.tren.built,S.dp[0].lvl]'),[1,1,61,24,121]);
-   await go('#homeAltar');await go('#returnMine');
+   await go('#homeMenu');await go('#mAltar');await go('#returnMine');
    assert.deepEqual(await ev('[DEP(),S.lvl,passOpts(S.lvl).echo]'),[0,121,2]);
    assert.deepEqual(errors,[]);
    console.log('OK · 60 niveles a 600 m, primer escudo sin PE y vuelta al 121 con doble fuerza.');
@@ -72,7 +72,9 @@ async function journey(deep=false){
   throw Error('Se esperaba '+selector+' en '+S.lvl);
  };
  const mind=async()=>{
-  click('[data-game=parejas]');click('#go');
+  if(run.id!=='parejas'){click('#changeGame');click('[data-game=parejas]')}
+  const hub=run.fromHub;
+  click('#go');
   for(let i=0;i<3;i++){
    await until('#stage:not([data-answered]) .puzzle');
    const groups={};
@@ -80,7 +82,10 @@ async function journey(deep=false){
    click('#stage .btn');
    for(const cards of Object.values(groups))for(const b of cards)b.click();
   }
-  await until('#ok');click('#ok');exercises++;
+  if(hub==='rescue'||hub==='shield')await until('#ov[hidden],.mission');
+  else if(hub==='starter'){await until('#toMap');click('#toMap')}
+  else{await until('#ok');click('#ok')}
+  exercises++;
  };
  // El gasto y las ayudas proceden de esta partida. Un fallo obliga a
  // volver a intentarlo y, cuando se agotan las vidas, a ganar otra en Mente.
@@ -95,15 +100,18 @@ async function journey(deep=false){
     if(plan.steps.length&&Talents.applyPlan(S,plan)){setMax();save();hud()}
    }
    if(wins>159)throw Error('Demasiadas partidas para pagar el tren');
-   click(deep?'#playCurrent':'[data-rail=play]');
+   // Si también falta una señal, el taller propone Mente. Seguimos
+   // ganando niveles desde la portada antes de reclamar la pieza.
+   if(!deep&&missing)click('[data-rail=close]');
+   click(deep||missing?'#playCurrent':'[data-rail=play]');
    if(!G&&$('#prepareShield')){
     if(deep&&!shield){
      if(S.talents.length)throw Error('Se invirtieron PE antes del escudo');
      shield=S.lvl;
     }
     click('#prepareShield');
-    if($('#learnPlan'))click('#learnPlan');
-    else{await mind();closeSheet();if(!deep)openRail();continue}
+    if(run){await mind();closeSheet();if(!deep)openRail();continue}
+    await until('.mission #go');
    }
    if(!G){
     if(LV(S.lvl).bossHp)for(const id of ['star','bomb','dyn'])if(S.bo[id])click('.mission [data-b='+id+']');
@@ -115,7 +123,7 @@ async function journey(deep=false){
      if(cur.extra){
       click('#give');losses++;if(!deep)openRail();break;
      }
-     click('#exm');await mind();rescues++;
+     await until('.rescuing #go');await mind();rescues++;
     }else{
      const lit=Lessons.target(MINA,G,cur.lesson);
      const next=lit.length?{i:lit[0]}:MINA.scored(G)[0];
@@ -125,8 +133,8 @@ async function journey(deep=false){
    }
    if(!G)continue;
    if(!G.win)throw Error('El recorrido no ha superado el nivel '+S.lvl+' en '+G.used+' jugadas. Objetivos restantes '+JSON.stringify(G.goal));
-   if(deep){await until('#continueMap');click('#continueMap')}
-   else{await until('#wonRail');click('.roadDetails summary');click('#wonRail')}
+   await until('#continueMap');click('#continueMap');
+   if(!deep){click('#homeMenu');click('[data-n=train]')}
    wins++;
    if(wins%10===0)console.log(wins+' niveles · '+moves+' jugadas · '+S.tren.built+' obras · '+S.coins+' monedas');
    continue;

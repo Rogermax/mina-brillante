@@ -6,9 +6,9 @@ const Journey=(()=>{
  const storage=()=>preview?sessionStorage:localStorage;
  const link=path=>preview?path+(path.includes('?')?'&':'?')+'ensayo=1':path;
  const powerSteps=[
-  {id:'dyn',at:4,title:'Cohete',icon:'s-dynH',text:'Con cinco gemas juntas limpias una línea. Lo probarás en el nivel 5.'},
-  {id:'bomb',at:10,title:'Bomba',icon:'s-bomb',text:'A partir de siete gemas puedes crear una bomba. Pruébala en el nivel 11.'},
-  {id:'star',at:20,title:'Estrella',icon:'s-star',text:'Con nueve gemas creas una estrella. Recoge todas las de un color.'}
+  {id:'dyn',at:4,title:'Cohete',icon:'s-dynH',text:'Junta 5 gemas para limpiar una línea.'},
+  {id:'bomb',at:10,title:'Bomba',icon:'s-bomb',text:'Junta 7 gemas para limpiar una zona.'},
+  {id:'star',at:20,title:'Estrella',icon:'s-star',text:'Junta 9 gemas para recoger un color.'}
  ];
  const wins=s=>Math.max(0,(s.lvl||1)-1,s.maxLvl||0,s.rb?30:0);
  const powers=s=>powerSteps.filter(m=>wins(s)>=m.at).map(m=>m.id);
@@ -17,11 +17,11 @@ const Journey=(()=>{
   return pool.includes(id)?id:pool.at(-1)||'pico';
  }
  const milestones=[
-  {id:'mind',at:2,title:'Mente',icon:'s-brain',text:'Encuentra parejas de cartas para ganar una vida o un pico.'},
-  {id:'tree',at:3,title:'Mejoras',icon:'em-tiempo',text:'Usa tus puntos para empezar cada nivel con un movimiento más.'},
-  {id:'valley',at:5,title:'Valle',icon:'s-pico',text:'Repara el puente y tendrás un pico gratis en los niveles con rocas.'},
-  {id:'train',at:7,title:'Tren del valle',icon:'rail-icon',text:'Tus victorias ya han reunido vías. Monta la locomotora para ganar otro movimiento.'},
-  {id:'events',at:12,title:'Eventos',icon:'s-cal',text:'Explora el mapa de esta semana y gana poderes para la mina.'}
+  {id:'mind',at:2,title:'Mente',icon:'s-brain',text:'Juega por vidas y ayudas.'},
+  {id:'tree',at:3,title:'Mejoras',icon:'em-tiempo',text:'Gasta PE en el árbol.'},
+  {id:'valley',at:5,title:'Valle',icon:'s-pico',text:'El puente da un pico en niveles con rocas.'},
+  {id:'train',at:7,title:'Tren del valle',icon:'rail-icon',text:'Monta el tren para ganar un movimiento.'},
+  {id:'events',at:12,title:'Eventos',icon:'s-cal',text:'Juega sin perder vidas y gana poderes.'}
  ];
  const gifts=[
   'Un pico gratis en cada nivel con rocas.',

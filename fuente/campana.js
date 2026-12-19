@@ -5,8 +5,8 @@ const GUARDS=[
  {name:'León dorado',attack:'Dos gemas encadenadas',action:'Cadenas',tip:'Encadena dos gemas. Usa un poder justo en su turno para impedirlo.'}
 ];
 function guardAdvice(n,cycle){
- if(n===0)return `Toca grupos junto al guardián. Con cinco gemas haces doble daño. Cada ${cycle} jugadas caen rocas.`;
- return `Ataca con grupos a su lado. Cada ${cycle} jugadas ${GUARDS[n].tip.charAt(0).toLowerCase()+GUARDS[n].tip.slice(1)}`;
+ const attacks=['caen rocas','congela gemas','encadena gemas'];
+ return `Golpea con grupos a su lado. Cada ${cycle} jugadas ${attacks[n]}.`;
 }
 function guardCover(n,hp){
  return `<div class="guardCover guard${n}"><span>${GUARDS[n].name}</span><small>${hp} de vida</small></div>`;
@@ -17,46 +17,16 @@ function guardChip(hp){
   <i class="guardBadge"></i><div><span>${hp<=0?'Derrotado':hp+' de vida'}</span><i class="hpTrack"><i style="width:${100*hp/cur.L.bossHp}%"></i></i></div>
   ${hp>0?`<small class="${next===1?'soon':''}">${GUARDS[n].action}<br>en ${next}</small>`:''}</div>`;
 }
-// El mismo cálculo alimenta el resumen y las ayudas iniciales reales.
-function missionGifts(k,L,po){
- const items=[],boosters=[];
- const give=(source,id)=>{
-  if(!powerOpen(id)||learningLevel(k)===5)return;
-  boosters.push(id);items.push([source,BOO[id].n,BOO[id].s]);
- };
- if(S.streak>=(has('racha')?2:3))give('Racha','dyn');
- if(has('mecha'))give('Mecha corta','dyn');
- if(has('estrella')&&L.cls==='H')give('Estrella fugaz','star');
- const tools=toolsPerLevel(po.talents);
- for(const id in tools)if(tools[id])items.push(['Herramientas',tools[id]+' × '+TOOLS[id].n,TOOLS[id].ic]);
- if(S.pet==='dragon'&&(L.cls==='H'||L.cls==='M'))give('Dragón','bomb');
- if(S.pet==='topo')items.push(['Topo','Rompe hasta 2 obstáculos','s-topo']);
- if(S.pet==='buho'&&powerOpen('dyn'))items.push(['Lechuza','Cohete cada 6 jugadas','s-buho']);
- const fromValley=po.ini.length-(po.village?.star||0),normal=fromValley-(po.trainPowers?.length||0);
- const extra=po.extra-(po.trainMoves||0)-(po.village?.turn||0);
- po.ini.forEach((id,i)=>items.push([i>=fromValley?'Cúpula':i>=normal?'Tren':po.kit?'Reto':'De inicio',BOO[id].n,BOO[id].s]));
- if(po.village?.pick)items.push(['Puente','Pico gratis','s-pico']);
- if(po.village?.turn)items.push(['Molino','+1 mov.','s-boot']);
- if(extra)items.push([po.kit?'Reto':'Ya incluidos','+'+extra+' mov.','s-boot']);
- if(po.trainMoves)items.push(['Tren','+'+po.trainMoves+' mov.','rail-icon']);
- return {boosters,items};
-}
-function missionNumbers(k,L){
- const tt=starT(k),best=typeof k==='number'?(S.best||{})[k]||0:0;
- if(!tt)return '';
- return `<div class="milestones"><span>★ Completar</span><span>★★ ${fmt(tt[0])}</span><span>★★★ ${fmt(tt[1])}</span></div>${best?`<p class="bestScore">Récord de puntos · ${fmt(best)}</p>`:''}`;
-}
-function gainRow(items){
- if(!items.length)return '';
- const counts=new Map();
- for(const [,name,icon] of items)counts.set(icon,(counts.get(icon)||0)+1);
- return `<details class="gainRow"><summary><span>Incluido</span><span class="gainIcons">${[...counts].map(([icon,n])=>U(icon)+(n>1?'×'+n:'')).join('')}</span></summary>
-  <div>${items.map(([src,item,icon])=>`<p><span>${src}</span><b>${U(icon)}${item}</b></p>`).join('')}</div></details>`;
-}
-function missionRecord(k,L){
- if(typeof k!=='number')return '';
- const n=goldTarget(k,L),best=S.records[goldKey(k)];
- return `<span class="missionPar">${U('s-trofeo')}${best<=n?'Oro · '+best+' jug.':'Oro en '+n+' o menos'}</span>`;
+// Tanto «Jugar» como la selección manual reciben los mismos poderes gratis.
+function missionBoosters(k,L){
+ if(learningLevel(k)===5)return [];
+ const boosters=[];
+ const give=id=>{if(powerOpen(id))boosters.push(id)};
+ if(S.streak>=(has('racha')?2:3))give('dyn');
+ if(has('mecha'))give('dyn');
+ if(has('estrella')&&L.cls==='H')give('star');
+ if(S.pet==='dragon'&&(L.cls==='H'||L.cls==='M'))give('bomb');
+ return boosters;
 }
 function preLevel(k,suggest=''){
  if(typeof k==='number'&&(!Number.isInteger(k)||k<1||k>S.lvl))return;
@@ -64,45 +34,51 @@ function preLevel(k,suggest=''){
  if(S.lives<=0)return noLives(()=>preLevel(k));
  const powers=availablePowers();
  const sel=new Set(suggest&&powers.includes(suggest)&&S.bo[suggest]>0?[suggest]:[]);
+ let prepared=false;
  const draw=()=>{
-  const po=passOpts(k),gifts=missionGifts(k,L,po),guard=po.guardian||0;
+  const po=passOpts(k),boosters=missionBoosters(k,L),guard=po.guardian||0;
   const canBrowse=typeof k==='number'&&!duel&&S.lvl>1;
-  const shield=shieldInfo(k,true),advice=!shield&&L.bossHp&&!duel&&course().tree;
+  const shield=shieldInfo(k,true),advice=!prepared&&!shield&&L.bossHp&&!duel&&course().tree;
   const offer=advice&&battleOffer(k),recommend=offer?.target||advice&&nextTalent(k);
   const nm=(L.bossHp?['boss']:L.mech||[]).find(m=>MTIP[m]&&!S.seenM[m]);
   const goal={g:{...L.goals.gems},r:L.map.join('').replace(/[^123]/g,'').length,n:L.goals.gold||0};
   const chips=goalChips(goal,L).filter(([,n,id])=>id!=='b');
   const tip=L.bossHp?guardAdvice(guard,po.talents?.guardia?4:3):nm?MTIP[nm]:TIPS[k]&&!S.rb?TIPS[k]:'';
-  const desc=L.bossHp?'':goalText(L);
-  const cta=id=>sel.has(id)?(id==='dyn'?'Elegido':'Elegida'):S.bo[id]?'Tienes '+S.bo[id]:'Ganar';
-  sheet(`<section class="mission">
+  const cta=id=>sel.has(id)?(id==='dyn'?'Elegido':'Elegida'):S.bo[id]?'× '+S.bo[id]:'Ganar';
+  sheet(`<section class="mission brief">
     <div class="plhead">
      ${canBrowse?`<button class="levelArrow" id="levelPrev" aria-label="Nivel anterior" ${k<=1?'disabled':''}>‹</button>`:''}
      <h2>${lvTitle(k)}</h2>
      ${canBrowse?`<button class="levelArrow" id="levelNext" aria-label="Nivel siguiente" ${k>=S.lvl?'disabled':''}>›</button>`:''}
-     <span class="badge ${L.cls}">${CLS[L.cls]}</span><button class="x" id="x">Cerrar</button></div>
+     <button class="x" id="x">Cerrar</button></div>
     ${duel&&k===trialLevel?`<div class="sampleTag">${samples[sample]} · ${sample==='regreso'?'63 PE invertidos':'Sin talentos'}</div>`:''}
-    ${L.bossHp?guardCover(guard,L.bossHp):''}
-    ${shield?shieldView(shield):`
-    ${chips.length?`<div class="goalrow plgoals">${chips.map(([s,n])=>`<div class="goal">${U(s)}${n}</div>`).join('')}</div>`:''}
-    ${desc?`<p class="missionText">${desc}</p>`:''}
-    <div class="missionNumbers"><b>${L.moves+po.extra} movimientos</b>${missionRecord(k,L)}</div>
-    ${tip?`<div class="tip pltip">${tip}</div>`:''}
-    ${recommend?`<button id="beforeBoss" class="roadDiscovery">${attention()}<span><b>Tienes ${S.pe} ${S.pe===1?'punto':'puntos'} para mejorar</b><small>Ver ${recommend.name}${offer?' · '+offer.plan.cost+' PE':' antes del combate'}</small></span><i aria-hidden="true">›</i></button>`:''}
-    ${gainRow(gifts.items)}
-    ${powers.length?`<div class="gearLabel"><b>Mochila</b><span>Ayudas opcionales</span></div>
-    <div class="boost plboost" style="--power-count:${powers.length}">${powers.map(id=>[id,BOO[id]]).map(([id,t])=>
-     `<button class="bo ${sel.has(id)?'on':''}" data-b="${id}" aria-pressed="${sel.has(id)}">${U(t.s)}${t.n}<span class="n">${cta(id)}</span></button>`).join('')}</div>`:''}
-    ${missionNumbers(k,L)}
-    <div class="missionPlay"><button class="btn green" id="go">Jugar</button></div>`}
+    <div class="missionBody">
+     <div class="missionAim">
+      ${L.bossHp?guardCover(guard,L.bossHp):''}
+      ${!shield&&chips.length?`<div class="goalrow plgoals" aria-label="${esc(goalText(L))}">${chips.map(([s,n])=>`<div class="goal">${U(s)}${n}</div>`).join('')}</div>`:''}
+      ${!shield&&tip?`<p class="playTip">${tip}</p>`:''}
+      ${!shield?`<div class="turns">${U('s-boot')}${L.moves+po.extra} movimientos</div>`:''}
+     </div>
+     ${shield?shieldView(shield):`<div class="missionActions">
+      ${recommend?`<button id="beforeBoss" class="roadLink">${attention()} Mejorar · ${S.pe} PE disponibles</button>`:''}
+      ${powers.length?`<div class="boost plboost" role="group" aria-label="Poderes opcionales" style="--power-count:${powers.length}">${powers.map(id=>[id,BOO[id]]).map(([id,t])=>
+       `<button class="bo ${sel.has(id)?'on':''}" data-b="${id}" aria-pressed="${sel.has(id)}">${U(t.s)}${t.n}<span class="n">${cta(id)}</span></button>`).join('')}</div>`:''}
+      <button class="roadPlay" id="go">Jugar</button>
+     </div>`}
+    </div>
     ${k===trialLevel?sampleSwitch():''}</section>`);
   $('#x').onclick=closeSheet;
-  if(recommend)$('#beforeBoss').onclick=()=>offer?planView(k,offer,draw):upgradeRoom(draw,k);
+  if(recommend)$('#beforeBoss').onclick=()=>{
+   const before=S.talents.length;
+   const resume=()=>{prepared=S.talents.length!==before;draw()};
+   if(offer)planView(k,offer,resume);
+   else upgradeRoom(resume,k);
+  };
   if(canBrowse){
    $('#levelPrev').onclick=()=>preLevel(k-1);
    $('#levelNext').onclick=()=>preLevel(k+1);
   }
-  if(shield){bindShield(k,shield,draw);return}
+  if(shield){bindShield(k,shield,()=>{prepared=true;draw()});return}
   document.querySelectorAll('.mission .bo').forEach(el=>el.onclick=()=>{
    const b=el.dataset.b;
    if(sel.has(b))sel.delete(b);
@@ -115,7 +91,7 @@ function preLevel(k,suggest=''){
    if(nm)S.seenM[nm]=1;
    const paid=[...sel];
    for(const id of paid)S.bo[id]--;
-   closeSheet();startLevel(k,[...paid,...gifts.boosters],sel.size>0,sel.size);
+   closeSheet();startLevel(k,[...paid,...boosters],sel.size>0,sel.size);
   };
  };
  draw();
@@ -191,7 +167,6 @@ function victory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGold,pr
     <div><b>+${fmt(base+rush)}</b>Monedas</div>
     ${points?`<div><b>+${points}</b>PE</div>`:`<div><b>${S.streak}</b>Racha</div>`}
    </div>
-   ${!sample&&(campaign||EVK.includes(k))?trainPrize():''}
    ${comparison?`<div class="bestMark">${comparison}</div>`:''}
    ${campaign?`<div class="goldGoal">${U('s-trofeo')}${firstGold?'Nuevo trofeo de oro':won?'Oro conseguido':'Oro en '+par+' jugadas o menos'}${firstGold?' · +2 PE incluidos':!comparison&&!firstGold&&prev!=null?' · Mejor marca '+S.records[goldKey(k)]:''}</div>`:''}
    ${evTxt?`<div class="tip">${evTxt}</div>`:''}
@@ -207,7 +182,6 @@ function victory({k,stars,score,best,rec,evTxt,base,rush,back,newSt,firstGold,pr
    <button class="btn ${next?'ghost':'green'}" id="continueMap">Volver al mapa</button>
   </section>`);
  $('#continueMap').onclick=backToMap;
- if($('#wonRail'))$('#wonRail').onclick=()=>{backToMap();openRail()};
  if(next)$('#nextLevel').onclick=()=>{backToMap();preLevel(k+1)};
  $(first?'#firstTalent':'#winTree').onclick=()=>{backToMap();constellation()};
  $('#trainWin').onclick=()=>{backToMap();training('bomb')};

@@ -67,11 +67,10 @@ function modal(markup){
 function hideModal(){$('#dialog').close();sum=null}
 function info(){
  modal(`<p class="eyebrow">Mina Brillante · ${window.MINA_WEB}</p><h2 id="modalName">El valle de las estrellas</h2>
-  <div class="explain"><p>${ic('s-pico')}<span><b>Excava</b>Toca una veta dorada. Bajo la roca hay tres pruebas que te dan piezas para tus obras.</span></p>
-  <p>${ic('s-r3')}<span><b>Construye</b>Usa las piezas y los materiales para restaurar el valle. Cada obra te da una ventaja en los niveles de gemas.</span></p>
-  <p>${ic('s-brain')}<span><b>Gana ayudas</b>Un cálculo corto te da pistas y movimientos. No hay reloj ni se pierden vidas en el valle.</span></p>
-  ${trainOpen()?`<p>${ic('rail-icon')}<span><b>Viaja en tren</b>Usa las vías y monedas de tus niveles y las señales de Mente para construir el tren y visitar seis estaciones.</span></p>`:''}</div>
-  <p class="small">${storeOK&&!Journey.preview?'El valle se guarda en este navegador.':'El valle solo se conserva en esta pestaña.'} Los materiales sirven para las obras y el cielo.</p>
+  <div class="explain"><p>${ic('s-pico')}<span>Excava las rocas doradas y supera sus pruebas.</span></p>
+  <p>${ic('s-r3')}<span>Las obras dan ventajas en los niveles de gemas.</span></p>
+  <p>${ic('s-brain')}<span>Resuelve una suma para ganar una pista.</span></p></div>
+  ${!storeOK||Journey.preview?'<p class="small">El valle solo se conserva en esta pestaña.</p>':''}
   ${action('close','Seguir jugando')}
   ${action('opinion','Dar mi opinión','quiet')}
   <div class="settingButtons">${action('sound',ic('i-sound')+'Sonido '+(s.sound?'sí':'no'),'quiet','',`aria-pressed="${s.sound}"`)}${action('askReset','Reiniciar valle','quiet')}</div>`);
@@ -135,7 +134,7 @@ function valleyPicture(){
 function choice(skip){
  const other=V.sites.filter(q=>q.id!==skip&&!done(q.id));
  if(!other.length)return '';
- return `<div class="choice">${other.map(q=>action('site',ic('i-'+q.key)+`<span><b>${q.name}</b><small>${won(q.id)?'Listo para restaurar':q.id===1?'Excava dos rocas a la vez':'Localiza tesoros ocultos'}</small></span>`+ic('i-more'),'option',q.id)).join('')}</div>`;
+ return `<div class="choice sites">${other.map(q=>action('site',ic('i-'+q.key)+q.short,'option',q.id)).join('')}</div>`;
 }
 function priceRow(q){
  return `<div class="needs">
@@ -167,10 +166,6 @@ function trainCard(){
   `<div class="valleyStation" style="--postcard:url('fuente/tren/arte/${picture}.webp');--edge:${q.z%2?'100%':'0%'}">
    <div><b>${q.label}</b><span>${status}</span></div>
   </div>`}
-  <p class="description">${!r.built&&!r.wins?'Has restaurado el valle. Supera un nivel de gemas para montar las ruedas del tren.':
-   win?'Gana vías con cada victoria, también si repites niveles.':
-   mind?'Consigue señales superando ejercicios de Mente.':
-   gold?'Gana monedas en los niveles de gemas para pagar esta pieza.':q.delivery?q.desc:ready?'Tienes todo lo necesario para añadir una pieza al tren.':'Conecta las dos estaciones para terminar este tramo.'}</p>
   ${trainButton(verb)}
   ${action('site','Personalizar el cielo','quiet',3)}`;
 }
@@ -179,14 +174,13 @@ function summary(){
  <div class="rail" role="img" aria-label="${s.built.length} de 3 obras terminadas">${[0,1,2].map(i=>`<i class="${s.built.length>i?'lit':''}"></i>`).join('')}</div>`;
 }
 function telescopeFinish(){
- if(!dug(7))return `<h1>La puerta celeste</h1><p class="description">La lente señala una estrella en el corazón de la mina. La perforadora ya tiene fuerza para abrirla.</p>
+ if(!dug(7))return `<h1>La puerta celeste</h1><p class="description">Abre la estrella de la mina para elegir el cielo.</p>
   ${action('mine',ic('em-raiz')+'Buscar la cámara','primary',3)}
-  ${trainButton('Ver el ferrocarril','quiet')}`;
+  `;
  return `<h1>Tu propio cielo</h1>
- <p class="description">${s.stars.length?'Tu constelación brilla junto a la luna. Elige el cielo que la acompañará.':countRelics()===3?'Las tres reliquias encajan en el planetario. Ya puedes dibujar en el cielo.':'Elige un cielo para el valle. Con las tres reliquias podrás dibujar una constelación.'}</p>
- <div class="choice">${V.skies.map(k=>action('sky',ic(k.icon)+`<span><b>${k.name}</b></span>`+(s.sky===k.id?ic('i-check'):s.skies.includes(k.id)?'Usar':amount(k.price)),'option',k.id,`aria-pressed="${s.sky===k.id}" ${!s.skies.includes(k.id)&&s.coins<k.price?'disabled':''}`)).join('')}</div>
+ <div class="choice skies">${V.skies.map(k=>action('sky',ic(k.icon)+`<span><b>${k.name}</b></span>`+(s.sky===k.id?ic('i-check'):s.skies.includes(k.id)?'Usar':amount(k.price)),'option',k.id,`aria-pressed="${s.sky===k.id}" ${!s.skies.includes(k.id)&&s.coins<k.price?'disabled':''}`)).join('')}</div>
  ${countRelics()<3?action('mine','Seguir buscando reliquias','quiet'):action('book',s.stars.length?'Ver mi colección':'Visitar el planetario',s.stars.length?'quiet':'primary')}
- ${trainButton('Ir a mi tren','quiet')}`;
+ `;
 }
 function home(){
  let html=summary();
@@ -200,22 +194,17 @@ function home(){
   const q=V.sites[selected],blocked=selected!==0&&!done(0);
   html+=`<h1>${q.name}</h1>`;
   if(done(q.id)){
-   html+=`<p class="description">${q.after}</p>
-   <div class="benefit">${ic('i-check')}<span><b>Ya tienes esta ventaja</b>${Journey.gifts[q.id]}</span></div>
-   ${toLevels()}`;
+   html+=`<div class="benefit">${ic('i-check')}<span>${Journey.gifts[q.id]}</span></div>`;
    if(s.built.length===3)html+=action('site',dug(7)?'Personalizar el cielo':'Descubrir la cámara','primary',3);
    else html+=choice(q.id);
   }else if(blocked){
-   html+=`<p class="description">Primero necesitas cruzar el río. Repara el puente para llegar hasta aquí.</p><div class="benefit">${ic('em-raiz')}<span><b>Para tus niveles</b>${Journey.gifts[q.id]}</span></div>${action('site','Ver el puente','primary',0)}`;
+   html+=`<p class="description">Primero repara el puente.</p><div class="benefit">${ic('em-raiz')}<span>${Journey.gifts[q.id]}</span></div>${action('site','Ver el puente','primary',0)}`;
   }else{
-   html+=`<p class="description">${won(q.id)?q.ready:q.intro}</p>
-   <div class="benefit">${ic('em-raiz')}<span><b>Para tus niveles</b>${Journey.gifts[q.id]}</span></div>
-   ${priceRow(q)}
+   html+=`<div class="benefit">${ic('em-raiz')}<span>${Journey.gifts[q.id]}</span></div>
+   ${won(q.id)?'':priceRow(q)}
    ${won(q.id)?action('build','Restaurar por '+amount(q.price),'primary',q.id):
-    dug(q.spot)?action('play',ic('s-pico')+(rounds.has(q.id)?'Continuar la prueba':'Jugar la prueba'),'primary',q.id):action('mine',ic('s-pico')+'Excavar para buscar la pieza','primary',q.id)}`;
-   if(done(0)&&s.built.length<2)html+=action('site','Ver '+(selected===1?'el observatorio':'el molino'),'textButton',selected===1?2:1);
+    dug(q.spot)?action('play',ic('s-pico')+(rounds.has(q.id)?'Continuar la prueba':'Jugar la prueba'),'primary',q.id):action('mine',ic('s-pico')+'Buscar la pieza','primary',q.id)}`;
   }
-  if(dug(7)&&done(selected))html+=trainButton('Ir a mi tren','quiet')+action('mine','Explorar la mina','textButton');
  }
  return frame(valleyPicture(),html);
 }
@@ -275,32 +264,29 @@ function wall(){
  const q=V.sites[selected]&&!done(selected)?V.sites[selected]:V.sites[V.next(s)];
  let title,desc,btn='';
  if(!dug(2)){
-  title='La primera veta';desc='Toca la roca dorada para descubrir la prueba que guarda la piedra del puente.';
+  title='La primera veta';desc='Toca la roca dorada.';
  }else if(q&&won(q.id)){
-  title=q.object;desc='Ya tienes la pieza y los materiales para la obra. Vuelve al valle cuando quieras.';
+  title=q.object;desc='Ya puedes construir.';
   btn=action('site','Volver al valle','primary',q.id);
  }else if(q){
   title=q.id===0?'La veta de rubíes':q.id===1?'Galería oeste':'Galería este';
-  desc=dug(q.spot)?'La roca ya está abierta. Supera la prueba para recuperar la pieza.':q.id===1?'Sigue el molino para encontrar su engranaje. Los otros picos también esconden hallazgos.':'Sigue el telescopio para encontrar la lente de cristal. Los otros picos también esconden hallazgos.';
+  desc=dug(q.spot)?'Supera la prueba para ganar la pieza.':q.id===1?'Sigue el molino.':'Sigue el telescopio.';
  }else if(!dug(7)){
-  title='La puerta celeste';desc='El molino y la cúpula están conectados. Toca la estrella central para abrir la cámara.';
+  title='La puerta celeste';desc='Toca la estrella central.';
  }else{
   title=s.dug.length===15?'La cámara estelar':'La galería secreta';
-  desc=s.dug.length===15?'Has despejado toda la pared y recuperado las tres reliquias.':(s.dug.length===14?'Queda una roca por descubrir.':'Quedan '+(15-s.dug.length)+' rocas por descubrir.')+(countRelics()<3?' El telescopio marca las reliquias que faltan.':' Ya tienes las tres reliquias.');
+  desc=s.dug.length===15?'¡Ya tienes las tres reliquias!':s.dug.length===14?'Queda una roca.':'Quedan '+(15-s.dug.length)+' rocas.';
  }
  if(!btn&&priority!=null)btn=action('dig',ic(dug(priority)?'em-raiz':'s-pico')+(dug(priority)?'Jugar la prueba':priority===7?'Abrir la cámara':priority===1?'Excavar hacia el molino':priority===3?'Excavar hacia la cúpula':'Excavar la roca dorada'),'primary',priority);
- const perks=(done(1)?'<span>'+ic('i-mill')+'Golpe doble</span>':'')+(done(2)?'<span>'+ic('i-lens')+'Tesoros visibles</span>':'');
  const info=`<div class="chapter"><p class="eyebrow">La mina</p><b>${s.dug.length} / 15</b></div>
  <div class="rail"><i style="background:linear-gradient(to right,#ffe19a ${100*s.dug.length/15}%,#38344c 0)"></i></div>
  <h1>${title}</h1>
  <p class="description">${desc}</p>
  ${q&&!won(q.id)?`<div class="prize">${ic('i-'+q.icon)}<span>${q.object}</span>${amount(q.earn,true)}</div>`:''}
- ${perks?`<div class="perks">${perks}</div>`:''}
  ${btn}
- ${q&&done(0)&&s.built.length<2?action('mine',q.id===1?'Ir hacia la cúpula':'Ir hacia el molino','textButton',q.id===1?2:1):''}
  ${V.canProject(s)&&!s.stars.length&&s.coins>=V.planetarium?action('book','Visitar el planetario',btn?'quiet':'primary'):''}
  ${dug(7)&&!btn?trainButton('Continuar en el tren'):''}
- ${dug(7)?action('site','Cambiar el cielo de mi valle','quiet',3):''}`;
+ `;
  return frame(scene,info);
 }
 function pick(i,el){
@@ -341,8 +327,7 @@ function book(){
   <div class="display">${V.finds.map((f,i)=>`<div class="stand ${dug(f.spot)?'found':''}">${ic(dug(f.spot)?f.icon:'s-lock')}</div>`).join('')}</div>
  </div>`,
   `<div class="chapter"><p class="eyebrow">Colección</p><b>${countRelics()} / 3</b></div><h1>Las reliquias</h1>
-   <p class="description">${countRelics()===3?s.stars.length?'Las tres reliquias dan luz a tu constelación.':'Con las tres piezas puedes encender el planetario.':'Las rocas laterales guardan historias de la montaña. La cúpula revela su ubicación.'}</p>
-   <div class="relics">${V.finds.map((f,i)=>`<div>${ic(dug(f.spot)?f.icon:'s-lock')}<span><b>${dug(f.spot)?f.name:'Reliquia '+(i+1)}</b><small>${dug(f.spot)?f.story:['Al oeste de la primera veta.','Al pie de la puerta celeste.','Junto al borde inferior derecho.'][i]}</small></span></div>`).join('')}</div>
+   <div class="relics">${V.finds.map((f,i)=>`<div>${ic(dug(f.spot)?f.icon:'s-lock')}<span>${dug(f.spot)?f.name:['A la izquierda','Bajo la estrella','Abajo a la derecha'][i]}</span></div>`).join('')}</div>
    ${planetariumEntry()}`);
 }
 function draw(){

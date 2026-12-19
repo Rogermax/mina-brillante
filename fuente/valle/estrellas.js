@@ -19,11 +19,11 @@ function starDrawing(seq,cls,full=false){
 }
 function planetariumEntry(){
  if(countRelics()<3)return action('mine',ic('s-pico')+'Buscar en la mina');
- if(!V.canProject(s))return `<p class="description">El astrolabio de la cámara puede proyectar las tres reliquias sobre tu valle.</p>`+
+ if(!V.canProject(s))return `<p class="description">Abre la cámara para usar las reliquias.</p>`+
   (s.built.length<3?action('valley','Terminar las obras'):action('mine','Abrir la cámara','primary',3));
  const owned=s.stars.length>0,missing=V.planetarium-s.coins;
- if(!owned&&missing>0)return `<p class="description">Te faltan ${missing} materiales para encender el planetario. Quedan más bajo las rocas.</p>`+action('mine','Buscar monedas');
- return action('edit',ic('em-raiz')+(owned?'Cambiar mi constelación':'Dibujar mi constelación'))+action('valley','Ver mi valle','textButton');
+ if(!owned&&missing>0)return `<p class="description">Faltan ${missing} materiales.</p>`+action('mine','Buscar materiales');
+ return action('edit',ic('em-raiz')+(owned?'Cambiar mi constelación':'Dibujar mi constelación'));
 }
 function atelier(){
  const ok=V.validStars(ink),paid=s.stars.length>0;
@@ -35,16 +35,15 @@ function atelier(){
  const scene=`<div class="scene planetarium" role="group" aria-label="Dibuja sobre las quince estrellas">
   <div class="starboard">${starDrawing(ink,'thread',true)}${dots}</div>
  </div>`;
- return frame(scene,`<p class="eyebrow">Colección · Planetario</p><h1>Tu constelación</h1>
-   <p class="description">Toca al menos tres estrellas distintas para unirlas. Puedes dibujar una letra o una figura.</p>
+ return frame(scene,`<h1>Tu constelación</h1>
+   <p class="description">Une tres estrellas o más.</p>
    <div class="traceTools">
     ${action('backStar','Deshacer','quiet','',ink.length?'':'disabled')}
     ${action('clearStars','Borrar trazo','quiet','',ink.length?'':'disabled')}
    </div>
    <p class="inkStatus" role="status">${ink.length===24?'Trazo completo':ink.length?new Set(ink).size+' de 15 estrellas usadas':'Elige dónde empezar'}</p>
    ${action('project',paid?'Guardar en el cielo':'Iluminar por '+amount(V.planetarium),'primary','',ok?'':'disabled')}
-   <p class="edits">${paid?'Puedes redibujarla gratis.':'Solo pagas la primera vez. Después, cada cambio es gratis.'}</p>
-   ${action('book','Volver a la colección','textButton')}`);
+   <p class="edits">Editar es gratis.</p>`);
 }
 function trace(n){
  if(page!=='estrellas'||n===ink.at(-1))return;

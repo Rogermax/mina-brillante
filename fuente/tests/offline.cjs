@@ -16,7 +16,7 @@ const assert=require('node:assert/strict');
   // termine de guardar la comparativa y los demás paisajes.
   await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
   const missing=await p.evaluate(async()=>{
-   const samples=['comparar.html','fuente/panorama.webp','fuente/caverna.webp','fuente/mapa.webp',
+   const samples=['fuente/valle/arte/ruina.webp','fuente/valle/arte/valle.webp','comparar.html','fuente/panorama.webp','fuente/caverna.webp','fuente/mapa.webp',
     'fuente/cielo.webp',...['cobre','mapa','cielo'].map(name=>'fuente/web/tablero-'+name+'.png')];
    const deadline=performance.now()+15000;
    while(true){
@@ -30,6 +30,9 @@ const assert=require('node:assert/strict');
   const keys=await p.evaluate(()=>caches.keys());
   assert(keys.includes('otra-aplicacion'));assert(!keys.includes('mina-2.0'));
   await c.setOffline(true);
+  await p.evaluate(()=>Promise.all(['ruina','valle'].map(name=>{
+   const img=new Image();img.src='fuente/valle/arte/'+name+'.webp';return img.decode();
+  })));
   await p.reload();
   assert.equal(await p.locator('.example img').evaluateAll(a=>a.filter(img=>img.complete&&img.naturalWidth>0).length),3);
   for(const style of ['cobre','mapa','cielo']){
@@ -42,18 +45,18 @@ const assert=require('node:assert/strict');
   assert.equal(await p.locator('.lessonLit').count(),2);
   await p.goto(root+'?prueba=forja');await p.waitForSelector('#adjustPower');
   assert.equal(await p.locator('.lessonLit').count(),9);
-  await p.goto(root+'?v=4.1');
-  assert.equal(await p.evaluate(()=>window.MINA_WEB),'4.1');
+  await p.goto(root+'?v=4.2');
+  assert.equal(await p.evaluate(()=>window.MINA_WEB),'4.2');
   assert.equal(await p.locator('h1').innerText(),'Mina del Cobre');
   await p.evaluate(()=>__ev('S.lvl=8;save();drawMap()'));
-  await p.locator('#goValley').tap();await p.waitForURL(root+'valle.html');
+  await p.locator('#homeMenu').tap();await p.locator('#goValley').tap();await p.waitForURL(root+'valle.html');
   assert.equal(await p.locator('h1').innerText(),'El puente del río');
   await p.locator('#railNav').tap();
   await p.locator('[data-rail=atlas]').tap();
   assert.equal(await p.locator('.rwPlace').count(),6);
   await p.locator('#railScreen [data-rail=close]').tap();
-  await p.locator('[data-n=viaje]').tap();
-  await p.locator('#backFrontier').tap();
+  await p.locator('#homeMenu').tap();await p.locator('[data-n=viaje]').tap();
+  await p.locator('[data-visit="8"]').tap();
   await p.locator('#go').tap();
   await p.reload();await p.locator('#resumeLevel').tap();
   const cached=await p.evaluate(async()=>{

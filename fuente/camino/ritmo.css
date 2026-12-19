@@ -82,7 +82,7 @@
 .modeOptions button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:#d8aa5421}
 .powerPanel p{color:var(--mute);margin:9px 0 20px}
 .powerPanel h3{margin:12px auto}
-#nav .nb[data-n=tree],#atProgress button{position:relative}
+#atProgress button{position:relative}
 .canLearn,#atProgress .hasPoint:after{font:800 17px/1 'Atkinson Hyperlegible',sans-serif;display:inline-grid;flex:none;place-items:center;background:linear-gradient(145deg,#fff1ad,#f8aa4d);color:#4d2106;border-radius:50%;width:23px;height:23px;box-shadow:0 0 0 2px #22192c,0 1px 5px #0e0b1c88}
 .canLearn:before{content:'!'}
 #atSuggest:not([disabled]){color:#ffe59c;border-color:#ffc674}
@@ -92,7 +92,6 @@
  #atSuggest{font-size:15px;padding-inline:6px}
 }
 
-#nav .nb .canLearn{position:absolute;top:3px;left:calc(50% + 6px)}
 #atProgress .hasPoint:after{content:'!';position:absolute;right:5px;top:4px;height:17px;width:17px;font-size:14px}
 .atNode.affordable:not(.chosen,.itinerary) .aura{stroke:#ffcf77;stroke-width:2;stroke-opacity:1}
 .recommend{color:var(--gold);font-size:.98rem;margin-bottom:8px}
@@ -119,12 +118,12 @@
  .mission .plhead{gap:4px}
  .mission .plhead h2{min-width:72px}
 }
-.travel select,.atlas #atSchool{
+.travel select,.atlas #atSchool,#shopType{
  appearance:none;-webkit-appearance:none;padding-right:37px;padding-left:12px;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23f6d79a' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
  background-repeat:no-repeat;background-size:14px;background-position:right 13px center
 }
-[data-style=mapa] .travel select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23365157' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E")}
+[data-style=mapa] :is(.travel select,#shopType){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23365157' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E")}
 .shop.supplies{grid-template-columns:repeat(var(--supply),minmax(0,1fr))}
 .shop .it:not(.wide){display:flex;flex-direction:column;align-items:center;padding:9px 5px 6px}
 .shop .it:not(.wide)>button,.shop .it:not(.wide)>.mx{margin-top:auto}
@@ -170,8 +169,6 @@
 #fb{min-height:2.4em;font-size:clamp(19px,5.2vw,1.22rem);margin-top:8px;line-height:1.2}
 #fb.ok{color:var(--ok);font-weight:bold}
 #moHint{min-height:3lh;align-content:center}
-#sheet:has(.mo){margin-block:clamp(0px,calc((100svh - 738px)*.40),136px) auto}
-#sheet:has(.salon){margin-block:clamp(0px,calc((100svh - 710px)*.41),120px) auto}
 .roomMessage{min-height:2lh}
 .roomFrame{position:relative}
 #roomBoard .matchedTile{position:absolute;width:calc(100% / var(--cols));height:calc(100% / var(--rows));pointer-events:none;z-index:10!important}

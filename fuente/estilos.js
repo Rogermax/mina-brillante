@@ -15,12 +15,11 @@ function useStyle(k){
 }
 function styleMenu(){
  if(G&&(busy||G.over))return;
- sheet(`<button class="x" id="x">Cerrar</button><h2 class="mindTitle">Aspecto</h2>
-  <p class="sub">Cambia de paisaje y conserva tu partida.</p>
+ sheet(`<section class="styleRoom"><div class="plhead"><h2>Aspecto</h2><button class="x" id="x">Cerrar</button></div>
   <div class="styles">${Object.entries(styles).map(([id,t])=>`
   <button data-style-for="${id}" aria-pressed="${S.style===id}">
-   <span><b>${t.n}</b><small>${t.desc}</small><span class="tallas" aria-hidden="true">${[0,1,2,3,4].map(k=>U(id+'-g'+k)).join('')}</span></span>${S.style===id?'<i>✓</i>':''}
-  </button>`).join('')}</div>`);
+   <span><b>${t.n}</b><span class="tallas" aria-hidden="true">${[0,1,2,3,4].map(k=>U(id+'-g'+k)).join('')}</span></span>${S.style===id?'<i>✓</i>':''}
+  </button>`).join('')}</div></section>`);
  $('#x').onclick=closeSheet;
  document.querySelectorAll('[data-style-for]').forEach(b=>b.onclick=()=>{
   useStyle(b.dataset.styleFor);save();
@@ -31,7 +30,6 @@ function styleMenu(){
   closeSheet();
  });
 }
-$('#styles').onclick=styleMenu;
 function routePoint(i,mi){
  const offset=mi*1.3;
  if(S.style==='cielo')return 50+[0,-22,-9,21,5,-20,4,22,10,-10][i];

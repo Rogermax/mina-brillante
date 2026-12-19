@@ -65,33 +65,32 @@ function guideTouch(i){
  return false;
 }
 function helpLevels(){
- sheet(`<section class="baseRoom">
+ sheet(`<section class="baseRoom howTo">
   <div class="baseTop">${levelsBack()}<h2>Cómo jugar</h2></div>
   <div class="learnList">
-   <p>${U('s-g0')}<span><b>Avanza por la mina</b>Toca un grupo de dos o más gemas iguales. Cumple el objetivo de arriba antes de agotar los movimientos.</span></p>
-   <p>${U('s-bomb')}<span><b>Crea poderes</b>El cohete se abre tras el nivel 4. La bomba y la estrella se ganan al vencer a los guardianes de los niveles 10 y 20.</span></p>
-   <p>${U('s-brain')}<span><b>Gana ayudas</b>Mente te da vidas y poderes. Si te quedas sin movimientos, puedes rescatar el intento una vez. Cuanto más difícil sea el ejercicio, más movimientos ganas.</span></p>
+   <p>${U('s-g0')}<span><b>Junta gemas</b>Toca 2 o más del mismo color que estén juntas.</span></p>
+   <p>${U('s-brain')}<span><b>Gana movimientos</b>Si te quedas sin ellos, supera un ejercicio.</span></p>
+   <p>${U('em-raiz')}<span><b>Mejora</b>Las estrellas dan puntos (PE). Gástalos en el árbol.</span></p>
   </div>
-  <a class="roadSecondary" href="${Journey.link('index.html?prueba=guia')}">Practicar el primer nivel</a>
-  <p class="roadNote">La práctica deja tu partida intacta.</p>
-  <button class="roadLink" id="learnExtras">Ver lo que se abre en cada nivel</button>
+  <a class="roadSecondary" href="${Journey.link('index.html?prueba=guia')}">Practicar sin perder vidas</a>
+  <button class="roadLink" id="learnExtras">Ver desbloqueos</button>
  </section>`);
  $('#x').onclick=closeSheet;
  $('#learnExtras').onclick=milestonesSheet;
 }
 function milestonesSheet(){
- const a=course();
- sheet(`<section class="baseRoom">
-  <div class="baseTop">${levelsBack()}<h2>Tu camino</h2></div>
-  <p>Tu objetivo es superar el nivel ${S.lvl}. Cada nueva zona te ayuda a seguir avanzando.</p>
-  ${course().tree?`<div class="learnList">
-   <p>${U('em-raiz')}<span><b>Guardianes</b>Desde el nivel 20, invierte puntos de esfuerzo (PE) en el árbol para romper los escudos. Cualquier rama sirve.</span></p>
-   <p>${U('s-alma')}<span><b>Renacer · Tras el nivel 30</b>Conservas tus minas y ganas almas. El árbol y los PE se reinician. Al volver al nivel que dejaste pendiente tendrás el doble de fuerza.</span></p>
-  </div>`:''}
-  <div class="learnList">${[...Journey.milestones,...Journey.powerSteps].sort((a,b)=>a.at-b.at).map(m=>`<p>${U(m.icon)}<span><b>${m.title} · ${a[m.id]||availablePowers().includes(m.id)?'Disponible':'Tras el nivel '+m.at}</b>${m.text}</span></p>`).join('')}</div>
-  <button id="nowLevel" class="roadPlay">${actionText(S.lvl)}</button>
- </section>`);
- $('#x').onclick=closeSheet;$('#nowLevel').onclick=()=>launchCampaign();
+ const entries=[...Journey.milestones,...Journey.powerSteps,
+  {id:'altar',at:30,title:'Renacer',icon:'s-alma',text:'Abre otra mina. El árbol y los PE se reinician.'}].sort((a,b)=>a.at-b.at);
+ const draw=page=>{
+  sheet(`<section class="baseRoom howTo">
+   <div class="plhead"><h2>Desbloqueos</h2><button class="x" id="x">Cerrar</button></div>
+   ${flipBar(page,3,'Niveles '+entries[page*3].at+' – '+entries[page*3+2].at)}
+   <div class="learnList">${entries.slice(page*3,page*3+3).map(m=>`<p>${U(m.icon)}<span><b>${m.title} · Nivel ${m.at}</b>${m.text}</span></p>`).join('')}</div>
+   <button id="nowLevel" class="roadPlay">${actionText(S.lvl)}</button>
+  </section>`);
+  bindFlip(draw);$('#x').onclick=closeSheet;$('#nowLevel').onclick=()=>launchCampaign();
+ };
+ draw(0);
 }
 function lessonWin(){
  sheet(`<section class="baseRoom"><h2>¡Ya sabes jugar!</h2>

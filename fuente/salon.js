@@ -99,21 +99,23 @@ function room(id){
    },RM?1350:1970);
   }else showReward();
   function showReward(){
-  sheet(`<div class="roomWin ${id}"><div>${U(t.icon)}</div><h2>${t.name} · ${b.level}</h2></div>
-    <div class="roomStars" aria-label="${stars} de 3 estrellas">${'★'.repeat(stars)}<span>${'☆'.repeat(3-stars)}</span></div>
-    <p class="center">${verdict}${sample||!course().train?'':' +1 señal para el tren.'}</p><p class="center big"><b>+${pe} PE · +${coins} monedas</b></p>
-    <button class="btn green" id="roomNext">Jugar el nivel ${r.level}</button>
-    <button class="btn ghost" id="roomBack">Otros juegos</button>
-    <button class="btn ghost" id="x">Volver a la mina</button>`);
+  sheet(`<section class="roomResult">
+    <div class="roomWin ${id}"><div>${U(t.icon)}</div><h2>${t.name} · ${b.level}</h2></div>
+    <div class="roomAwards">
+     <div class="roomStars" aria-label="${stars} de 3 estrellas">${'★'.repeat(stars)}<span>${'☆'.repeat(3-stars)}</span></div>
+     <p class="center"><b>+${pe} PE · +${coins} monedas</b>${sample||!course().train?'':'<br>+1 señal para el tren'}</p>
+     <button class="roadPlay" id="roomNext">Jugar el nivel ${r.level}</button>
+     <button class="roadLink" id="roomBack">Otros juegos</button>
+     <button class="roadLink" id="x">Volver a la mina</button>
+    </div></section>`);
   $('#roomNext').onclick=again;$('#roomBack').onclick=miniRoom;$('#x').onclick=closeSheet;
   }
  }
  save();
  sheet(`<div class="salon ${id}">
    <div class="salonHead"><div><small>Nivel ${b.level} · ${r.stars} ★</small><h2>${t.name}</h2></div><button class="x" id="x">Cerrar</button></div>
-   <div class="roomRule">${water?'Toca las piezas '+(b.level<=2?'con flecha ':'')+'para girarlas. Lleva el agua a todas las casillas.':'Toca dos fichas iluminadas con el mismo símbolo. Deben tener un lado libre.'}</div>
    <div class="roomMeter" id="roomMeter"></div>
-   <div class="roomFrame"><div role="group" aria-label="Tablero de ${t.name}" id="roomBoard" style="--cols:${b.n||b.w};--rows:${b.n||b.h}"></div></div>
+   <div class="roomFrame" style="--ratio:${b.n?1:b.w/b.h}"><div role="group" aria-label="Tablero de ${t.name}" id="roomBoard" style="--cols:${b.n||b.w};--rows:${b.n||b.h}"></div></div>
    <div class="roomMessage" aria-live="polite" id="roomMessage"></div>
    <div class="roomBar">
     <button id="roomUndo" class="btn ghost">Deshacer</button>
@@ -132,9 +134,10 @@ function room(id){
   $('#roomUndo').disabled=b.history.length===0;
   $('#roomMeter').innerHTML=water?`<b>${n} de ${b.pipes.length} con agua</b><span>${(b.used||0)+b.history.length} giros</span>`:
     `<b>${n} ${n===1?'pareja':'parejas'}</b><span>${final?'Completado':pairs?'Hay jugada':'Sin jugadas'}</span>`;
-  $('#roomMessage').textContent=water?msg||(b.hints?'Las piezas reparadas quedan fijas.':`Para 3 estrellas, ${b.par} giros o menos sin ayuda.`):
-    !pairs?'No hay pareja libre. Deshaz la última o pide ayuda.':msg||(selected>=0?`Busca otra ficha de ${ASTROS[b.pieces[selected]][0].toLowerCase()}.`:
-      b.guide?'Prueba con las dos fichas marcadas.':b.hints||b.undos?'Retira todas las parejas.':'Para 3 estrellas, juega sin deshacer ni pedir ayuda.');
+  const rule=water?(b.level<=2?'Gira los tubos con flecha.':'Lleva agua a todos los tubos.'):
+    !pairs?'Deshaz una jugada o pide ayuda.':selected>=0?'Busca otra ficha de '+ASTROS[b.pieces[selected]][0].toLowerCase()+'.':
+    b.guide?'Toca las dos fichas marcadas.':'Toca dos fichas iluminadas iguales.';
+  $('#roomMessage').textContent=msg||rule;
   if(final)return complete(board);
   if(focus>=0)board.querySelector(`[data-pos="${focus}"]:enabled`)?.focus({preventScroll:true});
   save();
@@ -170,22 +173,22 @@ function room(id){
    }
    return;
   }
-  const msg=selected>=0?'Son distintos. Has cambiado de ficha.':'';
+  const msg=selected>=0?'Son distintas. Prueba otra.':'';
   selected=i;tone(392,.11,'sine',.07);repaint(msg,focus);
  };
  $('#roomUndo').onclick=()=>{if(t.undo(b)){selected=-1;repaint('Jugada deshecha.')}};
  $('#roomHint').onclick=()=>{
   sheet(`<h2>${water?'Reparar canales':'Ordenar el cielo'}</h2>
-   <p>${water?'Al superar un ejercicio, se corrigen hasta tres piezas y quedan fijas.':'Al superar un ejercicio, vuelves a repartir las fichas que quedan y se señala una pareja libre.'}</p>
-   <p class="sub">Podrás ganar una estrella en este nivel. Solo podrás deshacer las jugadas posteriores a la ayuda.</p>
-   <button id="getHint" class="btn green">Elegir ejercicio</button><button class="btn ghost" id="x">Volver a la partida</button>`);
+   <p>${water?'Resuelve un ejercicio para fijar hasta tres tubos.':'Resuelve un ejercicio para mezclar las fichas y ver una pareja.'}</p>
+   <p class="sub">Con ayuda ganas una estrella. Solo podrás deshacer los pasos nuevos.</p>
+   <button id="getHint" class="btn green">Ver ejercicio</button><button class="btn ghost" id="x">Volver a la partida</button>`);
   $('#x').onclick=again;
   $('#getHint').onclick=()=>exercise(t.prize,()=>{
    if(water)Rooms.helpWater(b);else Rooms.helpStars(b);
   },again);
  };
  $('#roomReset').onclick=()=>{
-  sheet(`<h2>¿Empezar de nuevo?</h2><p>Volverás al principio de este tablero. Se conservan tus estrellas y los niveles anteriores.</p>
+  sheet(`<h2>¿Empezar de nuevo?</h2><p>Solo se reinicia este tablero.</p>
    <button class="btn blue" id="restart">Reiniciar el nivel ${b.level}</button><button class="btn ghost" id="x">Seguir jugando</button>`);
   $('#x').onclick=again;$('#restart').onclick=()=>{r.board=null;again()};
  };

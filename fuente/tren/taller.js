@@ -1,13 +1,4 @@
 // El taller usa las mismas ventanas y la misma partida que los niveles de gemas.
-const railCount=(n,noun,plural=noun+'s')=>n+' '+(n===1?noun:plural);
-function trainPrize(){
- const {r,q,workReady}=Rail.status(S);
- const line=workReady?(q.puzzle?'Trazar la vía':q.delivery?'Completar entrega':'Ir al taller'):'Ver mi tren';
- const progress=r.wins>q.wins?railCount(r.wins,'vía')+' en reserva':
-  q.wins===1?'Victoria conseguida':r.wins+' de '+railCount(q.wins,'victoria');
- return `<button id="wonRail" class="railWin ${workReady?'available':''}">${U('rail-icon')}
-  <span><b>+1 vía · ${q.label}</b><small>${progress} · ${line}</small></span><i>›</i></button>`;
-}
 function railAction(action,label,tone='primary',more=''){
  return `<button type="button" class="rwBtn ${tone}" data-rail="${action}" ${more}>${label}</button>`;
 }
@@ -16,7 +7,7 @@ function openRail(){
  if(sample||!$('#play').hidden)return;
  railwaySheet(railWorkshop());
 }
-function railwaySheet(view){
+function railwaySheet(view,stop=null){
  sheet(`<section id="railScreen">${view}</section>`);
  const frame=$('#railScreen');
  frame.setAttribute('role','dialog');
@@ -37,7 +28,7 @@ function railwaySheet(view){
   if(!button||button.disabled||!frame.contains(button)||!frame.isConnected)return;
   const n=Number(button.dataset.i);
   switch(button.dataset.rail){
-   case 'close':closeSheet();scrollCur();$('#playCurrent')?.focus({preventScroll:true});return;
+   case 'close':if(stop)return stop.play();closeSheet();scrollCur();$('#playCurrent')?.focus({preventScroll:true});return;
    case 'work':return openRail();
    case 'atlas':return railwaySheet(railAtlas());
    case 'place':return railwaySheet(railPostcard(n));
@@ -52,7 +43,7 @@ function railwaySheet(view){
    case 'play':closeSheet();scrollCur();launchCampaign();return;
    case 'past':closeSheet();travel();return;
    case 'mind':closeSheet();training(undefined,true);return;
-   case 'build':return assemble(n);
+   case 'build':return stop?stop.complete(n):assemble(n);
    case 'route':return openSwitchboard();
    case 'square':return switchboardAction('square',n);
    case 'undo':case 'restart':case 'hint':return switchboardAction(button.dataset.rail);
@@ -67,61 +58,43 @@ function railTop(title,back=false){
  </div>`;
 }
 const railArt=(z,opts)=>trainPainting(S.tren,z,opts);
-function railRow(icon,word,have,need){
- if(!need)return '';
- const ok=have>=need;
- return `<div class="rwRow ${ok?'has':''}">${U(icon)}<span>${word}</span>
-  <em><i style="width:${Math.min(have,need)/need*100}%"></i></em>
-  <b>${Math.min(have,need)} / ${need}${ok?' ✓':''}</b></div>`;
-}
 function railWorkshop(){
- const t=Rail.status(S),{q,r,win,mind,gold,workReady,id}=t,area=Rail.zones[q.z];
+ const {q,r,win,mind,gold,workReady,id}=Rail.status(S),area=Rail.zones[q.z];
  const ready=workReady&&(!q.puzzle||Rail.solved(Rail.board(r),r.path));
- const stock=`<div class="rwWallet">${U('s-coin')}${fmt(S.coins)} <span>monedas de la campaña</span></div>`;
- let actions='',tip='';
+ let action='',tip='';
  if(ready){
-  actions=railAction('build',q.delivery?'Entregar el pedido':'Montar por '+q.price+' monedas','primary',`data-i="${id}"`);
-  tip=q.delivery?'Recibirás '+q.reward+' monedas y '+article(q.power)+'.':'Se usarán las victorias y los retos indicados. Guardas el resto.';
+  action=railAction('build',q.delivery?'Entregar el pedido':'Montar por '+q.price+' monedas','primary',`data-i="${id}"`);
+  tip=q.delivery?'Gana '+q.reward+' monedas y '+article(q.power)+'.':'Tienes '+fmt(S.coins)+' monedas.';
  }else if(workReady){
-  actions=railAction('route',q.delivery?'Abrir el desvío':'Trazar la vía');
-  tip='Une las estaciones para terminar este tramo.';
+  action=railAction('route',q.delivery?'Abrir el desvío':'Trazar la vía');
+  tip='Une las estaciones.';
+ }else if(!mind){
+  action=railAction('play','Jugar el nivel '+S.lvl);
+  tip=win?(win===1?'Falta una victoria.':'Faltan '+win+' victorias.'):(gold===1?'Falta una moneda.':'Faltan '+fmt(gold)+' monedas.');
  }else{
-  if(win||gold)actions=railAction('play','Jugar el nivel '+S.lvl);
-  if(mind)actions+=railAction('mind','Ganar una señal · Mente',actions?'soft':'primary');
-  if((win||gold)&&S.lvl>1)actions+=railAction('past','Repetir un nivel anterior','light');
-  tip=win?'Cada victoria te da una vía. También cuentan los niveles repetidos.':gold?(gold===1?'Falta una moneda':'Faltan '+railCount(gold,'moneda'))+'. Sigue jugando para conseguirlas.':'Supera un juego de Mente. También sirven Acueductos y Astrolabio.';
+  action=railAction('mind','Ganar una señal');
+  tip=mind===1?'Falta un ejercicio.':'Faltan '+mind+' ejercicios.';
  }
- const cargo=`<div class="rwStock">En reserva · ${railCount(r.wins,'vía')} y ${railCount(r.brain,'señal','señales')}</div>`;
- return `${railTop('Ferrocarril')}
-  <div class="rwLayout">
+ return `${railTop('Tren')}
+  <div class="rwLayout rwSimple">
    <div class="rwLeft">${railArt(q.z)}
-    <div class="rwLocation">
-      <span>${q.delivery?'Línea completa':'Estación '+(q.z+1)+' de 6'}</span>
-      <h2>${area.name}</h2>
-      ${q.delivery?'':`<div class="rwStages" aria-label="${q.part} de 4 piezas">
-        ${area.pieces.map((piece,i)=>`<i class="${i<q.part?'made':i===q.part?'now':''}"></i>`).join('')}</div>`}
-    </div>
+    <div class="rwProgress">${q.delivery?'Línea completa':area.cargo+' · '+(q.part+1)+' de 4'}</div>
    </div>
    <div class="rwRight">
-    <div class="rwOver">${q.delivery?'Flete · '+area.cargo:area.cargo+' · Pieza '+(q.part+1)+' de 4'}</div>
-    <h3>${q.label}</h3><p class="rwDesc">${q.desc}</p>
-    <div class="rwNeeds">
-     ${railRow('rail-icon','Victorias',r.wins,q.wins)}
-     ${railRow('s-brain','Señales',r.brain,q.brain)}
-     ${railRow('s-coin','Monedas',S.coins,q.price)}
+    <h3>${q.label}</h3>
+    ${q.delivery?'':`<div class="rwReward">${U(area.icon)}<span><b>Al completar la estación</b>${area.gift}</span></div>`}
+    <p class="rwTip">${tip}</p>${action}
+    <div class="railLinks">
+     ${!mind&&(win||gold)&&S.lvl>1?railAction('past','Repetir nivel','light'):''}
+     ${r.built>=4?railAction('paint','Pintar tren','light'):''}
     </div>
-    ${actions}<p class="rwTip">${tip}</p>
-    ${q.delivery?'':`<div class="rwReward">${U(area.icon)}<span><b>Al terminar esta estación</b>${area.gift}</span></div>`}
-    ${stock}${cargo}
-    ${r.built>=4?railAction('paint','Pintar mi tren','light'):''}
    </div>
   </div>`;
 }
 function railAtlas(){
  const {r,q}=Rail.status(S);
- return `${railTop('Las seis estaciones',true)}
+ return `${railTop('Ruta',true)}
   <div class="rwAtlas">
-   <p class="rwBrief">${r.built} de ${Rail.total} obras${r.trips?' · '+railCount(r.trips,'servicio'):''} · ${railCount(r.wins,'vía')} en reserva</p>
    <div class="rwPlaces">
     ${Rail.zones.map((area,z)=>{
      const open=z<Rail.opened(r),complete=z<Rail.finished(r),next=q.z===z;
@@ -132,10 +105,7 @@ function railAtlas(){
      </button>`;
     }).join('')}
    </div>
-   ${railAction('work','Continuar · '+q.label)}
    ${r.built?railAction('trip','Ver mi tren en el valle','soft',`data-i="${q.z}"`):''}
-   <p class="rwTip">Monta las cuatro piezas de cada estación para abrir el siguiente paisaje. Tus mejoras se conservan al renacer.</p>
-   <a class="rwText" href="${Journey.link('valle.html')}">Volver a mi valle</a>
   </div>`;
 }
 function railPostcard(z,full=false){
@@ -145,14 +115,12 @@ function railPostcard(z,full=false){
  const step=(toward,label)=>railAction(action,label,'soft',`data-i="${toward}" ${toward<0||toward>=max?'disabled':''}`);
  const tour=max>1?`<div class="rwRide">${step(z-1,'‹ Anterior')}<b>${z+1} / ${max}</b>${step(z+1,'Siguiente ›')}</div>`:'';
  const toggle=r.built>4?railAction(full?'place':'trip',full?(z?'Ver el vagón':'Ver la locomotora'):'Ver el tren entero','light',`data-i="${z}"`):'';
- return `${railTop(full?'Mi tren':'Cuaderno de viaje',true)}
-  <div class="rwLayout"><div class="rwLeft">${railArt(z,{arriving:full||finished,compact:full})}${tour}${toggle}</div>
+ return `${railTop('Mi tren',true)}
+  <div class="rwLayout rwCard"><div class="rwLeft">${railArt(z,{arriving:full||finished,compact:full})}${tour}${toggle}</div>
    <div class="rwRight"><div class="rwOver">Estación ${z+1} de 6</div><h2>${area.name}</h2>
-    <p class="rwDesc">${finished?area.after:area.tale}</p>
     <div class="rwReward">${U(area.icon)}<span><b>${finished?'Ventaja activa':'Al completar la estación'}</b>${area.gift}</span></div>
     ${railAction('work','Volver al taller')}
-    ${full&&r.built>=4?railAction('paint','Pintar mi tren','soft'):''}
-    ${railAction('atlas','Ver todas las estaciones','light')}
+
    </div>
   </div>`;
 }
@@ -160,25 +128,20 @@ function railPaint(id,saved=false){
  const r=S.tren,finish=Rail.paints[id];
  if(!finish||r.built<4)return railWorkshop();
  const active=id===r.paint,owned=r.colors.includes(id),missing=finish.price-S.coins;
- const action=active?railAction('work','Volver al taller'):
-  !owned&&missing>0?railAction('work','Volver al taller'):
+ const action=active||(!owned&&missing>0)?'':
   railAction('apply',owned?'Usar este acabado':'Comprar por '+fmt(finish.price)+' monedas','primary',`data-i="${id}"`);
- const note=active?'Este es el acabado de tu tren. Puedes probar otros sin gastar monedas.':
-  owned?'Ya tienes esta pintura. Puedes volver a usarla cuando quieras.':missing>0?
-   'Necesitas '+railCount(missing,'moneda')+' más de la campaña.':'Se pagará con las monedas de la campaña. Podrás alternar tus pinturas gratis.';
+ const note=active||owned?'':missing>0?'Faltan '+fmt(missing)+' monedas.':'Tienes '+fmt(S.coins)+' monedas.';
  return `${railTop('Pintura',true)}
-  <div class="rwLayout">
+  <div class="rwLayout rwPaint">
    <div class="rwLeft">${trainPainting({...r,paint:id},0,{arriving:saved})}
     <div class="rwLocation"><span role="status">${saved?'Pintura aplicada':active?'En uso':'Vista previa'}</span><h2>${finish.name}</h2></div>
+    ${note?`<p class="rwTip">${note}</p>`:''}
    </div>
    <div class="rwRight">
-    <div class="rwOver">Pinturas de la locomotora</div>
     <div class="rwFinishes">${Rail.paints.map((paint,i)=>`<button type="button" data-rail="preview" data-i="${i}" aria-pressed="${i===id}">
      <i style="background:linear-gradient(155deg,#${paint.hull.split(' ')[0]},#${paint.hull.split(' ')[2]} 60%,#${paint.rim.split(' ')[1]} 61% 72%,#${paint.trim.split(' ')[2]} 73%)"></i>
      <b>${paint.name}</b><span>${i===r.paint?'En uso':r.colors.includes(i)?'Tuya':fmt(paint.price)+' '+U('s-coin')}</span></button>`).join('')}</div>
-    <div class="rwWallet">${U('s-coin')}${fmt(S.coins)} <span>monedas de la campaña</span></div>
-    <p class="rwTip">${note}</p>${action}
-    ${active?railAction('trip','Ver mi tren en el valle','light',`data-i="${Rail.job(r).z}"`):''}
+    ${action}
    </div>
   </div>`;
 }
@@ -187,41 +150,37 @@ function assemble(id){
  if(!Rail.complete(S,id))return openRail();
  save();hud();winS();
  const r=S.tren,area=Rail.zones[q.z],last=r.built===Rail.total;
- const next=Rail.job(r);
  const arrived=!q.delivery&&q.part===3;
  const headline=q.delivery?'Entrega completada':arrived?area.cargo+' en marcha':q.label;
  const text=q.delivery?'Has recibido '+q.reward+' monedas y '+article(q.power)+'.':
    arrived?area.gift:'Has montado '+(q.part+1)+' de las cuatro piezas de esta estación.';
- railwaySheet(`${railTop('Ferrocarril',true)}
-  <div class="rwLayout">
+ railwaySheet(`${railTop('Tren',true)}
+  <div class="rwLayout rwBuilt">
    <div class="rwLeft">${railArt(q.z,{arriving:true,compact:last&&!q.delivery})}</div>
    <div class="rwRight">
-    <div class="rwOver">${arrived?'Estación completada':area.name}</div>
-    <h2>${last&&!q.delivery?'¡Línea completa!':headline}</h2><p class="rwDesc" role="status">${text}</p>
-    ${arrived?`<p class="rwNotice">${last?'Las seis estaciones están unidas. Ahora puedes aceptar pedidos de toda la línea.':'Próxima estación · '+Rail.zones[next.z].name}</p>`:''}
-    ${railAction('work',arrived&&!last?'Viajar a la siguiente estación':last?'Ver el siguiente pedido':'Siguiente · '+next.label)}
-    ${railAction('atlas','Ver mi ruta','light')}
+    <h2>${last&&!q.delivery?'¡Línea completa!':headline}</h2>
+    <p class="rwDesc" role="status">${text}</p>
+    ${railAction('work',last?'Ver pedido':'Seguir con el tren')}
+    ${railAction('play','Jugar el nivel '+S.lvl,'light')}
    </div>
   </div>`);
 }
 
-function openSwitchboard(){
+function openSwitchboard(stop=null){
  const {r,q,workReady}=Rail.status(S);
- if(!workReady||!q.puzzle)return openRail();
+ if(!workReady||!q.puzzle)return stop?stop.play():openRail();
  const b=Rail.railPath(r);
- railwaySheet(`${railTop('Trazado de vías',true)}
-  <div class="rwLayout rwSwitch">
+ railwaySheet(`${stop?`<div class="rwTop quickTop"><span>El tren</span>${railAction('close','Saltar','back','id="x"')}</div>`:railTop('Vías',true)}
+  <div class="rwLayout rwSwitch ${stop?'roadSwitch':''}">
    <div class="rwLeft"><div id="switchGrid" style="--cells:${b.n}" role="group" aria-label="Vías de ${b.n} por ${b.n}"></div></div>
    <div class="rwRight">
-    <div class="rwOver">${Rail.zones[q.z].name}</div>
-    <h3>Une las estaciones</h3>
-    <p class="rwDesc">Sal del 1 y llega al 2 pasando una vez por cada casilla libre. Puedes girar, pero no ir en diagonal.</p>
+    <h3>Une el 1 con el 2</h3>
+    <p class="rwDesc">Pasa una vez por cada casilla libre.</p>
     <div class="rwMeter"><b id="trackMeter"></b><span id="trackNote" role="status"></span></div>
     <div id="trackComplete"></div>
     <div class="rwTools">${railAction('undo','Deshacer','soft')}${railAction('hint','Pista','soft')}</div>
-    ${railAction('restart','Borrar trazado','light')}
    </div>
-  </div>`);
+  </div>`,stop);
  paintSwitchboard('');
 }
 function paintSwitchboard(message){
@@ -248,7 +207,8 @@ function paintSwitchboard(message){
  $('#switchGrid').innerHTML=squares.join('');
  if(focus!=null)$('#switchGrid [data-i="'+focus+'"]')?.focus({preventScroll:true});
  $('#trackMeter').textContent=`${p.length} de ${b.route.length} casillas`;
- $('#trackNote').textContent=done?'¡La vía está lista!':message||'Toca una casilla iluminada.';
+ $('#trackNote').textContent=done?'¡Vía lista!':message;
+ $('.rwSwitch').classList.toggle('finished',done);
  $('#trackComplete').innerHTML=done?railAction('build',q.delivery?'Entregar el pedido':'Terminar por '+q.price+' monedas','primary',`data-i="${id}"`):'';
  $('[data-rail=undo]').disabled=p.length===1;
  $('[data-rail=hint]').disabled=done;
@@ -258,18 +218,18 @@ function switchboardAction(a,n){
  let message='';
  if(a==='square'){
   const status=Rail.tap(r,n);
-  if(status==='early')message='El 2 es el final. Aún hay casillas vacías.';
-  if(status==='neighbor')message='Toca una casilla junto a la última, sin diagonales.';
+  if(status==='early')message='Deja el 2 para el final.';
+  if(status==='neighbor')message='Toca una casilla vecina.';
   if(status==='move')tone(450,0.07);
  }else if(a==='undo'&&r.path.length>1)r.path.pop();
  else if(a==='restart')r.path=[Rail.board(r).start];
  else if(a==='hint'){
   const old=r.path.slice();
-  if(Rail.hint(r))message=r.path.length>old.length?'He colocado un tramo de vía.':'He corregido el desvío y colocado un tramo.';
+  if(Rail.hint(r))message=r.path.length>old.length?'¡Un tramo más!':'Desvío corregido.';
  }
  if(!message&&!Rail.solved(Rail.board(r),r.path)){
   const b=Rail.board(r),i=r.path[r.path.length-1];
-  if(!b.route.some(j=>!r.path.includes(j)&&Rail.valid(b,[...r.path,j])))message='No hay salida. Deshaz un paso o pide una pista.';
+  if(!b.route.some(j=>!r.path.includes(j)&&Rail.valid(b,[...r.path,j])))message='Sin salida. Pide una pista.';
  }
  save();paintSwitchboard(message);
 }

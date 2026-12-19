@@ -14,7 +14,12 @@ const root=process.env.VALLE_URL||'http://127.0.0.1:'+(Number(process.argv[2])||
   await p.goto(root+'?ensayo=1',{timeout:45000});
   await tap('#homeMenu');await tap('#mWhy');
   await tap('#learnExtras');
-  assert.equal(await p.locator('.learnList p').count(),8);
+  const names=[];
+  for(let i=0;i<3;i++){
+   names.push(...await p.locator('.learnList b').allTextContents());
+   if(i<2)await tap('.flipBar button:last-child');
+  }
+  assert.equal(new Set(names).size,9);
   assert(await p.locator('main').evaluate(el=>el.inert));
   await p.keyboard.press('Escape');
   assert(await p.locator('#ov').isHidden());
@@ -43,9 +48,11 @@ const root=process.env.VALLE_URL||'http://127.0.0.1:'+(Number(process.argv[2])||
     for(const size of [1,3]){
      for(const k of [1,2,3,6,9,10,11,18,28,49,121,999,1000]){
       S.lvl=k;S.streak=k>3?k-1:0;S.coins=k>4?18253:150;S.lives=k>2?3:5;
-      S.size=size;applySize();drawMap();
+      S.bo.star=k>=21?2:0;S.size=size;applySize();drawMap();
       const p=$('#playCurrent').getBoundingClientRect();
-      if(p.bottom>innerHeight-$('#nav').offsetHeight+1||p.top<0)failures.push([k,size,'jugar']);
+      const excess=document.scrollingElement.scrollHeight-innerHeight;
+      if(excess>1)failures.push([k,size,'largo',excess]);
+      if(p.bottom>innerHeight+1||p.top<0)failures.push([k,size,'jugar']);
       for(const q of ['#homeMenu','.roadHome','.roadGoal','#coinPill','#lifePill','#playCurrent']){
        const el=$(q),r=el.getBoundingClientRect();
        if(!r.height)continue;

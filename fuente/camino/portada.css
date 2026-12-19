@@ -3,14 +3,13 @@
 [data-style=cielo]{--stage:#0e142d;--ridge:#312c53;--frost:#e4e6f6;--edge:#b39777;--islet:#25294b;--sea:#161934}
 [data-style=mapa]{--stage:#152e3b;--ridge:#24495b;--frost:#f9eed1;--edge:#b89a6b;--islet:#31515c;--sea:#1f3a43}
 body:has(#map:not([hidden])){--dock:0px;--head:60px}
-body.hasStops:has(#map:not([hidden])){--dock:81px}
 body:has(#map:not([hidden])) :is(main.wrap,.hud .wrap){max-width:530px;padding-inline:14px}
 body:has(#map:not([hidden])) .hud{padding-block:max(env(safe-area-inset-top),8px) 8px;position:relative}
 body:has(#map:not([hidden])) .hud .wrap{gap:7px;justify-content:space-between}
 #homeMenu{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:24px;color:var(--ink);background:var(--card);font-weight:bold;font-size:clamp(16px,4.7vw,1.05rem)}
 #homeMenu svg{width:21px;height:21px;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;flex:none}
-body:has(#play:not([hidden])) #homeMenu,body:has(#map:not([hidden])) #styles,
-body.firstTrip:has(#map:not([hidden])) .hud :is(.hudr,#lifePill),body:not(.hasStops) #nav{display:none}
+body:has(#play:not([hidden])) #homeMenu,
+body.firstTrip:has(#map:not([hidden])) .hud :is(.hudr,#lifePill){display:none}
 body.firstTrip:has(#map:not([hidden])) .hud{background:none;box-shadow:none;outline:0}
 body.firstTrip:has(#map:not([hidden])) .hud .wrap{justify-content:flex-end}
 body:has(#map:not([hidden])) .hud .pill{min-height:44px;gap:4px;line-height:1.04;font-size:1rem}
@@ -37,7 +36,7 @@ body:has(#map:not([hidden])) .hud #coins{font-size:clamp(16px,4.8vw,1.1rem)}
 .roadBase{stroke:#060f20;stroke-width:7}.roadThread{stroke:#a59878;stroke-dasharray:3 7;stroke-width:3}.roadTaken{stroke:#f6cb80;stroke-width:3}
 #mines .roadNode{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;position:absolute;transform:translate(-50%,-50%);width:clamp(46px,12vw,57px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;isolation:isolate}
 #mines .roadNode::before,#mines .roadNode::after{display:none}
-#mines .roadNode:focus-visible,#nav a:focus-visible,.baseRoom a:focus-visible{outline:3px solid #78dfff;outline-offset:3px}
+#mines .roadNode:focus-visible,.baseRoom a:focus-visible{outline:3px solid #78dfff;outline-offset:3px}
 #mines .roadNode:disabled{cursor:default}
 .roadCoin{display:grid;place-items:center;width:100%;height:100%;line-height:1;border-radius:50%;background:linear-gradient(150deg,#404969,#161c35 70%);border:1.5px solid #aa9d87;color:#e3dee5;font-size:clamp(19px,5.5vw,1.37rem);font-weight:bold;box-shadow:0 3px 4px #01061388,inset 0 0 0 3px #15192c,inset 0 0 0 4px #aca7cd58}
 .roadNode i{position:absolute;bottom:-6px;right:-3px;background:#1a2038;border-radius:50%;width:23px;height:23px;border:1px solid #908776;display:grid;place-items:center}
@@ -77,13 +76,9 @@ body:has(#map:not([hidden])) .hud #coins{font-size:clamp(16px,4.8vw,1.1rem)}
 .roadChoices button{font-size:clamp(16px,4.1vw,1rem);min-height:46px;color:var(--frost);padding:4px;border:0;border-radius:10px;gap:5px;background:none}
 .roadChoices button svg{width:26px;height:26px;flex:none}
 .routeIcon{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-body:has(#map:not([hidden])) #nav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;padding:5px max(5px,calc((100vw - 600px)/2)) calc(6px + env(safe-area-inset-bottom));gap:1px}
-#nav .nb[data-n]{border-radius:10px;display:flex;align-items:center;justify-content:center;gap:5px;flex-direction:column;line-height:1.06;font-weight:400;min-height:67px;padding:4px 0;text-decoration:none;color:var(--mute);box-shadow:none;background:none;border:0;font-size:clamp(14px,4vw,1rem)}
-#nav .nb[data-n] .routeIcon{width:29px;height:29px;stroke:currentColor}
-#nav .nb[data-n][aria-current]{background:linear-gradient(#d09d472e,#d29f4817);box-shadow:inset 0 0 0 1px #ddb67866;color:var(--gold);font-weight:bold}
 @media(hover:hover){
  .roadPlay:hover:not(:disabled),.roadNode:not(:disabled):hover .roadCoin{filter:brightness(1.09)}
- .roadChoices button:hover,#nav .nb[data-n]:hover,.roadLink:hover,.homeOptions button:hover,.roadSecondary:hover{background:#baa47728}
+ .roadChoices button:hover,.roadLink:hover,.roadSecondary:hover{background:#baa47728}
 }
 
 /* El tutorial usa el tablero y los controles de la partida real. */
@@ -196,15 +191,11 @@ body:has(#play.learning:not([hidden])) .hud,
  .roadTag{font-size:1.12rem}
  .roadHome .roadNote,.roadChoices{margin-top:20px}
  .roadMission .roadPlay{min-height:70px;font-size:1.44rem}
- #nav .nb[data-n]{gap:7px}
 }
 @media(min-width:550px) and (orientation:landscape) and (max-height:610px){
  body:has(#map:not([hidden])) :is(main.wrap,.hud .wrap){max-width:830px;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
  body:has(#map:not([hidden])){--head:52px}
  body:has(#map:not([hidden])) .hud{padding-block:4px}
- body.hasStops:has(#map:not([hidden])){--dock:54px}
- #nav .nb[data-n]{min-height:44px;flex-direction:row;font-size:16px}
- #nav .nb[data-n] .routeIcon{width:24px;height:24px}
  .roadPainting{height:clamp(192px,calc(100svh - 127px),325px)}
  .mineView{inset:0 0 4%}
  .roadHeading h1{font-size:31px}
@@ -234,10 +225,6 @@ body:has(#play.learning:not([hidden])) .hud,
 #sheet .baseTop h2{flex:1;margin:0;text-align:right;font-size:clamp(26px,7vw,1.8rem)}
 .homeBack{padding:9px 13px;min-height:46px;font-size:1rem;width:auto;flex-shrink:0}
 .baseBank{font-size:1.15rem;font-weight:bold}
-.homeOptions{display:grid;gap:6px}
-.homeOptions button{background:transparent;border:0;border-bottom:1px solid var(--line);font-size:1.05rem;text-align:left;color:var(--ink);padding:11px 6px;min-height:49px;line-height:1.16}
-.homeOptions button::after{content:'›';font:bold 1.35rem/.85 var(--book);float:right;color:var(--gold)}
-.homeOptions button:last-child{border:0}
 .starterPerk,.seasonPrize{background:linear-gradient(130deg,#aebaf017,#8d91ce0a);border-radius:16px;border:1px solid var(--line);padding:18px 13px;margin:12px auto 17px}
 .starterPerk>svg{width:80px;height:80px;display:block;margin:0 auto 10px;filter:drop-shadow(0 3px 5px #03071d66)}
 .starterPerk h3{font:400 1.56rem/1.1 var(--book);color:var(--gold)}
@@ -254,9 +241,6 @@ body:has(#play.learning:not([hidden])) .hud,
 .roadPay span{font-size:1rem;margin-left:4px;color:var(--gold)}
 .roadPay svg{width:36px;height:36px}
 .simpleWin .roadNote{margin:0 auto 14px}
-.roadDetails{border-top:1px solid var(--line);margin:7px auto -6px;font-size:.96rem;text-align:center;line-height:1.24}
-.roadDetails summary{color:var(--mute);padding:11px;cursor:pointer;min-height:44px}
-.roadDetails p{margin:7px auto 10px}
 .seasonArt{overflow:hidden;position:relative;isolation:isolate;aspect-ratio:2.05;display:flex;align-items:flex-end;justify-content:center;border-radius:14px;background:#111628;border:1px solid #deb56aab;color:white;padding:13px}
 .seasonArt>.rwPainting{z-index:-2}
 .seasonArt:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 23%,#070e23db 94%)}
@@ -284,33 +268,13 @@ body:has(#play.learning:not([hidden])) .hud,
 }
 
 /* Mantener espacio para el botón principal en teléfonos pequeños. */
-.homeOptions [hidden],.travelMore[hidden]{display:none}
+.travelMore[hidden]{display:none}
 @media(min-width:850px) and (min-height:611px) and (orientation:landscape){
  #play.learning:not([hidden]){grid-template-rows:1fr auto auto 1fr}
  #play.learning #frame{grid-area:1/1/5/2}
  #play.learning:before{grid-area:2/2/4/3}
  #play.learning .top{grid-area:2/2}
  #play.learning #helpline{grid-area:3/2}
-}
-@media(max-height:605px) and (orientation:portrait){
- body.hasStops:has(#map:not([hidden])){--dock:66px;--head:52px}
- body.hasStops:has(#map:not([hidden])) .hud{padding-block:max(env(safe-area-inset-top),4px) 4px}
- body.hasStops #nav .nb[data-n]{min-height:54px;font-size:14px;gap:3px}
- #nav .nb[data-n] .routeIcon{width:24px;height:24px}
- .hasStops .roadPainting{height:clamp(210px,38svh,233px)}
- .hasStops .roadChoices{margin-top:4px}
- .hasStops .roadNote,.hasStops .roadPerk{font-size:15px}
- .hasStops .roadTag{font-size:16px}
-}
-
-/* El nombre del nivel sigue visible durante la partida. */
-#runLabel{display:none}
-@media(orientation:portrait),(max-width:849px){
- body:has(#play:not([hidden])) .hud #styles,body:has(#play:not([hidden])) .hud #lifeT,body:has(#play:not([hidden])) .hud .coinp .plus{display:none}
- body:has(#play:not([hidden])) .hud #runLabel{display:block;color:var(--gold);font-size:clamp(17px,5.1vw,1.24rem);font-weight:bold;text-align:center;line-height:1.04}
- body:has(#play.playingEvent:not([hidden])) .hud :is(.hudr,#lifePill){display:none}
- body:has(#play.playingEvent:not([hidden])) .hud .wrap{justify-content:center;min-height:36px}
- body:has(#play:not([hidden])) .hud .wrap{gap:4px}
 }
 #play.learning[data-lesson="3"] #goals:before{content:'Rocas'}
 #play.learning[data-lesson="4"] #goals:before{content:'Oro'}

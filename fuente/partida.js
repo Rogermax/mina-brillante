@@ -108,7 +108,6 @@ function presentBoard(restored){
  const mine=typeof k==='number'&&mineList().find(m=>m.a<=k&&m.b>=k);
  $('#runMine').textContent=cur.season?Seasons.maps[cur.season.id].name:L.bossHp?GUARDS[G.guardian].name:mine?.n||'Mina Brillante';
  $('#runLevel').textContent=cur.season?eventStage(cur.season):k==='m'?'Maratón':lvTitle(k);
- $('#runLabel').textContent=cur.season?'Evento · '+eventStage(cur.season):$('#runLevel').textContent;
  $('#play').classList.toggle('playingEvent',!!cur.season);
  $('#frame').className='frame fr-'+(S.frame||'base');
  shownSc=G.score;$('#map').hidden=true;$('#play').hidden=false;window.scrollTo(0,0);
@@ -164,10 +163,10 @@ function boardSize(){
   h=height-hudHeight-44;
  }else if(across){
   w=width-Math.max(232,Math.min(335,width*.4))-16;
-  h=height-14;
+  h=height-20;
  }
- const min=Math.min(across?36:34,(w-20)/G.W);
- return Math.max(12,Math.floor(Math.min(500/G.W,(w-20)/G.W,Math.max(min,(h-20)/G.H))));
+ const min=Math.min(27,(w-20)/G.W);
+ return Math.max(12,Math.floor(Math.min(500/G.W,(w-20)/G.W,Math.max(min,(h-24)/G.H))));
 }
 let fitTimer=0;
 function fitBoard(){
