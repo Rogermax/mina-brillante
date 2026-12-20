@@ -41,6 +41,17 @@ function recoverCampaign(){
  }
  const lesson=previous&&level.k!==1?0:level.lesson??learningLevel(level.k);
  cur={...level,L:G.L,lesson};
+ // En la 4.2 se cobraba y se sumaba un intento al entrar. Si aún no se
+ // ha jugado, convierte ese cobro en la misma reserva que en un nivel nuevo.
+ if(!G.over&&G.used===0&&!cur.reservedPowers){
+  const h=S.stats[cur.k];
+  if(h?.a){
+   h.a--;
+   if(cur.invIds.length&&h.ah)h.ah--;
+   if(!h.a&&!h.w)delete S.stats[cur.k];
+  }
+  cur.reservedPowers=returnUnusedPowers();
+ }
  if(lesson===3)cur.lessonPick??=toolCount('pico')>0;
  presentBoard(true);
  if(G.over)endLevel();
@@ -56,21 +67,40 @@ function recoverCampaign(){
  }
  return true;
 }
+// Hasta la primera jugada las fichas elegidas están en el tablero y siguen
+// en la mochila. La reserva se guarda con el tablero, incluso si está vacía.
+function beginAttempt(){
+ if(!cur.reservedPowers)return; // Ya se cobró, también en partidas de la 4.2.
+ for(const id of cur.reservedPowers)S.bo[id]--;
+ if(typeof cur.k==='number'){
+  const history=st(cur.k);history.a++;
+  if(cur.reservedPowers.length)history.ah++;
+ }
+ delete cur.reservedPowers;
+}
 function pauseGame(){
- if(busy||!G||G.over)return;
- const mar=cur.k==='m',campaign=typeof cur.k==='number'&&!sample;
- const practice=sample==='guia'||sample==='forja';
- const free=practice||cur.lesson===1||cur.k==='e';
+ if(busy||!G||G.over||cur.closed)return;
+ const game=G,mar=cur.k==='m',practice=sample==='guia'||sample==='forja';
+ const untouched=G.used===0&&(!mar||cur.mar.t===0);
+ const free=untouched||practice||cur.lesson===1||cur.k==='e';
+ const powers=cur.invIds.length;
+ const note=untouched&&powers?'No pierdes vidas ni poderes.':
+  !free&&!mar?(powers?'Perderás una vida y los poderes elegidos.':'Perderás una vida.'):'';
+ const exit=practice?'Volver a mis niveles':mar?'Terminar el maratón':
+  free?(note?'Salir del nivel':'Salir sin perder vidas'):'Abandonar el nivel';
  sheet(`<h2>¿Salir del nivel?</h2>
-  ${campaign&&!free?'<p class="center">También puedes cerrar el juego. Guardamos esta jugada para cuando vuelvas.</p>':''}
+  ${note?`<p class="center">${note}</p>`:''}
   <button class="btn green" id="stay">Seguir jugando</button>
-  <button class="btn ghost" id="leave">${mar?'Terminar el maratón':practice?'Volver a mis niveles':free?'Salir sin perder vidas':'Abandonar · Pierdes una vida'}</button>`);
+  <button class="btn ghost" id="leave">${exit}</button>`);
  $('#stay').onclick=()=>{closeSheet();applyLesson();idle()};
  $('#leave').onclick=()=>{
+  if(G!==game||cur.closed)return;
   closeSheet();
   if(free){
    const event=!!cur.season;
-   cur.closed=true;retBoost();save();backToMap();
+   cur.closed=true;
+   if(!cur.reservedPowers)returnUnusedPowers();
+   save();backToMap();
    if(event)seasonRoom();
    else if(practice)location.assign(Journey.link('index.html'));
   }else if(mar)marEnd();else lose();
@@ -89,14 +119,13 @@ function startLevel(k,boosters,helped,nInv=0){
   extraMoves:po.extra,pow:po.pow,rockMinus:po.rockMinus,bias:po.bias,up:S.up||{},
   talents:po.talents,echo:po.echo,guardian:po.guardian
  });
- cur={k,L,helped,lesson,total:MINA.goalsLeft(G),season:k==='e'?eventToken():null,extra:0,tools:toolsPerLevel(po.talents),mar:k==='m'?{t:0}:null,invIds:G.bIds.slice(0,nInv)};
+ const invIds=G.bIds.slice(0,nInv);
+ cur={k,L,helped,lesson,total:MINA.goalsLeft(G),season:k==='e'?eventToken():null,
+  extra:0,tools:toolsPerLevel(po.talents),mar:k==='m'?{t:0}:null,
+  invIds,reservedPowers:boosters.slice(0,invIds.length)};
  if(po.village?.pick)cur.tools.pico++;
  if(lesson===3)cur.lessonPick=toolCount('pico')>0;
- if(typeof k==='number'){
-  S.seen=true;
-  const history=st(k);history.a++;
-  if(helped)history.ah++;
- }
+ if(typeof k==='number')S.seen=true;
  save();presentBoard(false);
 }
 function presentBoard(restored){
@@ -271,6 +300,7 @@ async function hitTile(i){
    p?.k==='g'?'Esa gema está sola. Busca dos o más iguales juntas.':'Toca un grupo de gemas junto a esa pieza.';
   tone(196,.17,'sine',.065);return;
  }
+ beginAttempt();
  if(usedPower)S.seenM['practica'+cur.lesson]=1;
  save();
  if(cur.lesson&&!cur.freeMode){if(G.win)message.textContent='¡Objetivo conseguido!'}

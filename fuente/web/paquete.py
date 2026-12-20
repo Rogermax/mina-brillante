@@ -28,6 +28,11 @@ Las victorias ofrecen el puente y las piezas del tren. Las obras del
 valle usan materiales. El tren y las mascotas se pagan con monedas.
 Los eventos semanales dan premios sin gastar vidas.
 
+Puedes mirar el tablero y salir sin perder vidas ni poderes. Cuando
+recoges un grupo o activas un poder, abandonar la partida cuesta una
+vida y los poderes elegidos. Las herramientas de la mochila que uses
+se gastan aunque no consuman movimientos.
+
 Si te faltan movimientos, juega el ejercicio propuesto o elige otro.
 Los botones − y + cambian la dificultad. Puedes ganar 3, 4, 5, 6 u 8
 movimientos por intento, más las ventajas del árbol.

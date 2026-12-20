@@ -90,7 +90,6 @@ function preLevel(k,suggest=''){
    if(shieldInfo(k))return draw();
    if(nm)S.seenM[nm]=1;
    const paid=[...sel];
-   for(const id of paid)S.bo[id]--;
    closeSheet();startLevel(k,[...paid,...boosters],sel.size>0,sel.size);
   };
  };

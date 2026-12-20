@@ -5,11 +5,11 @@ Pensado para jugadores mayores, con texto grande, sin prisas y en español.
 
 [Jugar a Mina Brillante](https://rogermax.github.io/mina-brillante/) · [Probar el inicio en otra partida](https://rogermax.github.io/mina-brillante/?ensayo=1) · [Practicar solo el primer nivel](https://rogermax.github.io/mina-brillante/?prueba=guia) · [Probar los poderes de Forja](https://rogermax.github.io/mina-brillante/?prueba=forja)
 
-**Pruebas rápidas de la 4.2** · [Guardián del nivel 20](https://rogermax.github.io/mina-brillante/?prueba=escudo) · [Renacer desde el 51](https://rogermax.github.io/mina-brillante/?prueba=renacer) · [Elegir dificultad y movimientos](https://rogermax.github.io/mina-brillante/?prueba=rescate)
+**Pruebas rápidas de la 4.2.1** · [Guardián del nivel 20](https://rogermax.github.io/mina-brillante/?prueba=escudo) · [Renacer desde el 51](https://rogermax.github.io/mina-brillante/?prueba=renacer) · [Elegir dificultad y movimientos](https://rogermax.github.io/mina-brillante/?prueba=rescate)
 
 Las tres demostraciones usan datos de ejemplo en memoria. Puedes aceptar un renacimiento en la prueba sin cambiar tu partida habitual.
 
-En la **versión 4.2**, toca **Jugar el nivel** para entrar en la mina. Al ganar hay un único botón dorado. Normalmente abre el nivel siguiente. Algunas victorias ofrecen un ejercicio, una mejora o una obra. En ese caso, **Seguir al nivel** permite saltarla sin gastar nada. El saldo y el coste se ven antes de aceptar.
+En la **versión 4.2.1**, toca **Jugar el nivel** para entrar en la mina. Al ganar hay un único botón dorado. Normalmente abre el nivel siguiente. Algunas victorias ofrecen un ejercicio, una mejora o una obra. En ese caso, **Seguir al nivel** permite saltarla sin gastar nada. El saldo y el coste se ven antes de aceptar.
 
 | Al superar | Se abre | Qué aporta a los niveles |
 | --- | --- | --- |
@@ -23,6 +23,8 @@ En la **versión 4.2**, toca **Jugar el nivel** para entrar en la mina. Al ganar
 | 17 | Topo minero | Si tienes 350 monedas y ninguna mascota, puedes adoptar un topo. Rompe hasta dos obstáculos al empezar. |
 | 20 | Estrella | Invierte 6 PE en el árbol y vence al segundo guardián. Con nueve gemas juntas podrás recoger todas las de un color. |
 | 30 | Renacer | Empieza otra mina, gana almas y vuelve con doble fuerza al nivel que dejaste pendiente. |
+
+**Puedes mirar el tablero y salir sin gastar nada.** En la campaña, la primera jugada válida es la que recoge un grupo o activa un poder. Si abandonas a partir de ese momento pierdes una vida y los poderes elegidos. El tutorial inicial y los eventos siguen sin costar vidas.
 
 **Si faltan movimientos**, toca Jugar para ganar más. Cambia la dificultad con − y +. Cada ejercicio conserva los niveles que has desbloqueado. Para elegir otro reto o pagar con monedas, toca **Otro juego o monedas**.
 
@@ -51,11 +53,11 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 ## Construir y publicar la web
 
 ```bash
-python3 fuente/web/build_web.py 4.2      # versión que verá el jugador
+python3 fuente/web/build_web.py 4.2.1    # versión que verá el jugador
 git status --short
 # Revisa los cambios y añade las fuentes modificadas junto con la web generada.
 git add index.html valle.html mina.html sw.js manifest.webmanifest icon-192.png icon-512.png .nojekyll
-git commit -m "Mina Brillante 4.2" && git push origin main
+git commit -m "Mina Brillante 4.2.1" && git push origin main
 ```
 
 `build_web.py` llama a `fuente/build.py` (que junta todo en `fuente/index.html`, ignorado por git), mete las fuentes tipográficas en línea, añade PWA (manifest + `sw.js` red-primero) y escribe el resultado en la raíz. Requiere Python 3 con Pillow (`pip install pillow`).
@@ -253,3 +255,9 @@ Desde la raíz, sirve la web en el puerto 8000. Los recorridos de navegador usan
 - `node fuente/tests/pantallas.cjs 8000` comprueba 14 tamaños, dos escalas de texto, los niveles, la tienda, el tren, las salas y las dificultades de rescate.
 - `VERSION_ANTERIOR=/ruta/a/web-4.1 node fuente/tests/publicacion.cjs` ensaya la actualización con una partida avanzada y un tablero pendiente. `node fuente/tests/offline.cjs 8000` comprueba los recursos del valle y el uso sin conexión.
 - `RAPIDO=1 PROFUNDO=1 node fuente/tests/recorrido.cjs 8000` juega 120 niveles, completa las 24 piezas del tren y tras renacer recorre 60 niveles más. Usa las reglas y los premios reales del juego.
+
+## 4.2.1 · Salir antes de jugar
+
+- La mochila reserva los poderes elegidos hasta la primera jugada válida. Salir antes conserva también la racha y no suma un intento. Los toques inválidos y la ayuda automática del topo no cuentan. Una herramienta no gasta movimientos, pero si se usa una de la mochila se consume.
+- Si una mejora devuelve el movimiento, la jugada cuenta igualmente. Ganar o agotar los movimientos mantiene la devolución habitual de los poderes sin activar.
+- Con el servidor local, `node fuente/tests/salida.cjs 8000` prueba las salidas y las recargas en Chrome. Para WebKit añade `WEBKIT=1`. La prueba `VERSION_ANTERIOR=/ruta/a/web-4.2 node fuente/tests/publicacion.cjs` comprueba también una selección ya cobrada en la versión anterior.

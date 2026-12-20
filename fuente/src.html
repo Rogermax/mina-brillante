@@ -521,7 +521,15 @@ function setScore(v){const e=$('#score');if(!e||!cur)return;e.textContent=fmt(v)
  for(const[id,th]of[['sk2',t[0]],['sk3',t[1]]]){const el=$('#'+id),on=v>=th;if(on&&!el.classList.contains('on')){el.classList.add('on');tone(1175,.15,'triangle',.1);el.animate([{transform:'translate(-50%,-52%) scale(2)'},{transform:'translate(-50%,-52%) scale(1)'}],{duration:450})}else if(!on)el.classList.remove('on')}}
 function ptsPop(x,y,txt,delay=0,cls=''){setTimeout(()=>{const el=document.createElement('div');el.className='ppop '+cls;el.textContent=txt;el.style.left=x+'px';el.style.top=y+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),1050)},delay)}
 function ptsAtCell(i,d,delay){if(cur.lesson&&cur.lesson<=5)return;const b=$('#board').getBoundingClientRect(),[cx,cy]=ctr(i);ptsPop(b.left+cx,b.top+cy,'+'+fmt(d),delay)}
-function retBoost(){if(!cur||!cur.invIds||!cur.invIds.length||!G)return 0;const ids=new Set(cur.invIds);let n=0;for(const c of G.cells)if(c&&c.k==='p'&&ids.has(c.id)){S.bo[c.p.startsWith('dyn')?'dyn':c.p]++;n++}cur.invIds=[];save();return n}
+// Solo las fichas que salieron de la mochila. Los regalos no se acumulan.
+function returnUnusedPowers(){
+ const ids=new Set(cur.invIds),returned=[];
+ for(const c of G.cells)if(c?.k==='p'&&ids.has(c.id)){
+  const id=c.p.startsWith('dyn')?'dyn':c.p;
+  S.bo[id]++;returned.push(id);
+ }
+ return returned;
+}
 const PETS={topo:{n:'Topo minero',ic:'s-topo',p:350,d:'Rompe 2 obstáculos al empezar.'},buho:{n:'Lechuza sabia',ic:'s-buho',p:900,d:'Un cohete cada 6 jugadas.'},dragon:{n:'Dragón',ic:'s-dragon',p:1500,d:'Bomba en niveles difíciles y jefes.'}};
 const FRAMES={base:{n:'Clásico',p:0},oro:{n:'Oro',p:400},cristal:{n:'Cristal',p:600},lava:{n:'Volcán',p:800},campeon:{n:'Campeón',p:-1}};
 const UPS={pico:{n:'Pico de acero',ic:'s-pico',p:700,d:'Golpea 4 casillas vecinas.'},iman:{n:'Imán potente',ic:'s-iman',p:900,d:'Pinta una zona de 5 × 5.'}};
@@ -769,6 +777,8 @@ $('#bQuit').onclick=pauseGame;
 
 /* ---------- end of level ---------- */
 async function endLevel(){
+ // También se puede completar el objetivo con una herramienta sin gastar turnos.
+ beginAttempt();
  if(cur?.k==='e')return seasonFinish();
  if(!G.win&&cur?.lesson===1){
   cur.closed=true;save();
@@ -784,7 +794,7 @@ async function endLevel(){
  if(G.win){cur.settling=true;storeUnusedTools()}
  if(G.win){
   const unlock=openPower(cur.k);if(unlock)giveItem(unlock.id,1);
-  const left=G.moves,back=retBoost();
+  const left=G.moves,back=returnUnusedPowers().length;
   await celebrate(left);
   let rush=left*5;
   const a=G.talents;
@@ -820,9 +830,16 @@ function rememberAttempt(win,left=0){
   pe:Talents.invested(S.talents),tools:cur.bagUsed||0});
 }
 function lose(){
+ if(!G||cur.closed)return;
  rememberAttempt(false);
  if(cur?.k===S.lvl&&G?.over)S.trouble={d:DEP(),k:S.lvl,n:attemptsHere(S.lvl)+1};
- if(cur)cur.closed=true;if(G?.over)storeUnusedTools();const back=retBoost();S.lives=Math.max(0,S.lives-1);regen();S.streak=0;save();backToMap();if(back)setTimeout(()=>bang(`${back} ayuda${back>1?'s':''} sin usar vuelve${back>1?'n':''} a tu mochila`),300)}
+ cur.closed=true;
+ // Al abandonar voluntariamente se gastan los poderes elegidos. Al agotar
+ // los movimientos se siguen recuperando los que quedaron sin activar.
+ if(G.over)storeUnusedTools();
+ const back=G.over?returnUnusedPowers().length:0;
+ S.lives=Math.max(0,S.lives-1);regen();S.streak=0;save();backToMap();
+ if(back)setTimeout(()=>bang(`${back} ayuda${back>1?'s':''} sin usar vuelve${back>1?'n':''} a tu mochila`),300)}
 function backToMap(){G=null;clearTimeout(hintT);$('#play').hidden=true;$('#map').hidden=false;closeSheet();drawMap();scrollCur()}
 
 /* ---------- exercises (instead of ads) ---------- */
@@ -929,7 +946,7 @@ function finishEx(){
 }
 
 /* ---------- v6: niveles sin fin, renacer, maratón, navegación, feedback ---------- */
-const APPV=window.MINA_WEB||'4.2';
+const APPV=window.MINA_WEB||'4.2.1';
 const DEP=()=>Descent.depth(S);
 function goDepth(d){if(d===DEP())return;S.dp=S.dp||{};S.dp[DEP()]={lvl:S.lvl,stars:S.stars,best:S.best||{}};const t=S.dp[d]||{lvl:d===0?Math.max(31,(S.maxLvl||30)+1):31,stars:{},best:{}};
  S.vd=d;S.lvl=t.lvl;S.stars=t.stars;S.best=t.best;save();drawMap();window.scrollTo(0,0);setTimeout(scrollCur,50);bang(d?`Profundidad ${d}`:'Superficie')}
@@ -982,7 +999,7 @@ function marNext(){railwayEarn('wins');const t=++cur.mar.t,left=Math.min(5,G.mov
  G=MINA.newGame(L,{powerTier:availablePowers().length,boosters:po.ini,pow:po.pow,rockMinus:po.rockMinus,bias:po.bias});G.moves=left+L.moves;cur.L=L;lastGoal=null;armed=null;selCell=-1;
  build();applySnap(G.cells,true);hudPlay(0);$('#crackL').innerHTML='';drawIce();idle();$('#helpline').textContent=`Maratón · tramo ${t+1} · récord ${S.marBest||0}`;bang(`¡Tramo ${t+1}!${gift}`,'big');save();hud()}
 function marEnd(){const t=cur.mar.t;if(!t&&!cur.mar.paid){S.coins+=10;cur.mar.paid=true}const rec=t>(S.marBest||0),pe=rec?t-(S.marBest||0):0;if(rec){S.marBest=t;addPE(pe)}save();
- sheet(`<h2>${rec?'¡Nuevo récord!':'Fin del maratón'}</h2><div class="res"><p>Tramos superados: <b>${t}</b></p><p>Récord: <b>${S.marBest||0}</b></p>${t&&!sample?`<p>+${railCount(t,'vía')} para el tren</p>`:''}${pe?`<p>Puntos de esfuerzo: <b>+${pe}</b></p>`:''}<p>Monedas ganadas: <b>${t?t*8:10}</b></p></div>
+ sheet(`<h2>${rec?'¡Nuevo récord!':'Fin del maratón'}</h2><div class="res"><p>Tramos superados: <b>${t}</b></p><p>Récord: <b>${S.marBest||0}</b></p>${t&&!sample?`<p>+${t} ${t===1?'vía':'vías'} para el tren</p>`:''}${pe?`<p>Puntos de esfuerzo: <b>+${pe}</b></p>`:''}<p>Monedas ganadas: <b>${t?t*8:10}</b></p></div>
   ${cur.mar.extra?'':`<button class="btn blue" id="exm">Ganar de 3 a 8 movimientos<small>Un rescate por maratón</small></button>`}<button class="btn" id="end">Terminar</button>`);
  const e=$('#exm');if(e)e.onclick=attemptRescue;
  $('#end').onclick=()=>{closeSheet();backToMap()}}
