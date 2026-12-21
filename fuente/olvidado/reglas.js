@@ -17,11 +17,14 @@ const ORE=(()=>{
   for(const i of rocks(G)){
    const r=G.cells[i];r.hp=r.max=stage.hp||r.hp;
   }
+  if(level.sample!=null)G.goal.r=1;
   G.total=remaining(G);
   return G;
  }
  function strike(G,group,adjacent,hit){
   let energy=power(G.tier);
+  if(G.L.sample!=null){hit(G.L.sample,energy);return}
+  if(G.L.largeGroup&&group.length>=4)energy*=2;
   if(!G.L.lab&&G.L.bonus&&adjacent.size)energy*=2;
   const pool=rocks(G);
   const gap=i=>Math.min(...group.map(j=>distance(G,i,j)));

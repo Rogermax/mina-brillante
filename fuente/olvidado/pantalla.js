@@ -1,5 +1,5 @@
 const params=new URLSearchParams(location.search);
-const lab=params.has('picos')||typeof home==='undefined';
+const lab=params.has('picos');
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -44,12 +44,14 @@ function toolList(){
 const meter=()=>`<div class="oreMeter"><div class="gauge"><i></i></div></div>`;
 function points(){
  const g=game;
+ if(g.L.first)return '';
  return `<div class="status">
  <div class="metric">${icon('ore')}<span>${g.L.lab?'Rocas':'Faltan'}</span><b id="remain">${g.goal.r}</b></div>
  <div class="metric moves"><span>${g.L.lab?'Toques':'Jugadas'}</span><b id="turns">${g.L.lab?g.used:g.moves}</b></div>
  </div>${meter()}`;
 }
 function refreshMeter(){
+ if(game.L.first)return;
  Q('#turns').textContent=game.L.lab?game.used:game.moves;
  Q('#remain').textContent=game.goal.r;
  Q('.gauge i').style.width=(100*ORE.remaining(game)/Math.max(1,game.total))+'%';
@@ -105,8 +107,8 @@ function guide(){
  const g=game;
  if(g.L.lab)return g.used?'Prueba otro pico en la misma veta.':'Toca dos o más gemas iguales juntas.';
  if(g.cells.some(c=>c?.k==='p'))return 'Toca el cohete para barrer una línea.';
- if(g.L.first&&!g.used)return 'Toca uno de los dos rubíes iluminados.';
- if(g.L.first&&g.used===1)return '¡Bien! Ahora busca otro grupo de iguales.';
+ if(g.L.first&&!g.used)return 'Toca un rubí. Dos iguales van juntos.';
+ if(g.L.first&&g.used===1)return '¡Bien! Toca otro grupo de dos o más.';
  return g.L.tip||'Toca dos o más gemas iguales juntas.';
 }
 async function hit(i,keyboard){
@@ -130,7 +132,7 @@ async function hit(i,keyboard){
  else document.querySelectorAll('#board .piece').forEach(el=>el.getAnimations().length&&el.getAnimations().forEach(a=>a.finish()));
  if(g.win){
   const n=prev.filter(r=>r?.k==='r').length;
-  hint(n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
+  hint(g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
   chord();await sleep(motion()?850:650);
  }else{
   const loss=old-ORE.remaining(g);
@@ -144,7 +146,7 @@ async function hit(i,keyboard){
 function loadBoard(){
  const g=game;
  resize.disconnect();
- show('mine',`${header(lab?'Prueba de picos':'El valle olvidado',!lab)}
+ show('mine',`${header(lab?'Prueba de picos':'Galería '+(g.index+1),!lab)}
  <div class="play ${lab?'lab':'level'}">
  <section class="info">
   <h1>${g.L.title}</h1>
@@ -186,4 +188,4 @@ function labFinish(){
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open&&!lab&&game)leaveLevel()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
-if(lab)practice(0);else home();
+if(lab)practice(0);else boot();

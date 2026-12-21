@@ -1,0 +1,108 @@
+/* El valle cuenta la historia. La página conserva un único paso destacado. */
+body[data-scene=valley] #sky,body[data-scene=smith] #sky{
+ background:radial-gradient(ellipse at 48% 20%,#2d4258 0,#111e30 55%,#08141f 94%)}
+.tale{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1.3fr) auto;gap:clamp(10px,2.4dvh,27px);padding:clamp(6px,1.5dvh,15px) 0 clamp(8px,2dvh,22px)}
+.land{min-height:0;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:26px 26px 9px 9px;border:1px solid #e6bf78ab;
+ box-shadow:0 12px 32px #04081173,0 0 0 3px #0f17268c;background:#080e1d;isolation:isolate}
+.land:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,#07091c6e 105%);
+ border:1px solid #efc57947;border-radius:inherit;z-index:2;pointer-events:none}
+.landscape{position:relative;width:100%;height:100%;background:url('@@valle/arte/ruina.webp') 50% 56%/cover}
+.mill,.span{position:absolute;background:url('@@valle/arte/valle.webp') 50% 56%/cover;inset:0;opacity:0;transition:opacity 1.15s ease-in-out}
+.mill{clip-path:polygon(71% 43%,84% 43%,100% 55%,100% 84%,61% 83%,59% 63%)}
+.span{clip-path:polygon(21% 49%,56% 45%,66% 55%,57% 69%,22% 68%)}
+.lit .mill,.crossed .span{opacity:1}
+.land.smith .landscape{background-image:url('@@olvidado/arte/ines.webp');background-position:50% 26%}
+.land:not(.valley) .landscape>*{display:none}
+.land.valley{container-type:size}
+.valley .landscape{position:absolute;top:56%;left:46%;transform:translate(-46%,-56%);width:max(100cqw,150cqh);height:max(66.67cqw,100cqh)}
+.glow{position:absolute;width:18%;height:20%;top:53%;left:66%;background:radial-gradient(closest-side,#ffb34842,transparent);opacity:0}
+.lit .glow{animation:light 3.2s ease-in-out infinite alternate}
+@keyframes light{from{opacity:.5}to{opacity:1}}
+.page,.notice{display:grid;place-items:center;text-align:center;align-content:center;gap:clamp(10px,1.9dvh,22px);
+ width:min(100%,555px);margin:auto}
+.page h1{font-size:clamp(1.46em,min(8.7vw,5.7dvh),2.7em);line-height:1.04}
+.eyebrow{letter-spacing:.13em;color:var(--gold);font-size:.77em;font-weight:700;display:flex;align-items:center;
+ gap:.75em;text-transform:uppercase;line-height:1.12;text-wrap:balance}
+.eyebrow:before,.eyebrow:after{content:'';width:clamp(16px,5.8vw,56px);height:1px;background:linear-gradient(90deg,transparent,#dca053)}
+.eyebrow:after{rotate:180deg}
+.page p,.notice p{max-width:34ch;text-wrap:balance;line-height:1.3;font-size:1.09em}
+.page .warn{font-size:.91em;color:var(--gold)}
+.actions{width:min(440px,100%);display:grid;gap:5px;margin-top:3px}
+.celebrate{font-size:1.29em;font-weight:700;color:var(--gold);padding:12px 0}
+.held,.goods,.goods span,.workbar,.pager{display:flex;align-items:center;justify-content:center;gap:7px;line-height:1.15;font-weight:700}
+.held{font-size:1.06em;color:var(--gold)}
+.held .tool{width:3.3em}
+.info .held{font-size:.96em;text-shadow:0 1px 5px #0b0c21}
+.info .held .tool{width:min(2em,5.5dvh)}
+.goods,.workbar{width:100%;font-size:1.09em;gap:6%}
+.goods{padding:10px 0;background:linear-gradient(90deg,transparent,#030c187d 22%,#030c187d 78%,transparent);color:#ffe5a7}
+.goods .icon{width:1.55em;height:1.55em}
+.workbar{font-size:.95em;gap:10px}
+.workbar meter{flex:1;min-width:40px;height:12px;border:0;border-radius:8px;overflow:hidden;appearance:none;background:#07101d}
+meter::-webkit-meter-bar{height:12px;background:#07101d;border:1px solid #536375;border-radius:8px}
+meter::-webkit-meter-optimum-value{background:linear-gradient(#ffebba,#e49a41)}
+meter::-moz-meter-bar{background:#ffcf74}
+.pager{justify-content:space-between;width:100%;margin:3px 0}
+.pager b{min-height:2.4em;display:grid;place-items:center}
+.pager .round{flex:none}
+button:disabled{opacity:.4;cursor:default}
+#next .icon{transform:scaleX(-1)}
+.valley.arrival .landscape{left:16%;transform:translate(-16%,-56%)}
+.valley.workshop .landscape{left:78%;transform:translate(-78%,-56%)}
+@media(max-width:440px){
+ .large .goods{font-size:.98em;gap:12px}
+ .large .goods span{gap:4px}
+}
+@media(min-aspect-ratio:6/5) and (min-width:500px){
+ .tale{grid-template-columns:52% 1fr;grid-template-rows:minmax(0,1fr);gap:3.5%;align-items:center;padding-block:0}
+ .land{height:min(68dvh,555px);border-radius:24px}
+ .page h1{font-size:clamp(1.6em,4.2vw,2.86em)}
+ .tale .page{gap:clamp(10px,2.4dvh,24px)}
+}
+@media(min-aspect-ratio:6/5) and (max-height:555px){
+ .tale{grid-template-columns:44% 1fr;gap:3%}
+ .land{height:90%}
+ .tale .page{gap:6px}
+ .page h1{font-size:1.3em}
+ .page p,.goods,.workbar,.held{font-size:.91em}
+ .goods{padding:4px 0;gap:13px}
+ .tale .primary{padding-block:7px;min-height:48px;font-size:1.05em}
+ .held .tool{width:2.2em}
+ .eyebrow{letter-spacing:.08em;font-size:.73em}
+ .actions{gap:0;margin:0}
+ .tale .quiet{padding-block:4px}
+}
+@media(max-width:370px),(max-height:655px) and (max-aspect-ratio:6/5){
+ .page{gap:8px}
+ .page p{font-size:.98em}
+ .eyebrow{letter-spacing:.09em}
+ .goods,.large .goods{font-size:.96em;gap:12px;padding:7px 0}
+ .goods span{gap:4px}
+ .held .tool{width:2.45em}
+ .actions{gap:2px}
+ .actions .primary{font-size:1.08em}
+}
+@media(min-aspect-ratio:6/5) and (max-height:385px){
+ .page p,.goods,.workbar,.held{font-size:.86em}
+ .tale .page{gap:5px}
+ .eyebrow{font-size:.7em}
+ .info .held{font-size:.85em}
+ dialog h2{font-size:1.25em}
+ dialog p{font-size:.94em}
+ dialog .quiet{padding-block:2px}
+}
+@media(max-aspect-ratio:6/5){
+ .play.level{grid-template-rows:auto minmax(0,min(100vw,612px)) auto;align-content:center;gap:clamp(7px,3.8dvh,39px)}
+ .level .info{gap:clamp(5px,1.3dvh,14px)}
+ .level .under{align-self:start}
+}
+@media(max-width:355px),(max-height:363px){
+ .large .goods{font-size:.90em;gap:7px;letter-spacing:-.02em}
+ .large .goods span{gap:2px;white-space:nowrap}
+ .large .goods .icon{width:1.35em}
+}
+@media(max-width:355px){
+ .play.level{gap:8px}
+ .level .info{gap:5px}
+ .large .level #hint{font-size:.85em}
+}

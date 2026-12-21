@@ -168,6 +168,114 @@ dialog p strong{color:var(--gold)}
  .picks .tool{width:25px}
  .status{font-size:.8em}
 }
+/* El valle cuenta la historia. La página conserva un único paso destacado. */
+body[data-scene=valley] #sky,body[data-scene=smith] #sky{
+ background:radial-gradient(ellipse at 48% 20%,#2d4258 0,#111e30 55%,#08141f 94%)}
+.tale{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1.3fr) auto;gap:clamp(10px,2.4dvh,27px);padding:clamp(6px,1.5dvh,15px) 0 clamp(8px,2dvh,22px)}
+.land{min-height:0;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:26px 26px 9px 9px;border:1px solid #e6bf78ab;
+ box-shadow:0 12px 32px #04081173,0 0 0 3px #0f17268c;background:#080e1d;isolation:isolate}
+.land:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,#07091c6e 105%);
+ border:1px solid #efc57947;border-radius:inherit;z-index:2;pointer-events:none}
+.landscape{position:relative;width:100%;height:100%;background:url('../fuente/valle/arte/ruina.webp') 50% 56%/cover}
+.mill,.span{position:absolute;background:url('../fuente/valle/arte/valle.webp') 50% 56%/cover;inset:0;opacity:0;transition:opacity 1.15s ease-in-out}
+.mill{clip-path:polygon(71% 43%,84% 43%,100% 55%,100% 84%,61% 83%,59% 63%)}
+.span{clip-path:polygon(21% 49%,56% 45%,66% 55%,57% 69%,22% 68%)}
+.lit .mill,.crossed .span{opacity:1}
+.land.smith .landscape{background-image:url('../fuente/olvidado/arte/ines.webp');background-position:50% 26%}
+.land:not(.valley) .landscape>*{display:none}
+.land.valley{container-type:size}
+.valley .landscape{position:absolute;top:56%;left:46%;transform:translate(-46%,-56%);width:max(100cqw,150cqh);height:max(66.67cqw,100cqh)}
+.glow{position:absolute;width:18%;height:20%;top:53%;left:66%;background:radial-gradient(closest-side,#ffb34842,transparent);opacity:0}
+.lit .glow{animation:light 3.2s ease-in-out infinite alternate}
+@keyframes light{from{opacity:.5}to{opacity:1}}
+.page,.notice{display:grid;place-items:center;text-align:center;align-content:center;gap:clamp(10px,1.9dvh,22px);
+ width:min(100%,555px);margin:auto}
+.page h1{font-size:clamp(1.46em,min(8.7vw,5.7dvh),2.7em);line-height:1.04}
+.eyebrow{letter-spacing:.13em;color:var(--gold);font-size:.77em;font-weight:700;display:flex;align-items:center;
+ gap:.75em;text-transform:uppercase;line-height:1.12;text-wrap:balance}
+.eyebrow:before,.eyebrow:after{content:'';width:clamp(16px,5.8vw,56px);height:1px;background:linear-gradient(90deg,transparent,#dca053)}
+.eyebrow:after{rotate:180deg}
+.page p,.notice p{max-width:34ch;text-wrap:balance;line-height:1.3;font-size:1.09em}
+.page .warn{font-size:.91em;color:var(--gold)}
+.actions{width:min(440px,100%);display:grid;gap:5px;margin-top:3px}
+.celebrate{font-size:1.29em;font-weight:700;color:var(--gold);padding:12px 0}
+.held,.goods,.goods span,.workbar,.pager{display:flex;align-items:center;justify-content:center;gap:7px;line-height:1.15;font-weight:700}
+.held{font-size:1.06em;color:var(--gold)}
+.held .tool{width:3.3em}
+.info .held{font-size:.96em;text-shadow:0 1px 5px #0b0c21}
+.info .held .tool{width:min(2em,5.5dvh)}
+.goods,.workbar{width:100%;font-size:1.09em;gap:6%}
+.goods{padding:10px 0;background:linear-gradient(90deg,transparent,#030c187d 22%,#030c187d 78%,transparent);color:#ffe5a7}
+.goods .icon{width:1.55em;height:1.55em}
+.workbar{font-size:.95em;gap:10px}
+.workbar meter{flex:1;min-width:40px;height:12px;border:0;border-radius:8px;overflow:hidden;appearance:none;background:#07101d}
+meter::-webkit-meter-bar{height:12px;background:#07101d;border:1px solid #536375;border-radius:8px}
+meter::-webkit-meter-optimum-value{background:linear-gradient(#ffebba,#e49a41)}
+meter::-moz-meter-bar{background:#ffcf74}
+.pager{justify-content:space-between;width:100%;margin:3px 0}
+.pager b{min-height:2.4em;display:grid;place-items:center}
+.pager .round{flex:none}
+button:disabled{opacity:.4;cursor:default}
+#next .icon{transform:scaleX(-1)}
+.valley.arrival .landscape{left:16%;transform:translate(-16%,-56%)}
+.valley.workshop .landscape{left:78%;transform:translate(-78%,-56%)}
+@media(max-width:440px){
+ .large .goods{font-size:.98em;gap:12px}
+ .large .goods span{gap:4px}
+}
+@media(min-aspect-ratio:6/5) and (min-width:500px){
+ .tale{grid-template-columns:52% 1fr;grid-template-rows:minmax(0,1fr);gap:3.5%;align-items:center;padding-block:0}
+ .land{height:min(68dvh,555px);border-radius:24px}
+ .page h1{font-size:clamp(1.6em,4.2vw,2.86em)}
+ .tale .page{gap:clamp(10px,2.4dvh,24px)}
+}
+@media(min-aspect-ratio:6/5) and (max-height:555px){
+ .tale{grid-template-columns:44% 1fr;gap:3%}
+ .land{height:90%}
+ .tale .page{gap:6px}
+ .page h1{font-size:1.3em}
+ .page p,.goods,.workbar,.held{font-size:.91em}
+ .goods{padding:4px 0;gap:13px}
+ .tale .primary{padding-block:7px;min-height:48px;font-size:1.05em}
+ .held .tool{width:2.2em}
+ .eyebrow{letter-spacing:.08em;font-size:.73em}
+ .actions{gap:0;margin:0}
+ .tale .quiet{padding-block:4px}
+}
+@media(max-width:370px),(max-height:655px) and (max-aspect-ratio:6/5){
+ .page{gap:8px}
+ .page p{font-size:.98em}
+ .eyebrow{letter-spacing:.09em}
+ .goods,.large .goods{font-size:.96em;gap:12px;padding:7px 0}
+ .goods span{gap:4px}
+ .held .tool{width:2.45em}
+ .actions{gap:2px}
+ .actions .primary{font-size:1.08em}
+}
+@media(min-aspect-ratio:6/5) and (max-height:385px){
+ .page p,.goods,.workbar,.held{font-size:.86em}
+ .tale .page{gap:5px}
+ .eyebrow{font-size:.7em}
+ .info .held{font-size:.85em}
+ dialog h2{font-size:1.25em}
+ dialog p{font-size:.94em}
+ dialog .quiet{padding-block:2px}
+}
+@media(max-aspect-ratio:6/5){
+ .play.level{grid-template-rows:auto minmax(0,min(100vw,612px)) auto;align-content:center;gap:clamp(7px,3.8dvh,39px)}
+ .level .info{gap:clamp(5px,1.3dvh,14px)}
+ .level .under{align-self:start}
+}
+@media(max-width:355px),(max-height:363px){
+ .large .goods{font-size:.90em;gap:7px;letter-spacing:-.02em}
+ .large .goods span{gap:2px;white-space:nowrap}
+ .large .goods .icon{width:1.35em}
+}
+@media(max-width:355px){
+ .play.level{gap:8px}
+ .level .info{gap:5px}
+ .large .level #hint{font-size:.85em}
+}
 </style>
 </head>
 <body>
@@ -597,11 +705,14 @@ const ORE=(()=>{
   for(const i of rocks(G)){
    const r=G.cells[i];r.hp=r.max=stage.hp||r.hp;
   }
+  if(level.sample!=null)G.goal.r=1;
   G.total=remaining(G);
   return G;
  }
  function strike(G,group,adjacent,hit){
   let energy=power(G.tier);
+  if(G.L.sample!=null){hit(G.L.sample,energy);return}
+  if(G.L.largeGroup&&group.length>=4)energy*=2;
   if(!G.L.lab&&G.L.bonus&&adjacent.size)energy*=2;
   const pool=rocks(G);
   const gap=i=>Math.min(...group.map(j=>distance(G,i,j)));
@@ -774,8 +885,189 @@ async function explode(game,frames){
  }
 }
 
+// Cada galería deja sus materiales una sola vez. Las visitas posteriores
+// conservan la herramienta actual y permiten comparar el número de golpes.
+const chapters=[
+ {...ORE.trial,title:'La roca del río',lab:false,first:true,sample:8,loot:[1,2]},
+ {title:'La entrada',seed:90,colors:3,moves:8,loot:[2,3],tip:'Cada grupo golpea una roca.',
+  map:['.....','..1..','.121.','..1..','.....']},
+ {title:'Las dos orillas',seed:231,colors:3,moves:7,bonus:true,loot:[3,3],tip:'Junto a una roca, el golpe vale el doble.',
+  map:['.....','.1.1.','.2.2.','.1.1.','.....']},
+ {title:'El filón de oro',seed:1026,colors:4,moves:8,bonus:true,loot:[3,4],tip:'Busca grupos que toquen una roca.',
+  map:['......','.11...','..22..','..22..','...11.','......']},
+ {title:'Las tres columnas',seed:319,colors:4,moves:9,largeGroup:true,loot:[3,5],tip:'Un grupo de 4 o más golpea el doble.',
+  map:['......','.1.1..','.2.2..','.2.2..','..2...','......']},
+ {title:'Los cimientos',seed:819,colors:4,moves:9,bonus:true,loot:[4,7],tip:'Junto a una roca, el golpe vale el doble.',
+  map:['......','..22..','.2..2.','.2..2.','..22..','......']},
+ {...ORE.trial,title:'La roca del río',lab:false,moves:8,loot:[0,12],tip:'¡El pico de piedra golpea el triple!'}
+];
+const storeName='mb-olvidado-v1';
+const workshop=6;
+let S=null,lastSave=null,volatile=false;
+function boot(){
+ let source;
+ try{lastSave=localStorage.getItem(storeName);source=JSON.parse(lastSave)}catch{volatile=true}
+ S={version:1,done:0,coins:0,stone:0,wood:0,restored:false,tier:0,records:{},active:null,
+    large:false,sound:true};
+ if(source?.version===1&&Number.isInteger(source.done)&&source.done>=0){
+  if(source.done>chapters.length){return incompatible()}
+  Object.assign(S,source);
+ }else if(lastSave){return incompatible()}
+ large=!!S.large;enabled=!!S.sound;
+ document.body.classList.toggle('large',large);
+ if(S.active){
+  const g=MINA.resume(S.active);
+  if(g&&chapters[g.index]&&g.index<=S.done&&g.tier===S.tier){
+   game=g;game.L={...game.L,...chapters[g.index]};
+   loadBoard();if(g.over)finishTurn();return;
+  }
+  S.active=null;
+ }
+ home();
+}
+function incompatible(){
+ show('mine',`<div class="notice"><h1>Tu partida sigue guardada</h1>
+ <p>Vuelve a abrir la prueba con conexión para cargar la última versión.</p>
+ ${mainButton('refresh','Actualizar')}</div>`);
+ on('#refresh',()=>location.reload());
+}
+function writeSave(){
+ if(volatile)return;
+ try{
+  if(lastSave!==localStorage.getItem(storeName)){location.reload();return}
+  const value=JSON.stringify(S);localStorage.setItem(storeName,value);lastSave=value;
+ }catch{volatile=true;live('No se puede guardar en este navegador.')}
+}
+function preferences(){S.sound=enabled;S.large=large;writeSave()}
+function saveTurn(){S.active=MINA.snapshot(game);writeSave()}
+function clearTurn(){game=null;S.active=null;writeSave()}
+function levelIntro(){
+ return `<div class="held">${tool(game.tier)}<span>Pico de ${ORE.tools[game.tier].toLowerCase()}</span></div>`;
+}
+function mine(i){
+ if(busy||!chapters[i]||i>S.done||i===workshop&&!S.tier)return;
+ game=ORE.create(chapters[i],S.tier);game.index=i;loadBoard();
+}
+function leaveLevel(){
+ if(busy||dialog.open||!game)return;
+ if(!game.used){game=null;home();return}
+ const resume=()=>{close();cue()};
+ sheet('¿Volver al valle?',`<p>Al volver empezarás esta galería desde el principio. Conservas tus materiales.</p>
+ ${mainButton('stay','Seguir jugando')}${mainButton('leave','Volver al valle','quiet')}`,resume);
+ on('#stay',resume);on('#leave',()=>{clearTurn();home()});
+}
+function mats(stone,coins,plus=false){
+ const show=(symbol,n,word)=>`<span>${icon(symbol)}${plus?'+':''}${n} ${word}</span>`;
+ return `<div class="goods">${stone?show('ore',stone,stone===1?'piedra':'piedras'):''}${coins?show('i-coin',coins,'de oro'):''}</div>`;
+}
+function progress(){
+ return `<div class="workbar"><span>Taller</span><meter min="0" max="16" value="${S.stone}"></meter><span>${S.stone} de 16</span></div>`;
+}
+function replay(i,previous,used){
+ sheet('¡Galería despejada!',`<div class="prize">${tool(S.tier)}</div>
+  <p>${one(used,'golpe')} con el pico de ${ORE.tools[S.tier].toLowerCase()}.${previous&&previous!==used?' Tu primera vez, '+one(previous,'golpe')+'.':''}</p>
+  ${mainButton('continue','Volver al valle')}${mainButton('retry','Repetir','quiet')}`,home);
+ on('#continue',home);on('#retry',()=>mine(i));
+}
+function retryMine(){const i=game.index;clearTurn();mine(i)}
+function missed(){
+ const back=()=>{clearTurn();home()};
+ sheet('Queda poco',`<p>${game.L.tip}</p>${mainButton('retry','Volver a intentar')}
+ ${mainButton('leave','Volver al valle','quiet')}`,back);
+ on('#retry',retryMine);on('#leave',back);
+}
+function finishTurn(){
+ if(!game?.over)return;
+ if(!game.win)return missed();
+ const {index:i,used,L}=game;
+ if(i<S.done){
+  clearTurn();return replay(i,S.records[i],used);
+ }
+ const [stone,coins]=L.loot;
+ S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
+ clearTurn();
+ const ready=S.done===workshop,first=i===0,river=i===workshop;
+ const label=ready?'Ir al taller':river?'Ver el camino':first?'Buscar piedra':'Galería '+(S.done+1);
+ const next=()=>ready||river?home():mine(S.done);
+ sheet(first?'¡Tu primera piedra!':ready?'¡Ya tienes todo!':river?'¡Camino abierto!':'¡Galería superada!',
+  `${mats(stone,coins,true)}${first?'<p>La roca aún tapa el camino. Repara el taller para conseguir un pico mejor.</p>':
+   ready?'<p>Ya puedes reparar el taller.</p>':river?'<p>Has atravesado la roca del río en <strong>'+one(used,'golpe')+'</strong>.</p>':progress()}
+  ${mainButton('continue',label)}${ready||river?'':mainButton('valley','Volver al valle','quiet')}`,home);
+ on('#continue',next);on('#valley',home);
+}
+function view(kind){
+ return `<div class="land ${kind} ${!S.done?'arrival':S.done<=workshop?'workshop':''}" aria-hidden="true"><div class="landscape ${S.restored?'lit':''} ${S.bridge?'crossed':''}">
+  <div class="mill"></div><div class="span"></div><i class="glow"></i>
+ </div></div>`;
+}
+function story({kind='valley',kicker,title,words='',extra='',action,start,other='',alt}){
+ resize.disconnect();
+ show(kind,`${header('Mina Brillante')}<div class="tale">
+  ${view(kind)}<section class="page">
+  <div class="eyebrow">${kicker}</div>
+  <h1>${title}</h1>${words?'<p>'+words+'</p>':''}${extra}
+  <div class="actions">${mainButton('start',action)}${other?mainButton('more',other,'quiet'):''}</div>
+  ${volatile?'<p class="warn">En este navegador la partida no se guarda.</p>':''}
+  </section></div>`);
+ on('#start',()=>{if(!busy)start()});on('#more',()=>{if(!busy)alt()});live(title);
+}
+function gallery(){
+ let i=S.done-1;
+ function choose(){
+  sheet('Volver a la mina',`<p>Juega con tu pico de ${ORE.tools[S.tier].toLowerCase()}. Los premios ya son tuyos.</p>
+  <div class="pager">
+   <button id="prev" class="round" aria-label="Anterior" ${i===0?'disabled':''}>${icon('i-back')}</button>
+   <b>${i+1} · ${chapters[i].title}</b>
+   <button id="next" class="round" aria-label="Siguiente" ${i===S.done-1?'disabled':''}>${icon('i-back')}</button>
+  </div>${mainButton('again','Jugar de nuevo')}${mainButton('cancel','Volver','quiet')}`,close);
+  on('#again',()=>mine(i));on('#cancel',close);
+  on('#prev',()=>{i--;choose()});on('#next',()=>{i++;choose()});
+ }
+ choose();
+}
+async function build(){
+ if(S.restored||S.done!==workshop||S.stone<16||S.coins<24)return;
+ busy=true;S.stone-=16;S.coins-=24;S.restored=true;writeSave();
+ await reveal('.mill','lit','¡El taller vuelve a la vida!');
+ busy=false;home();
+}
+async function reveal(sel,cls,text){
+ Q('.actions').innerHTML=`<div class="celebrate">${text}</div>`;live(text);
+ const el=Q(sel);thud(0);await sleep(210);
+ thud(1);Q('.landscape').classList.add(cls);sparks(sel==='.mill'?Q('.glow'):el,['#ffe692','#ffa745','#fff9cd'],40,1.45);
+ await sleep(520);chord();await sleep(1070);
+}
+function takePick(){
+ if(!S.restored||S.tier)return;
+ S.tier=1;writeSave();forgeNote(1);home();
+ sparks(Q('.held .tool'),['#ffe295','#fffcda','#efa647']);
+}
+function home(){
+ game=null;resize.disconnect();
+ if(!S.done)return story({kicker:'Capítulo I',title:'El valle olvidado',
+  words:'La mina lleva años cerrada. Tienes un pico de madera y un camino por abrir.',
+  action:'Entrar en la mina',start:()=>mine(0)});
+ if(S.done<workshop)return story({kicker:'El valle olvidado',title:'El viejo taller',
+  words:'Consigue piedra y oro para reparar el taller.',extra:mats(S.stone,S.coins)+progress(),
+  action:'Jugar la galería '+(S.done+1),start:()=>mine(S.done)});
+ if(!S.restored)return story({kicker:'El valle olvidado',title:'El viejo taller',
+  words:'Usa lo que has reunido para encender la fragua.',extra:mats(16,24),action:'Reparar el taller',start:build});
+ if(!S.tier)return story({kind:'smith',kicker:'Inés · Herrera',title:'¡Gracias por el taller!',
+  words:'«Este pico de piedra golpea el triple. Ahora podrás abrir el camino del río».',
+  action:'Recoger el pico',start:takePick});
+ if(S.done===workshop)return story({kicker:'El taller reconstruido',title:'La roca del río',
+  words:'Vuelve a la primera roca y prueba tu nuevo pico.',extra:`<div class="held">${tool(1)} Pico de piedra</div>`,
+  action:'Abrir el camino',start:()=>mine(workshop)});
+ onward();
+}
+function onward(){
+ story({kicker:'Fin del primer capítulo',title:'Al otro lado del río',
+  words:'El taller vuelve a tener luz. Inés ya prepara tu primera clase.',
+  action:'Repetir una galería',start:gallery});
+}
+
 const params=new URLSearchParams(location.search);
-const lab=params.has('picos')||typeof home==='undefined';
+const lab=params.has('picos');
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -820,12 +1112,14 @@ function toolList(){
 const meter=()=>`<div class="oreMeter"><div class="gauge"><i></i></div></div>`;
 function points(){
  const g=game;
+ if(g.L.first)return '';
  return `<div class="status">
  <div class="metric">${icon('ore')}<span>${g.L.lab?'Rocas':'Faltan'}</span><b id="remain">${g.goal.r}</b></div>
  <div class="metric moves"><span>${g.L.lab?'Toques':'Jugadas'}</span><b id="turns">${g.L.lab?g.used:g.moves}</b></div>
  </div>${meter()}`;
 }
 function refreshMeter(){
+ if(game.L.first)return;
  Q('#turns').textContent=game.L.lab?game.used:game.moves;
  Q('#remain').textContent=game.goal.r;
  Q('.gauge i').style.width=(100*ORE.remaining(game)/Math.max(1,game.total))+'%';
@@ -881,8 +1175,8 @@ function guide(){
  const g=game;
  if(g.L.lab)return g.used?'Prueba otro pico en la misma veta.':'Toca dos o más gemas iguales juntas.';
  if(g.cells.some(c=>c?.k==='p'))return 'Toca el cohete para barrer una línea.';
- if(g.L.first&&!g.used)return 'Toca uno de los dos rubíes iluminados.';
- if(g.L.first&&g.used===1)return '¡Bien! Ahora busca otro grupo de iguales.';
+ if(g.L.first&&!g.used)return 'Toca un rubí. Dos iguales van juntos.';
+ if(g.L.first&&g.used===1)return '¡Bien! Toca otro grupo de dos o más.';
  return g.L.tip||'Toca dos o más gemas iguales juntas.';
 }
 async function hit(i,keyboard){
@@ -906,7 +1200,7 @@ async function hit(i,keyboard){
  else document.querySelectorAll('#board .piece').forEach(el=>el.getAnimations().length&&el.getAnimations().forEach(a=>a.finish()));
  if(g.win){
   const n=prev.filter(r=>r?.k==='r').length;
-  hint(n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
+  hint(g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
   chord();await sleep(motion()?850:650);
  }else{
   const loss=old-ORE.remaining(g);
@@ -920,7 +1214,7 @@ async function hit(i,keyboard){
 function loadBoard(){
  const g=game;
  resize.disconnect();
- show('mine',`${header(lab?'Prueba de picos':'El valle olvidado',!lab)}
+ show('mine',`${header(lab?'Prueba de picos':'Galería '+(g.index+1),!lab)}
  <div class="play ${lab?'lab':'level'}">
  <section class="info">
   <h1>${g.L.title}</h1>
@@ -962,7 +1256,7 @@ function labFinish(){
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open&&!lab&&game)leaveLevel()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
-if(lab)practice(0);else home();
+if(lab)practice(0);else boot();
 
 </script>
 </body></html>

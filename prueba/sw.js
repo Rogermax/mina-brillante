@@ -1,8 +1,8 @@
 // Controla solo /prueba/. Ni el nombre de caché ni las claves de guardado
 // coinciden con las de los niveles habituales.
-const base=self.registration.scope,group='mb-olvidado-',version=group+'2506cf2f4899';
+const base=self.registration.scope,group='mb-olvidado-',version=group+'4496f7013c8d';
 const app=new URL('index.html',base).href;
-const pictures=new Set(["../fuente/caverna.webp", "../fuente/panorama.webp"].map(path=>new URL(path,base).href));
+const pictures=new Set(["../fuente/caverna.webp", "../fuente/olvidado/arte/ines.webp", "../fuente/panorama.webp", "../fuente/valle/arte/ruina.webp", "../fuente/valle/arte/valle.webp"].map(path=>new URL(path,base).href));
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(version);
  await c.addAll([app,...pictures].map(path=>new Request(path,{cache:'reload'})));

@@ -1,0 +1,180 @@
+// Cada galería deja sus materiales una sola vez. Las visitas posteriores
+// conservan la herramienta actual y permiten comparar el número de golpes.
+const chapters=[
+ {...ORE.trial,title:'La roca del río',lab:false,first:true,sample:8,loot:[1,2]},
+ {title:'La entrada',seed:90,colors:3,moves:8,loot:[2,3],tip:'Cada grupo golpea una roca.',
+  map:['.....','..1..','.121.','..1..','.....']},
+ {title:'Las dos orillas',seed:231,colors:3,moves:7,bonus:true,loot:[3,3],tip:'Junto a una roca, el golpe vale el doble.',
+  map:['.....','.1.1.','.2.2.','.1.1.','.....']},
+ {title:'El filón de oro',seed:1026,colors:4,moves:8,bonus:true,loot:[3,4],tip:'Busca grupos que toquen una roca.',
+  map:['......','.11...','..22..','..22..','...11.','......']},
+ {title:'Las tres columnas',seed:319,colors:4,moves:9,largeGroup:true,loot:[3,5],tip:'Un grupo de 4 o más golpea el doble.',
+  map:['......','.1.1..','.2.2..','.2.2..','..2...','......']},
+ {title:'Los cimientos',seed:819,colors:4,moves:9,bonus:true,loot:[4,7],tip:'Junto a una roca, el golpe vale el doble.',
+  map:['......','..22..','.2..2.','.2..2.','..22..','......']},
+ {...ORE.trial,title:'La roca del río',lab:false,moves:8,loot:[0,12],tip:'¡El pico de piedra golpea el triple!'}
+];
+const storeName='mb-olvidado-v1';
+const workshop=6;
+let S=null,lastSave=null,volatile=false;
+function boot(){
+ let source;
+ try{lastSave=localStorage.getItem(storeName);source=JSON.parse(lastSave)}catch{volatile=true}
+ S={version:1,done:0,coins:0,stone:0,wood:0,restored:false,tier:0,records:{},active:null,
+    large:false,sound:true};
+ if(source?.version===1&&Number.isInteger(source.done)&&source.done>=0){
+  if(source.done>chapters.length){return incompatible()}
+  Object.assign(S,source);
+ }else if(lastSave){return incompatible()}
+ large=!!S.large;enabled=!!S.sound;
+ document.body.classList.toggle('large',large);
+ if(S.active){
+  const g=MINA.resume(S.active);
+  if(g&&chapters[g.index]&&g.index<=S.done&&g.tier===S.tier){
+   game=g;game.L={...game.L,...chapters[g.index]};
+   loadBoard();if(g.over)finishTurn();return;
+  }
+  S.active=null;
+ }
+ home();
+}
+function incompatible(){
+ show('mine',`<div class="notice"><h1>Tu partida sigue guardada</h1>
+ <p>Vuelve a abrir la prueba con conexión para cargar la última versión.</p>
+ ${mainButton('refresh','Actualizar')}</div>`);
+ on('#refresh',()=>location.reload());
+}
+function writeSave(){
+ if(volatile)return;
+ try{
+  if(lastSave!==localStorage.getItem(storeName)){location.reload();return}
+  const value=JSON.stringify(S);localStorage.setItem(storeName,value);lastSave=value;
+ }catch{volatile=true;live('No se puede guardar en este navegador.')}
+}
+function preferences(){S.sound=enabled;S.large=large;writeSave()}
+function saveTurn(){S.active=MINA.snapshot(game);writeSave()}
+function clearTurn(){game=null;S.active=null;writeSave()}
+function levelIntro(){
+ return `<div class="held">${tool(game.tier)}<span>Pico de ${ORE.tools[game.tier].toLowerCase()}</span></div>`;
+}
+function mine(i){
+ if(busy||!chapters[i]||i>S.done||i===workshop&&!S.tier)return;
+ game=ORE.create(chapters[i],S.tier);game.index=i;loadBoard();
+}
+function leaveLevel(){
+ if(busy||dialog.open||!game)return;
+ if(!game.used){game=null;home();return}
+ const resume=()=>{close();cue()};
+ sheet('¿Volver al valle?',`<p>Al volver empezarás esta galería desde el principio. Conservas tus materiales.</p>
+ ${mainButton('stay','Seguir jugando')}${mainButton('leave','Volver al valle','quiet')}`,resume);
+ on('#stay',resume);on('#leave',()=>{clearTurn();home()});
+}
+function mats(stone,coins,plus=false){
+ const show=(symbol,n,word)=>`<span>${icon(symbol)}${plus?'+':''}${n} ${word}</span>`;
+ return `<div class="goods">${stone?show('ore',stone,stone===1?'piedra':'piedras'):''}${coins?show('i-coin',coins,'de oro'):''}</div>`;
+}
+function progress(){
+ return `<div class="workbar"><span>Taller</span><meter min="0" max="16" value="${S.stone}"></meter><span>${S.stone} de 16</span></div>`;
+}
+function replay(i,previous,used){
+ sheet('¡Galería despejada!',`<div class="prize">${tool(S.tier)}</div>
+  <p>${one(used,'golpe')} con el pico de ${ORE.tools[S.tier].toLowerCase()}.${previous&&previous!==used?' Tu primera vez, '+one(previous,'golpe')+'.':''}</p>
+  ${mainButton('continue','Volver al valle')}${mainButton('retry','Repetir','quiet')}`,home);
+ on('#continue',home);on('#retry',()=>mine(i));
+}
+function retryMine(){const i=game.index;clearTurn();mine(i)}
+function missed(){
+ const back=()=>{clearTurn();home()};
+ sheet('Queda poco',`<p>${game.L.tip}</p>${mainButton('retry','Volver a intentar')}
+ ${mainButton('leave','Volver al valle','quiet')}`,back);
+ on('#retry',retryMine);on('#leave',back);
+}
+function finishTurn(){
+ if(!game?.over)return;
+ if(!game.win)return missed();
+ const {index:i,used,L}=game;
+ if(i<S.done){
+  clearTurn();return replay(i,S.records[i],used);
+ }
+ const [stone,coins]=L.loot;
+ S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
+ clearTurn();
+ const ready=S.done===workshop,first=i===0,river=i===workshop;
+ const label=ready?'Ir al taller':river?'Ver el camino':first?'Buscar piedra':'Galería '+(S.done+1);
+ const next=()=>ready||river?home():mine(S.done);
+ sheet(first?'¡Tu primera piedra!':ready?'¡Ya tienes todo!':river?'¡Camino abierto!':'¡Galería superada!',
+  `${mats(stone,coins,true)}${first?'<p>La roca aún tapa el camino. Repara el taller para conseguir un pico mejor.</p>':
+   ready?'<p>Ya puedes reparar el taller.</p>':river?'<p>Has atravesado la roca del río en <strong>'+one(used,'golpe')+'</strong>.</p>':progress()}
+  ${mainButton('continue',label)}${ready||river?'':mainButton('valley','Volver al valle','quiet')}`,home);
+ on('#continue',next);on('#valley',home);
+}
+function view(kind){
+ return `<div class="land ${kind} ${!S.done?'arrival':S.done<=workshop?'workshop':''}" aria-hidden="true"><div class="landscape ${S.restored?'lit':''} ${S.bridge?'crossed':''}">
+  <div class="mill"></div><div class="span"></div><i class="glow"></i>
+ </div></div>`;
+}
+function story({kind='valley',kicker,title,words='',extra='',action,start,other='',alt}){
+ resize.disconnect();
+ show(kind,`${header('Mina Brillante')}<div class="tale">
+  ${view(kind)}<section class="page">
+  <div class="eyebrow">${kicker}</div>
+  <h1>${title}</h1>${words?'<p>'+words+'</p>':''}${extra}
+  <div class="actions">${mainButton('start',action)}${other?mainButton('more',other,'quiet'):''}</div>
+  ${volatile?'<p class="warn">En este navegador la partida no se guarda.</p>':''}
+  </section></div>`);
+ on('#start',()=>{if(!busy)start()});on('#more',()=>{if(!busy)alt()});live(title);
+}
+function gallery(){
+ let i=S.done-1;
+ function choose(){
+  sheet('Volver a la mina',`<p>Juega con tu pico de ${ORE.tools[S.tier].toLowerCase()}. Los premios ya son tuyos.</p>
+  <div class="pager">
+   <button id="prev" class="round" aria-label="Anterior" ${i===0?'disabled':''}>${icon('i-back')}</button>
+   <b>${i+1} · ${chapters[i].title}</b>
+   <button id="next" class="round" aria-label="Siguiente" ${i===S.done-1?'disabled':''}>${icon('i-back')}</button>
+  </div>${mainButton('again','Jugar de nuevo')}${mainButton('cancel','Volver','quiet')}`,close);
+  on('#again',()=>mine(i));on('#cancel',close);
+  on('#prev',()=>{i--;choose()});on('#next',()=>{i++;choose()});
+ }
+ choose();
+}
+async function build(){
+ if(S.restored||S.done!==workshop||S.stone<16||S.coins<24)return;
+ busy=true;S.stone-=16;S.coins-=24;S.restored=true;writeSave();
+ await reveal('.mill','lit','¡El taller vuelve a la vida!');
+ busy=false;home();
+}
+async function reveal(sel,cls,text){
+ Q('.actions').innerHTML=`<div class="celebrate">${text}</div>`;live(text);
+ const el=Q(sel);thud(0);await sleep(210);
+ thud(1);Q('.landscape').classList.add(cls);sparks(sel==='.mill'?Q('.glow'):el,['#ffe692','#ffa745','#fff9cd'],40,1.45);
+ await sleep(520);chord();await sleep(1070);
+}
+function takePick(){
+ if(!S.restored||S.tier)return;
+ S.tier=1;writeSave();forgeNote(1);home();
+ sparks(Q('.held .tool'),['#ffe295','#fffcda','#efa647']);
+}
+function home(){
+ game=null;resize.disconnect();
+ if(!S.done)return story({kicker:'Capítulo I',title:'El valle olvidado',
+  words:'La mina lleva años cerrada. Tienes un pico de madera y un camino por abrir.',
+  action:'Entrar en la mina',start:()=>mine(0)});
+ if(S.done<workshop)return story({kicker:'El valle olvidado',title:'El viejo taller',
+  words:'Consigue piedra y oro para reparar el taller.',extra:mats(S.stone,S.coins)+progress(),
+  action:'Jugar la galería '+(S.done+1),start:()=>mine(S.done)});
+ if(!S.restored)return story({kicker:'El valle olvidado',title:'El viejo taller',
+  words:'Usa lo que has reunido para encender la fragua.',extra:mats(16,24),action:'Reparar el taller',start:build});
+ if(!S.tier)return story({kind:'smith',kicker:'Inés · Herrera',title:'¡Gracias por el taller!',
+  words:'«Este pico de piedra golpea el triple. Ahora podrás abrir el camino del río».',
+  action:'Recoger el pico',start:takePick});
+ if(S.done===workshop)return story({kicker:'El taller reconstruido',title:'La roca del río',
+  words:'Vuelve a la primera roca y prueba tu nuevo pico.',extra:`<div class="held">${tool(1)} Pico de piedra</div>`,
+  action:'Abrir el camino',start:()=>mine(workshop)});
+ onward();
+}
+function onward(){
+ story({kicker:'Fin del primer capítulo',title:'Al otro lado del río',
+  words:'El taller vuelve a tener luz. Inés ya prepara tu primera clase.',
+  action:'Repetir una galería',start:gallery});
+}
