@@ -1,0 +1,189 @@
+const params=new URLSearchParams(location.search);
+const lab=params.has('picos')||typeof home==='undefined';
+let game=null,busy=false,hintTimer=0,large=false;
+const live=text=>Q('#announce').textContent=text;
+const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
+const one=(n,w,m=w+'s')=>n+' '+(n===1?w:m);
+function close(){if(dialog.open)dialog.close();dialog.innerHTML=''}
+function sheet(title,content,back){
+ clearTimeout(hintTimer);dialog.innerHTML=`<h2 id="modalName">${title}</h2>${content}`;
+ dialog.oncancel=e=>{e.preventDefault();if(!busy&&back)back()};
+ if(!dialog.open)dialog.showModal();
+}
+const mainButton=(id,label,cls='primary')=>`<button class="${cls}" id="${id}">${label}</button>`;
+const soundIcon=()=>icon(enabled?'i-sound':'i-mute');
+function header(title,goBack=false){
+ return `<header class="bar">${goBack?`<button aria-label="Salir del nivel" class="round" id="back">${icon('i-back')}</button>`:icon('i-compass','brand')}
+ <span>${title}</span>
+ <button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
+ <button class="round" aria-label="Sonido" aria-pressed="${enabled}" id="sound">${soundIcon()}</button></header>`;
+}
+function show(scene,html){
+ clearTimeout(hintTimer);close();document.body.dataset.scene=scene;
+ root.innerHTML=html;
+ on('#sound',()=>{
+  enabled=!enabled;unlock();Q('#sound').innerHTML=soundIcon();Q('#sound').setAttribute('aria-pressed',String(enabled));
+  if(enabled)chord([440,660]);if(!lab)preferences();
+ });
+ on('#fontSize',()=>{
+  large=!large;document.body.classList.toggle('large',large);Q('#fontSize').setAttribute('aria-pressed',String(large));fit();
+  if(!lab)preferences();
+ });
+}
+function fit(){
+ const area=Q('.grid-space'),tray=Q('.tray');if(!area||!tray)return;
+ const s=Math.floor(Math.min(area.clientWidth,area.clientHeight,592));
+ if(s>6)tray.style.height=tray.style.width=(s-6)+'px';
+}
+const resize=new ResizeObserver(()=>fit());
+window.addEventListener('resize',fit);
+function toolList(){
+ return `<div class="picks" role="group" aria-label="Elige un pico. Cada cambio restaura la veta.">${ORE.tools.map((m,i)=>`<button data-pick="${i}" aria-pressed="${game.tier===i}">
+ ${tool(i)}<span>${m}</span></button>`).join('')}</div>`;
+}
+const meter=()=>`<div class="oreMeter"><div class="gauge"><i></i></div></div>`;
+function points(){
+ const g=game;
+ return `<div class="status">
+ <div class="metric">${icon('ore')}<span>${g.L.lab?'Rocas':'Faltan'}</span><b id="remain">${g.goal.r}</b></div>
+ <div class="metric moves"><span>${g.L.lab?'Toques':'Jugadas'}</span><b id="turns">${g.L.lab?g.used:g.moves}</b></div>
+ </div>${meter()}`;
+}
+function refreshMeter(){
+ Q('#turns').textContent=game.L.lab?game.used:game.moves;
+ Q('#remain').textContent=game.goal.r;
+ Q('.gauge i').style.width=(100*ORE.remaining(game)/Math.max(1,game.total))+'%';
+ Q('.moves').classList.toggle('low',!game.L.lab&&game.moves<=3&&!game.win);
+}
+function badge(c){
+ if(c.k==='r')return `<svg class="ore piece" aria-hidden="true"><use href="#ore"/>${c.hp<c.max?'<use href="#crack"/>':''}</svg>`;
+ if(c.k==='p')return icon('i-rocket','piece '+c.p);
+ return icon('cielo-g'+c.c,'piece gem');
+}
+function pieceName(c,i,groups){
+ if(c.k==='r')return 'Roca, resistencia '+c.hp;
+ if(c.k==='p')return c.p==='dynH'?'Cohete horizontal':'Cohete vertical';
+ return ORE.gems[c.c]+(groups.get(i)?', grupo de '+groups.get(i):', sin grupo');
+}
+function grid(previous,focus=-1){
+ const g=game,board=Q('#board'),positions=new Map(),groups=new Map();
+ if(previous)previous.forEach((v,i)=>{if(v)positions.set(v.id,i)});
+ for(const c of MINA.candidates(g))if(c.grp)for(const i of c.grp)groups.set(i,c.grp.length);
+ board.style.setProperty('--cols',g.W);
+ board.innerHTML=g.cells.map((c,i)=>{
+  if(!c)return '<div></div>';
+  return `<button type="button" class="square ${(Math.floor(i/g.W)+i)%2?'light':''}" data-tile="${i}" aria-label="${pieceName(c,i,groups)}">${badge(c)}</button>`;
+ }).join('');
+ if(focus>=0)tile(focus)?.focus({preventScroll:true});
+ if(previous&&motion()){
+  g.cells.forEach((v,i)=>{
+   if(!v)return;
+   const prev=positions.get(v.id);
+   if(prev===i)return;
+   const el=tile(i).firstElementChild,delta=prev==null?Math.floor(i/g.W)+1:(i-prev)/g.W;
+   const y=-Math.min(5,delta)*100;
+   el.animate([{transform:'translateY('+y+'%)',opacity:prev==null?0:1},
+    {transform:'translateY(5%)',opacity:1,offset:.81},{transform:'translateY(0%)'}],
+    {duration:185+Math.min(155,35*delta),easing:'cubic-bezier(.4,.02,.58,1)'});
+  });
+ }
+}
+function hint(text){
+ const h=Q('#hint');if(h&&text!==h.textContent){h.textContent=text;live(text)}
+}
+function cue(now=false){
+ clearTimeout(hintTimer);
+ const g=game;
+ const pulse=()=>{
+  if(game!==g||!g||busy||dialog.open||g.over)return;
+  const sel=g.L.first&&!g.used?[0,1]:ORE.suggest(g);
+  sel.forEach(i=>tile(i)?.classList.add('cue'));
+ };
+ if(now)pulse();else hintTimer=setTimeout(pulse,6200);
+}
+function guide(){
+ const g=game;
+ if(g.L.lab)return g.used?'Prueba otro pico en la misma veta.':'Toca dos o más gemas iguales juntas.';
+ if(g.cells.some(c=>c?.k==='p'))return 'Toca el cohete para barrer una línea.';
+ if(g.L.first&&!g.used)return 'Toca uno de los dos rubíes iluminados.';
+ if(g.L.first&&g.used===1)return '¡Bien! Ahora busca otro grupo de iguales.';
+ return g.L.tip||'Toca dos o más gemas iguales juntas.';
+}
+async function hit(i,keyboard){
+ if(!game||busy||game.over||dialog.open)return;
+ const g=game,prev=g.cells.slice(),c=g.cells[i],old=ORE.remaining(g);
+ if(g.L.first&&!g.used&&i!==0&&i!==1){hint(guide());return}
+ const frames=ORE.tap(g,i);
+ if(!frames){
+  hint(c?.k==='g'?'Está sola. Toca un grupo de iguales.':'Golpea la roca tocando un grupo de gemas.');
+  tone(175,.1,.047);
+  if(motion())tile(i)?.firstElementChild?.animate([{translate:'-3px'},{translate:'3px'},{translate:'0px'}],{duration:175});
+  cue(true);return;
+ }
+ busy=true;clearTimeout(hintTimer);
+ document.querySelectorAll('.cue').forEach(el=>el.classList.remove('cue'));
+ if(!lab)saveTurn();
+ await explode(g,frames);
+ if(game!==g)return;
+ refreshMeter();
+ if(!g.win)grid(prev,keyboard?i:-1);
+ else document.querySelectorAll('#board .piece').forEach(el=>el.getAnimations().length&&el.getAnimations().forEach(a=>a.finish()));
+ if(g.win){
+  const n=prev.filter(r=>r?.k==='r').length;
+  hint(n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
+  chord();await sleep(motion()?850:650);
+ }else{
+  const loss=old-ORE.remaining(g);
+  hint(g.L.lab&&loss>1?'¡Qué golpe! '+loss+' puntos de fuerza.':guide());
+  await sleep(motion()?215:90);
+ }
+ busy=false;
+ if(g.over)return lab?labFinish():finishTurn();
+ cue();
+}
+function loadBoard(){
+ const g=game;
+ resize.disconnect();
+ show('mine',`${header(lab?'Prueba de picos':'El valle olvidado',!lab)}
+ <div class="play ${lab?'lab':'level'}">
+ <section class="info">
+  <h1>${g.L.title}</h1>
+  ${lab?toolList():levelIntro()}
+  ${points()}
+ </section>
+ <div class="grid-space"><div class="tray"><div id="board" role="group" aria-label="Tablero de gemas"></div></div></div>
+ <div class="under">
+  <div id="hint"></div>
+  ${lab?mainButton('retry',icon('i-again')+' Repetir la veta','quiet'):''}
+ </div></div>`);
+ const board=Q('#board');fit();resize.observe(Q('.grid-space'));
+ grid();refreshMeter();hint(guide());
+ board.onclick=e=>{
+  const btn=e.target.closest('button');
+  if(btn)hit(+btn.dataset.tile,!e.detail);
+ };
+ board.onkeydown=e=>{
+  const i=+e.target.dataset.tile,x=i%g.W;
+  const delta={ArrowDown:g.W,ArrowUp:-g.W,ArrowRight:x<g.W-1?1:0,ArrowLeft:x?-1:0}[e.key];
+  if(delta!=null){e.preventDefault();tile(i+delta)?.focus({preventScroll:true})}
+ };
+ root.querySelectorAll('[data-pick]').forEach(btn=>btn.onclick=()=>{if(!busy&&+btn.dataset.pick!==g.tier)practice(+btn.dataset.pick)});
+ on('#retry',()=>{if(!busy)practice(g.tier)});
+ on('#back',()=>leaveLevel());
+ cue(!g.used&&(lab||g.L.first));
+}
+function practice(tier){
+ close();busy=false;game=ORE.create(ORE.trial,tier);loadBoard();forgeNote(tier);
+}
+function labFinish(){
+ const t=game.tier;
+ sheet(game.used===1?'¡De un solo golpe!':'¡Veta despejada!',`<div class="prize">${tool(t)}</div>
+  <p>${one(game.used,'toque')} con el pico de ${ORE.tools[t].toLowerCase()}.</p>
+  ${mainButton('nextTool',t<3?'Probar '+ORE.tools[t+1].toLowerCase():'Volver a la madera')}
+  ${mainButton('repeat','Elegir otro pico','quiet')}`,()=>practice(t));
+ on('#nextTool',()=>practice((t+1)%4));on('#repeat',()=>practice(t));
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open&&!lab&&game)leaveLevel()});
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
+if(lab)practice(0);else home();

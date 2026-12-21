@@ -163,7 +163,7 @@ function chargeMove(G){
  const gain=Math.min(bonus,Math.max(0,6-G.savedMoves));
  G.savedMoves+=gain;G.moves+=gain;
 }
-function tap(G,i){
+function tap(G,i,strike=null){
  let made=null;
  if(G.over)return null;const p=G.cells[i];if(!p)return null;G.frames=[];G.lavaHit=false;G.chainMove=false;
  if(p.k==='g'){if(G.ice[i]>0)return null;const grp=group(G,i);if(grp.length<G.min)return null;
@@ -174,7 +174,9 @@ function tap(G,i){
   const iceN=new Set();for(const j of grp){collectGem(G,j,cl);for(const n of nb(G,j)){const q=G.cells[n];if(q&&q.k==='r')rocks.add(n);if(q&&q.k==='n')nugs.add(n);if(frozen(G,n))iceN.add(n)}}
   for(const n of iceN)iceHit(G,n,cl,1);
   for(const n of nugs){let b=n+G.W;while(b<G.W*G.H&&(G.hole[b]||(G.cells[b]&&G.cells[b].k==='r')))b+=G.W;if(b<G.W*G.H&&G.cells[b]&&G.cells[b].k==='g'){const t=G.cells[b];G.cells[b]=G.cells[n];G.cells[n]=t}}
-  for(const n of rocks){const q=G.cells[n];damageRock(G,n,cl,q.boss&&grp.length>=5?2:1)}
+  // La galería de prueba puede repartir el golpe del pico entre varias rocas.
+  if(strike)strike(G,grp,rocks,(pos,power)=>damageRock(G,pos,cl,power));
+  else for(const n of rocks){const q=G.cells[n];damageRock(G,n,cl,q.boss&&grp.length>=5?2:1)}
   if(G.goal.g[p.c]>0&&((grp.length>=6&&G.talents.racimo)||(grp.length<=3&&G.talents.pulso))){
    G.goal.g[p.c]--;G.extraGems++;cl[0].bonus++;
   }

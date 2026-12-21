@@ -5,6 +5,8 @@ Pensado para jugadores mayores, con texto grande, sin prisas y en español.
 
 [Jugar a Mina Brillante](https://rogermax.github.io/mina-brillante/) · [Probar el inicio en otra partida](https://rogermax.github.io/mina-brillante/?ensayo=1) · [Practicar solo el primer nivel](https://rogermax.github.io/mina-brillante/?prueba=guia) · [Probar los poderes de Forja](https://rogermax.github.io/mina-brillante/?prueba=forja)
 
+**El valle olvidado** · [Comparar los cuatro picos](https://rogermax.github.io/mina-brillante/prueba/?picos). La misma veta y la misma disposición de gemas para cada herramienta. Es una prueba independiente que no escribe en ninguna partida.
+
 **Pruebas rápidas de la 4.2.1** · [Guardián del nivel 20](https://rogermax.github.io/mina-brillante/?prueba=escudo) · [Renacer desde el 51](https://rogermax.github.io/mina-brillante/?prueba=renacer) · [Elegir dificultad y movimientos](https://rogermax.github.io/mina-brillante/?prueba=rescate)
 
 Las tres demostraciones usan datos de ejemplo en memoria. Puedes aceptar un renacimiento en la prueba sin cambiar tu partida habitual.
@@ -261,3 +263,9 @@ Desde la raíz, sirve la web en el puerto 8000. Los recorridos de navegador usan
 - La mochila reserva los poderes elegidos hasta la primera jugada válida. Salir antes conserva también la racha y no suma un intento. Los toques inválidos y la ayuda automática del topo no cuentan. Una herramienta no gasta movimientos, pero si se usa una de la mochila se consume.
 - Si una mejora devuelve el movimiento, la jugada cuenta igualmente. Ganar o agotar los movimientos mantiene la devolución habitual de los poderes sin activar.
 - Con el servidor local, `node fuente/tests/salida.cjs 8000` prueba las salidas y las recargas en Chrome. Para WebKit añade `WEBKIT=1`. La prueba `VERSION_ANTERIOR=/ruta/a/web-4.2 node fuente/tests/publicacion.cjs` comprueba también una selección ya cobrada en la versión anterior.
+
+## El valle olvidado · Galería de prueba
+
+La carpeta `fuente/olvidado/` contiene las fuentes de la prueba. Para actualizar solo esta dirección, ejecuta `python3 fuente/olvidado/generar.py` en la raíz y revisa `prueba/index.html` y `prueba/sw.js`. El comando con `--archivo` crea una copia independiente en la carpeta vecina `Entregas`, con las ilustraciones incorporadas.
+
+Con el servidor de la raíz en el puerto 8842, ejecuta `node fuente/tests/veta.cjs 8842`. Admite `WEBKIT=1`, `ANIMACION=1` y `PRUEBA_URL`. Cada pico tiene el triple de potencia que el anterior. Un grupo válido transmite el golpe a las rocas por proximidad. La veta de prueba se abre en 18, 6, 2 o 1 jugadas.

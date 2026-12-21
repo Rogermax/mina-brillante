@@ -1,0 +1,47 @@
+// Una veta entera. Un golpe se propaga primero por las piedras más próximas
+// al grupo. Su potencia es fija para comparar herramientas en igualdad.
+const ORE=(()=>{
+ const tools=['Madera','Piedra','Hierro','Diamante'];
+ const gems=['Rubí','Zafiro','Esmeralda','Topacio','Amatista'];
+ const power=tier=>3**tier;
+ const distance=(G,i,j)=>Math.abs(i%G.W-j%G.W)+Math.abs(Math.floor(i/G.W)-Math.floor(j/G.W));
+ const rocks=G=>G.cells.flatMap((c,i)=>c?.k==='r'?[i]:[]);
+ const remaining=G=>rocks(G).reduce((n,i)=>n+G.cells[i].hp,0);
+ const trial={title:'La misma roca',seed:15283,lab:true,moves:24,colors:4,
+  map:['......','..22..','...22.','..22..','.22...','..2...'],
+  layout:['001223','132230','210231','001211','122000','332102']};
+ function create(stage,tier){
+  const level={...stage,goals:{rocks:true,gems:stage.gems||{}}};
+  const G=MINA.newGame(level,{seed:stage.seed,layout:stage.layout,powerTier:stage.powers||0});
+  G.tier=tier;
+  for(const i of rocks(G)){
+   const r=G.cells[i];r.hp=r.max=stage.hp||r.hp;
+  }
+  G.total=remaining(G);
+  return G;
+ }
+ function strike(G,group,adjacent,hit){
+  let energy=power(G.tier);
+  if(!G.L.lab&&G.L.bonus&&adjacent.size)energy*=2;
+  const pool=rocks(G);
+  const gap=i=>Math.min(...group.map(j=>distance(G,i,j)));
+  pool.sort((i,j)=>gap(i)-gap(j)||distance(G,i,group[0])-distance(G,j,group[0])||i-j);
+  while(pool.length&&energy>0){
+   const i=pool.shift(),d=Math.min(G.cells[i].hp,energy);
+   hit(i,d);energy-=d;
+   if(energy>0)pool.sort((a,b)=>distance(G,a,i)-distance(G,b,i)||gap(a)-gap(b));
+  }
+ }
+ const tap=(G,i)=>MINA.tap(G,i,strike);
+ function suggest(G){
+  let max=-1,best=null;
+  for(const c of MINA.candidates(G)){
+   const g=c.grp||[c.i];
+   const near=rocks(G).some(i=>g.some(j=>distance(G,i,j)===1));
+   const score=c.p?35:g.length+(near&&G.L.bonus?15:0)+(G.goal.g[G.cells[c.i].c]>0?10:0);
+   if(score>max){best=g;max=score}
+  }
+  return best||[];
+ }
+ return {tools,gems,power,trial,create,remaining,tap,suggest,distance,rocks};
+})();

@@ -1,0 +1,38 @@
+"""Compilar únicamente la prueba, sin cambiar la campaña principal ni su caché."""
+from pathlib import Path
+import base64, hashlib, re, sys, json
+src = Path(__file__).resolve().parent
+root = src.parents[1]
+sys.path.insert(0,str(src.parent))
+from gemas import gemas, colecciones
+def read(name): return (src/name).read_text(encoding="utf-8")
+def data(name):
+    return "data:image/webp;base64,"+base64.b64encode((src.parent/name).read_bytes()).decode()
+
+def generate():
+    fonts=read('../android/fonts.css')
+    fonts='\n'.join(f for f in re.findall(r'@font-face\s*{[^}]+}',fonts) if 'Atkinson' in f)
+    markup=read("base.html").replace("/*FUENTES*/",fonts).replace("/*CSS*/",read('valle.css'))
+    svg=''.join(gemas())+''.join(colecciones())+read('oficios.svg')
+    code=read('../engine.js').split('// ENGINE END')[0]+'\n'
+    code+='\n'.join(read(path) for path in ('reglas.js','efectos.js','pantalla.js'))
+    markup=markup.replace('<!--ARTE-->',svg).replace('/*JUEGO*/',code)
+    assets=sorted(set(re.findall(r'@@([a-z0-9_./-]+\.webp)',markup)))
+    for a in assets: assert (src.parent/a).is_file()
+    if '--archivo' in sys.argv:
+        for a in assets: markup=markup.replace('@@'+a,data(a))
+        target=root.parent/'Entregas'/'El-valle-olvidado.html'
+        target.parent.mkdir(exist_ok=True)
+        target.write_text(markup)
+        print(target)
+        return
+    target=root/'prueba'
+    target.mkdir(exist_ok=True)
+    for a in assets: markup=markup.replace('@@'+a,'../fuente/'+a)
+    worker=read('worker.js').replace('/*ASSETS*/',json.dumps(['../fuente/'+a for a in assets]))
+    key=hashlib.sha256((markup+worker).encode())
+    for a in assets:key.update((src.parent/a).read_bytes())
+    (target/'index.html').write_text(markup)
+    (target/'sw.js').write_text(worker.replace('__BUILD__',key.hexdigest()[:12]))
+    print('Prueba',len(markup),'bytes,',len(assets),'paisajes,',key.hexdigest()[:12])
+if __name__=='__main__':generate()
