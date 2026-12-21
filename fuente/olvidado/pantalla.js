@@ -185,7 +185,8 @@ function labFinish(){
   ${mainButton('repeat','Elegir otro pico','quiet')}`,()=>practice(t));
  on('#nextTool',()=>practice((t+1)%4));on('#repeat',()=>practice(t));
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open&&!lab&&game)leaveLevel()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
+ if(lesson)stopRhythm();else if(forest)exitWood();else if(game)leaveLevel()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 if(lab)practice(0);else boot();

@@ -49,3 +49,7 @@
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-again" viewBox="0 0 24 24"><path d="M4 5v6h6M4 10a8 8 0 1 1 1 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-rocket" viewBox="0 0 100 100"><path d="M44 21 29 64 25 84 44 76 56 76 75 84 71 64 56 21Z" fill="#3799e7" stroke="#9edfff" stroke-width="3"/><path d="M41 79Q42 93 50 98Q58 92 59 79Z" fill="#ffb628"/><path d="M50 3Q27 22 38 76H62Q73 22 50 3Z" fill="url(#chisel)"/><path d="M50 3Q42 10 37 26H63Q59 12 50 3ZM37 67H63L62 76H38Z" fill="#fc5848"/><circle cx="50" cy="44" r="10" stroke="#764221" stroke-width="3" fill="#075493"/><circle cx="47" cy="41" r="4" fill="white"/></symbol>
+<linearGradient id="corteza" x1="0" x2="0" y1="0" y2="1">
+ <stop stop-color="#f0bc65"/><stop offset=".18" stop-color="#c3853d"/><stop offset=".4" stop-color="#b36931"/>
+ <stop offset=".62" stop-color="#8b4628"/><stop offset=".77" stop-color="#693220"/><stop offset="1" stop-color="#461d14"/>
+</linearGradient>

@@ -21,7 +21,7 @@ function boot(){
  let source;
  try{lastSave=localStorage.getItem(storeName);source=JSON.parse(lastSave)}catch{volatile=true}
  S={version:1,done:0,coins:0,stone:0,wood:0,restored:false,tier:0,records:{},active:null,
-    large:false,sound:true};
+    large:false,sound:true,paid:false,axe:false,song:null,grove:0,cut:[],practice:0};
  if(source?.version===1&&Number.isInteger(source.done)&&source.done>=0){
   if(source.done>chapters.length){return incompatible()}
   Object.assign(S,source);
@@ -84,6 +84,7 @@ function replay(i,previous,used){
 }
 function retryMine(){const i=game.index;clearTurn();mine(i)}
 function missed(){
+ if(!game.helped)return askHelp();
  const back=()=>{clearTurn();home()};
  sheet('Queda poco',`<p>${game.L.tip}</p>${mainButton('retry','Volver a intentar')}
  ${mainButton('leave','Volver al valle','quiet')}`,back);
@@ -174,7 +175,18 @@ function home(){
  onward();
 }
 function onward(){
- story({kicker:'Fin del primer capítulo',title:'Al otro lado del río',
-  words:'El taller vuelve a tener luz. Inés ya prepara tu primera clase.',
-  action:'Repetir una galería',start:gallery});
+ const more={other:'Volver a la mina',alt:gallery};
+ if(!S.axe)return story({...more,kind:'smith',kicker:'Inés · Primera clase',title:'Forja tu hacha',
+  words:S.paid?'Ya has pagado la clase. Repite los golpes de Inés para terminar el hacha.':
+   '«Para arreglar el puente necesitas madera. Te enseñaré a hacer un hacha».',
+  action:S.paid?'Continuar la clase':'Aprender por 12 de oro',start:payClass});
+ if(S.grove===0)return story({...more,kind:'grove',kicker:'Capítulo II',title:'La arboleda',
+  words:'Ya tienes tu hacha. Corta el primer tronco para hacer una viga.',
+  action:'Cortar el primer tronco',start:()=>enterWood()});
+ moreGrove(more);
+}
+function moreGrove(more){
+ story({...more,kind:'grove',kicker:'La arboleda',title:'La primera viga',
+  words:'El hacha es tuya. La viga queda en el valle para la próxima obra.',
+  action:'Repetir el primer corte',start:()=>enterWood(0)});
 }

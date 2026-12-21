@@ -1,0 +1,41 @@
+body[data-scene=grove] #sky{background:radial-gradient(ellipse at 50% 30%,#465749,#142c2b 61%,#081820)}
+.land.grove .landscape{background-image:url('@@olvidado/arte/arboleda.webp');background-position:49% 56%}
+body[data-scene=forest] #sky{background:linear-gradient(#04181ece,#0a1c23a6 38%,#03141af7),url('@@olvidado/arte/arboleda.webp') center/cover}
+body[data-scene=forge] #sky{background:linear-gradient(180deg,#12152780,#25142573 42%,#0a1422f5),url('@@valle/arte/camara.webp') center/cover}
+.pair{display:flex;width:100%;gap:8px}
+.unlock{font-size:.92em;color:#ffdb9a;min-height:1.35em}
+.rhythm{display:flex;justify-content:center;align-items:center;gap:12px;padding:7px 0}
+.rhythm i{width:20px;height:20px;border-radius:6px;rotate:45deg;border:2px solid #e8c897;box-shadow:0 2px 6px #0009;background:#152034}
+.rhythm .seen{background:#ffcb6b;border-color:#fff8ce;box-shadow:0 0 15px #eebe72}
+.rhythm .ok{background:#7ae7b5;border-color:#cafbeb}
+.pads,.wood{background:linear-gradient(140deg,#1d2739ee,#11152d),#0b1528;border-radius:5%;width:100%;height:100%;
+ display:grid;place-items:stretch;overflow:hidden;padding:3%;gap:3%;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+.pad{display:grid;place-items:center;position:relative;min-width:0;min-height:0;
+ background:radial-gradient(ellipse at 50% 42%,#46536b,#1d2c40 79%);border:2px solid #596783;
+ box-shadow:inset 0 3px 4px #a4cae550,0 6px 6px #050b1da6;border-radius:17%;font-size:clamp(21px,4.4vmin,32px);font-weight:700}
+.pad .gem{position:absolute;height:70%;width:70%;top:6%;filter:drop-shadow(0 5px 3px #0005)}
+.pad span{position:absolute;bottom:3%;line-height:1}
+.pad:disabled{opacity:1;color:#f8f6ed;-webkit-text-fill-color:currentColor}
+.pad.lit{background:radial-gradient(#fffadf,#ffd472 68%,#d18a37);color:#322215;border-color:white;box-shadow:0 0 14px #ffe690b0,inset 0 0 0 3px #fff3bc}
+.pad.miss{box-shadow:inset 0 0 0 4px #fe8e76}
+.pad.lit .gem{scale:1.13}
+.lesson .tray{max-width:455px;max-height:455px}
+#listen{max-width:360px;justify-self:center}
+#listen:disabled{opacity:.7}
+.wood{position:relative;isolation:isolate;padding:1.5%;gap:0;grid-template-columns:repeat(var(--w),1fr);grid-template-rows:repeat(var(--w),1fr);
+ background:repeating-radial-gradient(ellipse at 15% 28%,transparent 1.5%,#8bcfbb19 1.7% 1.92%,transparent 2.2% 5.2%),radial-gradient(ellipse at center,#377477,#1a494e 80%,#102535);box-shadow:inset 0 0 25px #0e162a}
+.log{position:relative;display:grid;place-items:center;min-height:0;min-width:0;overflow:visible;border-radius:22px;filter:drop-shadow(2px 4px 2px #01131488)}
+.log>svg{position:absolute;width:100%;height:100%}
+.log.vert>svg{width:calc(100% * var(--n));height:calc(100% / var(--n));rotate:90deg}
+.log.cue{filter:drop-shadow(0 0 6px #ffedb7) brightness(1.13)}
+.log .swing{display:block;width:min(24vmin,110px)}
+@media(max-aspect-ratio:6/5){
+ .play.lesson{grid-template-rows:auto minmax(0,min(100vw,470px)) auto;align-content:center;gap:clamp(6px,2.4dvh,26px)}
+}
+@media(min-aspect-ratio:6/5) and (max-height:439px){
+ .lesson .rhythm{padding-block:3px}
+ .lesson #listen{padding-block:5px;min-height:44px}
+ dialog .pager{margin:0}
+ dialog .pair button{min-height:44px;padding-block:2px}
+ dialog .unlock{font-size:.85em}
+}

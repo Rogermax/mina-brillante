@@ -12,10 +12,10 @@ def data(name):
 def generate():
     fonts=read('../android/fonts.css')
     fonts='\n'.join(f for f in re.findall(r'@font-face\s*{[^}]+}',fonts) if 'Atkinson' in f)
-    markup=read("base.html").replace("/*FUENTES*/",fonts).replace("/*CSS*/",read('valle.css')+read('historia.css'))
+    markup=read("base.html").replace("/*FUENTES*/",fonts).replace("/*CSS*/",read('valle.css')+read('historia.css')+read('oficios.css'))
     svg=''.join(gemas())+''.join(colecciones())+read('oficios.svg')
     code=read('../engine.js').split('// ENGINE END')[0]+'\n'
-    code+='\n'.join(read(path) for path in ('reglas.js','efectos.js','aventura.js','pantalla.js'))
+    code+='\n'.join(read(path) for path in ('reglas.js','efectos.js','aventura.js','fragua.js','bosque.js','pantalla.js'))
     markup=markup.replace('<!--ARTE-->',svg).replace('/*JUEGO*/',code)
     assets=sorted(set(re.findall(r'@@([a-z0-9_./-]+\.webp)',markup)))
     for a in assets: assert (src.parent/a).is_file()

@@ -5,7 +5,7 @@ Pensado para jugadores mayores, con texto grande, sin prisas y en español.
 
 [Jugar a Mina Brillante](https://rogermax.github.io/mina-brillante/) · [Probar el inicio en otra partida](https://rogermax.github.io/mina-brillante/?ensayo=1) · [Practicar solo el primer nivel](https://rogermax.github.io/mina-brillante/?prueba=guia) · [Probar los poderes de Forja](https://rogermax.github.io/mina-brillante/?prueba=forja)
 
-**El valle olvidado** · [Jugar la aventura](https://rogermax.github.io/mina-brillante/prueba/). Siete galerías, un taller en ruinas y un regalo de Inés. El avance se guarda en este navegador, separado de la campaña habitual. Se puede cerrar en mitad de una galería y volver por el mismo enlace.
+**El valle olvidado** · [Jugar la aventura](https://rogermax.github.io/mina-brillante/prueba/). Siete galerías, un taller en ruinas y una clase de Inés para forjar un hacha y cortar el primer tronco. Si te quedas sin jugadas en la mina, puedes ganar más recordando una secuencia. Hay tres dificultades, con 2, 4 y 6 jugadas de premio. El avance se guarda en este navegador, separado de la campaña habitual. Se puede cerrar en mitad de una galería y volver por el mismo enlace.
 
 [Comparar los cuatro picos](https://rogermax.github.io/mina-brillante/prueba/?picos). La misma veta y la misma disposición de gemas para cada herramienta. Es una prueba independiente que no escribe en ninguna partida.
 
