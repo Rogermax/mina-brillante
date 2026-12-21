@@ -98,7 +98,7 @@ function cue(now=false){
  const g=game;
  const pulse=()=>{
   if(game!==g||!g||busy||dialog.open||g.over)return;
-  const sel=g.L.first&&!g.used?[0,1]:ORE.suggest(g);
+  const sel=g.L.first&&!g.used?[0,1]:g.L.rocket!=null&&!g.used?MINA.group(g,g.L.rocket):ORE.suggest(g);
   sel.forEach(i=>tile(i)?.classList.add('cue'));
  };
  if(now)pulse();else hintTimer=setTimeout(pulse,6200);
@@ -106,6 +106,7 @@ function cue(now=false){
 function guide(){
  const g=game;
  if(g.L.lab)return g.used?'Prueba otro pico en la misma veta.':'Toca dos o más gemas iguales juntas.';
+ if(g.L.rocket!=null&&!g.used)return 'Toca el grupo de cinco rubíes.';
  if(g.cells.some(c=>c?.k==='p'))return 'Toca el cohete para barrer una línea.';
  if(g.L.first&&!g.used)return 'Toca un rubí. Dos iguales van juntos.';
  if(g.L.first&&g.used===1)return '¡Bien! Toca otro grupo de dos o más.';
@@ -115,6 +116,7 @@ async function hit(i,keyboard){
  if(!game||busy||game.over||dialog.open)return;
  const g=game,prev=g.cells.slice(),c=g.cells[i],old=ORE.remaining(g);
  if(g.L.first&&!g.used&&i!==0&&i!==1){hint(guide());return}
+ if(g.L.rocket!=null&&!g.used&&!MINA.group(g,g.L.rocket).includes(i)){hint(guide());cue(true);return}
  const frames=ORE.tap(g,i);
  if(!frames){
   hint(c?.k==='g'?'Está sola. Toca un grupo de iguales.':'Golpea la roca tocando un grupo de gemas.');
@@ -131,6 +133,9 @@ async function hit(i,keyboard){
  if(!g.win)grid(prev,keyboard?i:-1);
  else document.querySelectorAll('#board .piece').forEach(el=>el.getAnimations().length&&el.getAnimations().forEach(a=>a.finish()));
  if(g.win){
+  for(const f of frames)if(f.kind==='clear')for(const e of f.cl)if(!e.hp){
+   const el=tile(e.i)?.firstElementChild;if(el)el.style.visibility='hidden';
+  }
   const n=prev.filter(r=>r?.k==='r').length;
   hint(g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
   chord();await sleep(motion()?850:650);
@@ -141,7 +146,7 @@ async function hit(i,keyboard){
  }
  busy=false;
  if(g.over)return lab?labFinish():finishTurn();
- cue();
+ cue(g.L.rocket!=null&&g.used===1);
 }
 function loadBoard(){
  const g=game;
@@ -172,7 +177,7 @@ function loadBoard(){
  root.querySelectorAll('[data-pick]').forEach(btn=>btn.onclick=()=>{if(!busy&&+btn.dataset.pick!==g.tier)practice(+btn.dataset.pick)});
  on('#retry',()=>{if(!busy)practice(g.tier)});
  on('#back',()=>leaveLevel());
- cue(!g.used&&(lab||g.L.first));
+ cue(!g.used&&(lab||g.L.first||g.L.rocket!=null));
 }
 function practice(tier){
  close();busy=false;game=ORE.create(ORE.trial,tier);loadBoard();forgeNote(tier);

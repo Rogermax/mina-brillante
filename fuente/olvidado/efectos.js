@@ -95,6 +95,28 @@ function quake(tier){
  Q('.tray').animate([0,1,-1,.6,-.38,.14,0].map((p,i)=>({transform:`translate(${s*p}px,${s*(i%3-1)*Math.abs(p)}px)`})),{duration:180+50*tier});
 }
 const tile=i=>Q('[data-tile="'+i+'"]');
+function launchRocket(g,at,type){
+ const origin=tile(at),x=at%g.W,y=Math.floor(at/g.W);
+ if(!origin)return;
+ const ends=[];
+ if(type==='dynH'||type==='cross')ends.push(at-x,at-x+g.W-1);
+ if(type==='dynV'||type==='cross')ends.push(x,x+g.W*(g.H-1));
+ for(const i of ends){
+  if(i===at)continue;
+  const target=tile(i);if(!target)continue;
+  arc(origin,target,365);
+  const a=origin.getBoundingClientRect(),b=target.getBoundingClientRect(),dx=b.left-a.left,dy=b.top-a.top;
+  const rocket=document.createElement('span');
+  rocket.innerHTML=icon('i-rocket');
+  Object.assign(rocket.style,{position:'fixed',zIndex:12,pointerEvents:'none',top:a.top+'px',left:a.left+'px',
+   width:a.width+'px',height:a.height+'px',rotate:(Math.atan2(dy,dx)*180/Math.PI+90)+'deg'});
+  Object.assign(rocket.firstElementChild.style,{width:'100%',height:'100%'});
+  document.body.append(rocket);
+  rocket.animate([{translate:'0px 0px'},{translate:dx+'px '+dy+'px',opacity:.1}],{duration:280,easing:'ease-in'}).onfinish=()=>rocket.remove();
+ }
+ origin.firstElementChild.style.opacity='0';
+ tone(318,.29,.12,0,'triangle',1170);
+}
 async function explode(game,frames){
  const clears=frames.filter(f=>f.kind==='clear');
  if(!motion()){
@@ -106,6 +128,7 @@ async function explode(game,frames){
   const at=f.fx.at??f.cl[0]?.i??0,stones=f.cl.filter(e=>e.dmg);
   const hits=f.cl.filter(e=>!e.dmg),p=tile(at),tier=game.tier;
   const target=tile(stones[0]?.i);
+  if(['dynH','dynV','cross'].includes(f.fx.type))launchRocket(game,at,f.fx.type);
   if(p){
    flare(p,shine[hits[0]?.c]||'#fff3b1',1.1+tier*.35);
    tone(480+Math.min(hits.length,10)*31,.18,.076);

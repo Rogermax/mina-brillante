@@ -1,7 +1,12 @@
 // Cada pieza se retira hacia su flecha si tiene vía libre hasta la orilla.
 // El primer claro enseña la regla con una rama y un tronco.
 const groves=[
- {name:'El primer tronco',size:4,logs:[[0,2,3,'E'],[3,1,2,'N']]}
+ {name:'El primer tronco',size:4,logs:[[0,2,3,'E'],[3,1,2,'N']]},
+ {name:'La orilla',size:4,logs:[[0,2,2,'W'],[2,1,3,'N'],[0,0,3,'E'],[3,0,3,'S']]},
+ {name:'El remanso',size:5,logs:[[0,3,2,'N'],[0,2,2,'E'],[2,2,2,'E'],[4,1,3,'S'],[1,0,2,'W'],[2,4,3,'E']]},
+ {name:'El cuello del río',size:5,logs:[[1,0,2,'W'],[0,0,3,'S'],[3,2,2,'N'],[0,4,2,'E'],[2,4,2,'E'],[4,2,3,'N'],[1,1,2,'E'],[3,1,2,'E']]},
+ {name:'Los rápidos',size:6,logs:[[2,3,3,'W'],[0,3,3,'N'],[0,1,3,'E'],[3,1,2,'N'],[3,0,2,'E'],[5,0,2,'S'],[2,5,2,'E'],[0,0,3,'W'],[5,3,2,'S']]},
+ {name:'La presa',size:6,logs:[[4,4,2,'W'],[3,4,2,'N'],[3,1,3,'W'],[1,0,3,'S'],[1,3,2,'E'],[1,4,2,'W'],[2,2,2,'E'],[3,3,2,'E'],[0,4,2,'N'],[0,2,2,'N'],[0,0,2,'N']]}
 ];
 const bearing={E:[1,0,'derecha'],W:[-1,0,'izquierda'],S:[0,1,'abajo'],N:[0,-1,'arriba']};
 let forest=null;
@@ -50,7 +55,7 @@ function exitWood(){
 }
 function forestGuide(b){
  if(!b.index)return b.taken.length?'Ahora corta el tronco largo.':'Toca la rama que apunta arriba.';
- return 'Toca un tronco con el camino libre.';
+ return 'Busca una flecha con el camino libre.';
 }
 function nextCut(b){
  return b.logs.findIndex((l,i)=>!b.taken.includes(i)&&blocker(b,i)===-1);
@@ -58,7 +63,7 @@ function nextCut(b){
 function woodCue(b){
  clearTimeout(hintTimer);
  const mark=()=>{if(b===forest&&!busy)timber(nextCut(b))?.classList.add('cue')};
- if(!b.index)mark();else hintTimer=setTimeout(mark,9500);
+ if(!b.index)mark();else hintTimer=setTimeout(mark,11500);
 }
 function enterWood(index=S.grove){
  if(!S.axe||!groves[index]||index>S.grove)return;
@@ -87,7 +92,7 @@ async function chop(b,i){
  const [dx,dy]=bearing[b.logs[i][3]];
  if(obstacle!==-1){
   const other=timber(obstacle);
-  tone(155,.2,.08,0,'triangle',72);hint('Hay otro tronco delante de la flecha.');
+  tone(155,.2,.08,0,'triangle',72);hint('Otro tronco tapa el paso.');
   if(motion()){
    el.animate([{translate:'0px'},{translate:dx*10+'px '+dy*10+'px'},{translate:'0px'}],{duration:270});
    other.animate([{filter:'brightness(1.72)'},{filter:'brightness(1)'}],{duration:700});
@@ -104,20 +109,36 @@ async function chop(b,i){
  const axe=document.createElement('span');axe.className='swing';axe.innerHTML=tool(1,true);
  if(motion()){
   el.append(axe);axe.animate([{transform:'translate(13%,-65%) rotate(-85deg)',opacity:0},{transform:'translate(0,-25%) rotate(-22deg)',opacity:1,offset:.6},{opacity:0}],{duration:360,fill:'forwards'});
-  await sleep(205);
+  await sleep(166);
  }
  sparks(el,['#ffc863','#774528','#ffeaaa','#ce8533'],27,1.2);
  thud(0);tone(235,.17,.08,.08,'triangle',125);
  if(motion()){
   const w=Q('.wood').clientWidth;
-  el.animate([{translate:'0 0'},{translate:dx*w+'px '+dy*w+'px'}],{duration:490,easing:'cubic-bezier(.44,.07,.63,1)',fill:'forwards'});
+  el.animate([{translate:'0 0'},{translate:dx*w+'px '+dy*w+'px'}],{duration:398,easing:'cubic-bezier(.44,.07,.63,1)',fill:'forwards'});
  }
- await sleep(motion()?500:180);el.remove();
+ await sleep(motion()?410:180);el.remove();
  if(!last){busy=false;hint(forestGuide(b));woodCue(b);return}
  chord();hint(fresh?'¡Una viga para el puente!':'¡Claro despejado!');
  await sleep(1230);busy=false;forest=null;endWood(fresh);
 }
+function beams(){
+ return `<div class="stack" aria-label="${S.wood} vigas de ${groves.length}">
+ ${groves.map((g,i)=>`<svg aria-hidden="true" class="${i<S.wood?'ready':''}"><use href="#beam"/></svg>`).join('')}</div>
+ <p class="count">Puente · ${S.wood} de ${groves.length} vigas</p>`;
+}
 function endWood(fresh){
- sheet(fresh?'¡Tu primera viga!':'¡Buen corte!',`<p>${fresh?'Con esta madera empezarás a reparar el puente.':'Has vuelto a despejar el claro.'}</p>
- ${mainButton('continue','Volver al valle')}`,home);on('#continue',home);
+ const enough=S.grove===groves.length;
+ const title=!fresh?'¡Buen corte!':enough?'¡Ya tienes las vigas!':S.grove===1?'¡Tu primera viga!':'¡Una viga más!';
+ const next=fresh&&!enough;
+ sheet(title,`${fresh?beams():'<p>Has vuelto a despejar el claro.</p>'}
+ ${mainButton('continue',next?'Seguir cortando':fresh?'Ir al puente':'Volver al valle')}
+ ${next?mainButton('valley','Volver al valle','quiet'):''}`,home);
+ on('#continue',()=>next?enterWood():home());on('#valley',home);
+}
+async function cross(){
+ if(S.bridge||S.wood<groves.length)return;
+ S.wood-=groves.length;S.bridge=true;writeSave();busy=true;
+ await reveal('.span','crossed','¡El puente está en pie!');
+ busy=false;home();
 }

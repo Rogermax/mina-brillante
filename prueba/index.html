@@ -317,6 +317,21 @@ body[data-scene=forge] #sky{background:linear-gradient(180deg,#12152780,#2514257
  dialog .pair button{min-height:44px;padding-block:2px}
  dialog .unlock{font-size:.85em}
 }
+.stack{display:flex;justify-content:center;align-items:center;width:100%;gap:3px;max-width:334px}
+.stack svg{width:15%;aspect-ratio:1;opacity:.34;filter:grayscale(1)}
+.stack .ready{opacity:1;filter:drop-shadow(0 3px 4px #07162d)}
+.count{font-weight:700;color:var(--gold)}
+.selection{width:100%;display:flex;gap:7px}
+.selection button{padding:9px 5px;min-height:44px;font-size:.98em}
+@media(min-aspect-ratio:6/5) and (max-height:379px){
+ .selection+p{font-size:.83em}
+ .stack{max-width:244px}
+ .pager b{font-size:.9em}
+}
+@media(min-aspect-ratio:6/5) and (max-height:379px){
+ .selection+.repeatText{font-size:.83em;line-height:1.04}
+ dialog:has(.selection)[open]{gap:5px}
+}
 </style>
 </head>
 <body>
@@ -375,6 +390,13 @@ body[data-scene=forge] #sky{background:linear-gradient(180deg,#12152780,#2514257
  <stop stop-color="#f0bc65"/><stop offset=".18" stop-color="#c3853d"/><stop offset=".4" stop-color="#b36931"/>
  <stop offset=".62" stop-color="#8b4628"/><stop offset=".77" stop-color="#693220"/><stop offset="1" stop-color="#461d14"/>
 </linearGradient>
+<symbol id="beam" viewBox="0 0 76 80">
+ <path d="M7 56L47 8L69 15L69 29L28 75L7 71Z" fill="#613416" stroke="#43210e" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M7 56L47 8L69 15L28 61Z" fill="#efb766" stroke="#ffdda0" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M7 56L28 61V75L7 71Z" fill="#ce8241"/>
+ <path d="M16 53L40 25M27 50L54 18M34 59L62 29" stroke="#a3602e" stroke-width="2" stroke-linecap="round"/>
+ <ellipse cx="17" cy="65" rx="6" ry="3" fill="none" stroke="#724020" stroke-width="2"/>
+</symbol>
 </defs></svg>
 <div id="sky" aria-hidden="true"></div>
 <main id="stage"></main>
@@ -879,6 +901,28 @@ function quake(tier){
  Q('.tray').animate([0,1,-1,.6,-.38,.14,0].map((p,i)=>({transform:`translate(${s*p}px,${s*(i%3-1)*Math.abs(p)}px)`})),{duration:180+50*tier});
 }
 const tile=i=>Q('[data-tile="'+i+'"]');
+function launchRocket(g,at,type){
+ const origin=tile(at),x=at%g.W,y=Math.floor(at/g.W);
+ if(!origin)return;
+ const ends=[];
+ if(type==='dynH'||type==='cross')ends.push(at-x,at-x+g.W-1);
+ if(type==='dynV'||type==='cross')ends.push(x,x+g.W*(g.H-1));
+ for(const i of ends){
+  if(i===at)continue;
+  const target=tile(i);if(!target)continue;
+  arc(origin,target,365);
+  const a=origin.getBoundingClientRect(),b=target.getBoundingClientRect(),dx=b.left-a.left,dy=b.top-a.top;
+  const rocket=document.createElement('span');
+  rocket.innerHTML=icon('i-rocket');
+  Object.assign(rocket.style,{position:'fixed',zIndex:12,pointerEvents:'none',top:a.top+'px',left:a.left+'px',
+   width:a.width+'px',height:a.height+'px',rotate:(Math.atan2(dy,dx)*180/Math.PI+90)+'deg'});
+  Object.assign(rocket.firstElementChild.style,{width:'100%',height:'100%'});
+  document.body.append(rocket);
+  rocket.animate([{translate:'0px 0px'},{translate:dx+'px '+dy+'px',opacity:.1}],{duration:280,easing:'ease-in'}).onfinish=()=>rocket.remove();
+ }
+ origin.firstElementChild.style.opacity='0';
+ tone(318,.29,.12,0,'triangle',1170);
+}
 async function explode(game,frames){
  const clears=frames.filter(f=>f.kind==='clear');
  if(!motion()){
@@ -890,6 +934,7 @@ async function explode(game,frames){
   const at=f.fx.at??f.cl[0]?.i??0,stones=f.cl.filter(e=>e.dmg);
   const hits=f.cl.filter(e=>!e.dmg),p=tile(at),tier=game.tier;
   const target=tile(stones[0]?.i);
+  if(['dynH','dynV','cross'].includes(f.fx.type))launchRocket(game,at,f.fx.type);
   if(p){
    flare(p,shine[hits[0]?.c]||'#fff3b1',1.1+tier*.35);
    tone(480+Math.min(hits.length,10)*31,.18,.076);
@@ -944,7 +989,11 @@ const chapters=[
   map:['......','.1.1..','.2.2..','.2.2..','..2...','......']},
  {title:'Los cimientos',seed:819,colors:4,moves:9,bonus:true,loot:[4,7],tip:'Junto a una roca, el golpe vale el doble.',
   map:['......','..22..','.2..2.','.2..2.','..22..','......']},
- {...ORE.trial,title:'La roca del río',lab:false,moves:8,loot:[0,12],tip:'¡El pico de piedra golpea el triple!'}
+ {...ORE.trial,title:'La roca del río',lab:false,moves:8,loot:[0,12],tip:'¡El pico de piedra golpea el triple!'},
+ {title:'La otra orilla',seed:6083,colors:4,moves:8,powers:1,rocket:2,loot:[3,10],
+  tip:'Junta 5 gemas para crear un cohete.',
+  map:['.2..2.','.2..2.','.2..2.','.2..2.','.2..2.','..22..'],
+  layout:['220110','210131','320230','120211','310322','122001']}
 ];
 const storeName='mb-olvidado-v1';
 const workshop=6;
@@ -952,7 +1001,7 @@ let S=null,lastSave=null,volatile=false;
 function boot(){
  let source;
  try{lastSave=localStorage.getItem(storeName);source=JSON.parse(lastSave)}catch{volatile=true}
- S={version:1,done:0,coins:0,stone:0,wood:0,restored:false,tier:0,records:{},active:null,
+ S={version:1,done:0,coins:0,stone:0,wood:0,bridge:false,restored:false,tier:0,records:{},active:null,
     large:false,sound:true,paid:false,axe:false,song:null,grove:0,cut:[],practice:0};
  if(source?.version===1&&Number.isInteger(source.done)&&source.done>=0){
   if(source.done>chapters.length){return incompatible()}
@@ -990,7 +1039,7 @@ function levelIntro(){
  return `<div class="held">${tool(game.tier)}<span>Pico de ${ORE.tools[game.tier].toLowerCase()}</span></div>`;
 }
 function mine(i){
- if(busy||!chapters[i]||i>S.done||i===workshop&&!S.tier)return;
+ if(busy||!chapters[i]||i>S.done||i===workshop&&!S.tier||i>workshop&&!S.bridge)return;
  game=ORE.create(chapters[i],S.tier);game.index=i;loadBoard();
 }
 function leaveLevel(){
@@ -1032,13 +1081,13 @@ function finishTurn(){
  const [stone,coins]=L.loot;
  S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
  clearTurn();
- const ready=S.done===workshop,first=i===0,river=i===workshop;
- const label=ready?'Ir al taller':river?'Ver el camino':first?'Buscar piedra':'Galería '+(S.done+1);
- const next=()=>ready||river?home():mine(S.done);
- sheet(first?'¡Tu primera piedra!':ready?'¡Ya tienes todo!':river?'¡Camino abierto!':'¡Galería superada!',
+ const ready=S.done===workshop,first=i===0,river=i===workshop,across=i>workshop;
+ const label=across?'Ver el valle':ready?'Ir al taller':river?'Ver el camino':first?'Buscar piedra':'Galería '+(S.done+1);
+ const next=()=>ready||river||across?home():mine(S.done);
+ sheet(across?'¡Nueva galería abierta!':first?'¡Tu primera piedra!':ready?'¡Ya tienes todo!':river?'¡Camino abierto!':'¡Galería superada!',
   `${mats(stone,coins,true)}${first?'<p>La roca aún tapa el camino. Repara el taller para conseguir un pico mejor.</p>':
-   ready?'<p>Ya puedes reparar el taller.</p>':river?'<p>Has atravesado la roca del río en <strong>'+one(used,'golpe')+'</strong>.</p>':progress()}
-  ${mainButton('continue',label)}${ready||river?'':mainButton('valley','Volver al valle','quiet')}`,home);
+   ready?'<p>Ya puedes reparar el taller.</p>':river?'<p>Has atravesado la roca del río en <strong>'+one(used,'golpe')+'</strong>.</p>':across?'':progress()}
+  ${mainButton('continue',label)}${ready||river||across?'':mainButton('valley','Volver al valle','quiet')}`,home);
  on('#continue',next);on('#valley',home);
 }
 function view(kind){
@@ -1058,15 +1107,20 @@ function story({kind='valley',kicker,title,words='',extra='',action,start,other=
  on('#start',()=>{if(!busy)start()});on('#more',()=>{if(!busy)alt()});live(title);
 }
 function gallery(){
- let i=S.done-1;
+ let wood=false,i=S.done-1;
  function choose(){
-  sheet('Volver a la mina',`<p>Juega con tu pico de ${ORE.tools[S.tier].toLowerCase()}. Los premios ya son tuyos.</p>
+  const last=wood?S.grove-1:S.done-1;
+  sheet('Volver a jugar',`${S.grove?`<div class="selection">
+   ${mainButton('toMine','Mina',!wood?'primary':'secondary')}${mainButton('toGrove','Arboleda',wood?'primary':'secondary')}
+   </div>`:''}
+  <p class="repeatText">${wood?'Hacha de Inés':'Pico de '+ORE.tools[S.tier].toLowerCase()} · Premio recogido</p>
   <div class="pager">
    <button id="prev" class="round" aria-label="Anterior" ${i===0?'disabled':''}>${icon('i-back')}</button>
-   <b>${i+1} · ${chapters[i].title}</b>
-   <button id="next" class="round" aria-label="Siguiente" ${i===S.done-1?'disabled':''}>${icon('i-back')}</button>
+   <b>${i+1} · ${wood?groves[i].name:chapters[i].title}</b>
+   <button id="next" class="round" aria-label="Siguiente" ${i===last?'disabled':''}>${icon('i-back')}</button>
   </div>${mainButton('again','Jugar de nuevo')}${mainButton('cancel','Volver','quiet')}`,close);
-  on('#again',()=>mine(i));on('#cancel',close);
+  on('#again',()=>wood?enterWood(i):mine(i));on('#cancel',close);
+  on('#toMine',()=>{wood=false;i=S.done-1;choose()});on('#toGrove',()=>{wood=true;i=S.grove-1;choose()});
   on('#prev',()=>{i--;choose()});on('#next',()=>{i++;choose()});
  }
  choose();
@@ -1107,7 +1161,7 @@ function home(){
  onward();
 }
 function onward(){
- const more={other:'Volver a la mina',alt:gallery};
+ const more={other:S.grove?'Volver a jugar':'Volver a la mina',alt:gallery};
  if(!S.axe)return story({...more,kind:'smith',kicker:'Inés · Primera clase',title:'Forja tu hacha',
   words:S.paid?'Ya has pagado la clase. Repite los golpes de Inés para terminar el hacha.':
    '«Para arreglar el puente necesitas madera. Te enseñaré a hacer un hacha».',
@@ -1118,9 +1172,18 @@ function onward(){
  moreGrove(more);
 }
 function moreGrove(more){
- story({...more,kind:'grove',kicker:'La arboleda',title:'La primera viga',
-  words:'El hacha es tuya. La viga queda en el valle para la próxima obra.',
-  action:'Repetir el primer corte',start:()=>enterWood(0)});
+ if(S.grove<groves.length)return story({...more,kind:'grove',kicker:'La arboleda',
+  title:groves[S.grove].name,extra:beams(),action:'Seguir cortando',start:()=>enterWood()});
+ if(!S.bridge)return story({kicker:'La arboleda',title:'El viejo puente',extra:beams(),action:'Reparar el puente',start:cross});
+ if(S.done===workshop+1)return story({...more,kicker:'El puente reparado',title:'La otra orilla',
+  words:'En la nueva galería puedes fabricar cohetes con grupos de cinco gemas.',
+  action:'Cruzar el puente',start:()=>mine(S.done)});
+ beyond(more);
+}
+function beyond(more){
+ story({kicker:'Fin del segundo capítulo',title:'Un valle con futuro',
+  words:'El taller y el puente están en pie. Tu hacha y tu pico quedan guardados.',
+  action:'Volver a jugar',start:gallery});
 }
 
 // Adaptación del Semillero (exgames.js). Cada golpe tiene un número,
@@ -1253,7 +1316,12 @@ function rhythm(seq,back,reward){
 // Cada pieza se retira hacia su flecha si tiene vía libre hasta la orilla.
 // El primer claro enseña la regla con una rama y un tronco.
 const groves=[
- {name:'El primer tronco',size:4,logs:[[0,2,3,'E'],[3,1,2,'N']]}
+ {name:'El primer tronco',size:4,logs:[[0,2,3,'E'],[3,1,2,'N']]},
+ {name:'La orilla',size:4,logs:[[0,2,2,'W'],[2,1,3,'N'],[0,0,3,'E'],[3,0,3,'S']]},
+ {name:'El remanso',size:5,logs:[[0,3,2,'N'],[0,2,2,'E'],[2,2,2,'E'],[4,1,3,'S'],[1,0,2,'W'],[2,4,3,'E']]},
+ {name:'El cuello del río',size:5,logs:[[1,0,2,'W'],[0,0,3,'S'],[3,2,2,'N'],[0,4,2,'E'],[2,4,2,'E'],[4,2,3,'N'],[1,1,2,'E'],[3,1,2,'E']]},
+ {name:'Los rápidos',size:6,logs:[[2,3,3,'W'],[0,3,3,'N'],[0,1,3,'E'],[3,1,2,'N'],[3,0,2,'E'],[5,0,2,'S'],[2,5,2,'E'],[0,0,3,'W'],[5,3,2,'S']]},
+ {name:'La presa',size:6,logs:[[4,4,2,'W'],[3,4,2,'N'],[3,1,3,'W'],[1,0,3,'S'],[1,3,2,'E'],[1,4,2,'W'],[2,2,2,'E'],[3,3,2,'E'],[0,4,2,'N'],[0,2,2,'N'],[0,0,2,'N']]}
 ];
 const bearing={E:[1,0,'derecha'],W:[-1,0,'izquierda'],S:[0,1,'abajo'],N:[0,-1,'arriba']};
 let forest=null;
@@ -1302,7 +1370,7 @@ function exitWood(){
 }
 function forestGuide(b){
  if(!b.index)return b.taken.length?'Ahora corta el tronco largo.':'Toca la rama que apunta arriba.';
- return 'Toca un tronco con el camino libre.';
+ return 'Busca una flecha con el camino libre.';
 }
 function nextCut(b){
  return b.logs.findIndex((l,i)=>!b.taken.includes(i)&&blocker(b,i)===-1);
@@ -1310,7 +1378,7 @@ function nextCut(b){
 function woodCue(b){
  clearTimeout(hintTimer);
  const mark=()=>{if(b===forest&&!busy)timber(nextCut(b))?.classList.add('cue')};
- if(!b.index)mark();else hintTimer=setTimeout(mark,9500);
+ if(!b.index)mark();else hintTimer=setTimeout(mark,11500);
 }
 function enterWood(index=S.grove){
  if(!S.axe||!groves[index]||index>S.grove)return;
@@ -1339,7 +1407,7 @@ async function chop(b,i){
  const [dx,dy]=bearing[b.logs[i][3]];
  if(obstacle!==-1){
   const other=timber(obstacle);
-  tone(155,.2,.08,0,'triangle',72);hint('Hay otro tronco delante de la flecha.');
+  tone(155,.2,.08,0,'triangle',72);hint('Otro tronco tapa el paso.');
   if(motion()){
    el.animate([{translate:'0px'},{translate:dx*10+'px '+dy*10+'px'},{translate:'0px'}],{duration:270});
    other.animate([{filter:'brightness(1.72)'},{filter:'brightness(1)'}],{duration:700});
@@ -1356,22 +1424,38 @@ async function chop(b,i){
  const axe=document.createElement('span');axe.className='swing';axe.innerHTML=tool(1,true);
  if(motion()){
   el.append(axe);axe.animate([{transform:'translate(13%,-65%) rotate(-85deg)',opacity:0},{transform:'translate(0,-25%) rotate(-22deg)',opacity:1,offset:.6},{opacity:0}],{duration:360,fill:'forwards'});
-  await sleep(205);
+  await sleep(166);
  }
  sparks(el,['#ffc863','#774528','#ffeaaa','#ce8533'],27,1.2);
  thud(0);tone(235,.17,.08,.08,'triangle',125);
  if(motion()){
   const w=Q('.wood').clientWidth;
-  el.animate([{translate:'0 0'},{translate:dx*w+'px '+dy*w+'px'}],{duration:490,easing:'cubic-bezier(.44,.07,.63,1)',fill:'forwards'});
+  el.animate([{translate:'0 0'},{translate:dx*w+'px '+dy*w+'px'}],{duration:398,easing:'cubic-bezier(.44,.07,.63,1)',fill:'forwards'});
  }
- await sleep(motion()?500:180);el.remove();
+ await sleep(motion()?410:180);el.remove();
  if(!last){busy=false;hint(forestGuide(b));woodCue(b);return}
  chord();hint(fresh?'¡Una viga para el puente!':'¡Claro despejado!');
  await sleep(1230);busy=false;forest=null;endWood(fresh);
 }
+function beams(){
+ return `<div class="stack" aria-label="${S.wood} vigas de ${groves.length}">
+ ${groves.map((g,i)=>`<svg aria-hidden="true" class="${i<S.wood?'ready':''}"><use href="#beam"/></svg>`).join('')}</div>
+ <p class="count">Puente · ${S.wood} de ${groves.length} vigas</p>`;
+}
 function endWood(fresh){
- sheet(fresh?'¡Tu primera viga!':'¡Buen corte!',`<p>${fresh?'Con esta madera empezarás a reparar el puente.':'Has vuelto a despejar el claro.'}</p>
- ${mainButton('continue','Volver al valle')}`,home);on('#continue',home);
+ const enough=S.grove===groves.length;
+ const title=!fresh?'¡Buen corte!':enough?'¡Ya tienes las vigas!':S.grove===1?'¡Tu primera viga!':'¡Una viga más!';
+ const next=fresh&&!enough;
+ sheet(title,`${fresh?beams():'<p>Has vuelto a despejar el claro.</p>'}
+ ${mainButton('continue',next?'Seguir cortando':fresh?'Ir al puente':'Volver al valle')}
+ ${next?mainButton('valley','Volver al valle','quiet'):''}`,home);
+ on('#continue',()=>next?enterWood():home());on('#valley',home);
+}
+async function cross(){
+ if(S.bridge||S.wood<groves.length)return;
+ S.wood-=groves.length;S.bridge=true;writeSave();busy=true;
+ await reveal('.span','crossed','¡El puente está en pie!');
+ busy=false;home();
 }
 
 const params=new URLSearchParams(location.search);
@@ -1474,7 +1558,7 @@ function cue(now=false){
  const g=game;
  const pulse=()=>{
   if(game!==g||!g||busy||dialog.open||g.over)return;
-  const sel=g.L.first&&!g.used?[0,1]:ORE.suggest(g);
+  const sel=g.L.first&&!g.used?[0,1]:g.L.rocket!=null&&!g.used?MINA.group(g,g.L.rocket):ORE.suggest(g);
   sel.forEach(i=>tile(i)?.classList.add('cue'));
  };
  if(now)pulse();else hintTimer=setTimeout(pulse,6200);
@@ -1482,6 +1566,7 @@ function cue(now=false){
 function guide(){
  const g=game;
  if(g.L.lab)return g.used?'Prueba otro pico en la misma veta.':'Toca dos o más gemas iguales juntas.';
+ if(g.L.rocket!=null&&!g.used)return 'Toca el grupo de cinco rubíes.';
  if(g.cells.some(c=>c?.k==='p'))return 'Toca el cohete para barrer una línea.';
  if(g.L.first&&!g.used)return 'Toca un rubí. Dos iguales van juntos.';
  if(g.L.first&&g.used===1)return '¡Bien! Toca otro grupo de dos o más.';
@@ -1491,6 +1576,7 @@ async function hit(i,keyboard){
  if(!game||busy||game.over||dialog.open)return;
  const g=game,prev=g.cells.slice(),c=g.cells[i],old=ORE.remaining(g);
  if(g.L.first&&!g.used&&i!==0&&i!==1){hint(guide());return}
+ if(g.L.rocket!=null&&!g.used&&!MINA.group(g,g.L.rocket).includes(i)){hint(guide());cue(true);return}
  const frames=ORE.tap(g,i);
  if(!frames){
   hint(c?.k==='g'?'Está sola. Toca un grupo de iguales.':'Golpea la roca tocando un grupo de gemas.');
@@ -1507,6 +1593,9 @@ async function hit(i,keyboard){
  if(!g.win)grid(prev,keyboard?i:-1);
  else document.querySelectorAll('#board .piece').forEach(el=>el.getAnimations().length&&el.getAnimations().forEach(a=>a.finish()));
  if(g.win){
+  for(const f of frames)if(f.kind==='clear')for(const e of f.cl)if(!e.hp){
+   const el=tile(e.i)?.firstElementChild;if(el)el.style.visibility='hidden';
+  }
   const n=prev.filter(r=>r?.k==='r').length;
   hint(g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
   chord();await sleep(motion()?850:650);
@@ -1517,7 +1606,7 @@ async function hit(i,keyboard){
  }
  busy=false;
  if(g.over)return lab?labFinish():finishTurn();
- cue();
+ cue(g.L.rocket!=null&&g.used===1);
 }
 function loadBoard(){
  const g=game;
@@ -1548,7 +1637,7 @@ function loadBoard(){
  root.querySelectorAll('[data-pick]').forEach(btn=>btn.onclick=()=>{if(!busy&&+btn.dataset.pick!==g.tier)practice(+btn.dataset.pick)});
  on('#retry',()=>{if(!busy)practice(g.tier)});
  on('#back',()=>leaveLevel());
- cue(!g.used&&(lab||g.L.first));
+ cue(!g.used&&(lab||g.L.first||g.L.rocket!=null));
 }
 function practice(tier){
  close();busy=false;game=ORE.create(ORE.trial,tier);loadBoard();forgeNote(tier);

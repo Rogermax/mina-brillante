@@ -1,6 +1,6 @@
 // Controla solo /prueba/. Ni el nombre de caché ni las claves de guardado
 // coinciden con las de los niveles habituales.
-const base=self.registration.scope,group='mb-olvidado-',version=group+'be5e3dc48b0c';
+const base=self.registration.scope,group='mb-olvidado-',version=group+'cfa2f4cd6bd4';
 const app=new URL('index.html',base).href;
 const pictures=new Set(["../fuente/caverna.webp", "../fuente/olvidado/arte/arboleda.webp", "../fuente/olvidado/arte/ines.webp", "../fuente/panorama.webp", "../fuente/valle/arte/camara.webp", "../fuente/valle/arte/ruina.webp", "../fuente/valle/arte/valle.webp"].map(path=>new URL(path,base).href));
 self.addEventListener('install',e=>e.waitUntil((async()=>{

@@ -39,3 +39,18 @@ body[data-scene=forge] #sky{background:linear-gradient(180deg,#12152780,#2514257
  dialog .pair button{min-height:44px;padding-block:2px}
  dialog .unlock{font-size:.85em}
 }
+.stack{display:flex;justify-content:center;align-items:center;width:100%;gap:3px;max-width:334px}
+.stack svg{width:15%;aspect-ratio:1;opacity:.34;filter:grayscale(1)}
+.stack .ready{opacity:1;filter:drop-shadow(0 3px 4px #07162d)}
+.count{font-weight:700;color:var(--gold)}
+.selection{width:100%;display:flex;gap:7px}
+.selection button{padding:9px 5px;min-height:44px;font-size:.98em}
+@media(min-aspect-ratio:6/5) and (max-height:379px){
+ .selection+p{font-size:.83em}
+ .stack{max-width:244px}
+ .pager b{font-size:.9em}
+}
+@media(min-aspect-ratio:6/5) and (max-height:379px){
+ .selection+.repeatText{font-size:.83em;line-height:1.04}
+ dialog:has(.selection)[open]{gap:5px}
+}
