@@ -28,6 +28,7 @@ let S=null,lastSave=null,volatile=false;
 // Enlaces para revisar un momento concreto sin leer ni modificar el
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
+ if(['hierro','oficios'].includes(chapterPreview))return previewNorth();
  const wins=chapterPreview==='taller'?workshop:chapterPreview==='guardian'?gate:workshop+1;
  S.done=wins;
  for(let i=0;i<wins;i++){
@@ -45,7 +46,7 @@ function previewStart(){
 function boot(){
  let source;
  if(!chapterPreview)try{lastSave=localStorage.getItem(storeName);source=JSON.parse(lastSave)}catch{volatile=true}
- S={version:1,done:0,coins:0,stone:0,wood:0,bridge:false,restored:false,tier:0,records:{},active:null,
+ S={version:1,north:null,done:0,coins:0,stone:0,wood:0,bridge:false,restored:false,tier:0,records:{},active:null,
     large:false,sound:true,paid:false,axe:false,song:null,grove:0,cut:[],practice:0};
  if(chapterPreview)previewStart();
  else if(source?.version===1&&Number.isInteger(source.done)&&source.done>=0){
@@ -84,6 +85,7 @@ function levelIntro(){
  return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>Pico de ${ORE.tools[game.tier].toLowerCase()}</span></div>`;
 }
 function mine(i){
+ if(i>=firstLoad&&!S.north)return;
  if(busy||!chapters[i]||i>S.done||i===workshop&&!S.tier||i>workshop&&!S.bridge)return;
  game=ORE.create(chapters[i],S.tier);game.index=i;loadBoard();
 }
@@ -121,11 +123,13 @@ function finishTurn(){
  if(!game?.over)return;
  if(!game.win)return missed();
  const {index:i,used,L}=game;
+ if(i===workshop&&S.stars&&S.tier>=2&&!S.north)return findMine(used);
  if(i<S.done){
   clearTurn();return replay(i,S.records[i],used);
  }
  const [stone,coins]=L.loot;
  S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
+ if(L.haul)return loadWon(game);
  clearTurn();
  const ready=S.done===workshop,first=i===0,river=i===workshop,across=i>workshop;
  const label=across?'Ver el valle':ready?'Ir al taller':river?'Ver el camino':first?'Buscar piedra':'Galería '+(S.done+1);
@@ -138,7 +142,7 @@ function finishTurn(){
 }
 function view(kind){
  return `<div class="land ${kind} ${!S.done?'arrival':S.done<=workshop?'workshop':''}" aria-hidden="true"><div class="landscape ${S.stars?'stars':''} ${S.restored?'lit':''} ${S.bridge?'crossed':''}">
-  <div class="tower"></div><div class="mill"></div><div class="span"></div><i class="glow"></i>
+  <div class="tower"></div><div class="mill"></div><div class="span"></div><i class="glow"></i>${kind==='sawmill'?millView():''}
  </div></div>`;
 }
 function story({kind='valley',kicker,title,words='',extra='',action,start,other='',alt}){
@@ -184,7 +188,7 @@ async function build(){
 async function reveal(sel,cls,text){
  Q('.actions').innerHTML=`<div class="celebrate">${text}</div>`;live(text);
  const el=Q(sel);thud(0);await sleep(210);
- thud(1);Q('.landscape').classList.add(cls);sparks(sel==='.mill'?Q('.glow'):el,['#ffe692','#ffa745','#fff9cd'],40,1.45);
+ thud(1);(Q('.millWorks')||Q('.landscape')).classList.add(cls);sparks(sel==='.mill'?Q('.glow'):el,['#ffe692','#ffa745','#fff9cd'],40,1.45);
  await sleep(520);chord();await sleep(1070);
 }
 function takePick(){

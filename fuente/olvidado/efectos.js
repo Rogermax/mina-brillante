@@ -118,7 +118,7 @@ function launchRocket(g,at,type){
  tone(318,.29,.12,0,'triangle',1170);
 }
 async function explode(game,frames){
- const clears=frames.filter(f=>f.kind==='clear');
+ const clears=frames.filter(f=>f.kind==='clear'&&f.fx.type!=='gold');
  if(!motion()){
   thud(game.tier);
   for(const f of clears)for(const e of f.cl)tile(e.i)?.classList.add('flash');

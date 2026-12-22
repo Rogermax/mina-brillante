@@ -1,0 +1,30 @@
+body[data-scene=oreCart] #sky,body[data-scene=sawmill] #sky{background:radial-gradient(ellipse at 50% 30%,#313246,#172332 61%,#081820)}
+.land.oreCart .landscape{background-image:url('@@olvidado/arte/hierro.webp');background-position:49% 53%}
+body[data-scene=haul] #sky{background:linear-gradient(#041325a6,#10142db5 47%,#091424e8),url('@@olvidado/arte/hierro.webp') 46% 52%/cover}
+.order{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:bold;font-size:1.04em}
+.order .icon{width:1.7em;height:1.7em}
+.order strong{color:var(--gold);font-variant-numeric:tabular-nums}
+.steps{display:flex;gap:5px;width:min(100%,345px);margin-top:-3px}
+.steps i{min-width:0;flex:1;background:#091320;border:1px solid #6c828f;border-radius:4px;height:12px}
+.steps i.full{border-color:#d6af60;background:linear-gradient(#ffe8a6,#ca7c39)}
+.square:has(.ingot){background:radial-gradient(ellipse,#2377a4 0%,#103854 80%);box-shadow:inset 0 0 0 2px #8ee8ff9c}
+.square:has(.ingot):before{content:'';position:absolute;bottom:7%;width:21%;height:13%;background:#c9f3ff;clip-path:polygon(0 0,50% 35%,100% 0,100% 44%,50% 100%,0 44%)}
+.square .piece.ingot{top:-3%}
+body[data-scene=haul] #board{box-shadow:0 -4px 0 #f3bb6c inset}
+#board.guided .square:has(.ingot){filter:none}
+.flight{position:fixed;z-index:13;pointer-events:none;filter:drop-shadow(0 1px 5px #ffdb91)}
+.flight .icon{width:100%;height:100%}
+.land.sawmill{container-type:size}
+.land.sawmill .landscape{position:absolute;top:50%;left:50%;translate:-50% -50%;width:max(100cqw,150cqh);height:max(66.67cqw,100cqh);
+ background:url('@@olvidado/arte/abandono.webp') center/100% 100%}
+.land.sawmill .landscape>.millWorks{display:block;position:absolute;inset:0}
+.millWorks>div{position:absolute;inset:0;background:url('@@olvidado/arte/aserradero.webp') center/100% 100%;
+ opacity:0;transition:opacity 1.15s ease-in-out}
+.millWorks .wheel{clip-path:ellipse(17.2% 25.7% at 50% 52%)}
+.turned .wheel,.toothed .workshopSide,.flow .channel,.running .millRoof{opacity:1}
+.workshopSide{clip-path:polygon(68% 32%,91% 24%,100% 30%,100% 100%,69% 100%,66% 70%)}
+.channel{clip-path:polygon(0 16%,29% 26%,35% 36%,34% 50%,35% 64%,43% 72%,63% 70%,84% 100%,0 100%)}
+.warmLight{position:absolute;inset:11% 30% 65%;opacity:0;background:radial-gradient(closest-side,#ffb64b4d,transparent);transition:opacity .9s}
+.running .warmLight{opacity:1;animation:light 3.2s ease-in-out infinite alternate}
+.square.depart:has(.ingot){background:#10182b;box-shadow:none}
+.square.depart:before{display:none}

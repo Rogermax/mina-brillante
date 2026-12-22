@@ -1,8 +1,8 @@
 // Controla solo /prueba/. Ni el nombre de caché ni las claves de guardado
 // coinciden con las de los niveles habituales.
-const base=self.registration.scope,group='mb-olvidado-',version=group+'275ec961d298';
+const base=self.registration.scope,group='mb-olvidado-',version=group+'e2300970cee2';
 const app=new URL('index.html',base).href;
-const pictures=new Set(["../fuente/caverna.webp", "../fuente/guardianes.webp", "../fuente/olvidado/arte/arboleda.webp", "../fuente/olvidado/arte/ines.webp", "../fuente/panorama.webp", "../fuente/valle/arte/camara.webp", "../fuente/valle/arte/ruina.webp", "../fuente/valle/arte/valle.webp"].map(path=>new URL(path,base).href));
+const pictures=new Set(["../fuente/caverna.webp", "../fuente/guardianes.webp", "../fuente/olvidado/arte/abandono.webp", "../fuente/olvidado/arte/arboleda.webp", "../fuente/olvidado/arte/aserradero.webp", "../fuente/olvidado/arte/hierro.webp", "../fuente/olvidado/arte/ines.webp", "../fuente/panorama.webp", "../fuente/valle/arte/camara.webp", "../fuente/valle/arte/ruina.webp", "../fuente/valle/arte/valle.webp"].map(path=>new URL(path,base).href));
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(version);
  await c.addAll([app,...pictures].map(path=>new Request(path,{cache:'reload'})));

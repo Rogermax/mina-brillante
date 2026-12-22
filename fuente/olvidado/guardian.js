@@ -116,9 +116,10 @@ function observatory(more){
    await reveal('.tower','stars','¡Vuelven las estrellas!');
    busy=false;home();
   }});
+ if(S.north)return northHome(more);
  const iron=S.tier>=2;
- story({...more,kicker:'Fin de la prueba',title:'El valle brilla',
-  words:iron?'El observatorio vuelve a abrir. Prueba tu pico de hierro en la roca del río.':
+ story({...more,kicker:'El observatorio',title:'El valle brilla',
+  words:iron?'El telescopio revela un pasadizo en la roca del río. Ábrelo con hierro.':
    '¡Lo lograste con piedra! Aún puedes aprender a forjar hierro con Inés.',
   action:iron?'Volver a la roca':'Forjar el pico de hierro',
   start:iron?()=>mine(workshop):ironClass});

@@ -60,3 +60,24 @@
  <path d="M16 53L40 25M27 50L54 18M34 59L62 29" stroke="#a3602e" stroke-width="2" stroke-linecap="round"/>
  <ellipse cx="17" cy="65" rx="6" ry="3" fill="none" stroke="#724020" stroke-width="2"/>
 </symbol>
+<symbol id="ingot" viewBox="0 0 100 100">
+ <path d="M7 55L16 29L69 16L88 27L96 55L33 79Z" fill="#243a52" stroke="#1b1b2e" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M14 30L68 16L88 27L29 44Z" fill="url(#chisel)" stroke="#d4f4ff" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M29 44L88 27L95 55L33 77Z" fill="url(#iceBlade)"/>
+ <path d="M14 30L29 44L33 77L5 56Z" fill="#6085ab"/>
+ <path d="M33 77L95 55L88 27M33 77L29 44L88 27" fill="none" stroke="#d5faff" stroke-width="2.5"/>
+ <path d="M34 25L54 37L59 69M44 21L64 34L69 64" fill="none" stroke="#513421" stroke-width="6"/>
+ <path d="M34 25L54 37L59 69M44 21L64 34L69 64" fill="none" stroke="url(#brass)" stroke-width="4"/>
+ <path d="M14 11L17 23L28 26L17 29L14 40L11 29L0 26L11 23Z" fill="#fff9d6"/>
+</symbol>
+<symbol id="cart" viewBox="0 0 100 100">
+ <path d="M12 37L24 15L38 20L54 9L73 15L87 39Z" fill="url(#chisel)" stroke="#31516f" stroke-width="4"/>
+ <path d="M24 15L29 32L38 20L45 31L54 9L65 26L73 15L87 39H12Z" fill="#6999c1"/>
+ <rect x="14" y="61" width="72" height="9" rx="4" fill="url(#chisel)"/>
+ <path d="M9 34H92L79 69H20Z" fill="url(#oak)" stroke="#2d1824" stroke-width="5"/>
+ <path d="M19 48H85M22 59H80" stroke="#724024" stroke-width="4"/>
+ <path d="M22 33L29 66M77 34L70 66" stroke="url(#brass)" stroke-width="6"/>
+ <path d="M8 34H92" stroke="url(#brass)" stroke-width="8" stroke-linecap="round"/>
+ <path d="M50 38L54 48L64 51L54 54L50 64L46 54L36 51L46 48Z" fill="#ffeabb"/>
+ <g stroke="url(#chisel)" stroke-width="5" fill="#343749"><circle cx="30" cy="79" r="11"/><circle cx="70" cy="79" r="11"/></g>
+</symbol>

@@ -6,12 +6,13 @@ const ORE=(()=>{
  const power=tier=>3**tier;
  const distance=(G,i,j)=>Math.abs(i%G.W-j%G.W)+Math.abs(Math.floor(i/G.W)-Math.floor(j/G.W));
  const rocks=G=>G.cells.flatMap((c,i)=>c?.k==='r'?[i]:[]);
- const remaining=G=>rocks(G).reduce((n,i)=>n+G.cells[i].hp,0);
+ const cargo=G=>G.cells.flatMap((c,i)=>c?.k==='n'?[i]:[]);
+ const remaining=G=>G.L.haul?cargo(G).reduce((n,i)=>n+(G.H-1-Math.floor(i/G.W)),0):rocks(G).reduce((n,i)=>n+G.cells[i].hp,0);
  const trial={title:'La misma roca',seed:15283,lab:true,moves:24,colors:4,
   map:['......','..22..','...22.','..22..','.22...','..2...'],
   layout:['001223','132230','210231','001211','122000','332102']};
  function create(stage,tier){
-  const level={...stage,goals:{rocks:true,gems:stage.gems||{}}};
+  const level={...stage,goals:{rocks:!stage.haul,gold:stage.haul||0,gems:stage.gems||{}}};
   const G=MINA.newGame(level,{seed:stage.seed,layout:stage.layout,powerTier:stage.powers||0});
   G.tier=tier;
   for(const i of rocks(G)){
@@ -41,15 +42,27 @@ const ORE=(()=>{
   if(frames&&boost&&!G.win)MINA.addMoves(G,2);
   return frames;
  }
+ function descent(G,c){
+  const area=c.p?MINA.powerArea(G,c.i,c.p):c.grp;
+  let score=0;
+  for(const i of cargo(G)){
+   const below=area.filter(j=>j>i&&(j-i)%G.W===0).length;
+   const near=!c.p&&area.some(j=>distance(G,i,j)===1);
+   const potential=Math.min(G.H-1-Math.floor(i/G.W),below+(near?1:0));
+   score+=18*potential+(potential&&potential===G.H-1-Math.floor(i/G.W)?5:0);
+  }
+  return score+area.length;
+ }
  function suggest(G){
+  if(G.L.teach!=null&&!G.used)return MINA.group(G,G.L.teach);
   let max=-1,best=null;
   for(const c of MINA.candidates(G)){
    const g=c.grp||[c.i];
    const near=rocks(G).some(i=>g.some(j=>distance(G,i,j)===1));
-   const score=c.p?35:g.length+(near&&G.L.bonus?15:0)+(G.goal.g[G.cells[c.i].c]>0?10:0);
+   const score=G.L.haul?descent(G,c):c.p?35:g.length+(near&&G.L.bonus?15:0)+(G.goal.g[G.cells[c.i].c]>0?10:0);
    if(score>max){best=g;max=score}
   }
   return best||[];
  }
- return {tools,gems,power,trial,create,remaining,tap,suggest,distance,rocks};
+ return {tools,gems,power,trial,create,remaining,tap,suggest,distance,rocks,cargo};
 })();

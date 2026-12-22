@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>El valle olvidado · Mina Brillante</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315202d'/%3E%3Cpath fill='%23ffcf75' d='M32 3 39 25 61 32 39 39 32 61 25 39 3 32 25 25Z'/%3E%3C/svg%3E">
-<style>:root{--img-caverna:url('../fuente/caverna.webp');--img-guardianes:url('../fuente/guardianes.webp');--img-arboleda:url('../fuente/olvidado/arte/arboleda.webp');--img-ines:url('../fuente/olvidado/arte/ines.webp');--img-panorama:url('../fuente/panorama.webp');--img-camara:url('../fuente/valle/arte/camara.webp');--img-ruina:url('../fuente/valle/arte/ruina.webp');--img-valle:url('../fuente/valle/arte/valle.webp');}
+<style>:root{--img-caverna:url('../fuente/caverna.webp');--img-guardianes:url('../fuente/guardianes.webp');--img-abandono:url('../fuente/olvidado/arte/abandono.webp');--img-arboleda:url('../fuente/olvidado/arte/arboleda.webp');--img-aserradero:url('../fuente/olvidado/arte/aserradero.webp');--img-hierro:url('../fuente/olvidado/arte/hierro.webp');--img-ines:url('../fuente/olvidado/arte/ines.webp');--img-panorama:url('../fuente/panorama.webp');--img-camara:url('../fuente/valle/arte/camara.webp');--img-ruina:url('../fuente/valle/arte/ruina.webp');--img-valle:url('../fuente/valle/arte/valle.webp');}
 @font-face {
   font-family: 'Atkinson Hyperlegible';
   font-style: normal;
@@ -372,6 +372,36 @@ body[data-scene=sentinel] #sky{background:radial-gradient(ellipse at 50% 30%,#29
  .info .mask{height:44px}
  .info .mask .tool{width:1.9em}
 }
+body[data-scene=oreCart] #sky,body[data-scene=sawmill] #sky{background:radial-gradient(ellipse at 50% 30%,#313246,#172332 61%,#081820)}
+.land.oreCart .landscape{background-image:var(--img-hierro);background-position:49% 53%}
+body[data-scene=haul] #sky{background:linear-gradient(#041325a6,#10142db5 47%,#091424e8),var(--img-hierro) 46% 52%/cover}
+.order{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:bold;font-size:1.04em}
+.order .icon{width:1.7em;height:1.7em}
+.order strong{color:var(--gold);font-variant-numeric:tabular-nums}
+.steps{display:flex;gap:5px;width:min(100%,345px);margin-top:-3px}
+.steps i{min-width:0;flex:1;background:#091320;border:1px solid #6c828f;border-radius:4px;height:12px}
+.steps i.full{border-color:#d6af60;background:linear-gradient(#ffe8a6,#ca7c39)}
+.square:has(.ingot){background:radial-gradient(ellipse,#2377a4 0%,#103854 80%);box-shadow:inset 0 0 0 2px #8ee8ff9c}
+.square:has(.ingot):before{content:'';position:absolute;bottom:7%;width:21%;height:13%;background:#c9f3ff;clip-path:polygon(0 0,50% 35%,100% 0,100% 44%,50% 100%,0 44%)}
+.square .piece.ingot{top:-3%}
+body[data-scene=haul] #board{box-shadow:0 -4px 0 #f3bb6c inset}
+#board.guided .square:has(.ingot){filter:none}
+.flight{position:fixed;z-index:13;pointer-events:none;filter:drop-shadow(0 1px 5px #ffdb91)}
+.flight .icon{width:100%;height:100%}
+.land.sawmill{container-type:size}
+.land.sawmill .landscape{position:absolute;top:50%;left:50%;translate:-50% -50%;width:max(100cqw,150cqh);height:max(66.67cqw,100cqh);
+ background:var(--img-abandono) center/100% 100%}
+.land.sawmill .landscape>.millWorks{display:block;position:absolute;inset:0}
+.millWorks>div{position:absolute;inset:0;background:var(--img-aserradero) center/100% 100%;
+ opacity:0;transition:opacity 1.15s ease-in-out}
+.millWorks .wheel{clip-path:ellipse(17.2% 25.7% at 50% 52%)}
+.turned .wheel,.toothed .workshopSide,.flow .channel,.running .millRoof{opacity:1}
+.workshopSide{clip-path:polygon(68% 32%,91% 24%,100% 30%,100% 100%,69% 100%,66% 70%)}
+.channel{clip-path:polygon(0 16%,29% 26%,35% 36%,34% 50%,35% 64%,43% 72%,63% 70%,84% 100%,0 100%)}
+.warmLight{position:absolute;inset:11% 30% 65%;opacity:0;background:radial-gradient(closest-side,#ffb64b4d,transparent);transition:opacity .9s}
+.running .warmLight{opacity:1;animation:light 3.2s ease-in-out infinite alternate}
+.square.depart:has(.ingot){background:#10182b;box-shadow:none}
+.square.depart:before{display:none}
 </style>
 </head>
 <body>
@@ -436,6 +466,27 @@ body[data-scene=sentinel] #sky{background:radial-gradient(ellipse at 50% 30%,#29
  <path d="M7 56L28 61V75L7 71Z" fill="#ce8241"/>
  <path d="M16 53L40 25M27 50L54 18M34 59L62 29" stroke="#a3602e" stroke-width="2" stroke-linecap="round"/>
  <ellipse cx="17" cy="65" rx="6" ry="3" fill="none" stroke="#724020" stroke-width="2"/>
+</symbol>
+<symbol id="ingot" viewBox="0 0 100 100">
+ <path d="M7 55L16 29L69 16L88 27L96 55L33 79Z" fill="#243a52" stroke="#1b1b2e" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M14 30L68 16L88 27L29 44Z" fill="url(#chisel)" stroke="#d4f4ff" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M29 44L88 27L95 55L33 77Z" fill="url(#iceBlade)"/>
+ <path d="M14 30L29 44L33 77L5 56Z" fill="#6085ab"/>
+ <path d="M33 77L95 55L88 27M33 77L29 44L88 27" fill="none" stroke="#d5faff" stroke-width="2.5"/>
+ <path d="M34 25L54 37L59 69M44 21L64 34L69 64" fill="none" stroke="#513421" stroke-width="6"/>
+ <path d="M34 25L54 37L59 69M44 21L64 34L69 64" fill="none" stroke="url(#brass)" stroke-width="4"/>
+ <path d="M14 11L17 23L28 26L17 29L14 40L11 29L0 26L11 23Z" fill="#fff9d6"/>
+</symbol>
+<symbol id="cart" viewBox="0 0 100 100">
+ <path d="M12 37L24 15L38 20L54 9L73 15L87 39Z" fill="url(#chisel)" stroke="#31516f" stroke-width="4"/>
+ <path d="M24 15L29 32L38 20L45 31L54 9L65 26L73 15L87 39H12Z" fill="#6999c1"/>
+ <rect x="14" y="61" width="72" height="9" rx="4" fill="url(#chisel)"/>
+ <path d="M9 34H92L79 69H20Z" fill="url(#oak)" stroke="#2d1824" stroke-width="5"/>
+ <path d="M19 48H85M22 59H80" stroke="#724024" stroke-width="4"/>
+ <path d="M22 33L29 66M77 34L70 66" stroke="url(#brass)" stroke-width="6"/>
+ <path d="M8 34H92" stroke="url(#brass)" stroke-width="8" stroke-linecap="round"/>
+ <path d="M50 38L54 48L64 51L54 54L50 64L46 54L36 51L46 48Z" fill="#ffeabb"/>
+ <g stroke="url(#chisel)" stroke-width="5" fill="#343749"><circle cx="30" cy="79" r="11"/><circle cx="70" cy="79" r="11"/></g>
 </symbol>
 </defs></svg>
 <div id="sky" aria-hidden="true"></div>
@@ -801,12 +852,13 @@ const ORE=(()=>{
  const power=tier=>3**tier;
  const distance=(G,i,j)=>Math.abs(i%G.W-j%G.W)+Math.abs(Math.floor(i/G.W)-Math.floor(j/G.W));
  const rocks=G=>G.cells.flatMap((c,i)=>c?.k==='r'?[i]:[]);
- const remaining=G=>rocks(G).reduce((n,i)=>n+G.cells[i].hp,0);
+ const cargo=G=>G.cells.flatMap((c,i)=>c?.k==='n'?[i]:[]);
+ const remaining=G=>G.L.haul?cargo(G).reduce((n,i)=>n+(G.H-1-Math.floor(i/G.W)),0):rocks(G).reduce((n,i)=>n+G.cells[i].hp,0);
  const trial={title:'La misma roca',seed:15283,lab:true,moves:24,colors:4,
   map:['......','..22..','...22.','..22..','.22...','..2...'],
   layout:['001223','132230','210231','001211','122000','332102']};
  function create(stage,tier){
-  const level={...stage,goals:{rocks:true,gems:stage.gems||{}}};
+  const level={...stage,goals:{rocks:!stage.haul,gold:stage.haul||0,gems:stage.gems||{}}};
   const G=MINA.newGame(level,{seed:stage.seed,layout:stage.layout,powerTier:stage.powers||0});
   G.tier=tier;
   for(const i of rocks(G)){
@@ -836,17 +888,29 @@ const ORE=(()=>{
   if(frames&&boost&&!G.win)MINA.addMoves(G,2);
   return frames;
  }
+ function descent(G,c){
+  const area=c.p?MINA.powerArea(G,c.i,c.p):c.grp;
+  let score=0;
+  for(const i of cargo(G)){
+   const below=area.filter(j=>j>i&&(j-i)%G.W===0).length;
+   const near=!c.p&&area.some(j=>distance(G,i,j)===1);
+   const potential=Math.min(G.H-1-Math.floor(i/G.W),below+(near?1:0));
+   score+=18*potential+(potential&&potential===G.H-1-Math.floor(i/G.W)?5:0);
+  }
+  return score+area.length;
+ }
  function suggest(G){
+  if(G.L.teach!=null&&!G.used)return MINA.group(G,G.L.teach);
   let max=-1,best=null;
   for(const c of MINA.candidates(G)){
    const g=c.grp||[c.i];
    const near=rocks(G).some(i=>g.some(j=>distance(G,i,j)===1));
-   const score=c.p?35:g.length+(near&&G.L.bonus?15:0)+(G.goal.g[G.cells[c.i].c]>0?10:0);
+   const score=G.L.haul?descent(G,c):c.p?35:g.length+(near&&G.L.bonus?15:0)+(G.goal.g[G.cells[c.i].c]>0?10:0);
    if(score>max){best=g;max=score}
   }
   return best||[];
  }
- return {tools,gems,power,trial,create,remaining,tap,suggest,distance,rocks};
+ return {tools,gems,power,trial,create,remaining,tap,suggest,distance,rocks,cargo};
 })();
 
 const Q=s=>document.querySelector(s),root=Q('#stage'),dialog=Q('#dialog');
@@ -969,7 +1033,7 @@ function launchRocket(g,at,type){
  tone(318,.29,.12,0,'triangle',1170);
 }
 async function explode(game,frames){
- const clears=frames.filter(f=>f.kind==='clear');
+ const clears=frames.filter(f=>f.kind==='clear'&&f.fx.type!=='gold');
  if(!motion()){
   thud(game.tier);
   for(const f of clears)for(const e of f.cl)tile(e.i)?.classList.add('flash');
@@ -1050,6 +1114,7 @@ let S=null,lastSave=null,volatile=false;
 // Enlaces para revisar un momento concreto sin leer ni modificar el
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
+ if(['hierro','oficios'].includes(chapterPreview))return previewNorth();
  const wins=chapterPreview==='taller'?workshop:chapterPreview==='guardian'?gate:workshop+1;
  S.done=wins;
  for(let i=0;i<wins;i++){
@@ -1067,7 +1132,7 @@ function previewStart(){
 function boot(){
  let source;
  if(!chapterPreview)try{lastSave=localStorage.getItem(storeName);source=JSON.parse(lastSave)}catch{volatile=true}
- S={version:1,done:0,coins:0,stone:0,wood:0,bridge:false,restored:false,tier:0,records:{},active:null,
+ S={version:1,north:null,done:0,coins:0,stone:0,wood:0,bridge:false,restored:false,tier:0,records:{},active:null,
     large:false,sound:true,paid:false,axe:false,song:null,grove:0,cut:[],practice:0};
  if(chapterPreview)previewStart();
  else if(source?.version===1&&Number.isInteger(source.done)&&source.done>=0){
@@ -1106,6 +1171,7 @@ function levelIntro(){
  return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>Pico de ${ORE.tools[game.tier].toLowerCase()}</span></div>`;
 }
 function mine(i){
+ if(i>=firstLoad&&!S.north)return;
  if(busy||!chapters[i]||i>S.done||i===workshop&&!S.tier||i>workshop&&!S.bridge)return;
  game=ORE.create(chapters[i],S.tier);game.index=i;loadBoard();
 }
@@ -1143,11 +1209,13 @@ function finishTurn(){
  if(!game?.over)return;
  if(!game.win)return missed();
  const {index:i,used,L}=game;
+ if(i===workshop&&S.stars&&S.tier>=2&&!S.north)return findMine(used);
  if(i<S.done){
   clearTurn();return replay(i,S.records[i],used);
  }
  const [stone,coins]=L.loot;
  S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
+ if(L.haul)return loadWon(game);
  clearTurn();
  const ready=S.done===workshop,first=i===0,river=i===workshop,across=i>workshop;
  const label=across?'Ver el valle':ready?'Ir al taller':river?'Ver el camino':first?'Buscar piedra':'Galería '+(S.done+1);
@@ -1160,7 +1228,7 @@ function finishTurn(){
 }
 function view(kind){
  return `<div class="land ${kind} ${!S.done?'arrival':S.done<=workshop?'workshop':''}" aria-hidden="true"><div class="landscape ${S.stars?'stars':''} ${S.restored?'lit':''} ${S.bridge?'crossed':''}">
-  <div class="tower"></div><div class="mill"></div><div class="span"></div><i class="glow"></i>
+  <div class="tower"></div><div class="mill"></div><div class="span"></div><i class="glow"></i>${kind==='sawmill'?millView():''}
  </div></div>`;
 }
 function story({kind='valley',kicker,title,words='',extra='',action,start,other='',alt}){
@@ -1206,7 +1274,7 @@ async function build(){
 async function reveal(sel,cls,text){
  Q('.actions').innerHTML=`<div class="celebrate">${text}</div>`;live(text);
  const el=Q(sel);thud(0);await sleep(210);
- thud(1);Q('.landscape').classList.add(cls);sparks(sel==='.mill'?Q('.glow'):el,['#ffe692','#ffa745','#fff9cd'],40,1.45);
+ thud(1);(Q('.millWorks')||Q('.landscape')).classList.add(cls);sparks(sel==='.mill'?Q('.glow'):el,['#ffe692','#ffa745','#fff9cd'],40,1.45);
  await sleep(520);chord();await sleep(1070);
 }
 function takePick(){
@@ -1644,18 +1712,138 @@ function observatory(more){
    await reveal('.tower','stars','¡Vuelven las estrellas!');
    busy=false;home();
   }});
+ if(S.north)return northHome(more);
  const iron=S.tier>=2;
- story({...more,kicker:'Fin de la prueba',title:'El valle brilla',
-  words:iron?'El observatorio vuelve a abrir. Prueba tu pico de hierro en la roca del río.':
+ story({...more,kicker:'El observatorio',title:'El valle brilla',
+  words:iron?'El telescopio revela un pasadizo en la roca del río. Ábrelo con hierro.':
    '¡Lo lograste con piedra! Aún puedes aprender a forjar hierro con Inés.',
   action:iron?'Volver a la roca':'Forjar el pico de hierro',
   start:iron?()=>mine(workshop):ironClass});
 }
 
+// Capítulo III. La primera visita con hierro a la roca del río abre el norte.
+// El progreso anterior mantiene los mismos índices y la misma clave.
+const firstLoad=gate+1;
+const shipments=[
+ {title:'El primer lingote',seed:6721,moves:6,colors:3,teach:17,
+  map:['.....','..o..','.....','.....','.....'],
+  layout:['22112','01122','21010','11022','20211']},
+ {title:'Las dos vías',seed:2501,moves:7,colors:3,
+  map:['.o...','...o.','..2..','.....','.....']},
+ {title:'El cargadero',seed:6854,moves:9,colors:4,
+  map:['....o.','.o....','..22..','..22..','......','......']},
+ {title:'El último envío',seed:1870,moves:10,colors:4,
+  map:['.o....','...o..','..1..o','.1..1.','......','......']}
+].map((l,i)=>({...l,haul:l.map.join('').split('o').length-1,loot:[0,i===0?2:i===3?4:3],powers:1,
+ tip:'Toca grupos al lado o debajo del hierro.'}));
+const wheelCost=shipments.reduce((n,l)=>n+l.haul,0);
+chapters.push(...shipments);
+const firstForge=chapters.length;
+function newNorth(){
+ return {iron:0,wheel:false,job:'',tools:{},saw:false,sluice:false,running:false};
+}
+function previewNorth(){
+ Object.assign(S,{done:firstLoad,coins:0,stone:0,wood:0,restored:true,tier:2,bridge:true,stars:true,
+  axe:true,paid:true,grove:groves.length,records:{6:6,7:7,8:5},north:newNorth()});
+ if(chapterPreview==='oficios'){
+  S.north.wheel=true;S.done=firstForge;S.coins=12;
+ }
+}
+function findMine(used){
+ S.north=newNorth();clearTurn();anticipate('hierro');
+ sheet('¡Un pasadizo!',`<p>Antes, ${one(S.records[workshop]||6,'golpe')}. Ahora, <strong>${used}</strong>. Tras la roca hay una mina de hierro.</p>
+ ${mainButton('continue','Explorar la mina')}`,home);
+ on('#continue',home);
+}
+function jobProgress(label,n,total,art){
+ return `<div class="order">${icon(art)}<span>${label}</span><strong>${n} de ${total}</strong></div>
+ <div class="steps" aria-hidden="true">${Array.from({length:total},(_,i)=>`<i class="${i<n?'full':''}"></i>`).join('')}</div>`;
+}
+const wheelTrack=()=>jobProgress('Hierro',S.north.iron,wheelCost,'ingot');
+function northHome(more){
+ const n=S.north;
+ if(!n.wheel){
+  if(S.done<firstForge)return story({...more,kind:'oreCart',kicker:'Capítulo III',title:'La mina de hierro',
+   words:'El aserradero está parado. Baja el hierro para reparar su rueda.',
+   extra:wheelTrack(),action:S.done===firstLoad?'Bajar el primer lingote':'Jugar la galería '+(S.done+1),start:()=>mine(S.done)});
+  return story({kind:'sawmill',kicker:'El aserradero',title:'La rueda del molino',words:'El hierro ya está listo para reforzar el eje.',extra:wheelTrack(),action:'Reparar la rueda',start:fitWheel});
+ }
+ return jobHome(more);
+}
+async function fitWheel(){
+ const n=S.north;
+ if(n.wheel||n.iron<wheelCost)return;
+ n.iron-=wheelCost;n.wheel=true;busy=true;writeSave();
+ await reveal('.wheel','turned','¡Eje reparado!');
+ busy=false;home();
+}
+function loadWon(g){
+ const n=S.north;
+ n.iron+=g.L.haul;
+ const next=S.done<firstForge;
+ clearTurn();
+ sheet(next?'¡Carga completa!':'¡Entrega completada!',`${wheelTrack()}
+  <p>${icon('i-coin')} +${g.L.loot[1]} de oro</p>
+  ${mainButton('continue',next?'Siguiente carga':'Ir al aserradero')}
+  ${next?mainButton('valley','Volver al valle','quiet'):''}`,home);
+ on('#continue',()=>next?mine(S.done):home());on('#valley',home);
+}
+function jobHome(more){
+ story({kind:'sawmill',kicker:'El aserradero',title:'La rueda está lista',words:'Guarda las 12 monedas. Te servirán para aprender un oficio en la próxima entrega.',
+ action:'Volver a jugar',start:gallery});
+}
+function millView(){
+ const n=S.north;
+ return `<div class="millWorks ${n.wheel?'turned':''} ${n.saw?'toothed':''} ${n.sluice?'flow':''} ${n.running?'running':''}">
+  <div class="wheel"></div><div class="workshopSide"></div><div class="channel"></div>
+  <div class="millRoof"></div><i class="warmLight"></i>
+ </div>`;
+}
+// Cada lingote recogido conserva la identidad que tenía antes de caer.
+// Se ve llegar a la vía y salir antes de actualizar la cuadrícula.
+async function landCargo(previous,frames){
+ const loads=frames.filter(f=>f.fx?.type==='gold').flatMap(f=>f.cl);
+ if(!loads.length)return;
+ const arrivals=[];
+ for(const load of loads){
+  const from=tile(previous.findIndex(c=>c?.id===load.id)),to=tile(load.i);
+  if(!from||!to)continue;
+  const ingot=from.firstElementChild;
+  const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
+  from.classList.add('depart');
+  if(motion()){
+   from.style.zIndex=3;
+   const anim=ingot.animate([{translate:'0px 0px'},{translate:'0px '+(b.y-a.y)+'px'}],{duration:285,easing:'ease-in',fill:'forwards'});
+   arrivals.push(anim.finished.catch(()=>{}));
+  }
+ }
+ await Promise.all(arrivals);
+ chord([523,659,784]);
+ for(const load of loads){
+  const el=tile(load.i);sparks(el,['#8bd9ff','#fff8e9','#ffbd5b'],20,.96);
+  if(motion()){
+   flare(el,'#91e8ff',1.33);
+   const target=Q('.metric .icon');
+   const a=el.getBoundingClientRect(),b=target.getBoundingClientRect();
+   const ore=document.createElement('span');
+   ore.innerHTML=icon('ingot');ore.className='flight';
+   Object.assign(ore.style,{width:a.width+'px',height:a.height+'px',left:a.x+'px',top:a.y+'px'});
+   document.body.append(ore);
+   const x=b.x-a.x+(b.width-a.width)/2,y=b.y-a.y+(b.height-a.height)/2;
+   ore.animate([{translate:'0px 0px',scale:.9},{translate:(x*.35)+'px '+(y*.74)+'px',scale:.98,offset:.49},
+    {translate:x+'px '+y+'px',scale:.27}],{duration:420,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>ore.remove();
+  }
+  el?.classList.add('flash');
+ }
+ await sleep(motion()?425:175);
+ sparks(Q('.metric .icon'),['#ffba61','#ffe79a','#fff3d3'],11,.85);
+ root.querySelectorAll('.depart').forEach(el=>{el.firstElementChild.style.visibility='hidden'});
+}
+
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
 const previewParam=params.get('probar');
-const chapterPreview=!lab&&['taller','clase','arboleda','guardian'].includes(previewParam)?previewParam:null;
+const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios'].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -1713,23 +1901,25 @@ function points(){
  const g=game;
  if(g.L.first)return '';
  return `<div class="status">
- <div class="metric">${icon('ore')}<span>${g.L.lab?'Rocas':'Faltan'}</span><b id="remain">${g.goal.r}</b></div>
+ <div class="metric">${icon(g.L.haul?'cart':'ore')}<span>${g.L.haul?'Hierro':g.L.lab?'Rocas':'Faltan'}</span><b id="remain">${g.L.haul?g.goal.n:g.goal.r}</b></div>
  <div class="metric moves"><span>${g.L.lab?'Toques':'Jugadas'}</span><b id="turns">${g.L.lab?g.used:g.moves}</b></div>
  </div>${meter()}`;
 }
 function refreshMeter(){
  if(game.L.first)return;
  Q('#turns').textContent=game.L.lab?game.used:game.moves;
- Q('#remain').textContent=game.goal.r;
+ Q('#remain').textContent=game.L.haul?game.goal.n:game.goal.r;
  Q('.gauge i').style.width=(100*ORE.remaining(game)/Math.max(1,game.total))+'%';
  Q('.moves').classList.toggle('low',!game.L.lab&&game.moves<=3&&!game.win);
 }
 function badge(c){
+ if(c.k==='n')return icon('ingot','piece ingot');
  if(c.k==='r')return `<svg class="ore piece" aria-hidden="true"><use href="#ore"/>${c.hp<c.max?'<use href="#crack"/>':''}</svg>`;
  if(c.k==='p')return icon('i-rocket','piece '+c.p);
  return icon('cielo-g'+c.c,'piece gem');
 }
 function pieceName(c,i,groups){
+ if(c.k==='n')return 'Lingote de hierro. Toca un grupo debajo.';
  if(c.k==='r')return 'Roca, resistencia '+c.hp;
  if(c.k==='p')return c.p==='dynH'?'Cohete horizontal':'Cohete vertical';
  return ORE.gems[c.c]+(groups.get(i)?', grupo de '+groups.get(i):', sin grupo');
@@ -1739,7 +1929,7 @@ function grid(previous,focus=-1){
  if(previous)previous.forEach((v,i)=>{if(v)positions.set(v.id,i)});
  for(const c of MINA.candidates(g))if(c.grp)for(const i of c.grp)groups.set(i,c.grp.length);
  board.style.setProperty('--cols',g.W);
- board.classList.toggle('guided',!g.used&&(!!g.L.first||g.L.rocket!=null));
+ board.classList.toggle('guided',!g.used&&(!!g.L.first||g.L.rocket!=null||g.L.teach!=null));
  board.innerHTML=g.cells.map((c,i)=>{
   if(!c)return '<div></div>';
   return `<button type="button" class="square ${(Math.floor(i/g.W)+i)%2?'light':''}" data-tile="${i}" aria-label="${pieceName(c,i,groups)}">${badge(c)}</button>`;
@@ -1773,6 +1963,10 @@ function cue(now=false){
 }
 function guide(){
  const g=game;
+ if(g.L.haul){
+  if(g.L.teach!=null&&!g.used)return 'Toca las gemas bajo el lingote.';
+  return g.L.tip;
+ }
  if(g.L.lab)return g.used?'Prueba otro pico en la misma veta.':'Toca dos o más gemas iguales juntas.';
  if(g.L.rocket!=null&&!g.used)return 'Toca el grupo de cinco rubíes.';
  if(g.L.guard&&g.cells.some(c=>c?.k==='p'))return 'Lanza el cohete para ganar 2 jugadas.';
@@ -1786,11 +1980,12 @@ function guide(){
 async function hit(i,keyboard){
  if(!game||busy||game.over||dialog.open)return;
  const g=game,prev=g.cells.slice(),c=g.cells[i],old=ORE.remaining(g);
+ if(g.L.teach!=null&&!g.used&&!MINA.group(g,g.L.teach).includes(i)){hint(guide());cue(true);return}
  if(g.L.first&&!g.used&&i!==0&&i!==1){hint('Empieza por los dos rubíes de arriba.');cue(true);return}
  if(g.L.rocket!=null&&!g.used&&!MINA.group(g,g.L.rocket).includes(i)){hint(guide());cue(true);return}
  const frames=ORE.tap(g,i);
  if(!frames){
-  hint(c?.k==='g'?'Está sola. Toca un grupo de iguales.':'Golpea la roca tocando un grupo de gemas.');
+  hint(c?.k==='n'?'Toca las gemas de debajo.':c?.k==='g'?'Está sola. Toca un grupo de iguales.':'Golpea la roca tocando un grupo de gemas.');
   tone(175,.1,.047);
   if(motion())tile(i)?.firstElementChild?.animate([{translate:'-3px'},{translate:'3px'},{translate:'0px'}],{duration:175});
   cue(true);return;
@@ -1800,20 +1995,22 @@ async function hit(i,keyboard){
  document.querySelectorAll('.cue').forEach(el=>el.classList.remove('cue'));
  if(!lab)saveTurn();
  await explode(g,frames);
+ if(g.L.haul)await landCargo(prev,frames);
  if(game!==g)return;
  refreshMeter();
  if(!g.win)grid(prev,keyboard?i:-1);
  else document.querySelectorAll('#board .piece').forEach(el=>el.getAnimations().length&&el.getAnimations().forEach(a=>a.finish()));
  if(g.win){
-  for(const f of frames)if(f.kind==='clear')for(const e of f.cl)if(!e.hp){
+  for(const f of frames)if(f.kind==='clear'&&f.fx.type!=='gold')for(const e of f.cl)if(!e.hp){
    const el=tile(e.i)?.firstElementChild;if(el)el.style.visibility='hidden';
   }
   const n=prev.filter(r=>r?.k==='r').length;
-  hint(g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
+  hint(g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
   chord();await sleep(motion()?850:650);
  }else{
   const loss=old-ORE.remaining(g);
-  if(g.L.guard&&c.k==='p')hint('¡Cohete! Ganas 2 jugadas.');
+  if(g.L.haul&&frames.some(f=>f.fx?.type==='gold'))hint('¡Lingote recogido!');
+  else if(g.L.guard&&c.k==='p')hint('¡Cohete! Ganas 2 jugadas.');
   else if(g.L.lab&&loss>1)hint('¡Qué golpe! '+loss+' puntos de fuerza.');
   else if(loss>ORE.power(g.tier)&&(g.L.bonus||g.L.largeGroup))hint('¡Golpe doble! '+(g.L.largeGroup?'Busca otro grupo de 4.':'Busca otra roca cercana.'));
   else hint(guide());
@@ -1826,7 +2023,7 @@ async function hit(i,keyboard){
 function loadBoard(){
  const g=game;
  resize.disconnect();
- show('mine',`${header(lab?'Prueba de picos':'Galería '+(g.index+1),!lab)}
+ show(g.L.haul?'haul':'mine',`${header(lab?'Prueba de picos':'Galería '+(g.index+1),!lab)}
  <div class="play ${lab?'lab':'level'}">
  <section class="info">
   <h1>${g.L.title}</h1>
@@ -1838,6 +2035,8 @@ function loadBoard(){
   <div id="hint"></div>
   ${lab?mainButton('retry',icon('i-again')+' Repetir la veta','quiet'):''}
  </div></div>`);
+ if(!lab&&g.index===firstForge-1)anticipate('abandono');
+ if(!lab&&g.index===workshop&&S.stars)anticipate('hierro');
  if(!lab&&g.index===workshop-1)anticipate('ines');
  if(!lab&&g.index===workshop+1)anticipate('guardianes');
  const board=Q('#board');fit();resize.observe(Q('.grid-space'));
@@ -1854,7 +2053,7 @@ function loadBoard(){
  root.querySelectorAll('[data-pick]').forEach(btn=>btn.onclick=()=>{if(!busy&&+btn.dataset.pick!==g.tier)practice(+btn.dataset.pick)});
  on('#retry',()=>{if(!busy)practice(g.tier)});
  on('#back',()=>leaveLevel());
- cue(!g.used&&(lab||g.L.first||g.L.rocket!=null));
+ cue(!g.used&&(lab||g.L.first||g.L.rocket!=null||g.L.teach!=null));
 }
 function practice(tier){
  close();busy=false;game=ORE.create(ORE.trial,tier);loadBoard();forgeNote(tier);
