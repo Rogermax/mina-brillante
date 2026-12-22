@@ -54,3 +54,37 @@ body[data-scene=forge] #sky{background:linear-gradient(180deg,#12152780,#2514257
  .selection+.repeatText{font-size:.83em;line-height:1.04}
  dialog:has(.selection)[open]{gap:5px}
 }
+/* El río y el guardián se ven antes de entrar y durante el duelo. */
+body[data-scene=sentinel] #sky{background:radial-gradient(ellipse at 50% 30%,#295261,#112c32 61%,#081820)}
+.land.sentinel .landscape{background-image:url('@@guardianes.webp');background-size:cover;background-position:86% 0}
+@supports (width:1cqw){
+ .land.sentinel{container-type:size}
+ .land.sentinel .landscape{background-size:max(100cqw,301cqh) auto}
+}
+.mask{height:clamp(49px,9dvh,108px);background:linear-gradient(90deg,#08101bec,transparent 70%),url('@@guardianes.webp') 82% 6%/100% auto no-repeat;
+ border:1px solid #dcb2718c;border-radius:12px;justify-content:flex-start;padding:3px 4%;overflow:hidden}
+.info .mask .tool{width:2.4em}
+.tower{position:absolute;background:url('@@valle/arte/valle.webp') 50% 56%/cover;inset:0;opacity:0;transition:opacity 1.35s ease-in-out}
+.stars .tower{opacity:1}
+.cards{width:100%;height:100%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);background:radial-gradient(#493626,#0e1828 65%);gap:2%;padding:2%;border-radius:5%}
+.memoryCard,.mould{position:relative;min-width:0;min-height:0;display:grid;place-items:center;isolation:isolate;border-radius:16%}
+.memoryCard{perspective:400px}
+.memoryCard span{position:absolute;inset:0;border-radius:inherit;display:grid;place-items:center;backface-visibility:hidden;
+ border:2px solid #cb9550;transition:transform .28s;box-shadow:inset 0 2px #ffffff42,0 3px 8px #0108177d}
+.cover{background:radial-gradient(#405979,#102244);transform:rotateY(0deg)}
+.cover:after{content:'';position:absolute;inset:5%;border-radius:14%;border:1px solid #daa45885}
+.face{background:radial-gradient(#5e667c,#132840);transform:rotateY(180deg)}
+.faceUp .cover{transform:rotateY(-180deg)}
+.faceUp .face{transform:rotateY(0deg)}
+.memoryCard .icon{width:78%;height:78%}
+.mould .tool{width:88%;height:88%}
+.matched:disabled{opacity:1}
+.matched .face{background:radial-gradient(#549d76,#224334);border-color:#85f3bd}
+@media(min-aspect-ratio:6/5) and (max-height:490px){
+ .mask{height:43px}
+ .info .mask .tool{width:1.9em}
+}
+@media(max-height:640px) and (max-aspect-ratio:6/5){
+ .info .mask{height:44px}
+ .info .mask .tool{width:1.9em}
+}

@@ -16,7 +16,11 @@ const chapters=[
  {title:'La otra orilla',seed:6083,colors:4,moves:8,powers:1,rocket:2,loot:[3,10],
   tip:'Junta 5 gemas para crear un cohete.',
   map:['.2..2.','.2..2.','.2..2.','.2..2.','.2..2.','..22..'],
-  layout:['220110','210131','320230','120211','310322','122001']}
+  layout:['220110','210131','320230','120211','310322','122001']},
+ {title:'El guardián',seed:24724,colors:4,moves:7,powers:1,guard:true,loot:[0,20],
+  tip:'Cada cohete que lances da 2 jugadas.',
+  map:['......','.3333.','3..3.3','3.3..3','.3333.','......'],
+  layout:['000002','132210','121023','231111','211130','211111']}
 ];
 const storeName='mb-olvidado-v1';
 const workshop=6;
@@ -59,7 +63,7 @@ function preferences(){S.sound=enabled;S.large=large;writeSave()}
 function saveTurn(){S.active=MINA.snapshot(game);writeSave()}
 function clearTurn(){game=null;S.active=null;writeSave()}
 function levelIntro(){
- return `<div class="held">${tool(game.tier)}<span>Pico de ${ORE.tools[game.tier].toLowerCase()}</span></div>`;
+ return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>Pico de ${ORE.tools[game.tier].toLowerCase()}</span></div>`;
 }
 function mine(i){
  if(busy||!chapters[i]||i>S.done||i===workshop&&!S.tier||i>workshop&&!S.bridge)return;
@@ -88,6 +92,7 @@ function replay(i,previous,used){
 }
 function retryMine(){const i=game.index;clearTurn();mine(i)}
 function missed(){
+ if(game.L.guard&&S.tier<2)return suggestIron();
  if(!game.helped)return askHelp();
  const back=()=>{clearTurn();home()};
  sheet('Queda poco',`<p>${game.L.tip}</p>${mainButton('retry','Volver a intentar')}
@@ -107,15 +112,15 @@ function finishTurn(){
  const ready=S.done===workshop,first=i===0,river=i===workshop,across=i>workshop;
  const label=across?'Ver el valle':ready?'Ir al taller':river?'Ver el camino':first?'Buscar piedra':'Galería '+(S.done+1);
  const next=()=>ready||river||across?home():mine(S.done);
- sheet(across?'¡Nueva galería abierta!':first?'¡Tu primera piedra!':ready?'¡Ya tienes todo!':river?'¡Camino abierto!':'¡Galería superada!',
+ sheet(L.guard?'¡Guardián vencido!':across?'¡Nueva galería abierta!':first?'¡Tu primera piedra!':ready?'¡Ya tienes todo!':river?'¡Camino abierto!':'¡Galería superada!',
   `${mats(stone,coins,true)}${first?'<p>La roca aún tapa el camino. Repara el taller para conseguir un pico mejor.</p>':
    ready?'<p>Ya puedes reparar el taller.</p>':river?'<p>Has atravesado la roca del río en <strong>'+one(used,'golpe')+'</strong>.</p>':across?'':progress()}
   ${mainButton('continue',label)}${ready||river||across?'':mainButton('valley','Volver al valle','quiet')}`,home);
  on('#continue',next);on('#valley',home);
 }
 function view(kind){
- return `<div class="land ${kind} ${!S.done?'arrival':S.done<=workshop?'workshop':''}" aria-hidden="true"><div class="landscape ${S.restored?'lit':''} ${S.bridge?'crossed':''}">
-  <div class="mill"></div><div class="span"></div><i class="glow"></i>
+ return `<div class="land ${kind} ${!S.done?'arrival':S.done<=workshop?'workshop':''}" aria-hidden="true"><div class="landscape ${S.stars?'stars':''} ${S.restored?'lit':''} ${S.bridge?'crossed':''}">
+  <div class="tower"></div><div class="mill"></div><div class="span"></div><i class="glow"></i>
  </div></div>`;
 }
 function story({kind='valley',kicker,title,words='',extra='',action,start,other='',alt}){
@@ -202,9 +207,4 @@ function moreGrove(more){
   words:'En la nueva galería puedes fabricar cohetes con grupos de cinco gemas.',
   action:'Cruzar el puente',start:()=>mine(S.done)});
  beyond(more);
-}
-function beyond(more){
- story({kicker:'Fin del segundo capítulo',title:'Un valle con futuro',
-  words:'El taller y el puente están en pie. Tu hacha y tu pico quedan guardados.',
-  action:'Volver a jugar',start:gallery});
 }

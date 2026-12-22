@@ -107,7 +107,9 @@ function guide(){
  const g=game;
  if(g.L.lab)return g.used?'Prueba otro pico en la misma veta.':'Toca dos o más gemas iguales juntas.';
  if(g.L.rocket!=null&&!g.used)return 'Toca el grupo de cinco rubíes.';
+ if(g.L.guard&&g.cells.some(c=>c?.k==='p'))return 'Lanza el cohete para ganar 2 jugadas.';
  if(g.cells.some(c=>c?.k==='p'))return 'Toca el cohete para barrer una línea.';
+ if(g.L.guard)return g.tier>1?'¡Rompe la coraza con tu pico de hierro!':'Junta 5 gemas para crear un cohete.';
  if(g.L.first&&!g.used)return 'Toca un rubí. Dos iguales van juntos.';
  if(g.L.first&&g.used===1)return '¡Bien! Toca otro grupo de dos o más.';
  return g.L.tip||'Toca dos o más gemas iguales juntas.';
@@ -137,11 +139,11 @@ async function hit(i,keyboard){
    const el=tile(e.i)?.firstElementChild;if(el)el.style.visibility='hidden';
   }
   const n=prev.filter(r=>r?.k==='r').length;
-  hint(g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
+  hint(g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
   chord();await sleep(motion()?850:650);
  }else{
   const loss=old-ORE.remaining(g);
-  hint(g.L.lab&&loss>1?'¡Qué golpe! '+loss+' puntos de fuerza.':guide());
+  hint(g.L.guard&&c.k==='p'?'¡Cohete! Ganas 2 jugadas.':g.L.lab&&loss>1?'¡Qué golpe! '+loss+' puntos de fuerza.':guide());
   await sleep(motion()?215:90);
  }
  busy=false;
@@ -191,7 +193,7 @@ function labFinish(){
  on('#nextTool',()=>practice((t+1)%4));on('#repeat',()=>practice(t));
 }
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
- if(lesson)stopRhythm();else if(forest)exitWood();else if(game)leaveLevel()});
+ if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 if(lab)practice(0);else boot();

@@ -35,7 +35,12 @@ const ORE=(()=>{
    if(energy>0)pool.sort((a,b)=>distance(G,a,i)-distance(G,b,i)||gap(a)-gap(b));
   }
  }
- const tap=(G,i)=>MINA.tap(G,i,strike);
+ function tap(G,i){
+  const boost=G.L.guard&&G.cells[i]?.k==='p';
+  const frames=MINA.tap(G,i,strike);
+  if(frames&&boost&&!G.win)MINA.addMoves(G,2);
+  return frames;
+ }
  function suggest(G){
   let max=-1,best=null;
   for(const c of MINA.candidates(G)){

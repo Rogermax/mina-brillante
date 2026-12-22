@@ -5,7 +5,7 @@ Pensado para jugadores mayores, con texto grande, sin prisas y en español.
 
 [Jugar a Mina Brillante](https://rogermax.github.io/mina-brillante/) · [Probar el inicio en otra partida](https://rogermax.github.io/mina-brillante/?ensayo=1) · [Practicar solo el primer nivel](https://rogermax.github.io/mina-brillante/?prueba=guia) · [Probar los poderes de Forja](https://rogermax.github.io/mina-brillante/?prueba=forja)
 
-**El valle olvidado** · [Jugar la aventura](https://rogermax.github.io/mina-brillante/prueba/). Repara el taller, aprende a forjar un hacha con Inés y consigue seis vigas en la arboleda. El puente abre la octava galería, con cohetes. Si te quedas sin jugadas en la mina, puedes ganar más recordando una secuencia. Hay tres dificultades, con 2, 4 y 6 jugadas de premio. El avance se guarda en este navegador, separado de la campaña habitual. Se puede cerrar en mitad de una galería y volver por el mismo enlace.
+**El valle olvidado** · [Jugar la aventura](https://rogermax.github.io/mina-brillante/prueba/). Repara el taller, aprende a forjar un hacha con Inés y consigue seis vigas en la arboleda. El puente abre la octava galería, con cohetes. En la novena puedes vencer al guardián con tu pico de piedra o aprender a trabajar el hierro y regresar más fuerte. El oro de la victoria permite encender el observatorio. Si te quedas sin jugadas en la mina, puedes ganar más recordando una secuencia. Hay tres dificultades, con 2, 4 y 6 jugadas de premio. El avance se guarda en este navegador, separado de la campaña habitual. Se puede cerrar en mitad de una galería y volver por el mismo enlace.
 
 [Comparar los cuatro picos](https://rogermax.github.io/mina-brillante/prueba/?picos). La misma veta y la misma disposición de gemas para cada herramienta. Es una prueba independiente que no escribe en ninguna partida.
 
@@ -266,8 +266,12 @@ Desde la raíz, sirve la web en el puerto 8000. Los recorridos de navegador usan
 - Si una mejora devuelve el movimiento, la jugada cuenta igualmente. Ganar o agotar los movimientos mantiene la devolución habitual de los poderes sin activar.
 - Con el servidor local, `node fuente/tests/salida.cjs 8000` prueba las salidas y las recargas en Chrome. Para WebKit añade `WEBKIT=1`. La prueba `VERSION_ANTERIOR=/ruta/a/web-4.2 node fuente/tests/publicacion.cjs` comprueba también una selección ya cobrada en la versión anterior.
 
-## El valle olvidado · Galería de prueba
+## El valle olvidado · Versión de prueba
 
 La carpeta `fuente/olvidado/` contiene las fuentes de la prueba. Para actualizar solo esta dirección, ejecuta `python3 fuente/olvidado/generar.py` en la raíz y revisa `prueba/index.html` y `prueba/sw.js`. El comando con `--archivo` crea una copia independiente en la carpeta vecina `Entregas`, con las ilustraciones incorporadas.
 
 Con el servidor de la raíz en el puerto 8842, ejecuta `node fuente/tests/veta.cjs 8842`. Admite `WEBKIT=1`, `ANIMACION=1` y `PRUEBA_URL`. Cada pico tiene el triple de potencia que el anterior. Un grupo válido transmite el golpe a las rocas por proximidad. La veta de prueba se abre en 18, 6, 2 o 1 jugadas.
+
+La aventura usa su propia clave de guardado, `mb-olvidado-v1`. La dirección `/prueba/` tiene su propia caché para jugar sin red tras la primera descarga. `?picos` es un ensayo en memoria. Al llegar al final puedes repetir con las mejoras permanentes. Los materiales de una galería, las vigas y el pago de una clase se contabilizan una sola vez. No hay anuncios, esperas por vidas ni pérdida de equipo.
+
+Con el mismo servidor se pueden ejecutar también `node fuente/tests/taller.cjs`, `node fuente/tests/fragua.cjs`, `node fuente/tests/arboleda.cjs` y `node fuente/tests/guardian.cjs`. Requieren Playwright y utilizan perfiles de prueba aislados. La prueba de la arboleda recorre todos los órdenes de corte legales. La del guardián comprueba tanto la ruta de piedra y cohetes como la del hierro, incluidas las recargas durante la clase.
