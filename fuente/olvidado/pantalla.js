@@ -1,7 +1,7 @@
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
 const previewParam=params.get('probar');
-const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios'].includes(previewParam)?previewParam:null;
+const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante'].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -33,6 +33,7 @@ function anticipate(name){
 }
 function show(scene,html){
  clearTimeout(hintTimer);close();document.body.dataset.scene=scene;
+ Q('#sky').className='';
  root.innerHTML=html;
  on('#sound',()=>{
   enabled=!enabled;unlock();Q('#sound').innerHTML=soundIcon();Q('#sound').setAttribute('aria-pressed',String(enabled));
@@ -55,18 +56,22 @@ function toolList(){
  ${tool(i)}<span>${m}</span></button>`).join('')}</div>`;
 }
 const meter=()=>`<div class="oreMeter"><div class="gauge"><i></i></div></div>`;
+function leftToWin(g){
+ return g.L.haul?g.goal.n:g.L.parcel!=null?ORE.remaining(g):g.goal.r;
+}
 function points(){
  const g=game;
  if(g.L.first)return '';
+ const art=g.L.parcel!=null?'cielo-g'+g.L.parcel:g.L.haul?'cart':'ore';
  return `<div class="status">
- <div class="metric">${icon(g.L.haul?'cart':'ore')}<span>${g.L.haul?'Hierro':g.L.lab?'Rocas':'Faltan'}</span><b id="remain">${g.L.haul?g.goal.n:g.goal.r}</b></div>
+ <div class="metric">${icon(art)}<span>${g.L.haul?'Hierro':g.L.lab?'Rocas':'Faltan'}</span><b id="remain">${leftToWin(g)}</b></div>
  <div class="metric moves"><span>${g.L.lab?'Toques':'Jugadas'}</span><b id="turns">${g.L.lab?g.used:g.moves}</b></div>
  </div>${meter()}`;
 }
 function refreshMeter(){
  if(game.L.first)return;
  Q('#turns').textContent=game.L.lab?game.used:game.moves;
- Q('#remain').textContent=game.L.haul?game.goal.n:game.goal.r;
+ Q('#remain').textContent=leftToWin(game);
  Q('.gauge i').style.width=(100*ORE.remaining(game)/Math.max(1,game.total))+'%';
  Q('.moves').classList.toggle('low',!game.L.lab&&game.moves<=3&&!game.win);
 }
@@ -77,7 +82,7 @@ function badge(c){
  return icon('cielo-g'+c.c,'piece gem');
 }
 function pieceName(c,i,groups){
- if(c.k==='n')return 'Lingote de hierro. Toca un grupo debajo.';
+ if(c.k==='n')return 'Lingote de hierro. Toca un grupo al lado o debajo.';
  if(c.k==='r')return 'Roca, resistencia '+c.hp;
  if(c.k==='p')return c.p==='bomb'?'Bomba':c.p==='dynH'?'Cohete horizontal':'Cohete vertical';
  return ORE.gems[c.c]+(groups.get(i)?', grupo de '+groups.get(i):', sin grupo');
@@ -122,18 +127,21 @@ function cue(now=false){
 function guide(){
  const g=game;
  if(g.L.forge&&g.L.teach!=null&&!g.used)return 'Toca los seis rubíes para crear una bomba.';
- if(g.cells.some(c=>c?.p==='bomb'))return g.L.guard?'Con la bomba ganas 2 jugadas.':'Toca la bomba para romper lo que la rodea.';
+ const power=g.cells.some(c=>c?.k==='p')?g.cells[ORE.suggest(g)[0]]?.p:null;
+ if(power==='bomb')return g.L.guard?'Con la bomba ganas 2 jugadas.':'Toca la bomba para romper lo que la rodea.';
  if(g.L.haul){
+  if(power)return 'Lanza el cohete para abrir paso.';
   if(g.L.teach!=null&&!g.used)return 'Toca las gemas bajo el lingote.';
   return g.L.tip;
  }
  if(g.L.lab)return g.used?'Prueba otro pico en la misma veta.':'Toca dos o más gemas iguales juntas.';
  if(g.L.rocket!=null&&!g.used)return 'Toca el grupo de cinco rubíes.';
- if(g.L.guard&&g.cells.some(c=>c?.k==='p'))return 'Lanza el cohete para ganar 2 jugadas.';
- if(g.cells.some(c=>c?.k==='p'))return 'Toca el cohete para barrer una línea.';
+ if(g.L.guard&&power)return 'Lanza el cohete para ganar 2 jugadas.';
+ if(power)return 'Toca el cohete para barrer una línea.';
  if(g.L.guard)return g.tier>1?'¡Rompe la coraza con tu pico de hierro!':'Junta 5 gemas para crear un cohete.';
  if(g.L.first&&!g.used)return 'Toca uno de los dos rubíes con luz.';
  if(g.L.first&&g.used===1)return '¡Bien! Toca otro grupo de dos o más.';
+ if(g.index===workshop&&g.tier===3)return '¡Prueba tu pico de diamante!';
  if(g.index===workshop&&g.tier>1)return '¡Ahora tienes un pico de hierro!';
  return g.L.tip||'Toca dos o más gemas iguales juntas.';
 }
@@ -165,14 +173,14 @@ async function hit(i,keyboard){
    const el=tile(e.i)?.firstElementChild;if(el)el.style.visibility='hidden';
   }
   const n=prev.filter(r=>r?.k==='r').length;
-  hint(g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
+  hint(g.L.parcel!=null?'¡Ya están todas las gemas!':g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
   chord();await sleep(motion()?850:650);
  }else{
   const loss=old-ORE.remaining(g);
   if(g.L.haul&&frames.some(f=>f.fx?.type==='gold'))hint('¡Lingote recogido!');
   else if(g.L.guard&&c.k==='p')hint('¡Ganas 2 jugadas!');
   else if(g.L.lab&&loss>1)hint('¡Qué golpe! '+loss+' puntos de fuerza.');
-  else if(loss>ORE.power(g.tier)&&(g.L.bonus||g.L.largeGroup))hint('¡Golpe doble! '+(g.L.largeGroup?'Busca otro grupo de 4.':'Busca otra roca cercana.'));
+  else if(loss>(g.strength??ORE.power(g.tier))&&(g.L.bonus||g.L.largeGroup))hint('¡Golpe doble! '+(g.L.largeGroup?'Busca otro grupo de 4.':'Busca otra roca cercana.'));
   else hint(guide());
   await sleep(motion()?215:90);
  }
@@ -195,6 +203,7 @@ function loadBoard(){
   <div id="hint"></div>
   ${lab?mainButton('retry',icon('i-again')+' Repetir la veta','quiet'):''}
  </div></div>`);
+ if(g.L.rail)Q('#sky').className='journey stop'+g.L.station;
  if(!lab&&g.index===firstForge-1)anticipate('abandono');
  if(!lab&&g.index===workshop&&S.stars)anticipate('hierro');
  if(!lab&&g.index===workshop-1)anticipate('ines');

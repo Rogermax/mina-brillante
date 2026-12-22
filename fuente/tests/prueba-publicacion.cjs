@@ -66,6 +66,17 @@ const server=http.createServer((req,res)=>{
   await c.setOffline(true);
   await p.goto(url+'?picos');await p.waitForSelector('[data-pick="3"]');await tap('[data-pick="3"]');
   assert.equal(await pilot(),save);
+  await p.goto(url+'?probar=oficios');await tap('[data-job=wood]');await tap('#start');
+  assert(await ev(()=>course&&!course.forge));
+  await p.goto(url+'?probar=tren');await tap('#start');
+  assert.equal(await ev(()=>game.index),18);
+  await ev(async()=>{
+   for(const name of ['tomas','hierro','abandono','aserradero','cobre','jardin','aurora']){
+    anticipate(name);await upcoming.decode();
+    if(!upcoming.naturalWidth)throw Error(name);
+   }
+  });
+  assert.equal(await pilot(),save);
   await p.goto(url);
   assert.deepEqual(await ev(()=>[game.index,game.used,game.tier]),[0,1,0]);
   assert.equal(await pilot(),save);await tap('[data-tile="3"]');await p.waitForSelector('#continue');
@@ -75,6 +86,6 @@ const server=http.createServer((req,res)=>{
   await p.goto(root);assert.equal(await ev(()=>window.MINA_WEB),'4.2.1');
   assert.deepEqual(await ev(()=>window.__ev('[S.lvl,S.coins]')),[41,617]);assert.equal(await pilot(),changed);
   assert.deepEqual(err,[]);
-  console.log('OK ·',wk?'WebKit':'Chrome','·',publicUrl?'Pages':'servidor local','· 4.2.1, partida de prueba y picos con dos cachés. Sin red, nivel 41 y galería 1 intactos.',count,'archivos del valle.');
+  console.log('OK ·',wk?'WebKit':'Chrome','·',publicUrl?'Pages':'servidor local','· 4.2.1, picos, oficios y tren con dos cachés. Sin red, nivel 41 y galería 1 intactos.',count,'archivos del valle.');
  }finally{await b.close();server.close()}
 })().catch(err=>{server.close();console.error(err);process.exitCode=1});

@@ -28,7 +28,7 @@ let S=null,lastSave=null,volatile=false;
 // Enlaces para revisar un momento concreto sin leer ni modificar el
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
- if(['hierro','oficios'].includes(chapterPreview))return previewNorth();
+ if(['hierro','oficios','tren','diamante'].includes(chapterPreview))return previewNorth();
  const wins=chapterPreview==='taller'?workshop:chapterPreview==='guardian'?gate:workshop+1;
  S.done=wins;
  for(let i=0;i<wins;i++){
@@ -81,12 +81,13 @@ function writeSave(){
 function preferences(){S.sound=enabled;S.large=large;writeSave()}
 function saveTurn(){S.active=MINA.snapshot(game);writeSave()}
 function clearTurn(){game=null;S.active=null;writeSave()}
-const pickName=()=>S.north?.tools.forge?'Pico de trueno':'Pico de '+ORE.tools[S.tier].toLowerCase();
+const pickName=()=>S.tier===3?'Pico de diamante':S.north?.tools.forge?'Pico de trueno':'Pico de '+ORE.tools[S.tier].toLowerCase();
 const axeName=()=>S.north?.tools.wood?'Hacha gemela':'Hacha de Inés';
 function levelIntro(){
  return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>${pickName()}</span></div>`;
 }
 function mine(i){
+ if(i>=firstRail&&(!S.north?.departed||chapters[i]?.station>(S.north.diamonds||0)))return;
  if(i>=firstLoad&&!S.north||i>=firstForge&&!S.north?.tools.forge)return;
  if(busy||!chapters[i]||i>S.done||i===workshop&&!S.tier||i>workshop&&!S.bridge)return;
  game=ORE.create(chapters[i],S.tier,S.north?.tools);game.index=i;loadBoard();
@@ -126,11 +127,13 @@ function finishTurn(){
  if(!game.win)return missed();
  const {index:i,used,L}=game;
  if(i===workshop&&S.stars&&S.tier>=2&&!S.north)return findMine(used);
+ if(i===workshop&&S.tier===3&&!S.north?.secret)return findVault(used);
  if(i<S.done){
   clearTurn();return replay(i,S.records[i],used);
  }
  const [stone,coins]=L.loot;
  S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
+ if(L.rail)return sendFreight(L.station);
  if(L.haul)return loadWon(game);
  if(L.forge)return forgeWon(game);
  clearTurn();

@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>El valle olvidado · Mina Brillante</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315202d'/%3E%3Cpath fill='%23ffcf75' d='M32 3 39 25 61 32 39 39 32 61 25 39 3 32 25 25Z'/%3E%3C/svg%3E">
-<style>:root{--img-caverna:url('../fuente/caverna.webp');--img-guardianes:url('../fuente/guardianes.webp');--img-abandono:url('../fuente/olvidado/arte/abandono.webp');--img-arboleda:url('../fuente/olvidado/arte/arboleda.webp');--img-aserradero:url('../fuente/olvidado/arte/aserradero.webp');--img-hierro:url('../fuente/olvidado/arte/hierro.webp');--img-ines:url('../fuente/olvidado/arte/ines.webp');--img-tomas:url('../fuente/olvidado/arte/tomas.webp');--img-panorama:url('../fuente/panorama.webp');--img-camara:url('../fuente/valle/arte/camara.webp');--img-ruina:url('../fuente/valle/arte/ruina.webp');--img-valle:url('../fuente/valle/arte/valle.webp');}
+<style>:root{--img-caverna:url('../fuente/caverna.webp');--img-guardianes:url('../fuente/guardianes.webp');--img-abandono:url('../fuente/olvidado/arte/abandono.webp');--img-arboleda:url('../fuente/olvidado/arte/arboleda.webp');--img-aserradero:url('../fuente/olvidado/arte/aserradero.webp');--img-hierro:url('../fuente/olvidado/arte/hierro.webp');--img-ines:url('../fuente/olvidado/arte/ines.webp');--img-tomas:url('../fuente/olvidado/arte/tomas.webp');--img-panorama:url('../fuente/panorama.webp');--img-aurora:url('../fuente/tren/arte/aurora.webp');--img-cobre:url('../fuente/tren/arte/cobre.webp');--img-jardin:url('../fuente/tren/arte/jardin.webp');--img-camara:url('../fuente/valle/arte/camara.webp');--img-ruina:url('../fuente/valle/arte/ruina.webp');--img-valle:url('../fuente/valle/arte/valle.webp');}
 @font-face {
   font-family: 'Atkinson Hyperlegible';
   font-style: normal;
@@ -485,6 +485,45 @@ body[data-scene=teachers] #sky,body[data-scene=logger] #sky{background:radial-gr
  .study .measure{padding-block:0}
  .numberBoard{padding:.44em .35em}
 }
+body[data-scene~=rail] #sky,body[data-scene=vault] #sky{background:radial-gradient(ellipse at 50% 30%,#394454,#152834 61%,#081820)}
+.land.rail{container-type:size}
+.rail .landscape{background-image:var(--art);background-size:max(100cqw,303cqh) auto;background-position:var(--focus) var(--scene,0%)}
+.stop0,.stop1{--art:var(--img-cobre)}
+.stop2,.stop3{--art:var(--img-jardin)}
+.stop4,.stop5{--art:var(--img-aurora)}
+.stop0{--focus:64%}.stop1{--focus:39%}.stop2{--focus:52%}.stop3{--focus:54%}.stop4{--focus:47%}.stop5{--focus:57%}
+.stop1,.stop3,.stop5{--scene:100%}
+body #sky.journey{background:linear-gradient(180deg,#071222bd,#0a142886 43%,#061524e8),var(--art) var(--focus) var(--scene,0%) / max(100vw,303dvh) auto}
+.vault .landscape{background-image:var(--img-camara);background-position:50% 40%}
+.stones,.railMeter{width:min(100%,358px)}
+.stones{display:flex;align-items:center;justify-content:center;gap:4%;height:clamp(38px,6.3dvh,68px)}
+.stones .icon{width:13%;height:100%}
+.stones .empty{filter:grayscale(1);opacity:.43}
+.stones .paid,.study .rhythm .icon{filter:drop-shadow(0 0 8px #2cfbff75)}
+.stones .tool{width:24%;height:145%}
+.study .rhythm{height:34px}
+.study .rhythm .icon{width:36px;height:36px}
+.road{position:relative;height:clamp(35px,6dvh,55px);border-bottom:5px solid #91633f;box-shadow:0 2px 0 #392737,0 4px 0 #bc946c}
+.road:before{content:'';position:absolute;inset:auto 0 -7px;height:4px;background:repeating-linear-gradient(90deg,transparent 0 6px,#ffdb8d 6px 12px,transparent 12px 19px)}
+.road:after{content:'';position:absolute;bottom:0;right:2px;height:60%;width:17px;border-radius:4px;border-left:3px solid #bca371;
+ background:linear-gradient(#e9a754 54%,transparent 54%);z-index:0}
+.carriage{position:absolute;height:100%;aspect-ratio:210/88;left:var(--to);translate:calc(var(--to) * -1) 0;
+ --from:calc(var(--before) * 100%);--to:calc(var(--now) * 100%);z-index:1}
+.carriage .icon{height:100%;width:100%;filter:drop-shadow(0 1px 5px #111c31)}
+.carriage.travel{animation:railway 1.15s ease-in-out both}
+@keyframes railway{0%{left:var(--from);translate:calc(var(--from) * -1) 0}29%,72%{transform:translateY(-2px)}100%{left:var(--to);translate:calc(var(--to) * -1) 0}}
+.roadText{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:5px;font-weight:bold}
+.roadText b{color:var(--gold);white-space:nowrap;flex-shrink:0}
+@media(min-aspect-ratio:6/5) and (max-height:405px){
+ .tale:has(.railMeter,.stones,.held) .eyebrow{display:none}
+ .tale:has(.railMeter,.stones,.held) .page{gap:4px}
+ .road{height:31px}
+ .roadText{font-size:.87em;margin-top:9px}
+}
+@media(max-width:360px) {
+ .roadText{font-size:.92em}
+}
+@media(prefers-reduced-motion:reduce){.carriage.travel{animation:none}}
 </style>
 </head>
 <body>
@@ -590,6 +629,42 @@ body[data-scene=teachers] #sky,body[data-scene=logger] #sky{background:radial-gr
  <path d="M13 72Q34 30 88 12L72 32Q39 42 13 72Z" fill="url(#iceBlade)"/>
  <path d="M9 73H65L70 90H5Z" fill="url(#brass)" stroke="#432e25" stroke-width="4" stroke-linejoin="round"/>
  <circle cx="39" cy="59" r="5" fill="#31415c" stroke="#f8efdc" stroke-width="2"/>
+</symbol>
+<symbol id="prism" viewBox="0 0 100 100">
+ <path d="M5 38 25 12 73 12 95 38 50 89Z" fill="#67e4fc" stroke="#112e55" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M5 38 28 37 50 89Z" fill="#248bb1"/>
+ <path d="M95 38 67 38 50 89Z" fill="#16609b"/>
+ <path d="M28 37 50 89 67 38 53 24Z" fill="#4fc3ef"/>
+ <path d="M5 38 25 12 73 12 95 38Z" fill="#98f5fa"/>
+ <path d="M5 38 25 12 28 37 50 12 67 38 73 12 95 38" fill="#e1fffe"/>
+ <path d="M5 38 25 12 73 12 95 38 50 89Z M5 38 95 38 M28 37 50 89 67 38" fill="none" stroke="#d3fffc" stroke-width="2.5" stroke-linejoin="round"/>
+ <path d="M28 19 31 32 45 37 31 40 28 55 25 41 12 37 25 33Z" fill="white"/>
+</symbol>
+<symbol id="locomotive" viewBox="0 0 210 88">
+ <g stroke="#191d2d" stroke-linejoin="round" stroke-width="3">
+  <path d="M5 44H72V65H5Z M63 58H101V66H63" fill="#64432e"/>
+  <path d="M6 48H70M6 57H70" stroke="#bd894c" stroke-width="6"/>
+  <path d="M11 40H62M16 32H68M21 24H61" stroke="#502819" stroke-width="11" stroke-linecap="round"/>
+  <path d="M11 39H62M16 31H68M21 23H61" stroke="#e9b564" stroke-width="6" stroke-linecap="round"/>
+  <path d="M14 37V65M62 37V65" stroke="#6b3f26" stroke-width="6"/>
+  <path d="M81 13H123V65H81Z" fill="#25726e"/>
+  <path d="M75 5H127L131 15H71Z" fill="url(#brass)"/>
+  <rect x="88" y="21" width="25" height="21" rx="4" fill="url(#brass)"/>
+  <path d="M102 22V42" stroke="#734128"/>
+  <path d="M158 31V21L153 11H178L172 21V34" fill="#30465b"/>
+  <path d="M150 9H180V15H150Z" fill="url(#brass)"/>
+  <path d="M121 31H176Q187 31 187 44V63H121Z" fill="#1e7772"/>
+  <path d="M125 34H177V41H125Z" fill="#77c9ae" stroke="none"/>
+  <path d="M132 31V64 M156 31V64 M176 31V64" stroke="url(#brass)" stroke-width="6"/>
+  <path d="M76 58H189L205 77H184L175 69H76Z" fill="#b35432"/>
+  <circle cx="185" cy="45" r="10" fill="url(#brass)"/>
+  <circle cx="185" cy="45" r="5" fill="#fffadc" stroke="none"/>
+ </g>
+ <g fill="#253347" stroke="url(#brass)" stroke-width="5">
+  <circle cx="19" cy="74" r="10"/><circle cx="57" cy="74" r="10"/><circle cx="96" cy="67" r="16"/>
+  <circle cx="133" cy="67" r="16"/><circle cx="167" cy="73" r="10"/>
+ </g>
+ <path d="M95 67H133" stroke="#c5e1e9" stroke-width="6" stroke-linecap="round"/>
 </symbol>
 </defs></svg>
 <div id="sky" aria-hidden="true"></div>
@@ -956,18 +1031,18 @@ const ORE=(()=>{
  const distance=(G,i,j)=>Math.abs(i%G.W-j%G.W)+Math.abs(Math.floor(i/G.W)-Math.floor(j/G.W));
  const rocks=G=>G.cells.flatMap((c,i)=>c?.k==='r'?[i]:[]);
  const cargo=G=>G.cells.flatMap((c,i)=>c?.k==='n'?[i]:[]);
- const remaining=G=>G.L.haul?cargo(G).reduce((n,i)=>n+(G.H-1-Math.floor(i/G.W)),0):rocks(G).reduce((n,i)=>n+G.cells[i].hp,0);
+ const remaining=G=>G.L.parcel!=null?G.goal.g[G.L.parcel]:G.L.haul?cargo(G).reduce((n,i)=>n+(G.H-1-Math.floor(i/G.W)),0):rocks(G).reduce((n,i)=>n+G.cells[i].hp,0);
  const trial={title:'La misma roca',seed:15283,lab:true,moves:24,colors:4,
   map:['......','..22..','...22.','..22..','.22...','..2...'],
   layout:['001223','132230','210231','001211','122000','332102']};
  function create(stage,tier,skills={}){
-  const level={...stage,goals:{rocks:!stage.haul,gold:stage.haul||0,gems:stage.gems||{}}};
+  const level={...stage,goals:{rocks:!stage.haul&&stage.parcel==null,gold:stage.haul||0,gems:stage.gems||{}}};
   const trained=skills.forge&&!stage.first;
   const G=MINA.newGame(level,{seed:stage.seed,layout:stage.layout,
-   powerTier:trained?2:stage.powers||0,pow:trained?[5,6,9]:undefined,
+   extraMoves:skills.carriage?1:0,powerTier:trained?2:stage.powers||0,pow:trained?[5,6,9]:undefined,
    // En las vetas de hierro las bombas quintuplican el impacto y los cohetes lo triplican.
    talents:stage.forge&&trained?{honda:50,mechas:25}:{}});
-  G.tier=tier;
+  G.tier=tier;G.strength=power(tier)+(tier===2&&skills.tip?3:0);
   for(const i of rocks(G)){
    const r=G.cells[i];r.hp=r.max=stage.hp||r.hp;
   }
@@ -976,7 +1051,7 @@ const ORE=(()=>{
   return G;
  }
  function strike(G,group,adjacent,hit){
-  let energy=power(G.tier);
+  let energy=G.strength??power(G.tier);
   if(G.L.sample!=null){hit(G.L.sample,energy);return}
   if(G.L.largeGroup&&group.length>=4)energy*=2;
   if(!G.L.lab&&G.L.bonus&&adjacent.size)energy*=2;
@@ -990,6 +1065,13 @@ const ORE=(()=>{
   }
  }
  function tap(G,i){
+  // La pista marca un grupo entero. Usar la misma casilla de origen en
+  // todo el grupo evita cambiar el lugar de la bomba o el orden de caída
+  // por haber tocado un extremo en vez del otro.
+  if((G.L.rail||G.L.haul||G.L.forge)&&G.cells[i]?.k==='g'){
+   const part=MINA.group(G,i);
+   i=!G.used&&part.includes(G.L.teach)?G.L.teach:Math.min(...part);
+  }
   const boost=G.L.guard&&G.cells[i]?.k==='p';
   const frames=MINA.tap(G,i,strike);
   if(frames&&boost&&!G.win)MINA.addMoves(G,2);
@@ -1006,13 +1088,18 @@ const ORE=(()=>{
   }
   return score+area.length;
  }
+ function parcelValue(G,c){
+  const area=c.p?MINA.powerArea(G,c.i,c.p):c.grp;
+  const gems=area.filter(i=>G.cells[i]?.k==='g'&&G.cells[i].c===G.L.parcel).length;
+  return 12*gems+area.length+(!c.p&&area.length>=5?5:0);
+ }
  function suggest(G){
   if(G.L.teach!=null&&!G.used)return MINA.group(G,G.L.teach);
   let max=-1,best=null;
   for(const c of MINA.candidates(G)){
    const g=c.grp||[c.i];
    const near=rocks(G).some(i=>g.some(j=>distance(G,i,j)===1));
-   const score=G.L.haul?descent(G,c):c.p?35:g.length+(near&&G.L.bonus?15:0)+(G.goal.g[G.cells[c.i].c]>0?10:0);
+   const score=G.L.parcel!=null?parcelValue(G,c):G.L.haul?descent(G,c):c.p?35:g.length+(near&&G.L.bonus?15:0)+(G.goal.g[G.cells[c.i].c]>0?10:0);
    if(score>max){best=g;max=score}
   }
   return best||[];
@@ -1228,7 +1315,7 @@ let S=null,lastSave=null,volatile=false;
 // Enlaces para revisar un momento concreto sin leer ni modificar el
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
- if(['hierro','oficios'].includes(chapterPreview))return previewNorth();
+ if(['hierro','oficios','tren','diamante'].includes(chapterPreview))return previewNorth();
  const wins=chapterPreview==='taller'?workshop:chapterPreview==='guardian'?gate:workshop+1;
  S.done=wins;
  for(let i=0;i<wins;i++){
@@ -1281,12 +1368,13 @@ function writeSave(){
 function preferences(){S.sound=enabled;S.large=large;writeSave()}
 function saveTurn(){S.active=MINA.snapshot(game);writeSave()}
 function clearTurn(){game=null;S.active=null;writeSave()}
-const pickName=()=>S.north?.tools.forge?'Pico de trueno':'Pico de '+ORE.tools[S.tier].toLowerCase();
+const pickName=()=>S.tier===3?'Pico de diamante':S.north?.tools.forge?'Pico de trueno':'Pico de '+ORE.tools[S.tier].toLowerCase();
 const axeName=()=>S.north?.tools.wood?'Hacha gemela':'Hacha de Inés';
 function levelIntro(){
  return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>${pickName()}</span></div>`;
 }
 function mine(i){
+ if(i>=firstRail&&(!S.north?.departed||chapters[i]?.station>(S.north.diamonds||0)))return;
  if(i>=firstLoad&&!S.north||i>=firstForge&&!S.north?.tools.forge)return;
  if(busy||!chapters[i]||i>S.done||i===workshop&&!S.tier||i>workshop&&!S.bridge)return;
  game=ORE.create(chapters[i],S.tier,S.north?.tools);game.index=i;loadBoard();
@@ -1326,11 +1414,13 @@ function finishTurn(){
  if(!game.win)return missed();
  const {index:i,used,L}=game;
  if(i===workshop&&S.stars&&S.tier>=2&&!S.north)return findMine(used);
+ if(i===workshop&&S.tier===3&&!S.north?.secret)return findVault(used);
  if(i<S.done){
   clearTurn();return replay(i,S.records[i],used);
  }
  const [stone,coins]=L.loot;
  S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
+ if(L.rail)return sendFreight(L.station);
  if(L.haul)return loadWon(game);
  if(L.forge)return forgeWon(game);
  clearTurn();
@@ -1894,6 +1984,7 @@ function newNorth(){
 function previewNorth(){
  Object.assign(S,{done:firstLoad,coins:0,stone:0,wood:0,restored:true,tier:2,bridge:true,stars:true,
   axe:true,paid:true,grove:groves.length,records:{6:6,7:7,8:5},north:newNorth()});
+ if(chapterPreview==='tren'||chapterPreview==='diamante')return previewRail();
  if(chapterPreview==='oficios'){
   S.north.wheel=true;S.done=firstForge;S.coins=12;
  }
@@ -2024,7 +2115,7 @@ const tuition=12;
 let course=null;
 function jobHome(more){
  const n=S.north;
- if(n.running)return millOpen(more);
+ if(n.running)return n.departed?railHome(more):millOpen(more);
  if(n.saw&&n.sluice)return story({kind:'sawmill',kicker:'El último encargo',title:'La puesta en marcha',
   words:'Ya llegan el agua y la madera. Compra aceite para la sierra.',extra:mats(0,12),action:'Abrir el aserradero',start:openMill});
  if(n.job){
@@ -2071,15 +2162,18 @@ function exitCourse(){
 const beamNumber=k=>`<span class="numberBoard"><i></i><b>${k}</b><i></i></span>`;
 function nextExercise(){
  const n=S.north,l=lessons[n.job],task=l.puzzles[n.round],forge=n.job==='forge';
- const row=course={task,forge,selected:[],locked:false};
+ drawExercise(task,forge,'Clase de '+l.name,n.round,l.puzzles.length);
+}
+function drawExercise(task,forge,heading,round,total,delivery=false){
+ const row=course={task,forge,selected:[],locked:false,delivery};
  const options=task.choices.map((k,i)=>`<button class="answer" data-answer="${i}" aria-label="${forge?ORE.gems[k]:'Tabla de '+k}">
   ${forge?icon('cielo-g'+k):beamNumber(k)}</button>`).join('');
  const puzzle=forge?`<div class="pattern" role="group" aria-label="Serie de gemas">${task.pattern.map(k=>k===null?'<span class="unknown" aria-label="Hueco">?</span>':`<span aria-label="${ORE.gems[k]}">${icon('cielo-g'+k)}</span>`).join('')}</div>`:
   `<div class="measure" aria-label="Suma"><span id="one">?</span> + <span id="two">?</span> = <strong>${task.target}</strong></div>`;
  resize.disconnect();
- show(forge?'forge':'forest',`${header('Clase de '+l.name,true)}
+ show(forge?'forge':'forest',`${header(heading,true)}
  <div class="study">
- <div class="rhythm" aria-label="Aciertos">${l.puzzles.map((_,i)=>`<i class="${i<n.round?'ok':''}"></i>`).join('')}</div>
+ <div class="rhythm" aria-label="Aciertos">${Array.from({length:total},(_,i)=>`<i class="${i<round?'ok':''}"></i>`).join('')}</div>
  <h1>${forge?'¿Qué gema falta?':'Elige dos tablas'}</h1>
  <div class="bench ${forge?'runes':'boards'}">${puzzle}<div class="answers">${options}</div></div>
  <div id="hint"></div></div>`);
@@ -2111,6 +2205,7 @@ async function checkAnswer(row,el){
   selected.length=0;row.locked=false;return;
  }
  if(forge)Q('.unknown').innerHTML=icon('cielo-g'+value);
+ if(row.delivery)return stampTicket();
  Q('.rhythm').children[n.round].classList.add('ok');
  const done=++n.round===l.puzzles.length;
  if(done)n.tools[n.job]=true;
@@ -2136,9 +2231,9 @@ function openMill(){
  return installPart('running','.millRoof','running','¡El aserradero vuelve a trabajar!');
 }
 function millOpen(more){
- story({kind:'sawmill',kicker:'Capítulo III completado',title:'El aserradero',
-  words:'El río vuelve a mover la sierra. Ya tenemos tablas para recuperar el ferrocarril.',
-  action:'Volver a jugar',start:gallery});
+ story({...more,kind:'sawmill',kicker:'Capítulo III completado',title:'El aserradero',
+  words:'La sierra ya corta madera. Cada victoria en la mina enviará una carga en tren.',
+  action:'Preparar el tren',start:()=>{S.north.departed=true;writeSave();home()}});
 }
 
 const teeth=()=>jobProgress('Dientes de sierra',S.done-firstForge,ironStages.length,'tooth');
@@ -2177,10 +2272,196 @@ function timberWon(){
   S.wood<northWoods.length?()=>enterWood():null);
 }
 
+// El aserradero carga madera por cada victoria. Una estación se cobra una
+// sola vez, después de resolver el encargo de su andén.
+const firstRail=chapters.length;
+const routes=[
+ {name:'Estación de Cobre',art:'cobre',jobs:'rhg',
+  task:{target:9,choices:[6,5,4,8]}},
+ {name:'El viaducto',art:'cobre',jobs:'hrgh',
+  task:{pattern:[2,3,2,2,null,2],choices:[1,3,0],answer:3}},
+ {name:'La gruta de cristal',art:'jardin',jobs:'rghrg',
+  task:{target:15,choices:[6,10,7,9]}},
+ {name:'El invernadero',art:'jardin',jobs:'hgrhg',
+  task:{pattern:[1,0,2,1,0,null],choices:[2,0,3],answer:2}},
+ {name:'El faro del sur',art:'aurora',jobs:'rghgrh',
+  task:{target:21,choices:[12,13,9,7]}},
+ {name:'La cúpula polar',art:'aurora',jobs:'grhrghr',
+  task:{pattern:[3,2,0,null,2,0],choices:[1,2,3],answer:3}}
+];
+const topography={
+ r:[
+  ['......','.2..2.','.2..2.','.2..2.','.2222.','......'],
+  ['.2..2.','.2..2.','..22..','..22..','.2..2.','.2..2.'],
+  ['......','..22..','.2222.','.2222.','..22..','......'],
+  ['...2..','.2.2.2','.2...2','2...2.','2.2.2.','..2...'],
+  ['2....2','2.22.2','......','......','2.22.2','2....2'],
+  ['..2...','..22..','..222.','.222..','..22..','...2..'],
+  ['......','.2222.','2....2','2....2','.2222.','......'],
+  ['......','2.22.2','.2..2.','.2..2.','2.22.2','......'],
+  ['2....2','.....2','.2222.','.2222.','2.....','2....2'],
+  ['......','..22..','.2222.','22..22','2....2','.2..2.']
+ ],
+ h:[
+  ['o.....','....o.','..2...','..2.2.','......','......'],
+  ['....o.','.o....','..2..o','...2..','......','......'],
+  ['..o..o','o.....','..22..','.2..2.','......','......'],
+  ['o..o..','.....o','1....1','..11..','......','......'],
+  ['.o.o.o','......','.2...2','..2.2.','......','......'],
+  ['..o.o.','.o...o','..22..','......','......','......'],
+  ['o..o..','..o..o','.2..2.','2....2','......','......'],
+  ['.o..o.','o....o','..22..','.2..2.','......','......'],
+  ['o.o.o.','.....o','.2.2..','..2.2.','......','......'],
+  ['o.o..o','.o..o.','..22..','......','......','......']
+ ],
+ g:[
+  ['......','......','......','......','......','......'],
+  ['......','..2...','......','...2..','......','......'],
+  ['......','.2..2.','......','......','.2..2.','......'],
+  ['......','......','..22..','..22..','......','......'],
+  ['......','...2..','..2...','....2.','.2....','......']
+ ]
+};
+const pluralGem=['rubíes','zafiros','esmeraldas','topacios','amatistas'];
+function expressStage(station,type,k,seed,moves,target,colors){
+ const pool=topography[type],map=pool[k%pool.length];
+ const base={rail:true,station,seed,moves,colors,map,loot:[0,0]};
+ if(type==='g'){
+  const parcel=k%colors;
+  return {...base,parcel,gems:{[parcel]:target},title:'Recoge '+pluralGem[parcel],
+   tip:'Busca grupos de '+pluralGem[parcel]+'.'};
+ }
+ if(type==='h')return {...base,haul:map.join('').split('o').length-1,
+  title:'Baja el hierro',tip:'Toca grupos al lado o debajo del hierro.'};
+ return {...base,forge:true,title:'Rompe las rocas',hp:target,
+  tip:'Junta seis gemas y usa la bomba.'};
+}
+function railKit(n){
+ return {forge:true,wood:true,tip:n>=2,carriage:n>=4};
+}
+// Semilla, jugadas, objetivo y colores en el orden del viaje.
+const settings=[
+ [30133,10,11,3],[37390,8,0,4],[44006,9,18,3],
+ [51036,8,0,4],[59770,10,10,3],[65009,9,21,3],[72073,9,0,4],
+ [83812,10,13,4],[86028,9,22,3],[93010,10,0,4],[100072,10,13,3],[107199,9,15,4],
+ [114010,10,0,4],[121021,9,17,4],[129029,10,13,4],[135000,11,0,4],[142026,9,16,4],
+ [149182,11,15,3],[156003,10,17,4],[163018,12,0,4],[170002,10,16,4],[177195,11,13,3],[184000,13,0,4],
+ [191020,10,14,5],[199586,11,15,3],[205004,13,0,4],[212964,11,12,3],[219055,10,13,5],[226012,14,0,4],[233784,11,12,3],
+];
+const progressByType={r:0,h:0,g:0};
+for(const [station,route] of routes.entries()){
+ route.first=chapters.length;
+ for(const type of route.jobs){
+  const index=chapters.length-firstRail;
+  const params=settings[index];
+  chapters.push(expressStage(station,type,progressByType[type]++,...params));
+ }
+ route.end=chapters.length;
+}
+
+function previewRail(){
+ const last=chapterPreview==='diamante',diamonds=last?routes.length:0;
+ Object.assign(S.north,{wheel:true,saw:true,sluice:true,running:true,departed:true,diamonds,tools:railKit(diamonds)});
+ S.done=last?chapters.length:firstRail;S.grove=groves.length+northWoods.length;
+}
+const stationArt=i=>'rail stop'+i;
+function diamondCount(){
+ const count=S.north.diamonds||0;
+ return `<div class="stones" role="img" aria-label="${count} de 6 diamantes">
+  ${routes.map((_,i)=>icon('prism',i<count?'paid':'empty')).join('')}</div>`;
+}
+function railMeter(i,animate=false){
+ const route=routes[i],n=S.done-route.first,total=route.jobs.length;
+ return `<div class="railMeter">
+ <div class="road" aria-hidden="true" style="--before:${Math.max(n-1,0)/total};--now:${n/total}">
+  <div class="carriage ${animate?'travel':''}">${icon('locomotive')}</div>
+ </div>
+ <div class="roadText"><span>${route.name}</span><b>${n} de ${total}</b></div>
+ </div>`;
+}
+function railHome(more){
+ const n=S.north,i=n.diamonds||0;
+ if(S.tier===3)return vaultHome(more);
+ if(i===routes.length)return story({...more,kind:'smith',kicker:'La fragua de Inés',title:'Seis diamantes',
+  words:'«Con ellos puedo hacerte un pico que atraviese la roca del río de un golpe».',
+  extra:diamondCount(),action:'Forjar el pico de diamante',start:makeDiamond});
+ if(n.receipt){
+  const words=i===2?'Has reforzado la punta del pico. Cada golpe rompe más roca.':
+   i===4?'El tren ya trae provisiones. Ganas una jugada en cada galería.':
+   i===routes.length-1?'¡Solo falta un diamante para forjar el pico!':
+   'El tren ha entregado la madera. Te faltan '+(routes.length-i)+' diamantes para el pico.';
+  return story({...more,kind:stationArt(i-1),kicker:routes[i-1].name,
+   title:i===1?'¡El primer diamante!':i===2?'¡Pico reforzado!':i===4?'¡Una jugada más!':'¡Otro diamante!',
+   words,extra:diamondCount(),action:'Siguiente estación',start:()=>{n.receipt=false;writeSave();home()}});
+ }
+ const route=routes[i],stop=S.done===route.end;
+ if(stop)return story({...more,kind:stationArt(i),kicker:'El tren ha llegado',title:route.name,
+  words:'Queda un reto para cobrar el diamante de esta estación.',
+  extra:diamondCount(),action:'Resolver el reto',start:stationClass});
+ story({...more,kind:stationArt(i),kicker:'Estación '+(i+1)+' de '+routes.length,
+  title:i===0&&S.done===firstRail?'El tren del valle':'En marcha',
+  words:S.done===firstRail?'Gana tres galerías. En la estación te espera un diamante.':
+    'Cada victoria envía madera. Cada estación te da un diamante para el pico.',
+  extra:railMeter(i),action:'Jugar la galería '+(S.done+1),start:()=>mine(S.done)});
+}
+function sendFreight(i){
+ const final=S.done===routes[i].end;
+ clearTurn();
+ sheet(final?'¡Llegamos!':'¡Tablas a bordo!',`${railMeter(i,true)}
+ ${mainButton('continue',final?'Entrar en la estación':'Siguiente galería')}
+ ${final?'':mainButton('valley','Volver al valle','quiet')}`,home);
+ tone(655,.38,.061,0,'sine',712);tone(494,.31,.043,.15,'sine',523);
+ on('#continue',()=>final?home():mine(S.done));on('#valley',home);
+}
+function stationClass(){
+ const route=routes[S.north.diamonds||0];
+ if(!route||S.done!==route.end)return;
+ drawExercise(route.task,!!route.task.pattern,'Reto de la estación',0,1,true);
+}
+async function stampTicket(){
+ const n=S.north,i=n.diamonds||0;
+ if(!routes[i]||routes[i].end!==S.done)return;
+ n.diamonds=i+1;n.receipt=true;
+ Object.assign(n.tools,railKit(n.diamonds));writeSave();
+ const jewel=Q('.rhythm');
+ jewel.innerHTML=icon('prism');hint('¡Diamante conseguido!');
+ sparks(jewel,['#93f5ff','#bde3fd','#fff4ba'],20,1.14);
+ chord([392,494,587,784,988]);await sleep(1590);
+ course=null;home();
+}
+async function makeDiamond(){
+ if(S.tier===3||S.north.diamonds!==routes.length)return;
+ S.tier=3;S.north.receipt=false;writeSave();busy=true;
+ Q('.actions').innerHTML=`<div class="celebrate">¡Pico de diamante!</div>`;live('¡Pico de diamante!');
+ const gems=Q('.stones');
+ if(motion())for(const [i,el] of [...gems.children].entries()){
+  el.animate([{translate:'0px'},{translate:((2.5-i)*el.clientWidth)+'px 0px',scale:.4,opacity:0}],
+   {duration:565,fill:'forwards',easing:'ease-in'});
+ }
+ thud(2);await sleep(580);
+ gems.innerHTML=tool(3);sparks(gems,['#8ae6ff','#fffcc0','#ffffff'],36,1.6);forgeNote(3);
+ await sleep(1450);busy=false;home();
+}
+function vaultHome(more){
+ if(!S.north.secret)return story({...more,kicker:'El valle olvidado',title:'Vuelve al río',
+  words:'Hay luz tras la roca. Ábrela de un golpe.',
+  extra:`<div class="held">${tool(3)} Pico de diamante</div>`,action:'Romper la roca',start:()=>mine(workshop)});
+ story({kind:'vault',kicker:'Capítulo IV completado',title:'La cámara celeste',
+  words:'Has recuperado el valle. Tu pico de diamante te acompaña en todas las galerías.',
+  action:'Volver a jugar',start:gallery});
+}
+function findVault(used){
+ S.north.secret=true;clearTurn();
+ sheet('¡De un solo golpe!',`<div class="prize">${tool(3)}</div>
+  <p>Con piedra necesitaste ${one(S.records[workshop]||6,'golpe')}. Con diamante, ${used}. Dentro hay una puerta.</p>
+  ${mainButton('continue','Entrar en la cámara')}`,home);
+ on('#continue',home);
+}
+
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
 const previewParam=params.get('probar');
-const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios'].includes(previewParam)?previewParam:null;
+const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante'].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -2212,6 +2493,7 @@ function anticipate(name){
 }
 function show(scene,html){
  clearTimeout(hintTimer);close();document.body.dataset.scene=scene;
+ Q('#sky').className='';
  root.innerHTML=html;
  on('#sound',()=>{
   enabled=!enabled;unlock();Q('#sound').innerHTML=soundIcon();Q('#sound').setAttribute('aria-pressed',String(enabled));
@@ -2234,18 +2516,22 @@ function toolList(){
  ${tool(i)}<span>${m}</span></button>`).join('')}</div>`;
 }
 const meter=()=>`<div class="oreMeter"><div class="gauge"><i></i></div></div>`;
+function leftToWin(g){
+ return g.L.haul?g.goal.n:g.L.parcel!=null?ORE.remaining(g):g.goal.r;
+}
 function points(){
  const g=game;
  if(g.L.first)return '';
+ const art=g.L.parcel!=null?'cielo-g'+g.L.parcel:g.L.haul?'cart':'ore';
  return `<div class="status">
- <div class="metric">${icon(g.L.haul?'cart':'ore')}<span>${g.L.haul?'Hierro':g.L.lab?'Rocas':'Faltan'}</span><b id="remain">${g.L.haul?g.goal.n:g.goal.r}</b></div>
+ <div class="metric">${icon(art)}<span>${g.L.haul?'Hierro':g.L.lab?'Rocas':'Faltan'}</span><b id="remain">${leftToWin(g)}</b></div>
  <div class="metric moves"><span>${g.L.lab?'Toques':'Jugadas'}</span><b id="turns">${g.L.lab?g.used:g.moves}</b></div>
  </div>${meter()}`;
 }
 function refreshMeter(){
  if(game.L.first)return;
  Q('#turns').textContent=game.L.lab?game.used:game.moves;
- Q('#remain').textContent=game.L.haul?game.goal.n:game.goal.r;
+ Q('#remain').textContent=leftToWin(game);
  Q('.gauge i').style.width=(100*ORE.remaining(game)/Math.max(1,game.total))+'%';
  Q('.moves').classList.toggle('low',!game.L.lab&&game.moves<=3&&!game.win);
 }
@@ -2256,7 +2542,7 @@ function badge(c){
  return icon('cielo-g'+c.c,'piece gem');
 }
 function pieceName(c,i,groups){
- if(c.k==='n')return 'Lingote de hierro. Toca un grupo debajo.';
+ if(c.k==='n')return 'Lingote de hierro. Toca un grupo al lado o debajo.';
  if(c.k==='r')return 'Roca, resistencia '+c.hp;
  if(c.k==='p')return c.p==='bomb'?'Bomba':c.p==='dynH'?'Cohete horizontal':'Cohete vertical';
  return ORE.gems[c.c]+(groups.get(i)?', grupo de '+groups.get(i):', sin grupo');
@@ -2301,18 +2587,21 @@ function cue(now=false){
 function guide(){
  const g=game;
  if(g.L.forge&&g.L.teach!=null&&!g.used)return 'Toca los seis rubíes para crear una bomba.';
- if(g.cells.some(c=>c?.p==='bomb'))return g.L.guard?'Con la bomba ganas 2 jugadas.':'Toca la bomba para romper lo que la rodea.';
+ const power=g.cells.some(c=>c?.k==='p')?g.cells[ORE.suggest(g)[0]]?.p:null;
+ if(power==='bomb')return g.L.guard?'Con la bomba ganas 2 jugadas.':'Toca la bomba para romper lo que la rodea.';
  if(g.L.haul){
+  if(power)return 'Lanza el cohete para abrir paso.';
   if(g.L.teach!=null&&!g.used)return 'Toca las gemas bajo el lingote.';
   return g.L.tip;
  }
  if(g.L.lab)return g.used?'Prueba otro pico en la misma veta.':'Toca dos o más gemas iguales juntas.';
  if(g.L.rocket!=null&&!g.used)return 'Toca el grupo de cinco rubíes.';
- if(g.L.guard&&g.cells.some(c=>c?.k==='p'))return 'Lanza el cohete para ganar 2 jugadas.';
- if(g.cells.some(c=>c?.k==='p'))return 'Toca el cohete para barrer una línea.';
+ if(g.L.guard&&power)return 'Lanza el cohete para ganar 2 jugadas.';
+ if(power)return 'Toca el cohete para barrer una línea.';
  if(g.L.guard)return g.tier>1?'¡Rompe la coraza con tu pico de hierro!':'Junta 5 gemas para crear un cohete.';
  if(g.L.first&&!g.used)return 'Toca uno de los dos rubíes con luz.';
  if(g.L.first&&g.used===1)return '¡Bien! Toca otro grupo de dos o más.';
+ if(g.index===workshop&&g.tier===3)return '¡Prueba tu pico de diamante!';
  if(g.index===workshop&&g.tier>1)return '¡Ahora tienes un pico de hierro!';
  return g.L.tip||'Toca dos o más gemas iguales juntas.';
 }
@@ -2344,14 +2633,14 @@ async function hit(i,keyboard){
    const el=tile(e.i)?.firstElementChild;if(el)el.style.visibility='hidden';
   }
   const n=prev.filter(r=>r?.k==='r').length;
-  hint(g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
+  hint(g.L.parcel!=null?'¡Ya están todas las gemas!':g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
   chord();await sleep(motion()?850:650);
  }else{
   const loss=old-ORE.remaining(g);
   if(g.L.haul&&frames.some(f=>f.fx?.type==='gold'))hint('¡Lingote recogido!');
   else if(g.L.guard&&c.k==='p')hint('¡Ganas 2 jugadas!');
   else if(g.L.lab&&loss>1)hint('¡Qué golpe! '+loss+' puntos de fuerza.');
-  else if(loss>ORE.power(g.tier)&&(g.L.bonus||g.L.largeGroup))hint('¡Golpe doble! '+(g.L.largeGroup?'Busca otro grupo de 4.':'Busca otra roca cercana.'));
+  else if(loss>(g.strength??ORE.power(g.tier))&&(g.L.bonus||g.L.largeGroup))hint('¡Golpe doble! '+(g.L.largeGroup?'Busca otro grupo de 4.':'Busca otra roca cercana.'));
   else hint(guide());
   await sleep(motion()?215:90);
  }
@@ -2374,6 +2663,7 @@ function loadBoard(){
   <div id="hint"></div>
   ${lab?mainButton('retry',icon('i-again')+' Repetir la veta','quiet'):''}
  </div></div>`);
+ if(g.L.rail)Q('#sky').className='journey stop'+g.L.station;
  if(!lab&&g.index===firstForge-1)anticipate('abandono');
  if(!lab&&g.index===workshop&&S.stars)anticipate('hierro');
  if(!lab&&g.index===workshop-1)anticipate('ines');

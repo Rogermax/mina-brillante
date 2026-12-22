@@ -20,7 +20,7 @@ const tuition=12;
 let course=null;
 function jobHome(more){
  const n=S.north;
- if(n.running)return millOpen(more);
+ if(n.running)return n.departed?railHome(more):millOpen(more);
  if(n.saw&&n.sluice)return story({kind:'sawmill',kicker:'El último encargo',title:'La puesta en marcha',
   words:'Ya llegan el agua y la madera. Compra aceite para la sierra.',extra:mats(0,12),action:'Abrir el aserradero',start:openMill});
  if(n.job){
@@ -67,15 +67,18 @@ function exitCourse(){
 const beamNumber=k=>`<span class="numberBoard"><i></i><b>${k}</b><i></i></span>`;
 function nextExercise(){
  const n=S.north,l=lessons[n.job],task=l.puzzles[n.round],forge=n.job==='forge';
- const row=course={task,forge,selected:[],locked:false};
+ drawExercise(task,forge,'Clase de '+l.name,n.round,l.puzzles.length);
+}
+function drawExercise(task,forge,heading,round,total,delivery=false){
+ const row=course={task,forge,selected:[],locked:false,delivery};
  const options=task.choices.map((k,i)=>`<button class="answer" data-answer="${i}" aria-label="${forge?ORE.gems[k]:'Tabla de '+k}">
   ${forge?icon('cielo-g'+k):beamNumber(k)}</button>`).join('');
  const puzzle=forge?`<div class="pattern" role="group" aria-label="Serie de gemas">${task.pattern.map(k=>k===null?'<span class="unknown" aria-label="Hueco">?</span>':`<span aria-label="${ORE.gems[k]}">${icon('cielo-g'+k)}</span>`).join('')}</div>`:
   `<div class="measure" aria-label="Suma"><span id="one">?</span> + <span id="two">?</span> = <strong>${task.target}</strong></div>`;
  resize.disconnect();
- show(forge?'forge':'forest',`${header('Clase de '+l.name,true)}
+ show(forge?'forge':'forest',`${header(heading,true)}
  <div class="study">
- <div class="rhythm" aria-label="Aciertos">${l.puzzles.map((_,i)=>`<i class="${i<n.round?'ok':''}"></i>`).join('')}</div>
+ <div class="rhythm" aria-label="Aciertos">${Array.from({length:total},(_,i)=>`<i class="${i<round?'ok':''}"></i>`).join('')}</div>
  <h1>${forge?'¿Qué gema falta?':'Elige dos tablas'}</h1>
  <div class="bench ${forge?'runes':'boards'}">${puzzle}<div class="answers">${options}</div></div>
  <div id="hint"></div></div>`);
@@ -107,6 +110,7 @@ async function checkAnswer(row,el){
   selected.length=0;row.locked=false;return;
  }
  if(forge)Q('.unknown').innerHTML=icon('cielo-g'+value);
+ if(row.delivery)return stampTicket();
  Q('.rhythm').children[n.round].classList.add('ok');
  const done=++n.round===l.puzzles.length;
  if(done)n.tools[n.job]=true;
@@ -132,9 +136,9 @@ function openMill(){
  return installPart('running','.millRoof','running','¡El aserradero vuelve a trabajar!');
 }
 function millOpen(more){
- story({kind:'sawmill',kicker:'Capítulo III completado',title:'El aserradero',
-  words:'El río vuelve a mover la sierra. Ya tenemos tablas para recuperar el ferrocarril.',
-  action:'Volver a jugar',start:gallery});
+ story({...more,kind:'sawmill',kicker:'Capítulo III completado',title:'El aserradero',
+  words:'La sierra ya corta madera. Cada victoria en la mina enviará una carga en tren.',
+  action:'Preparar el tren',start:()=>{S.north.departed=true;writeSave();home()}});
 }
 
 const teeth=()=>jobProgress('Dientes de sierra',S.done-firstForge,ironStages.length,'tooth');

@@ -7,18 +7,18 @@ const ORE=(()=>{
  const distance=(G,i,j)=>Math.abs(i%G.W-j%G.W)+Math.abs(Math.floor(i/G.W)-Math.floor(j/G.W));
  const rocks=G=>G.cells.flatMap((c,i)=>c?.k==='r'?[i]:[]);
  const cargo=G=>G.cells.flatMap((c,i)=>c?.k==='n'?[i]:[]);
- const remaining=G=>G.L.haul?cargo(G).reduce((n,i)=>n+(G.H-1-Math.floor(i/G.W)),0):rocks(G).reduce((n,i)=>n+G.cells[i].hp,0);
+ const remaining=G=>G.L.parcel!=null?G.goal.g[G.L.parcel]:G.L.haul?cargo(G).reduce((n,i)=>n+(G.H-1-Math.floor(i/G.W)),0):rocks(G).reduce((n,i)=>n+G.cells[i].hp,0);
  const trial={title:'La misma roca',seed:15283,lab:true,moves:24,colors:4,
   map:['......','..22..','...22.','..22..','.22...','..2...'],
   layout:['001223','132230','210231','001211','122000','332102']};
  function create(stage,tier,skills={}){
-  const level={...stage,goals:{rocks:!stage.haul,gold:stage.haul||0,gems:stage.gems||{}}};
+  const level={...stage,goals:{rocks:!stage.haul&&stage.parcel==null,gold:stage.haul||0,gems:stage.gems||{}}};
   const trained=skills.forge&&!stage.first;
   const G=MINA.newGame(level,{seed:stage.seed,layout:stage.layout,
-   powerTier:trained?2:stage.powers||0,pow:trained?[5,6,9]:undefined,
+   extraMoves:skills.carriage?1:0,powerTier:trained?2:stage.powers||0,pow:trained?[5,6,9]:undefined,
    // En las vetas de hierro las bombas quintuplican el impacto y los cohetes lo triplican.
    talents:stage.forge&&trained?{honda:50,mechas:25}:{}});
-  G.tier=tier;
+  G.tier=tier;G.strength=power(tier)+(tier===2&&skills.tip?3:0);
   for(const i of rocks(G)){
    const r=G.cells[i];r.hp=r.max=stage.hp||r.hp;
   }
@@ -27,7 +27,7 @@ const ORE=(()=>{
   return G;
  }
  function strike(G,group,adjacent,hit){
-  let energy=power(G.tier);
+  let energy=G.strength??power(G.tier);
   if(G.L.sample!=null){hit(G.L.sample,energy);return}
   if(G.L.largeGroup&&group.length>=4)energy*=2;
   if(!G.L.lab&&G.L.bonus&&adjacent.size)energy*=2;
@@ -41,6 +41,13 @@ const ORE=(()=>{
   }
  }
  function tap(G,i){
+  // La pista marca un grupo entero. Usar la misma casilla de origen en
+  // todo el grupo evita cambiar el lugar de la bomba o el orden de caída
+  // por haber tocado un extremo en vez del otro.
+  if((G.L.rail||G.L.haul||G.L.forge)&&G.cells[i]?.k==='g'){
+   const part=MINA.group(G,i);
+   i=!G.used&&part.includes(G.L.teach)?G.L.teach:Math.min(...part);
+  }
   const boost=G.L.guard&&G.cells[i]?.k==='p';
   const frames=MINA.tap(G,i,strike);
   if(frames&&boost&&!G.win)MINA.addMoves(G,2);
@@ -57,13 +64,18 @@ const ORE=(()=>{
   }
   return score+area.length;
  }
+ function parcelValue(G,c){
+  const area=c.p?MINA.powerArea(G,c.i,c.p):c.grp;
+  const gems=area.filter(i=>G.cells[i]?.k==='g'&&G.cells[i].c===G.L.parcel).length;
+  return 12*gems+area.length+(!c.p&&area.length>=5?5:0);
+ }
  function suggest(G){
   if(G.L.teach!=null&&!G.used)return MINA.group(G,G.L.teach);
   let max=-1,best=null;
   for(const c of MINA.candidates(G)){
    const g=c.grp||[c.i];
    const near=rocks(G).some(i=>g.some(j=>distance(G,i,j)===1));
-   const score=G.L.haul?descent(G,c):c.p?35:g.length+(near&&G.L.bonus?15:0)+(G.goal.g[G.cells[c.i].c]>0?10:0);
+   const score=G.L.parcel!=null?parcelValue(G,c):G.L.haul?descent(G,c):c.p?35:g.length+(near&&G.L.bonus?15:0)+(G.goal.g[G.cells[c.i].c]>0?10:0);
    if(score>max){best=g;max=score}
   }
   return best||[];

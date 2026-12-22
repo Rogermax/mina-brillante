@@ -101,3 +101,39 @@
  <path d="M9 73H65L70 90H5Z" fill="url(#brass)" stroke="#432e25" stroke-width="4" stroke-linejoin="round"/>
  <circle cx="39" cy="59" r="5" fill="#31415c" stroke="#f8efdc" stroke-width="2"/>
 </symbol>
+<symbol id="prism" viewBox="0 0 100 100">
+ <path d="M5 38 25 12 73 12 95 38 50 89Z" fill="#67e4fc" stroke="#112e55" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M5 38 28 37 50 89Z" fill="#248bb1"/>
+ <path d="M95 38 67 38 50 89Z" fill="#16609b"/>
+ <path d="M28 37 50 89 67 38 53 24Z" fill="#4fc3ef"/>
+ <path d="M5 38 25 12 73 12 95 38Z" fill="#98f5fa"/>
+ <path d="M5 38 25 12 28 37 50 12 67 38 73 12 95 38" fill="#e1fffe"/>
+ <path d="M5 38 25 12 73 12 95 38 50 89Z M5 38 95 38 M28 37 50 89 67 38" fill="none" stroke="#d3fffc" stroke-width="2.5" stroke-linejoin="round"/>
+ <path d="M28 19 31 32 45 37 31 40 28 55 25 41 12 37 25 33Z" fill="white"/>
+</symbol>
+<symbol id="locomotive" viewBox="0 0 210 88">
+ <g stroke="#191d2d" stroke-linejoin="round" stroke-width="3">
+  <path d="M5 44H72V65H5Z M63 58H101V66H63" fill="#64432e"/>
+  <path d="M6 48H70M6 57H70" stroke="#bd894c" stroke-width="6"/>
+  <path d="M11 40H62M16 32H68M21 24H61" stroke="#502819" stroke-width="11" stroke-linecap="round"/>
+  <path d="M11 39H62M16 31H68M21 23H61" stroke="#e9b564" stroke-width="6" stroke-linecap="round"/>
+  <path d="M14 37V65M62 37V65" stroke="#6b3f26" stroke-width="6"/>
+  <path d="M81 13H123V65H81Z" fill="#25726e"/>
+  <path d="M75 5H127L131 15H71Z" fill="url(#brass)"/>
+  <rect x="88" y="21" width="25" height="21" rx="4" fill="url(#brass)"/>
+  <path d="M102 22V42" stroke="#734128"/>
+  <path d="M158 31V21L153 11H178L172 21V34" fill="#30465b"/>
+  <path d="M150 9H180V15H150Z" fill="url(#brass)"/>
+  <path d="M121 31H176Q187 31 187 44V63H121Z" fill="#1e7772"/>
+  <path d="M125 34H177V41H125Z" fill="#77c9ae" stroke="none"/>
+  <path d="M132 31V64 M156 31V64 M176 31V64" stroke="url(#brass)" stroke-width="6"/>
+  <path d="M76 58H189L205 77H184L175 69H76Z" fill="#b35432"/>
+  <circle cx="185" cy="45" r="10" fill="url(#brass)"/>
+  <circle cx="185" cy="45" r="5" fill="#fffadc" stroke="none"/>
+ </g>
+ <g fill="#253347" stroke="url(#brass)" stroke-width="5">
+  <circle cx="19" cy="74" r="10"/><circle cx="57" cy="74" r="10"/><circle cx="96" cy="67" r="16"/>
+  <circle cx="133" cy="67" r="16"/><circle cx="167" cy="73" r="10"/>
+ </g>
+ <path d="M95 67H133" stroke="#c5e1e9" stroke-width="6" stroke-linecap="round"/>
+</symbol>

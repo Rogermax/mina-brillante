@@ -22,7 +22,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    const test=(label)=>{
     fit();const rect=s=>Q(s)?.getBoundingClientRect();
     const errs=[];
-    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer']){
+    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones']){
      const el=Q(s);if(!el)continue;
      const r=rect(s);if(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1||el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2)errs.push([s,Math.round(r.top),Math.round(r.bottom),el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]);
     }
@@ -88,6 +88,18 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    }
    S.north.job='';S.north.sluice=true;home();test('oil');
    S.north.running=true;home();test('mill');gallery();test('again');close();
+   S.north.departed=true;
+   for(const [i,route] of routes.entries()){
+    S.north.diamonds=i;S.north.tools=railKit(i);S.north.receipt=false;S.done=route.first;
+    home();test('station'+i);
+    for(const j of [route.first,route.end-1]){
+     S.done=j;mine(j);test('trip'+j);game.over=game.win=true;finishTurn();test('ride'+j);close();
+    }
+    home();test('arrived'+i);stationClass();test('class'+i);course=null;
+    S.north.diamonds++;S.north.receipt=true;home();test('ticket'+i);
+   }
+   S.tier=3;home();test('diamond');mine(workshop);test('last');
+   game.over=game.win=true;game.used=1;finishTurn();test('hidden');close();home();test('vault');
    S.north=null;
    return errors;
   });

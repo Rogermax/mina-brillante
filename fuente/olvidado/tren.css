@@ -1,0 +1,39 @@
+body[data-scene~=rail] #sky,body[data-scene=vault] #sky{background:radial-gradient(ellipse at 50% 30%,#394454,#152834 61%,#081820)}
+.land.rail{container-type:size}
+.rail .landscape{background-image:var(--art);background-size:max(100cqw,303cqh) auto;background-position:var(--focus) var(--scene,0%)}
+.stop0,.stop1{--art:url('@@tren/arte/cobre.webp')}
+.stop2,.stop3{--art:url('@@tren/arte/jardin.webp')}
+.stop4,.stop5{--art:url('@@tren/arte/aurora.webp')}
+.stop0{--focus:64%}.stop1{--focus:39%}.stop2{--focus:52%}.stop3{--focus:54%}.stop4{--focus:47%}.stop5{--focus:57%}
+.stop1,.stop3,.stop5{--scene:100%}
+body #sky.journey{background:linear-gradient(180deg,#071222bd,#0a142886 43%,#061524e8),var(--art) var(--focus) var(--scene,0%) / max(100vw,303dvh) auto}
+.vault .landscape{background-image:url('@@valle/arte/camara.webp');background-position:50% 40%}
+.stones,.railMeter{width:min(100%,358px)}
+.stones{display:flex;align-items:center;justify-content:center;gap:4%;height:clamp(38px,6.3dvh,68px)}
+.stones .icon{width:13%;height:100%}
+.stones .empty{filter:grayscale(1);opacity:.43}
+.stones .paid,.study .rhythm .icon{filter:drop-shadow(0 0 8px #2cfbff75)}
+.stones .tool{width:24%;height:145%}
+.study .rhythm{height:34px}
+.study .rhythm .icon{width:36px;height:36px}
+.road{position:relative;height:clamp(35px,6dvh,55px);border-bottom:5px solid #91633f;box-shadow:0 2px 0 #392737,0 4px 0 #bc946c}
+.road:before{content:'';position:absolute;inset:auto 0 -7px;height:4px;background:repeating-linear-gradient(90deg,transparent 0 6px,#ffdb8d 6px 12px,transparent 12px 19px)}
+.road:after{content:'';position:absolute;bottom:0;right:2px;height:60%;width:17px;border-radius:4px;border-left:3px solid #bca371;
+ background:linear-gradient(#e9a754 54%,transparent 54%);z-index:0}
+.carriage{position:absolute;height:100%;aspect-ratio:210/88;left:var(--to);translate:calc(var(--to) * -1) 0;
+ --from:calc(var(--before) * 100%);--to:calc(var(--now) * 100%);z-index:1}
+.carriage .icon{height:100%;width:100%;filter:drop-shadow(0 1px 5px #111c31)}
+.carriage.travel{animation:railway 1.15s ease-in-out both}
+@keyframes railway{0%{left:var(--from);translate:calc(var(--from) * -1) 0}29%,72%{transform:translateY(-2px)}100%{left:var(--to);translate:calc(var(--to) * -1) 0}}
+.roadText{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:5px;font-weight:bold}
+.roadText b{color:var(--gold);white-space:nowrap;flex-shrink:0}
+@media(min-aspect-ratio:6/5) and (max-height:405px){
+ .tale:has(.railMeter,.stones,.held) .eyebrow{display:none}
+ .tale:has(.railMeter,.stones,.held) .page{gap:4px}
+ .road{height:31px}
+ .roadText{font-size:.87em;margin-top:9px}
+}
+@media(max-width:360px) {
+ .roadText{font-size:.92em}
+}
+@media(prefers-reduced-motion:reduce){.carriage.travel{animation:none}}
