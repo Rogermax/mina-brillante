@@ -22,13 +22,13 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    const test=(label)=>{
     fit();const rect=s=>Q(s)?.getBoundingClientRect();
     const errs=[];
-    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards']){
+    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer']){
      const el=Q(s);if(!el)continue;
      const r=rect(s);if(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1||el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2)errs.push([s,Math.round(r.top),Math.round(r.bottom),el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]);
     }
     if(rect('#hint')){
      const hintField=Q('#hint'),initial=hintField.textContent,hh=hintField.clientHeight;
-     for(const s of ['¡Golpe doble! Busca otra roca cercana.','Golpea la roca tocando un grupo de gemas.','¡Bien! Toca otro grupo de dos o más.','Junto a una roca, el golpe vale el doble.','¡El pico de piedra golpea el triple!','¡Rompe la coraza con tu pico de hierro!','Toca el cohete para barrer una línea.','Son distintos. Recuerda dónde están.','Cada cohete que lances da 2 jugadas.','Lanza el cohete para ganar 2 jugadas.','¡Derrumbe! 11 rocas de un golpe.','Mira el orden de los 3 golpes.','Busca su pareja.']){
+     for(const s of ['¡Golpe doble! Busca otra roca cercana.','Golpea la roca tocando un grupo de gemas.','¡Bien! Toca otro grupo de dos o más.','Junto a una roca, el golpe vale el doble.','¡El pico de piedra golpea el triple!','¡Rompe la coraza con tu pico de hierro!','Toca el cohete para barrer una línea.','Son distintos. Recuerda dónde están.','Cada cohete que lances da 2 jugadas.','Lanza el cohete para ganar 2 jugadas.','¡Derrumbe! 11 rocas de un golpe.','Mira el orden de los 3 golpes.','Busca su pareja.','Toca la bomba para romper lo que la rodea.','Un golpe une las flechas libres del mismo sentido.','Mira el principio y prueba otra gema.']){
       hintField.textContent=s;
       if(Math.abs(hintField.clientHeight-hh)>2){errs.push(['jump',hh,hintField.clientHeight,s.slice(0,8)]);break}
      }
@@ -39,7 +39,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
     if(rect('.page')&&rect('.page').top<b.bottom-1)errs.push(['page']);
     if(errs.length)errors.push([label,errs]);
    };
-   Object.assign(S,{restored:false,done:0,grove:0,bridge:false,axe:false,paid:false,stars:false,tier:0});
+   Object.assign(S,{north:null,restored:false,done:0,grove:0,bridge:false,axe:false,paid:false,stars:false,tier:0});
    const end={done:7,restored:true,tier:1,coins:12,stone:0};
    for(const [name,state]of Object.entries({start:{done:0},goal:{done:4,stone:9,coins:12},build:{done:6,stone:16,coins:24},smith:{done:6,restored:true},gate:{done:6,restored:true,tier:1},end})){
     Object.assign(S,state);home();test(name);
@@ -67,6 +67,28 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    Object.assign(S,{done:9,tier:2,coins:20,stone:0,casting:false});home();test('observatory');S.stars=true;home();test('endGame');
    S.tier=1;home();test('stone');S.stars=false;
    replay(6,6,2);test('replay');close();
+   Object.assign(S,{stars:true,tier:2,coins:0,north:newNorth()});
+   home();test('north');
+   for(let i=firstLoad;i<firstForge;i++){
+    mine(i);test('ship'+i);game.over=game.win=true;finishTurn();test('load'+i);close();
+   }
+   home();test('wheel');S.north.wheel=true;home();test('masters');
+   for(const id of ['wood','forge']){
+    S.north.job='';jobOffer(id);test('offer'+id);S.north.job=id;S.north.round=1;
+    home();test('paid'+id);
+    for(let i=0;i<3;i++){S.north.round=i;nextExercise();test(id+i);course=null}
+    S.north.tools[id]=true;home();test('order'+id);
+   }
+   for(let i=firstForge;i<firstForge+ironStages.length;i++){
+    mine(i);test('iron'+i);game.over=game.win=true;finishTurn();test('teeth'+i);close();home();test('forge'+i);
+   }
+   S.north.saw=true;S.north.job='wood';
+   for(let i=groves.length;i<groves.length+northWoods.length;i++){
+    enterWood(i);test('twin'+i);forest=null;S.grove++;S.wood++;timberWon();test('beam'+i);close();home();test('wood'+i);
+   }
+   S.north.job='';S.north.sluice=true;home();test('oil');
+   S.north.running=true;home();test('mill');gallery();test('again');close();
+   S.north=null;
    return errors;
   });
   if(all.length)errors.push([w,h,largeType,all.slice(0,3)]);

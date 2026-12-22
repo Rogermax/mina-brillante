@@ -8,6 +8,15 @@ const groves=[
  {name:'Los rápidos',size:6,logs:[[2,3,3,'W'],[0,3,3,'N'],[0,1,3,'E'],[3,1,2,'N'],[3,0,2,'E'],[5,0,2,'S'],[2,5,2,'E'],[0,0,3,'W'],[5,3,2,'S']]},
  {name:'La presa',size:6,logs:[[4,4,2,'W'],[3,4,2,'N'],[3,1,3,'W'],[1,0,3,'S'],[1,3,2,'E'],[1,4,2,'W'],[2,2,2,'E'],[3,3,2,'E'],[0,4,2,'N'],[0,2,2,'N'],[0,0,2,'N']]}
 ];
+const northWoods=[
+ {name:'El corte gemelo',size:5,logs:[[0,0,3,'E'],[3,0,2,'E'],[2,1,3,'E'],[1,1,2,'N'],[4,2,3,'N'],[1,3,2,'N'],[2,3,2,'E']]},
+ {name:'Los abetos',size:5,logs:[[2,2,2,'N'],[3,4,2,'W'],[1,1,2,'S'],[0,3,2,'N'],[4,2,2,'N'],[0,0,2,'E'],[3,1,2,'N'],[2,0,2,'N']]},
+ {name:'El arroyo',size:6,logs:[[0,3,2,'S'],[4,4,2,'N'],[0,2,3,'E'],[1,5,3,'W'],[5,2,2,'N'],[1,0,2,'E'],[3,2,3,'N'],[3,1,3,'W'],[1,1,2,'W'],[0,0,2,'N']]},
+ {name:'La vuelta del río',size:6,logs:[[1,0,2,'S'],[0,2,3,'E'],[5,0,3,'S'],[3,4,2,'W'],[4,5,2,'W'],[1,5,2,'W'],[1,3,2,'E'],[4,1,2,'N'],[2,0,2,'N'],[4,3,2,'E'],[0,4,2,'S']]},
+ {name:'El cauce seco',size:6,logs:[[2,1,2,'W'],[0,0,3,'S'],[0,4,2,'E'],[0,3,2,'E'],[2,3,2,'E'],[4,0,3,'S'],[5,2,2,'S'],[4,5,2,'W'],[1,0,2,'N'],[2,4,3,'E'],[2,5,2,'W'],[0,5,2,'W']]},
+ {name:'El deshielo',size:6,logs:[[1,3,2,'N'],[3,2,2,'N'],[5,3,2,'N'],[2,5,2,'W'],[2,1,2,'W'],[0,1,2,'S'],[1,1,2,'N'],[0,0,2,'E'],[4,0,2,'S'],[5,1,2,'N'],[4,3,2,'S'],[0,4,2,'S'],[4,5,2,'E']]}
+];
+const groveAt=i=>groves[i]||northWoods[i-groves.length];
 const bearing={E:[1,0,'derecha'],W:[-1,0,'izquierda'],S:[0,1,'abajo'],N:[0,-1,'arriba']};
 let forest=null;
 function blocker(b,i){
@@ -53,7 +62,21 @@ function exitWood(){
  if(!forest||busy)return;
  forest=null;home();
 }
+// Calcular la cadena completa antes de guardar. Ningún tronco atraviesa
+// otro, aunque una salida deje libre al siguiente de la misma fila.
+function chainCut(b,i){
+ if(b.taken.includes(i)||blocker(b,i)!==-1)return [];
+ const group=[i];
+ if(!b.twin)return group;
+ const next={...b,taken:b.taken.concat(i)};
+ for(;;){
+  const k=b.logs.findIndex((l,j)=>l[3]===b.logs[i][3]&&!next.taken.includes(j)&&blocker(next,j)===-1);
+  if(k===-1)return group;
+  group.push(k);next.taken.push(k);
+ }
+}
 function forestGuide(b){
+ if(b.twin)return b.index===groves.length&&!b.taken.length?'Toca una flecha libre hacia la derecha.':'Un golpe une las flechas libres del mismo sentido.';
  if(!b.index)return b.taken.length?'Ahora corta el tronco largo.':'Toca la rama que apunta arriba.';
  return 'Busca una flecha con el camino libre.';
 }
@@ -63,17 +86,18 @@ function nextCut(b){
 function woodCue(b){
  clearTimeout(hintTimer);
  const mark=()=>{if(b===forest&&!busy)timber(nextCut(b))?.classList.add('cue')};
- if(!b.index)mark();else hintTimer=setTimeout(mark,11500);
+ if(!b.index||b.twin&&b.index===groves.length&&!b.taken.length)mark();else hintTimer=setTimeout(mark,11500);
 }
 function enterWood(index=S.grove){
- if(!S.axe||!groves[index]||index>S.grove)return;
+ const twin=!!S.north?.tools.wood;
+ if(!S.axe||!groveAt(index)||index>S.grove||!twin&&index>=groves.length)return;
  const taken=index===S.grove?S.cut.slice():[];
- const b=forest={...groves[index],index,taken};
+ const b=forest={...groveAt(index),index,taken,twin};
  resize.disconnect();
  show('forest',`${header('Arboleda · '+(index+1),true)}
  <div class="play level">
   <section class="info"><h1>${b.name}</h1>
-   <div class="held">${tool(1,true)}<span>Hacha de Inés</span></div>
+   <div class="held">${tool(twin?2:1,true)}<span>${axeName()}</span></div>
   </section>
   <div class="grid-space"><div class="tray"><div class="wood" role="group" aria-label="Troncos" style="--w:${b.size}">
    ${b.logs.map((l,i)=>taken.includes(i)?'':logHTML(l,i)).join('')}
@@ -99,28 +123,36 @@ async function chop(b,i){
   }
   return;
  }
- busy=true;clearTimeout(hintTimer);el.classList.remove('cue');
- b.taken.push(i);
+ busy=true;clearTimeout(hintTimer);
+ Q('.wood .cue')?.classList.remove('cue');
+ const group=chainCut(b,i),north=b.index>=groves.length;
+ b.taken.push(...group);
  const last=b.taken.length===b.logs.length,fresh=b.index===S.grove;
  if(fresh){
-  if(last){S.grove++;S.wood++;S.cut=[]}else S.cut=b.taken.slice();
+  if(last){S.grove++;S.wood++;S.cut=[];if(north)S.coins+=2}else S.cut=b.taken.slice();
   writeSave();
  }
- const axe=document.createElement('span');axe.className='swing';axe.innerHTML=tool(1,true);
+ const axe=document.createElement('span');axe.className='swing';axe.innerHTML=tool(b.twin?2:1,true);
  if(motion()){
   el.append(axe);axe.animate([{transform:'translate(13%,-65%) rotate(-85deg)',opacity:0},{transform:'translate(0,-25%) rotate(-22deg)',opacity:1,offset:.6},{opacity:0}],{duration:360,fill:'forwards'});
   await sleep(166);
  }
- sparks(el,['#ffc863','#774528','#ffeaaa','#ce8533'],27,1.2);
- thud(0);tone(235,.17,.08,.08,'triangle',125);
- if(motion()){
-  const w=Q('.wood').clientWidth;
-  el.animate([{translate:'0 0'},{translate:dx*w+'px '+dy*w+'px'}],{duration:398,easing:'cubic-bezier(.44,.07,.63,1)',fill:'forwards'});
+ const w=Q('.wood').clientWidth;
+ if(group.length>1)hint('¡'+group.length+' troncos de un golpe!');
+ for(const [j,pos] of group.entries()){
+  const target=timber(pos);
+  if(j&&motion()){arc(el,target,200);await sleep(115)}
+  sparks(target,['#ffc863','#774528','#ffeaaa','#ce8533'],j?18:27,1.2);
+  if(!j)thud(0);
+  tone(235+j*69,.17,.08,.08,'triangle',125+j*82);
+  if(motion())target.animate([{translate:'0 0'},{translate:dx*w+'px '+dy*w+'px'}],{duration:398,easing:'cubic-bezier(.44,.07,.63,1)',fill:'forwards'});
  }
- await sleep(motion()?410:180);el.remove();
- if(!last){busy=false;hint(forestGuide(b));woodCue(b);return}
- chord();hint(fresh?'¡Una viga para el puente!':'¡Claro despejado!');
- await sleep(1230);busy=false;forest=null;endWood(fresh);
+ await sleep(motion()?410:group.length>1?500:180);
+ group.forEach(pos=>timber(pos).remove());
+ if(!last){busy=false;if(group.length===1)hint(forestGuide(b));woodCue(b);return}
+ chord();hint(!fresh?'¡Claro despejado!':north?'¡Una viga para el canal!':'¡Una viga para el puente!');
+ await sleep(1230);busy=false;forest=null;
+ if(fresh&&north)timberWon();else endWood(fresh);
 }
 function beams(){
  return `<div class="stack" aria-label="${S.wood} vigas de ${groves.length}">

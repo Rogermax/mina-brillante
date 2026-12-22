@@ -81,13 +81,15 @@ function writeSave(){
 function preferences(){S.sound=enabled;S.large=large;writeSave()}
 function saveTurn(){S.active=MINA.snapshot(game);writeSave()}
 function clearTurn(){game=null;S.active=null;writeSave()}
+const pickName=()=>S.north?.tools.forge?'Pico de trueno':'Pico de '+ORE.tools[S.tier].toLowerCase();
+const axeName=()=>S.north?.tools.wood?'Hacha gemela':'Hacha de Inés';
 function levelIntro(){
- return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>Pico de ${ORE.tools[game.tier].toLowerCase()}</span></div>`;
+ return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>${pickName()}</span></div>`;
 }
 function mine(i){
- if(i>=firstLoad&&!S.north)return;
+ if(i>=firstLoad&&!S.north||i>=firstForge&&!S.north?.tools.forge)return;
  if(busy||!chapters[i]||i>S.done||i===workshop&&!S.tier||i>workshop&&!S.bridge)return;
- game=ORE.create(chapters[i],S.tier);game.index=i;loadBoard();
+ game=ORE.create(chapters[i],S.tier,S.north?.tools);game.index=i;loadBoard();
 }
 function leaveLevel(){
  if(busy||dialog.open||!game)return;
@@ -106,7 +108,7 @@ function progress(){
 }
 function replay(i,previous,used){
  sheet('¡Galería despejada!',`<div class="prize">${tool(S.tier)}</div>
-  <p>${one(used,'golpe')} con el pico de ${ORE.tools[S.tier].toLowerCase()}.${previous&&previous!==used?' Tu primera vez, '+one(previous,'golpe')+'.':''}</p>
+  <p>${one(used,'golpe')} con el ${pickName().toLowerCase()}.${previous&&previous!==used?' Tu primera vez, '+one(previous,'golpe')+'.':''}</p>
   ${mainButton('continue','Volver al valle')}${mainButton('retry','Repetir','quiet')}`,home);
  on('#continue',home);on('#retry',()=>mine(i));
 }
@@ -130,6 +132,7 @@ function finishTurn(){
  const [stone,coins]=L.loot;
  S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
  if(L.haul)return loadWon(game);
+ if(L.forge)return forgeWon(game);
  clearTurn();
  const ready=S.done===workshop,first=i===0,river=i===workshop,across=i>workshop;
  const label=across?'Ver el valle':ready?'Ir al taller':river?'Ver el camino':first?'Buscar piedra':'Galería '+(S.done+1);
@@ -167,10 +170,10 @@ function gallery(){
   sheet('Volver a jugar',`${S.grove?`<div class="selection">
    ${mainButton('toMine','Mina',!wood?'primary':'secondary')}${mainButton('toGrove','Arboleda',wood?'primary':'secondary')}
    </div>`:''}
-  <p class="repeatText">${wood?'Hacha de Inés':'Pico de '+ORE.tools[S.tier].toLowerCase()} · Premio recogido</p>
+  <p class="repeatText">${wood?axeName():pickName()} · Premio recogido</p>
   <div class="pager">
    <button id="prev" class="round" aria-label="Anterior" ${i===0?'disabled':''}>${icon('i-back')}</button>
-   <b>${i+1} · ${wood?groves[i].name:chapters[i].title}</b>
+   <b>${i+1} · ${wood?groveAt(i).name:chapters[i].title}</b>
    <button id="next" class="round" aria-label="Siguiente" ${i===last?'disabled':''}>${icon('i-back')}</button>
   </div>${mainButton('again','Jugar de nuevo')}${mainButton('cancel','Volver','quiet')}`,close);
   on('#again',()=>wood?enterWood(i):mine(i));on('#cancel',close);

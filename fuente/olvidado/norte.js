@@ -65,13 +65,9 @@ function loadWon(g){
   ${next?mainButton('valley','Volver al valle','quiet'):''}`,home);
  on('#continue',()=>next?mine(S.done):home());on('#valley',home);
 }
-function jobHome(more){
- story({kind:'sawmill',kicker:'El aserradero',title:'La rueda está lista',words:'Guarda las 12 monedas. Te servirán para aprender un oficio en la próxima entrega.',
- action:'Volver a jugar',start:gallery});
-}
 function millView(){
  const n=S.north;
- return `<div class="millWorks ${n.wheel?'turned':''} ${n.saw?'toothed':''} ${n.sluice?'flow':''} ${n.running?'running':''}">
+ return `<div class="millWorks ${n.job==='forge'?'onSaw':n.job==='wood'?'onWater':''} ${n.wheel?'turned':''} ${n.saw?'toothed':''} ${n.sluice?'flow':''} ${n.running?'running':''}">
   <div class="wheel"></div><div class="workshopSide"></div><div class="channel"></div>
   <div class="millRoof"></div><i class="warmLight"></i>
  </div>`;
@@ -116,3 +112,20 @@ async function landCargo(previous,frames){
  sparks(Q('.metric .icon'),['#ffba61','#ffe79a','#fff3d3'],11,.85);
  root.querySelectorAll('.depart').forEach(el=>{el.firstElementChild.style.visibility='hidden'});
 }
+
+// El metal de cada galería forma un diente de la sierra. La enseñanza
+// de Inés permanece al volver a las galerías anteriores.
+const ironStages=[
+ {title:'El corazón del hierro',seed:6831,moves:8,hp:10,colors:3,teach:14,
+  map:['......','..22..','.2..2.','.2..2.','.2..2.','..22..'],
+  layout:['211221','122211','110022','210021','110022','212211']},
+ {title:'El yunque',seed:1074,moves:9,hp:9,colors:3,
+  map:['......','.2222.','..22..','..22..','.2222.','......']},
+ {title:'Dos vetas',seed:797,moves:11,hp:10,colors:3,
+  map:['.2..2.','.2..2.','.2..2.','.2..2.','.2..2.','.2..2.']},
+ {title:'El crisol',seed:6371,moves:11,hp:10,colors:4,
+  map:['......','2....2','22..22','.2..2.','.2222.','......']},
+ {title:'El último diente',seed:6119,moves:12,hp:9,colors:4,
+  map:['......','.2..2.','22..22','2....2','22..22','.2..2.']}
+].map((l,i)=>({...l,forge:true,loot:[0,i<3?2:3],tip:'Con seis gemas o más creas una bomba.'}));
+chapters.push(...ironStages);

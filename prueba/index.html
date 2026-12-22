@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>El valle olvidado · Mina Brillante</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315202d'/%3E%3Cpath fill='%23ffcf75' d='M32 3 39 25 61 32 39 39 32 61 25 39 3 32 25 25Z'/%3E%3C/svg%3E">
-<style>:root{--img-caverna:url('../fuente/caverna.webp');--img-guardianes:url('../fuente/guardianes.webp');--img-abandono:url('../fuente/olvidado/arte/abandono.webp');--img-arboleda:url('../fuente/olvidado/arte/arboleda.webp');--img-aserradero:url('../fuente/olvidado/arte/aserradero.webp');--img-hierro:url('../fuente/olvidado/arte/hierro.webp');--img-ines:url('../fuente/olvidado/arte/ines.webp');--img-panorama:url('../fuente/panorama.webp');--img-camara:url('../fuente/valle/arte/camara.webp');--img-ruina:url('../fuente/valle/arte/ruina.webp');--img-valle:url('../fuente/valle/arte/valle.webp');}
+<style>:root{--img-caverna:url('../fuente/caverna.webp');--img-guardianes:url('../fuente/guardianes.webp');--img-abandono:url('../fuente/olvidado/arte/abandono.webp');--img-arboleda:url('../fuente/olvidado/arte/arboleda.webp');--img-aserradero:url('../fuente/olvidado/arte/aserradero.webp');--img-hierro:url('../fuente/olvidado/arte/hierro.webp');--img-ines:url('../fuente/olvidado/arte/ines.webp');--img-tomas:url('../fuente/olvidado/arte/tomas.webp');--img-panorama:url('../fuente/panorama.webp');--img-camara:url('../fuente/valle/arte/camara.webp');--img-ruina:url('../fuente/valle/arte/ruina.webp');--img-valle:url('../fuente/valle/arte/valle.webp');}
 @font-face {
   font-family: 'Atkinson Hyperlegible';
   font-style: normal;
@@ -402,6 +402,89 @@ body[data-scene=haul] #board{box-shadow:0 -4px 0 #f3bb6c inset}
 .running .warmLight{opacity:1;animation:light 3.2s ease-in-out infinite alternate}
 .square.depart:has(.ingot){background:#10182b;box-shadow:none}
 .square.depart:before{display:none}
+body[data-scene=teachers] #sky,body[data-scene=logger] #sky{background:radial-gradient(ellipse at 50% 30%,#424548,#152a2c 61%,#081820)}
+.land.logger .landscape,.woodcraft .portrait{background-image:var(--img-tomas);background-position:50% 32%}
+.forge .portrait{background-image:var(--img-ines);background-position:50% 29%}
+.teachers,.study{flex:1;min-height:0;display:grid;align-content:center;justify-items:center;gap:clamp(10px,2.4dvh,26px);padding:10px 0;text-align:center}
+.teachers{grid-template-rows:auto auto minmax(0,min(57vh,445px)) auto;width:min(820px,100%);align-self:center}
+.teachers p{max-width:31ch;text-wrap:balance}
+.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2.7vmin,26px);width:100%;height:100%;min-height:0}
+.mentor{display:grid;position:relative;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;
+ border:1px solid #efcb85;background:linear-gradient(150deg,#75533c,#231e2c);box-shadow:0 10px 24px #060e19a8;
+ border-radius:28px 28px 14px 14px;text-align:center;min-height:0}
+.mentor.woodcraft{background:linear-gradient(150deg,#386471,#152137)}
+.portrait{background-size:cover;min-height:0;width:100%}
+.trade{display:grid;gap:7px;place-items:center;line-height:1.04;font-size:.94em;padding:.95em .15em}
+.trade strong{font-family:var(--book);font-size:1.6em;color:var(--gold)}
+.trade>span{display:flex;align-items:center;justify-content:center;min-height:2.1em;text-wrap:balance}
+.study{width:min(738px,100%);align-self:center}
+.bench{width:100%;border:1px solid #e8c07c99;padding:clamp(7px,2.85vmin,18px);background:#10182dec;display:grid;
+ gap:clamp(13px,3.8dvh,33px);border-radius:24px;box-shadow:inset 0 0 0 3px #07111f80,0 12px 25px #0308166e}
+.pattern,.answers,.measure{display:flex;align-items:center;justify-content:center}
+.pattern{padding-block:3.4%;gap:3px}
+.pattern>span{flex:1;min-width:0;max-width:105px;aspect-ratio:1;display:grid;place-items:center;border-radius:20%;
+ background:linear-gradient(#2e3e59,#1b2b47);color:var(--gold);font-size:1.65em;font-weight:700}
+.pattern .icon,.answer .icon{width:93%;height:93%;filter:drop-shadow(0 3px 4px #0f1730)}
+.pattern .unknown{border:2px dashed #ffdc8a}
+.answers{gap:clamp(7px,2vmin,16px);min-height:0}
+.answer{border-radius:18%;aspect-ratio:1;width:min(28%,132px);background:linear-gradient(#435570,#22354a);
+ display:grid;place-items:center;border:2px solid #a08869;box-shadow:inset 0 2px 3px #a8c6e747,0 4px 8px #0006}
+.answer.chosen{box-shadow:0 0 0 3px #ffe4a0,0 0 21px #ffda7e75;background:#71462b}
+.answer.wrong{box-shadow:0 0 0 3px #fc9983}
+.boards .answers{display:grid;grid-template-columns:1fr 1fr}
+.boards .answer{width:100%;background:#492610;border-radius:15px;aspect-ratio:auto}
+.measure{gap:12px;padding:3% 0;font-size:1.66em;line-height:1.1;font-weight:700}
+.measure span{border:1px dashed #dba15d;width:2em;padding-block:.3em;border-radius:10px;background:#1f3345}
+.measure strong{color:var(--gold)}
+.numberBoard{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:1.55em;line-height:1;
+ padding:.54em .4em;border-radius:12px;color:#351c0f;background:linear-gradient(#f6cc85,#e1ab64);box-shadow:inset 0 2px #fff3cc8c,inset 0 -4px #85533280}
+.numberBoard i{border-radius:50%;height:.25em;width:.25em;background:#7a431d;box-shadow:inset 0 0 1px 1px #492417}
+.boards .chosen .numberBoard{background:linear-gradient(#fff8cb,#ffda76)}
+@media(max-height:520px) and (min-aspect-ratio:6/5){
+ .teachers,.study{padding:3px 0;gap:6px}
+ .teachers{grid-template-rows:auto minmax(0,1fr) auto}
+ .teachers .eyebrow{display:none}
+ .teachers p{max-width:none;font-size:.89em}
+ .mentor{grid-template-rows:minmax(0,1fr);grid-template-columns:53% 1fr;border-radius:15px}
+
+ .trade{font-size:.77em}
+ .trade strong{font-size:1.32em}
+ .study .rhythm{display:none}
+ .bench{gap:6px;padding:6px;width:100%}
+ .pattern{padding-block:0;max-width:min(65%,70dvh);justify-self:center;width:100%}
+ .answer{max-width:min(20%,20dvh)}
+ .boards .answer{max-width:none}
+ .boards .answers{grid-template-columns:repeat(4,1fr)}
+ .measure{padding:0;font-size:1.16em}
+ .numberBoard{padding:.37em .4em;font-size:1.24em}
+ .pattern>span{font-size:1.1em}
+ .study #hint{font-size:.83em}
+}
+@media(max-width:365px){
+ .teachers .trade{font-size:.84em}
+ .teachers h1{font-size:1.22em}
+}
+.deep .ore{filter:hue-rotate(174deg) saturate(.72) drop-shadow(0 2px 3px #000b)}
+.piece.bomb{filter:drop-shadow(0 0 4px #ff9815)}
+.land.sawmill .landscape:has(.onSaw){left:73%;translate:-73% -50%}
+.land.sawmill .landscape:has(.onWater){left:29%;translate:-29% -50%}
+@media(min-aspect-ratio:6/5) and (max-height:375px){
+ .tale:has(.order) .page{gap:4px}
+ .tale:has(.order) .eyebrow{display:none}
+ .tale:has(.order) .order{font-size:.91em}
+ .tale:has(.order) .steps{height:8px;margin:0}
+ .tale:has(.order) .steps i{height:8px}
+}
+@media(min-aspect-ratio:6/5) and (min-height:521px) and (max-height:640px){
+ .study{padding-block:3px;gap:7px}
+ .pattern{padding-block:0}
+ .bench{gap:15px}
+}
+@media(max-height:550px) and (max-aspect-ratio:6/5){
+ .study{gap:7px;padding-block:0}
+ .study .measure{padding-block:0}
+ .numberBoard{padding:.44em .35em}
+}
 </style>
 </head>
 <body>
@@ -487,6 +570,26 @@ body[data-scene=haul] #board{box-shadow:0 -4px 0 #f3bb6c inset}
  <path d="M8 34H92" stroke="url(#brass)" stroke-width="8" stroke-linecap="round"/>
  <path d="M50 38L54 48L64 51L54 54L50 64L46 54L36 51L46 48Z" fill="#ffeabb"/>
  <g stroke="url(#chisel)" stroke-width="5" fill="#343749"><circle cx="30" cy="79" r="11"/><circle cx="70" cy="79" r="11"/></g>
+</symbol>
+<radialGradient id="powder" cx=".35" cy=".24" r=".75">
+ <stop stop-color="#ffbb91"/><stop offset=".31" stop-color="#ba383a"/>
+ <stop offset=".69" stop-color="#7f1f29"/><stop offset="1" stop-color="#351934"/>
+</radialGradient>
+<symbol id="i-bomb" viewBox="0 0 100 100">
+ <path d="M52 27 Q56 12 68 19 Q80 26 81 12" fill="none" stroke="#ffe099" stroke-width="6" stroke-linecap="round"/>
+ <path d="M38 31 39 16 62 18 62 34" stroke="#5d2c20" stroke-width="3" fill="url(#brass)"/>
+ <circle cx="48" cy="58" r="36" fill="url(#powder)" stroke="#471923" stroke-width="6"/>
+ <circle cx="48" cy="58" r="36" fill="none" stroke="url(#brass)" stroke-width="3"/>
+ <ellipse cx="32" cy="38" rx="9" ry="3" fill="#fff1d2" transform="rotate(-32 32 38)"/>
+ <path d="M54 31 32 60 47 60 40 83 67 51 52 51Z" fill="url(#brass)" stroke="#682520" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M81 0 84 9 95 5 88 15 98 18 87 20 90 31 81 24 74 31 76 21 65 17 75 13 71 4 78 9Z" fill="#ffb434"/>
+ <circle cx="81" cy="17" r="6" fill="#ffffbf"/>
+</symbol>
+<symbol id="tooth" viewBox="0 0 100 100">
+ <path d="M7 78 Q23 28 91 9 L80 48 59 80Z" fill="url(#chisel)" stroke="#382227" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M13 72Q34 30 88 12L72 32Q39 42 13 72Z" fill="url(#iceBlade)"/>
+ <path d="M9 73H65L70 90H5Z" fill="url(#brass)" stroke="#432e25" stroke-width="4" stroke-linejoin="round"/>
+ <circle cx="39" cy="59" r="5" fill="#31415c" stroke="#f8efdc" stroke-width="2"/>
 </symbol>
 </defs></svg>
 <div id="sky" aria-hidden="true"></div>
@@ -857,9 +960,13 @@ const ORE=(()=>{
  const trial={title:'La misma roca',seed:15283,lab:true,moves:24,colors:4,
   map:['......','..22..','...22.','..22..','.22...','..2...'],
   layout:['001223','132230','210231','001211','122000','332102']};
- function create(stage,tier){
+ function create(stage,tier,skills={}){
   const level={...stage,goals:{rocks:!stage.haul,gold:stage.haul||0,gems:stage.gems||{}}};
-  const G=MINA.newGame(level,{seed:stage.seed,layout:stage.layout,powerTier:stage.powers||0});
+  const trained=skills.forge&&!stage.first;
+  const G=MINA.newGame(level,{seed:stage.seed,layout:stage.layout,
+   powerTier:trained?2:stage.powers||0,pow:trained?[5,6,9]:undefined,
+   // En las vetas de hierro las bombas quintuplican el impacto y los cohetes lo triplican.
+   talents:stage.forge&&trained?{honda:50,mechas:25}:{}});
   G.tier=tier;
   for(const i of rocks(G)){
    const r=G.cells[i];r.hp=r.max=stage.hp||r.hp;
@@ -926,6 +1033,7 @@ function tool(t,axe=false){
  return `<svg aria-hidden="true" viewBox="0 0 120 120" class="tool t${t}">
   <g transform="rotate(39 60 60)" stroke-linejoin="round">
   <use href="#handle"/>
+  ${axe&&t===2?`<g transform="translate(120 0) scale(-1 1)"><path d="M56 19 67 16Q89 14 99 4Q118 39 98 68Q78 45 68 44L56 40Z" fill="url(#chisel)" stroke="#493328" stroke-width="3"/><path d="M91 10Q105 41 92 61L98 67Q119 40 99 5Z" fill="#ffebbc"/></g>`:''}
   ${axe?`<path d="M45 20 67 16Q89 14 99 4Q118 39 98 68Q78 45 68 44L45 40Z" fill="url(#chisel)" stroke="#493328" stroke-width="3"/><path d="M91 10Q105 41 92 61L98 67Q119 40 99 5Z" fill="#ffebbc"/><path d="M53 17 70 16 69 46 52 43Z" fill="url(#brass)"/>`:
   `<path d="M-1 48Q13 14 60 13Q106 13 121 48Q87 32 60 38Q32 32-1 48Z" fill="${dark}" stroke="#3b241d" stroke-width="4"/>
   <path d="M-1 47Q14 15 60 14Q105 14 121 47Q90 26 60 29Q27 25-1 47Z" fill="${mid}"/>
@@ -1044,6 +1152,12 @@ async function explode(game,frames){
   const hits=f.cl.filter(e=>!e.dmg),p=tile(at),tier=game.tier;
   const target=tile(stones[0]?.i);
   if(['dynH','dynV','cross'].includes(f.fx.type))launchRocket(game,at,f.fx.type);
+  if(p&&['bomb','mega','big'].includes(f.fx.type)){
+   p.firstElementChild.style.opacity='0';
+   flare(p,'#ffb541',3.3);sparks(p,['#fff9cf','#ff8241','#ffcb5b'],48,1.55);
+   tone(138,.4,.15,0,'triangle',43);
+   for(const e of stones)arc(p,tile(e.i),260);
+  }
   if(p){
    flare(p,shine[hits[0]?.c]||'#fff3b1',1.1+tier*.35);
    tone(480+Math.min(hits.length,10)*31,.18,.076);
@@ -1167,13 +1281,15 @@ function writeSave(){
 function preferences(){S.sound=enabled;S.large=large;writeSave()}
 function saveTurn(){S.active=MINA.snapshot(game);writeSave()}
 function clearTurn(){game=null;S.active=null;writeSave()}
+const pickName=()=>S.north?.tools.forge?'Pico de trueno':'Pico de '+ORE.tools[S.tier].toLowerCase();
+const axeName=()=>S.north?.tools.wood?'Hacha gemela':'Hacha de Inés';
 function levelIntro(){
- return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>Pico de ${ORE.tools[game.tier].toLowerCase()}</span></div>`;
+ return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>${pickName()}</span></div>`;
 }
 function mine(i){
- if(i>=firstLoad&&!S.north)return;
+ if(i>=firstLoad&&!S.north||i>=firstForge&&!S.north?.tools.forge)return;
  if(busy||!chapters[i]||i>S.done||i===workshop&&!S.tier||i>workshop&&!S.bridge)return;
- game=ORE.create(chapters[i],S.tier);game.index=i;loadBoard();
+ game=ORE.create(chapters[i],S.tier,S.north?.tools);game.index=i;loadBoard();
 }
 function leaveLevel(){
  if(busy||dialog.open||!game)return;
@@ -1192,7 +1308,7 @@ function progress(){
 }
 function replay(i,previous,used){
  sheet('¡Galería despejada!',`<div class="prize">${tool(S.tier)}</div>
-  <p>${one(used,'golpe')} con el pico de ${ORE.tools[S.tier].toLowerCase()}.${previous&&previous!==used?' Tu primera vez, '+one(previous,'golpe')+'.':''}</p>
+  <p>${one(used,'golpe')} con el ${pickName().toLowerCase()}.${previous&&previous!==used?' Tu primera vez, '+one(previous,'golpe')+'.':''}</p>
   ${mainButton('continue','Volver al valle')}${mainButton('retry','Repetir','quiet')}`,home);
  on('#continue',home);on('#retry',()=>mine(i));
 }
@@ -1216,6 +1332,7 @@ function finishTurn(){
  const [stone,coins]=L.loot;
  S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
  if(L.haul)return loadWon(game);
+ if(L.forge)return forgeWon(game);
  clearTurn();
  const ready=S.done===workshop,first=i===0,river=i===workshop,across=i>workshop;
  const label=across?'Ver el valle':ready?'Ir al taller':river?'Ver el camino':first?'Buscar piedra':'Galería '+(S.done+1);
@@ -1253,10 +1370,10 @@ function gallery(){
   sheet('Volver a jugar',`${S.grove?`<div class="selection">
    ${mainButton('toMine','Mina',!wood?'primary':'secondary')}${mainButton('toGrove','Arboleda',wood?'primary':'secondary')}
    </div>`:''}
-  <p class="repeatText">${wood?'Hacha de Inés':'Pico de '+ORE.tools[S.tier].toLowerCase()} · Premio recogido</p>
+  <p class="repeatText">${wood?axeName():pickName()} · Premio recogido</p>
   <div class="pager">
    <button id="prev" class="round" aria-label="Anterior" ${i===0?'disabled':''}>${icon('i-back')}</button>
-   <b>${i+1} · ${wood?groves[i].name:chapters[i].title}</b>
+   <b>${i+1} · ${wood?groveAt(i).name:chapters[i].title}</b>
    <button id="next" class="round" aria-label="Siguiente" ${i===last?'disabled':''}>${icon('i-back')}</button>
   </div>${mainButton('again','Jugar de nuevo')}${mainButton('cancel','Volver','quiet')}`,close);
   on('#again',()=>wood?enterWood(i):mine(i));on('#cancel',close);
@@ -1459,6 +1576,15 @@ const groves=[
  {name:'Los rápidos',size:6,logs:[[2,3,3,'W'],[0,3,3,'N'],[0,1,3,'E'],[3,1,2,'N'],[3,0,2,'E'],[5,0,2,'S'],[2,5,2,'E'],[0,0,3,'W'],[5,3,2,'S']]},
  {name:'La presa',size:6,logs:[[4,4,2,'W'],[3,4,2,'N'],[3,1,3,'W'],[1,0,3,'S'],[1,3,2,'E'],[1,4,2,'W'],[2,2,2,'E'],[3,3,2,'E'],[0,4,2,'N'],[0,2,2,'N'],[0,0,2,'N']]}
 ];
+const northWoods=[
+ {name:'El corte gemelo',size:5,logs:[[0,0,3,'E'],[3,0,2,'E'],[2,1,3,'E'],[1,1,2,'N'],[4,2,3,'N'],[1,3,2,'N'],[2,3,2,'E']]},
+ {name:'Los abetos',size:5,logs:[[2,2,2,'N'],[3,4,2,'W'],[1,1,2,'S'],[0,3,2,'N'],[4,2,2,'N'],[0,0,2,'E'],[3,1,2,'N'],[2,0,2,'N']]},
+ {name:'El arroyo',size:6,logs:[[0,3,2,'S'],[4,4,2,'N'],[0,2,3,'E'],[1,5,3,'W'],[5,2,2,'N'],[1,0,2,'E'],[3,2,3,'N'],[3,1,3,'W'],[1,1,2,'W'],[0,0,2,'N']]},
+ {name:'La vuelta del río',size:6,logs:[[1,0,2,'S'],[0,2,3,'E'],[5,0,3,'S'],[3,4,2,'W'],[4,5,2,'W'],[1,5,2,'W'],[1,3,2,'E'],[4,1,2,'N'],[2,0,2,'N'],[4,3,2,'E'],[0,4,2,'S']]},
+ {name:'El cauce seco',size:6,logs:[[2,1,2,'W'],[0,0,3,'S'],[0,4,2,'E'],[0,3,2,'E'],[2,3,2,'E'],[4,0,3,'S'],[5,2,2,'S'],[4,5,2,'W'],[1,0,2,'N'],[2,4,3,'E'],[2,5,2,'W'],[0,5,2,'W']]},
+ {name:'El deshielo',size:6,logs:[[1,3,2,'N'],[3,2,2,'N'],[5,3,2,'N'],[2,5,2,'W'],[2,1,2,'W'],[0,1,2,'S'],[1,1,2,'N'],[0,0,2,'E'],[4,0,2,'S'],[5,1,2,'N'],[4,3,2,'S'],[0,4,2,'S'],[4,5,2,'E']]}
+];
+const groveAt=i=>groves[i]||northWoods[i-groves.length];
 const bearing={E:[1,0,'derecha'],W:[-1,0,'izquierda'],S:[0,1,'abajo'],N:[0,-1,'arriba']};
 let forest=null;
 function blocker(b,i){
@@ -1504,7 +1630,21 @@ function exitWood(){
  if(!forest||busy)return;
  forest=null;home();
 }
+// Calcular la cadena completa antes de guardar. Ningún tronco atraviesa
+// otro, aunque una salida deje libre al siguiente de la misma fila.
+function chainCut(b,i){
+ if(b.taken.includes(i)||blocker(b,i)!==-1)return [];
+ const group=[i];
+ if(!b.twin)return group;
+ const next={...b,taken:b.taken.concat(i)};
+ for(;;){
+  const k=b.logs.findIndex((l,j)=>l[3]===b.logs[i][3]&&!next.taken.includes(j)&&blocker(next,j)===-1);
+  if(k===-1)return group;
+  group.push(k);next.taken.push(k);
+ }
+}
 function forestGuide(b){
+ if(b.twin)return b.index===groves.length&&!b.taken.length?'Toca una flecha libre hacia la derecha.':'Un golpe une las flechas libres del mismo sentido.';
  if(!b.index)return b.taken.length?'Ahora corta el tronco largo.':'Toca la rama que apunta arriba.';
  return 'Busca una flecha con el camino libre.';
 }
@@ -1514,17 +1654,18 @@ function nextCut(b){
 function woodCue(b){
  clearTimeout(hintTimer);
  const mark=()=>{if(b===forest&&!busy)timber(nextCut(b))?.classList.add('cue')};
- if(!b.index)mark();else hintTimer=setTimeout(mark,11500);
+ if(!b.index||b.twin&&b.index===groves.length&&!b.taken.length)mark();else hintTimer=setTimeout(mark,11500);
 }
 function enterWood(index=S.grove){
- if(!S.axe||!groves[index]||index>S.grove)return;
+ const twin=!!S.north?.tools.wood;
+ if(!S.axe||!groveAt(index)||index>S.grove||!twin&&index>=groves.length)return;
  const taken=index===S.grove?S.cut.slice():[];
- const b=forest={...groves[index],index,taken};
+ const b=forest={...groveAt(index),index,taken,twin};
  resize.disconnect();
  show('forest',`${header('Arboleda · '+(index+1),true)}
  <div class="play level">
   <section class="info"><h1>${b.name}</h1>
-   <div class="held">${tool(1,true)}<span>Hacha de Inés</span></div>
+   <div class="held">${tool(twin?2:1,true)}<span>${axeName()}</span></div>
   </section>
   <div class="grid-space"><div class="tray"><div class="wood" role="group" aria-label="Troncos" style="--w:${b.size}">
    ${b.logs.map((l,i)=>taken.includes(i)?'':logHTML(l,i)).join('')}
@@ -1550,28 +1691,36 @@ async function chop(b,i){
   }
   return;
  }
- busy=true;clearTimeout(hintTimer);el.classList.remove('cue');
- b.taken.push(i);
+ busy=true;clearTimeout(hintTimer);
+ Q('.wood .cue')?.classList.remove('cue');
+ const group=chainCut(b,i),north=b.index>=groves.length;
+ b.taken.push(...group);
  const last=b.taken.length===b.logs.length,fresh=b.index===S.grove;
  if(fresh){
-  if(last){S.grove++;S.wood++;S.cut=[]}else S.cut=b.taken.slice();
+  if(last){S.grove++;S.wood++;S.cut=[];if(north)S.coins+=2}else S.cut=b.taken.slice();
   writeSave();
  }
- const axe=document.createElement('span');axe.className='swing';axe.innerHTML=tool(1,true);
+ const axe=document.createElement('span');axe.className='swing';axe.innerHTML=tool(b.twin?2:1,true);
  if(motion()){
   el.append(axe);axe.animate([{transform:'translate(13%,-65%) rotate(-85deg)',opacity:0},{transform:'translate(0,-25%) rotate(-22deg)',opacity:1,offset:.6},{opacity:0}],{duration:360,fill:'forwards'});
   await sleep(166);
  }
- sparks(el,['#ffc863','#774528','#ffeaaa','#ce8533'],27,1.2);
- thud(0);tone(235,.17,.08,.08,'triangle',125);
- if(motion()){
-  const w=Q('.wood').clientWidth;
-  el.animate([{translate:'0 0'},{translate:dx*w+'px '+dy*w+'px'}],{duration:398,easing:'cubic-bezier(.44,.07,.63,1)',fill:'forwards'});
+ const w=Q('.wood').clientWidth;
+ if(group.length>1)hint('¡'+group.length+' troncos de un golpe!');
+ for(const [j,pos] of group.entries()){
+  const target=timber(pos);
+  if(j&&motion()){arc(el,target,200);await sleep(115)}
+  sparks(target,['#ffc863','#774528','#ffeaaa','#ce8533'],j?18:27,1.2);
+  if(!j)thud(0);
+  tone(235+j*69,.17,.08,.08,'triangle',125+j*82);
+  if(motion())target.animate([{translate:'0 0'},{translate:dx*w+'px '+dy*w+'px'}],{duration:398,easing:'cubic-bezier(.44,.07,.63,1)',fill:'forwards'});
  }
- await sleep(motion()?410:180);el.remove();
- if(!last){busy=false;hint(forestGuide(b));woodCue(b);return}
- chord();hint(fresh?'¡Una viga para el puente!':'¡Claro despejado!');
- await sleep(1230);busy=false;forest=null;endWood(fresh);
+ await sleep(motion()?410:group.length>1?500:180);
+ group.forEach(pos=>timber(pos).remove());
+ if(!last){busy=false;if(group.length===1)hint(forestGuide(b));woodCue(b);return}
+ chord();hint(!fresh?'¡Claro despejado!':north?'¡Una viga para el canal!':'¡Una viga para el puente!');
+ await sleep(1230);busy=false;forest=null;
+ if(fresh&&north)timberWon();else endWood(fresh);
 }
 function beams(){
  return `<div class="stack" aria-label="${S.wood} vigas de ${groves.length}">
@@ -1788,13 +1937,9 @@ function loadWon(g){
   ${next?mainButton('valley','Volver al valle','quiet'):''}`,home);
  on('#continue',()=>next?mine(S.done):home());on('#valley',home);
 }
-function jobHome(more){
- story({kind:'sawmill',kicker:'El aserradero',title:'La rueda está lista',words:'Guarda las 12 monedas. Te servirán para aprender un oficio en la próxima entrega.',
- action:'Volver a jugar',start:gallery});
-}
 function millView(){
  const n=S.north;
- return `<div class="millWorks ${n.wheel?'turned':''} ${n.saw?'toothed':''} ${n.sluice?'flow':''} ${n.running?'running':''}">
+ return `<div class="millWorks ${n.job==='forge'?'onSaw':n.job==='wood'?'onWater':''} ${n.wheel?'turned':''} ${n.saw?'toothed':''} ${n.sluice?'flow':''} ${n.running?'running':''}">
   <div class="wheel"></div><div class="workshopSide"></div><div class="channel"></div>
   <div class="millRoof"></div><i class="warmLight"></i>
  </div>`;
@@ -1838,6 +1983,198 @@ async function landCargo(previous,frames){
  await sleep(motion()?425:175);
  sparks(Q('.metric .icon'),['#ffba61','#ffe79a','#fff3d3'],11,.85);
  root.querySelectorAll('.depart').forEach(el=>{el.firstElementChild.style.visibility='hidden'});
+}
+
+// El metal de cada galería forma un diente de la sierra. La enseñanza
+// de Inés permanece al volver a las galerías anteriores.
+const ironStages=[
+ {title:'El corazón del hierro',seed:6831,moves:8,hp:10,colors:3,teach:14,
+  map:['......','..22..','.2..2.','.2..2.','.2..2.','..22..'],
+  layout:['211221','122211','110022','210021','110022','212211']},
+ {title:'El yunque',seed:1074,moves:9,hp:9,colors:3,
+  map:['......','.2222.','..22..','..22..','.2222.','......']},
+ {title:'Dos vetas',seed:797,moves:11,hp:10,colors:3,
+  map:['.2..2.','.2..2.','.2..2.','.2..2.','.2..2.','.2..2.']},
+ {title:'El crisol',seed:6371,moves:11,hp:10,colors:4,
+  map:['......','2....2','22..22','.2..2.','.2222.','......']},
+ {title:'El último diente',seed:6119,moves:12,hp:9,colors:4,
+  map:['......','.2..2.','22..22','2....2','22..22','.2..2.']}
+].map((l,i)=>({...l,forge:true,loot:[0,i<3?2:3],tip:'Con seis gemas o más creas una bomba.'}));
+chapters.push(...ironStages);
+
+// Cada maestro cobra al elegir la clase, una sola vez. El alumno puede
+// equivocarse o volver otro día sin perder los aciertos de la lección.
+const lessons={
+ forge:{name:'Inés',title:'Pico de trueno',kind:'smith',benefit:'Crea bombas',action:'Fabricar la sierra',
+  text:'«Te enseñaré a hacer bombas con seis gemas. Así sacaremos metal para la sierra».',
+  puzzles:[
+   {pattern:[1,0,1,0,1,null],choices:[2,0,1],answer:0},
+   {pattern:[1,3,2,1,3,null],choices:[1,0,2],answer:2},
+   {pattern:[2,2,3,2,null,3],choices:[2,3,0],answer:2}
+  ]},
+ wood:{name:'Tomás',title:'Hacha gemela',kind:'logger',benefit:'Encadena cortes',action:'Preparar las vigas',
+  text:'«Con un solo golpe sacarás varios troncos. Nos hacen falta vigas para el canal».',
+  puzzles:[
+   {target:7,choices:[2,3,4,6]},
+   {target:11,choices:[5,9,3,6]},
+   {target:16,choices:[7,8,11,9]}
+  ]}
+};
+const tuition=12;
+let course=null;
+function jobHome(more){
+ const n=S.north;
+ if(n.running)return millOpen(more);
+ if(n.saw&&n.sluice)return story({kind:'sawmill',kicker:'El último encargo',title:'La puesta en marcha',
+  words:'Ya llegan el agua y la madera. Compra aceite para la sierra.',extra:mats(0,12),action:'Abrir el aserradero',start:openMill});
+ if(n.job){
+  if(!n.tools[n.job])return jobOffer(n.job);
+  return n.job==='forge'?forgeOrder(more):woodOrder(more);
+ }
+ if(n.saw||n.sluice)return jobOffer(n.saw?'wood':'forge');
+ chooseMaster();
+}
+function chooseMaster(){
+ show('teachers',`${header('El aserradero')}
+ <div class="teachers">
+ <div class="eyebrow">Oficios del valle</div>
+ <h1>¿Qué mejoras primero?</h1>
+ <div class="choice">
+ ${Object.entries(lessons).map(([id,l])=>`<button class="mentor ${id==='wood'?'woodcraft':id}" aria-label="${l.name} · ${l.title} · ${l.benefit}" data-job="${id}">
+  <span class="portrait"></span><span class="trade"><strong>${id==='forge'?'Pico':'Hacha'}</strong>
+  <span>${l.benefit}</span></span></button>`).join('')}
+ </div>
+ <p>Luego podrás aprender el otro oficio.</p>
+ </div>`);
+ root.querySelectorAll('[data-job]').forEach(el=>el.onclick=()=>jobOffer(el.dataset.job));
+ live('Elige qué mejorar primero. Después podrás aprender el otro oficio.');
+}
+function jobOffer(id){
+ const n=S.north,l=lessons[id],paid=n.job===id,choice=!n.saw&&!n.sluice&&!paid;
+ story({kind:l.kind,kicker:l.name+(id==='wood'?' · Leñador':' · Herrera'),title:l.title,
+  words:paid?'Tu clase está pagada. Llevas '+n.round+' de 3 aciertos.':l.text,
+  action:paid?'Continuar la clase':'Aprender por '+tuition+' de oro',
+  other:choice?'Elegir otro oficio':'Volver a jugar',alt:choice?chooseMaster:gallery,
+  start:()=>{
+   if(n.tools[id]||n.job&&n.job!==id)return;
+   if(!paid){
+    if(S.coins<tuition)return;
+    n.job=id;n.round=0;S.coins-=tuition;writeSave();
+   }
+   nextExercise();
+  }});
+}
+function exitCourse(){
+ if(!course||course.locked)return;
+ course=null;home();
+}
+const beamNumber=k=>`<span class="numberBoard"><i></i><b>${k}</b><i></i></span>`;
+function nextExercise(){
+ const n=S.north,l=lessons[n.job],task=l.puzzles[n.round],forge=n.job==='forge';
+ const row=course={task,forge,selected:[],locked:false};
+ const options=task.choices.map((k,i)=>`<button class="answer" data-answer="${i}" aria-label="${forge?ORE.gems[k]:'Tabla de '+k}">
+  ${forge?icon('cielo-g'+k):beamNumber(k)}</button>`).join('');
+ const puzzle=forge?`<div class="pattern" role="group" aria-label="Serie de gemas">${task.pattern.map(k=>k===null?'<span class="unknown" aria-label="Hueco">?</span>':`<span aria-label="${ORE.gems[k]}">${icon('cielo-g'+k)}</span>`).join('')}</div>`:
+  `<div class="measure" aria-label="Suma"><span id="one">?</span> + <span id="two">?</span> = <strong>${task.target}</strong></div>`;
+ resize.disconnect();
+ show(forge?'forge':'forest',`${header('Clase de '+l.name,true)}
+ <div class="study">
+ <div class="rhythm" aria-label="Aciertos">${l.puzzles.map((_,i)=>`<i class="${i<n.round?'ok':''}"></i>`).join('')}</div>
+ <h1>${forge?'¿Qué gema falta?':'Elige dos tablas'}</h1>
+ <div class="bench ${forge?'runes':'boards'}">${puzzle}<div class="answers">${options}</div></div>
+ <div id="hint"></div></div>`);
+ on('#back',exitCourse);hint(forge?'Busca el dibujo que se repite.':'Toca dos números que sumen '+task.target+'.');
+ for(const el of root.querySelectorAll('.answer'))el.onclick=()=>{if(course===row&&!row.locked)checkAnswer(row,el)};
+}
+async function checkAnswer(row,el){
+ const {task,forge,selected}=row;
+ const n=S.north,l=lessons[n.job];
+ const value=task.choices[+el.dataset.answer];
+ if(selected.includes(el)){
+  selected.pop();el.classList.remove('chosen');Q('#one').textContent='?';el.setAttribute('aria-pressed','false');
+  hint('Toca dos números que sumen '+task.target+'.');return;
+ }
+ selected.push(el);el.classList.add('chosen');el.setAttribute('aria-pressed','true');
+ if(!forge){
+  Q(selected.length===1?'#one':'#two').textContent=value;
+  if(selected.length===1){tone(440);hint('Elige la segunda tabla.');return}
+ }
+ row.locked=true;
+ const sum=forge?0:task.choices[+selected[0].dataset.answer]+value;
+ if(forge?value!==task.answer:sum!==task.target){
+  tone(155,.27,.055,0,'triangle',115);
+  selected.forEach(b=>b.classList.add('wrong'));
+  hint(forge?'Mira el principio y prueba otra gema.':'Suman '+sum+'. Busca la suma '+task.target+'.');
+  await sleep(1450);
+  selected.forEach(b=>{b.classList.remove('chosen','wrong');b.setAttribute('aria-pressed','false')});
+  if(!forge)Q('#one').textContent=Q('#two').textContent='?';
+  selected.length=0;row.locked=false;return;
+ }
+ if(forge)Q('.unknown').innerHTML=icon('cielo-g'+value);
+ Q('.rhythm').children[n.round].classList.add('ok');
+ const done=++n.round===l.puzzles.length;
+ if(done)n.tools[n.job]=true;
+ writeSave();
+ for(const button of selected)sparks(button,['#ffdb79','#fff8c4','#9cd8ae'],15,.9);
+ hint(done?'¡'+l.title+' conseguido!':forge?'¡Encaja en la serie!':'¡Exacto! Suman '+sum+'.');
+ chord(done?[349,440,523,659,880]:[440,554,659]);
+ await sleep(done?1700:1100);
+ course=null;
+ if(done)home();else nextExercise();
+}
+function installPart(name,selector,cls,message){
+ const n=S.north;
+ if(n[name])return;
+ n[name]=true;n.job='';n.round=0;
+ if(name==='sluice')S.wood-=northWoods.length;
+ busy=true;writeSave();
+ return reveal(selector,cls,message).then(()=>{busy=false;home()});
+}
+function openMill(){
+ if(!S.north.saw||!S.north.sluice||S.north.running||S.coins<12)return;
+ S.coins-=12;
+ return installPart('running','.millRoof','running','¡El aserradero vuelve a trabajar!');
+}
+function millOpen(more){
+ story({kind:'sawmill',kicker:'Capítulo III completado',title:'El aserradero',
+  words:'El río vuelve a mover la sierra. Ya tenemos tablas para recuperar el ferrocarril.',
+  action:'Volver a jugar',start:gallery});
+}
+
+const teeth=()=>jobProgress('Dientes de sierra',S.done-firstForge,ironStages.length,'tooth');
+const rafters=()=>jobProgress('Vigas del canal',S.wood,northWoods.length,'beam');
+function forgeOrder(more){
+ const first=S.done===firstForge;
+ if(S.done<firstForge+ironStages.length)return story({...more,kind:first?'smith':'oreCart',
+  kicker:first?'Inés · Nueva técnica':'Encargo de Inés',title:first?'¡Pico de trueno!':'La sierra',
+  words:first?'«Prueba tu pico en la mina. Con el metal haremos una sierra».':'Cada galería te da un diente de sierra.',
+  extra:teeth(),action:first?'Probar la bomba':'Jugar la galería '+(S.done+1),start:()=>mine(S.done)});
+ story({kind:'sawmill',kicker:'Encargo de Inés',title:'La sierra está lista',extra:teeth(),
+  action:'Instalar la sierra',start:()=>installPart('saw','.workshopSide','toothed','¡Sierra instalada!')});
+}
+function woodOrder(more){
+ const first=S.grove===groves.length;
+ if(S.grove<groves.length+northWoods.length)return story({...more,kind:first?'logger':'grove',
+  kicker:first?'Tomás · Nueva técnica':'Encargo de Tomás',title:first?'¡Hacha gemela!':'El canal',
+  words:first?'«Un golpe arrastra los troncos libres que apuntan al mismo lado».':'Despeja un claro para conseguir otra viga.',
+  extra:rafters(),action:first?'Probar el hacha':'Ir al claro '+(S.grove+1),start:()=>enterWood()});
+ story({kind:'sawmill',kicker:'Encargo de Tomás',title:'El canal del río',extra:rafters(),
+  action:'Construir el canal',start:()=>installPart('sluice','.channel','flow','¡Ya corre el agua!')});
+}
+function orderDelivery(title,progress,coins,action,next){
+ sheet(title,`${progress}<p>${icon('i-coin')} +${coins} de oro</p>
+  ${mainButton('continue',next?action:'Ir al aserradero')}
+  ${next?mainButton('valley','Volver al valle','quiet'):''}`,home);
+ on('#continue',next||home);on('#valley',home);
+}
+function forgeWon(g){
+ clearTurn();
+ orderDelivery(S.done===firstForge+1?'¡El primer diente!':S.done===firstForge+ironStages.length?'¡Sierra completa!':'¡Otro diente de sierra!',teeth(),g.L.loot[1],'Seguir en la mina',
+  S.done<firstForge+ironStages.length?()=>mine(S.done):null);
+}
+function timberWon(){
+ orderDelivery('¡Viga conseguida!',rafters(),2,'Ir al siguiente claro',
+  S.wood<northWoods.length?()=>enterWood():null);
 }
 
 const params=new URLSearchParams(location.search);
@@ -1915,13 +2252,13 @@ function refreshMeter(){
 function badge(c){
  if(c.k==='n')return icon('ingot','piece ingot');
  if(c.k==='r')return `<svg class="ore piece" aria-hidden="true"><use href="#ore"/>${c.hp<c.max?'<use href="#crack"/>':''}</svg>`;
- if(c.k==='p')return icon('i-rocket','piece '+c.p);
+ if(c.k==='p')return icon(c.p==='bomb'?'i-bomb':'i-rocket','piece '+c.p);
  return icon('cielo-g'+c.c,'piece gem');
 }
 function pieceName(c,i,groups){
  if(c.k==='n')return 'Lingote de hierro. Toca un grupo debajo.';
  if(c.k==='r')return 'Roca, resistencia '+c.hp;
- if(c.k==='p')return c.p==='dynH'?'Cohete horizontal':'Cohete vertical';
+ if(c.k==='p')return c.p==='bomb'?'Bomba':c.p==='dynH'?'Cohete horizontal':'Cohete vertical';
  return ORE.gems[c.c]+(groups.get(i)?', grupo de '+groups.get(i):', sin grupo');
 }
 function grid(previous,focus=-1){
@@ -1963,6 +2300,8 @@ function cue(now=false){
 }
 function guide(){
  const g=game;
+ if(g.L.forge&&g.L.teach!=null&&!g.used)return 'Toca los seis rubíes para crear una bomba.';
+ if(g.cells.some(c=>c?.p==='bomb'))return g.L.guard?'Con la bomba ganas 2 jugadas.':'Toca la bomba para romper lo que la rodea.';
  if(g.L.haul){
   if(g.L.teach!=null&&!g.used)return 'Toca las gemas bajo el lingote.';
   return g.L.tip;
@@ -2010,7 +2349,7 @@ async function hit(i,keyboard){
  }else{
   const loss=old-ORE.remaining(g);
   if(g.L.haul&&frames.some(f=>f.fx?.type==='gold'))hint('¡Lingote recogido!');
-  else if(g.L.guard&&c.k==='p')hint('¡Cohete! Ganas 2 jugadas.');
+  else if(g.L.guard&&c.k==='p')hint('¡Ganas 2 jugadas!');
   else if(g.L.lab&&loss>1)hint('¡Qué golpe! '+loss+' puntos de fuerza.');
   else if(loss>ORE.power(g.tier)&&(g.L.bonus||g.L.largeGroup))hint('¡Golpe doble! '+(g.L.largeGroup?'Busca otro grupo de 4.':'Busca otra roca cercana.'));
   else hint(guide());
@@ -2018,13 +2357,13 @@ async function hit(i,keyboard){
  }
  busy=false;
  if(g.over)return lab?labFinish():finishTurn();
- cue(g.L.rocket!=null&&g.used===1);
+ cue((g.L.rocket!=null||g.L.forge&&g.L.teach!=null)&&g.used===1);
 }
 function loadBoard(){
  const g=game;
  resize.disconnect();
  show(g.L.haul?'haul':'mine',`${header(lab?'Prueba de picos':'Galería '+(g.index+1),!lab)}
- <div class="play ${lab?'lab':'level'}">
+ <div class="play ${g.L.forge?'deep ':''}${lab?'lab':'level'}">
  <section class="info">
   <h1>${g.L.title}</h1>
   ${lab?toolList():levelIntro()}
@@ -2067,7 +2406,7 @@ function labFinish(){
  on('#nextTool',()=>practice((t+1)%4));on('#repeat',()=>practice(t));
 }
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
- if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+ if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 if(lab)practice(0);else boot();

@@ -11,6 +11,7 @@ function tool(t,axe=false){
  return `<svg aria-hidden="true" viewBox="0 0 120 120" class="tool t${t}">
   <g transform="rotate(39 60 60)" stroke-linejoin="round">
   <use href="#handle"/>
+  ${axe&&t===2?`<g transform="translate(120 0) scale(-1 1)"><path d="M56 19 67 16Q89 14 99 4Q118 39 98 68Q78 45 68 44L56 40Z" fill="url(#chisel)" stroke="#493328" stroke-width="3"/><path d="M91 10Q105 41 92 61L98 67Q119 40 99 5Z" fill="#ffebbc"/></g>`:''}
   ${axe?`<path d="M45 20 67 16Q89 14 99 4Q118 39 98 68Q78 45 68 44L45 40Z" fill="url(#chisel)" stroke="#493328" stroke-width="3"/><path d="M91 10Q105 41 92 61L98 67Q119 40 99 5Z" fill="#ffebbc"/><path d="M53 17 70 16 69 46 52 43Z" fill="url(#brass)"/>`:
   `<path d="M-1 48Q13 14 60 13Q106 13 121 48Q87 32 60 38Q32 32-1 48Z" fill="${dark}" stroke="#3b241d" stroke-width="4"/>
   <path d="M-1 47Q14 15 60 14Q105 14 121 47Q90 26 60 29Q27 25-1 47Z" fill="${mid}"/>
@@ -129,6 +130,12 @@ async function explode(game,frames){
   const hits=f.cl.filter(e=>!e.dmg),p=tile(at),tier=game.tier;
   const target=tile(stones[0]?.i);
   if(['dynH','dynV','cross'].includes(f.fx.type))launchRocket(game,at,f.fx.type);
+  if(p&&['bomb','mega','big'].includes(f.fx.type)){
+   p.firstElementChild.style.opacity='0';
+   flare(p,'#ffb541',3.3);sparks(p,['#fff9cf','#ff8241','#ffcb5b'],48,1.55);
+   tone(138,.4,.15,0,'triangle',43);
+   for(const e of stones)arc(p,tile(e.i),260);
+  }
   if(p){
    flare(p,shine[hits[0]?.c]||'#fff3b1',1.1+tier*.35);
    tone(480+Math.min(hits.length,10)*31,.18,.076);

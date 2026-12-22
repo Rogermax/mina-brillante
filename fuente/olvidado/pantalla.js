@@ -73,13 +73,13 @@ function refreshMeter(){
 function badge(c){
  if(c.k==='n')return icon('ingot','piece ingot');
  if(c.k==='r')return `<svg class="ore piece" aria-hidden="true"><use href="#ore"/>${c.hp<c.max?'<use href="#crack"/>':''}</svg>`;
- if(c.k==='p')return icon('i-rocket','piece '+c.p);
+ if(c.k==='p')return icon(c.p==='bomb'?'i-bomb':'i-rocket','piece '+c.p);
  return icon('cielo-g'+c.c,'piece gem');
 }
 function pieceName(c,i,groups){
  if(c.k==='n')return 'Lingote de hierro. Toca un grupo debajo.';
  if(c.k==='r')return 'Roca, resistencia '+c.hp;
- if(c.k==='p')return c.p==='dynH'?'Cohete horizontal':'Cohete vertical';
+ if(c.k==='p')return c.p==='bomb'?'Bomba':c.p==='dynH'?'Cohete horizontal':'Cohete vertical';
  return ORE.gems[c.c]+(groups.get(i)?', grupo de '+groups.get(i):', sin grupo');
 }
 function grid(previous,focus=-1){
@@ -121,6 +121,8 @@ function cue(now=false){
 }
 function guide(){
  const g=game;
+ if(g.L.forge&&g.L.teach!=null&&!g.used)return 'Toca los seis rubíes para crear una bomba.';
+ if(g.cells.some(c=>c?.p==='bomb'))return g.L.guard?'Con la bomba ganas 2 jugadas.':'Toca la bomba para romper lo que la rodea.';
  if(g.L.haul){
   if(g.L.teach!=null&&!g.used)return 'Toca las gemas bajo el lingote.';
   return g.L.tip;
@@ -168,7 +170,7 @@ async function hit(i,keyboard){
  }else{
   const loss=old-ORE.remaining(g);
   if(g.L.haul&&frames.some(f=>f.fx?.type==='gold'))hint('¡Lingote recogido!');
-  else if(g.L.guard&&c.k==='p')hint('¡Cohete! Ganas 2 jugadas.');
+  else if(g.L.guard&&c.k==='p')hint('¡Ganas 2 jugadas!');
   else if(g.L.lab&&loss>1)hint('¡Qué golpe! '+loss+' puntos de fuerza.');
   else if(loss>ORE.power(g.tier)&&(g.L.bonus||g.L.largeGroup))hint('¡Golpe doble! '+(g.L.largeGroup?'Busca otro grupo de 4.':'Busca otra roca cercana.'));
   else hint(guide());
@@ -176,13 +178,13 @@ async function hit(i,keyboard){
  }
  busy=false;
  if(g.over)return lab?labFinish():finishTurn();
- cue(g.L.rocket!=null&&g.used===1);
+ cue((g.L.rocket!=null||g.L.forge&&g.L.teach!=null)&&g.used===1);
 }
 function loadBoard(){
  const g=game;
  resize.disconnect();
  show(g.L.haul?'haul':'mine',`${header(lab?'Prueba de picos':'Galería '+(g.index+1),!lab)}
- <div class="play ${lab?'lab':'level'}">
+ <div class="play ${g.L.forge?'deep ':''}${lab?'lab':'level'}">
  <section class="info">
   <h1>${g.L.title}</h1>
   ${lab?toolList():levelIntro()}
@@ -225,7 +227,7 @@ function labFinish(){
  on('#nextTool',()=>practice((t+1)%4));on('#repeat',()=>practice(t));
 }
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
- if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+ if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 if(lab)practice(0);else boot();

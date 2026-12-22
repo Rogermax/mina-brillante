@@ -11,9 +11,13 @@ const ORE=(()=>{
  const trial={title:'La misma roca',seed:15283,lab:true,moves:24,colors:4,
   map:['......','..22..','...22.','..22..','.22...','..2...'],
   layout:['001223','132230','210231','001211','122000','332102']};
- function create(stage,tier){
+ function create(stage,tier,skills={}){
   const level={...stage,goals:{rocks:!stage.haul,gold:stage.haul||0,gems:stage.gems||{}}};
-  const G=MINA.newGame(level,{seed:stage.seed,layout:stage.layout,powerTier:stage.powers||0});
+  const trained=skills.forge&&!stage.first;
+  const G=MINA.newGame(level,{seed:stage.seed,layout:stage.layout,
+   powerTier:trained?2:stage.powers||0,pow:trained?[5,6,9]:undefined,
+   // En las vetas de hierro las bombas quintuplican el impacto y los cohetes lo triplican.
+   talents:stage.forge&&trained?{honda:50,mechas:25}:{}});
   G.tier=tier;
   for(const i of rocks(G)){
    const r=G.cells[i];r.hp=r.max=stage.hp||r.hp;
