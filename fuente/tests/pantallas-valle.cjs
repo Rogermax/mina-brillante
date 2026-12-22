@@ -1,0 +1,78 @@
+'use strict';
+// Cada pantalla en un perfil temporal. Las transiciones de una lección no
+// deben mover el tablero ni cambiar la posición de las opciones.
+const assert=require('node:assert/strict');
+const {chromium,webkit}=require('playwright');
+const wk=!!process.env.WEBKIT;
+const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
+(async()=>{
+ const b=wk?await webkit.launch():await chromium.launch({channel:'chrome'});
+ const errors=[];
+ try{
+ const p=await b.newPage({viewport:{width:390,height:844},serviceWorkers:'block',isMobile:true,hasTouch:true,locale:'es-ES',reducedMotion:'reduce'});
+ const ev=fn=>p.evaluate(fn);
+ p.on('pageerror',e=>errors.push(e.message));
+ await p.goto(url);await ev(()=>document.fonts.ready);
+ for(const largeType of [false,true]){
+ if(largeType)await p.locator('#fontSize').tap();
+ for(const [w,h] of [[320,568],[360,640],[390,844],[768,1024],[568,320],[667,375],[844,390],[900,561],[1100,740],[1440,900],[360,740],[412,915],[393,675],[375,552],[344,600],[360,532],[320,490],[720,480],[600,450],[980,800]]){
+  await p.setViewportSize({width:w,height:h});
+  const all=await ev(()=>{
+   const errors=[];
+   const test=(label)=>{
+    fit();const rect=s=>Q(s)?.getBoundingClientRect();
+    const errs=[];
+    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards']){
+     const el=Q(s);if(!el)continue;
+     const r=rect(s);if(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1||el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2)errs.push([s,Math.round(r.top),Math.round(r.bottom),el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]);
+    }
+    if(rect('#hint')){
+     const hintField=Q('#hint'),initial=hintField.textContent,hh=hintField.clientHeight;
+     for(const s of ['¡Golpe doble! Busca otra roca cercana.','Golpea la roca tocando un grupo de gemas.','¡Bien! Toca otro grupo de dos o más.','Junto a una roca, el golpe vale el doble.','¡El pico de piedra golpea el triple!','¡Rompe la coraza con tu pico de hierro!','Toca el cohete para barrer una línea.','Son distintos. Recuerda dónde están.','Cada cohete que lances da 2 jugadas.','Lanza el cohete para ganar 2 jugadas.','¡Derrumbe! 11 rocas de un golpe.','Mira el orden de los 3 golpes.','Busca su pareja.']){
+      hintField.textContent=s;
+      if(Math.abs(hintField.clientHeight-hh)>2){errs.push(['jump',hh,hintField.clientHeight,s.slice(0,8)]);break}
+     }
+     hintField.textContent=initial;
+    }
+    const a=rect('.info'),t=rect('.tray'),u=rect('.under'),b=rect('.bar');
+    if(a&&(b.bottom>a.top+1||a.bottom>u.top+1||a.right>t.left+1&&a.bottom>t.top+1||t.width<211))errs.push(['board',Math.round(a.top),t.width,Math.round(t.top-a.bottom)]);
+    if(rect('.page')&&rect('.page').top<b.bottom-1)errs.push(['page']);
+    if(errs.length)errors.push([label,errs]);
+   };
+   Object.assign(S,{restored:false,done:0,grove:0,bridge:false,axe:false,paid:false,stars:false,tier:0});
+   const end={done:7,restored:true,tier:1,coins:12,stone:0};
+   for(const [name,state]of Object.entries({start:{done:0},goal:{done:4,stone:9,coins:12},build:{done:6,stone:16,coins:24},smith:{done:6,restored:true},gate:{done:6,restored:true,tier:1},end})){
+    Object.assign(S,state);home();test(name);
+   }
+   gallery();test('gallery');close();
+   S.done=0;S.restored=false;S.tier=0;S.grove=0;
+   for(let i=0;i<7;i++){
+    S.done=i;S.tier=i===6?1:0;mine(i);test('g'+i);
+    game.over=game.win=true;finishTurn();test('win'+i);close()
+   }
+   Object.assign(S,{done:7,restored:true,tier:1,coins:0,paid:true,axe:true,cut:[],grove:5,wood:5,bridge:false});
+   home();test('grove');
+   for(let i=0;i<6;i++){
+    enterWood(i);test('w'+i);forest=null;
+   }
+   gallery();test('gallery2');Q('#toGrove').click();test('galleryW');close();
+   endWood(true);test('ew');close();
+   S.wood=S.grove=6;home();test('bridge');S.wood=0;S.bridge=true;home();test('across');mine(7);test('rocket');
+   S.practice=1;askHelp(1);test('help');close();
+   game=null;S.done=8;home();test('beyond');S.done=7;S.tier=1;S.paid=S.axe=S.bridge=false;S.grove=0;S.coins=12;home();test('class');
+   rhythm([0,2,1],home,()=>{});test('rhythm');lesson=null;
+   Object.assign(S,{done:8,tier:1,restored:true,coins:10,stone:3,bridge:true,axe:true,paid:true,grove:6,wood:0,defeat:false,stars:false});
+   home();test('boss');mine(8);test('duel');game.over=true;game.moves=0;missed();test('goSmith');
+   home();test('retryBoss');ironClass();test('iron');S.deck=[0,1,2,3,3,2,1,0];S.matched=[];pairGame();test('pairs');pairs=null;
+   Object.assign(S,{done:9,tier:2,coins:20,stone:0,casting:false});home();test('observatory');S.stars=true;home();test('endGame');
+   S.tier=1;home();test('stone');S.stars=false;
+   replay(6,6,2);test('replay');close();
+   return errors;
+  });
+  if(all.length)errors.push([w,h,largeType,all.slice(0,3)]);
+ }
+ }
+ assert.deepEqual(errors,[]);
+ console.log('OK ·',wk?'WebKit':'Chrome','· pantallas, botones y pistas estables en 20 tamaños y dos tamaños de letra.');
+ }finally{await b.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});

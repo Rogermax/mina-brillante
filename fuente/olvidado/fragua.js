@@ -20,6 +20,7 @@ function payClass(){
   if(S.coins<12)return;
   S.coins-=12;S.paid=true;S.song=phrase(3);writeSave();
  }
+ anticipate('arboleda');
  rhythm(S.song,home,()=>{
   S.axe=true;S.song=null;writeSave();
   return {message:'¡Has forjado tu hacha!',next:home};

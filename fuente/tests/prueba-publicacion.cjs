@@ -1,0 +1,80 @@
+'use strict';
+// Comprobar la convivencia de dos aplicaciones en el mismo dominio.
+// PRUEBA_PREVIA puede apuntar a la carpeta prueba de una entrega anterior.
+const {chromium,webkit}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const app=path.resolve(__dirname,'../..');
+const wk=!!process.env.WEBKIT,publicUrl=process.env.PRUEBA_URL;
+let previous=!publicUrl&&process.env.PRUEBA_PREVIA;
+const server=http.createServer((req,res)=>{
+ const url=new URL(req.url,'http://localhost'),prefix='/mina-brillante/';
+ let file=url.pathname.slice(prefix.length);
+ if(file.endsWith('/')||!file)file+='index.html';
+ const type={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json'}[path.extname(file)];
+ if(!url.pathname.startsWith(prefix)||!type||!/^[a-zA-Z0-9._/-]+$/.test(file)||file.includes('..')){
+  res.writeHead(404);res.end();return;
+ }
+ const source=previous&&['prueba/index.html','prueba/sw.js'].includes(file)
+  ?path.join(previous,path.basename(file)):path.join(app,file);
+ if(!fs.existsSync(source)){res.writeHead(404);res.end();return}
+ res.setHeader('content-type',type);res.setHeader('cache-control','public, max-age=600');res.end(fs.readFileSync(source));
+});
+(async()=>{
+ if(!publicUrl)await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const url=publicUrl||'http://127.0.0.1:'+server.address().port+'/mina-brillante/prueba/';
+ const root=new URL('../',url).href;
+ const b=wk?await webkit.launch():await chromium.launch({channel:'chrome'});
+ try{
+  const c=await b.newContext({viewport:{width:375,height:720},isMobile:true,hasTouch:true,locale:'es-ES',reducedMotion:'reduce'});
+  const p=await c.newPage(),err=[];p.setDefaultTimeout(22000);
+  p.on('pageerror',e=>err.push(e.message));
+  const ev=fn=>p.evaluate(fn),tap=s=>p.locator(s).first().tap();
+  const playSave=()=>ev(()=>localStorage.getItem('mina-brillante-v1'));
+  const pilot=()=>ev(()=>localStorage.getItem('mb-olvidado-v1'));
+  const findCache=async version=>{
+   const installed=await p.evaluate(async version=>{
+    for(let i=0;i<220;i++){
+     const keys=await caches.keys(),matches=keys.filter(k=>k.startsWith('mb-olvidado-'));
+     if(matches.length===1&&(!version||matches[0]===version)&&keys.includes('mina-4.2.1')&&
+      navigator.serviceWorker.controller?.scriptURL.endsWith('/prueba/sw.js')&&
+      (await(await caches.open(matches[0])).keys()).length>1)return true;
+     await new Promise(resolve=>setTimeout(resolve,100));
+    }
+    return false;
+   },version);
+   assert(installed,'El worker de la prueba debe tener sus archivos antes de desconectar');
+  };
+  await p.goto(root);await p.waitForFunction(()=>window.MINA_WEB==='4.2.1'&&navigator.serviceWorker.controller);
+  await ev(()=>window.__ev('load('+JSON.stringify({lvl:41,stars:{1:3,2:2,40:3},name:'Prueba',coins:617,seen:true,sound:false})+');save()'));
+  await p.reload();await p.waitForFunction(()=>window.__ev('S.lvl')===41);
+  await p.goto(url);await findCache(null);
+  const old=await playSave();
+  assert.equal(await pilot(),null);
+  await tap('#start');await tap('[data-tile="0"]');await p.waitForFunction(()=>!busy&&game.used===1);
+  const save=await pilot();assert.ok(save);
+  if(previous){
+   previous=null;
+   await p.reload();await p.waitForFunction(()=>typeof gate==='number');
+   await ev(async()=>{const reg=await navigator.serviceWorker.getRegistration();await reg.update()});
+  }
+  const key='mb-olvidado-'+fs.readFileSync(path.join(app,'prueba/sw.js'),'utf8').match(/version=group\+'([a-f0-9]+)'/)[1];
+  await findCache(key);assert.equal(await playSave(),old);
+  const count=await p.evaluate(async version=>(await(await caches.open(version)).keys()).length,key);
+  const expected=(fs.readFileSync(path.join(app,'prueba/sw.js'),'utf8').match(/\.webp"/g)||[]).length;
+  assert.equal(count,expected+1);
+  await c.setOffline(true);
+  await p.goto(url+'?picos');await p.waitForSelector('[data-pick="3"]');await tap('[data-pick="3"]');
+  assert.equal(await pilot(),save);
+  await p.goto(url);
+  assert.deepEqual(await ev(()=>[game.index,game.used,game.tier]),[0,1,0]);
+  assert.equal(await pilot(),save);await tap('[data-tile="3"]');await p.waitForSelector('#continue');
+  await tap('#valley');await p.reload();assert.equal(await ev(()=>S.done),1);
+  const changed=await pilot();
+  assert.equal(await playSave(),old);
+  await p.goto(root);assert.equal(await ev(()=>window.MINA_WEB),'4.2.1');
+  assert.deepEqual(await ev(()=>window.__ev('[S.lvl,S.coins]')),[41,617]);assert.equal(await pilot(),changed);
+  assert.deepEqual(err,[]);
+  console.log('OK ·',wk?'WebKit':'Chrome','·',publicUrl?'Pages':'servidor local','· 4.2.1, partida de prueba y picos con dos cachés. Sin red, nivel 41 y galería 1 intactos.',count,'archivos del valle.');
+ }finally{await b.close();server.close()}
+})().catch(err=>{server.close();console.error(err);process.exitCode=1});

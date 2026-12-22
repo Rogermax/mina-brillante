@@ -18,7 +18,17 @@ def generate():
     code+='\n'.join(read(path) for path in ('reglas.js','efectos.js','aventura.js','fragua.js','bosque.js','guardian.js','pantalla.js'))
     markup=markup.replace('<!--ARTE-->',svg).replace('/*JUEGO*/',code)
     assets=sorted(set(re.findall(r'@@([a-z0-9_./-]+\.webp)',markup)))
-    for a in assets: assert (src.parent/a).is_file()
+    # Una sola copia por paisaje, también en el HTML portátil.
+    pictures={}
+    for a in assets:
+        assert (src.parent/a).is_file()
+        name=Path(a).stem
+        assert name not in pictures
+        pictures[name]=a
+        markup=markup.replace(f"url('@@{a}')",f"var(--img-{name})")
+    assert '@@' not in markup
+    background=''.join(f"--img-{name}:url('@@{a}');" for name,a in pictures.items())
+    markup=markup.replace('<style>', '<style>:root{'+background+'}\n',1)
     if '--archivo' in sys.argv:
         for a in assets: markup=markup.replace('@@'+a,data(a))
         target=root.parent/'Entregas'/'El-valle-olvidado.html'

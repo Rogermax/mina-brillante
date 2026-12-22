@@ -7,7 +7,7 @@ body[data-scene=valley] #sky,body[data-scene=smith] #sky{
 .land:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,#07091c6e 105%);
  border:1px solid #efc57947;border-radius:inherit;z-index:2;pointer-events:none}
 .landscape{position:relative;width:100%;height:100%;background:url('@@valle/arte/ruina.webp') 50% 56%/cover}
-.mill,.span{position:absolute;background:url('@@valle/arte/valle.webp') 50% 56%/cover;inset:0;opacity:0;transition:opacity 1.15s ease-in-out}
+.mill,.span,.tower{position:absolute;background:url('@@valle/arte/valle.webp') 50% 56%/cover;inset:0;opacity:0;transition:opacity 1.15s ease-in-out}
 .mill{clip-path:polygon(71% 43%,84% 43%,100% 55%,100% 84%,61% 83%,59% 63%)}
 .span{clip-path:polygon(21% 49%,56% 45%,66% 55%,57% 69%,22% 68%)}
 .lit .mill,.crossed .span{opacity:1}
@@ -106,3 +106,5 @@ button:disabled{opacity:.4;cursor:default}
  .level .info{gap:5px}
  .large .level #hint{font-size:.85em}
 }
+
+@media(min-width:650px) and (min-height:630px){.page h1{line-height:1.10}}

@@ -25,12 +25,30 @@ const chapters=[
 const storeName='mb-olvidado-v1';
 const workshop=6;
 let S=null,lastSave=null,volatile=false;
+// Enlaces para revisar un momento concreto sin leer ni modificar el
+// guardado del jugador. Nunca aparecen en el recorrido de la campaña.
+function previewStart(){
+ const wins=chapterPreview==='taller'?workshop:chapterPreview==='guardian'?gate:workshop+1;
+ S.done=wins;
+ for(let i=0;i<wins;i++){
+  const [stone,coins]=chapters[i].loot;
+  S.stone+=stone;S.coins+=coins;
+ }
+ if(wins>workshop){
+  S.stone-=16;S.coins-=24;S.tier=1;S.restored=true;S.records[workshop]=6;
+ }
+ if(chapterPreview==='arboleda'||chapterPreview==='guardian'){
+  S.coins-=12;S.axe=true;S.paid=true;
+ }
+ if(chapterPreview==='guardian'){S.bridge=true;S.grove=groves.length}
+}
 function boot(){
  let source;
- try{lastSave=localStorage.getItem(storeName);source=JSON.parse(lastSave)}catch{volatile=true}
+ if(!chapterPreview)try{lastSave=localStorage.getItem(storeName);source=JSON.parse(lastSave)}catch{volatile=true}
  S={version:1,done:0,coins:0,stone:0,wood:0,bridge:false,restored:false,tier:0,records:{},active:null,
     large:false,sound:true,paid:false,axe:false,song:null,grove:0,cut:[],practice:0};
- if(source?.version===1&&Number.isInteger(source.done)&&source.done>=0){
+ if(chapterPreview)previewStart();
+ else if(source?.version===1&&Number.isInteger(source.done)&&source.done>=0){
   if(source.done>chapters.length){return incompatible()}
   Object.assign(S,source);
  }else if(lastSave){return incompatible()}
@@ -53,7 +71,7 @@ function incompatible(){
  on('#refresh',()=>location.reload());
 }
 function writeSave(){
- if(volatile)return;
+ if(chapterPreview||volatile)return;
  try{
   if(lastSave!==localStorage.getItem(storeName)){location.reload();return}
   const value=JSON.stringify(S);localStorage.setItem(storeName,value);lastSave=value;
@@ -132,6 +150,10 @@ function story({kind='valley',kicker,title,words='',extra='',action,start,other=
   <div class="actions">${mainButton('start',action)}${other?mainButton('more',other,'quiet'):''}</div>
   ${volatile?'<p class="warn">En este navegador la partida no se guarda.</p>':''}
   </section></div>`);
+ if(!S.done)anticipate(matchMedia('(min-aspect-ratio:6/5) and (min-width:500px)').matches?'panorama':'caverna');
+ else if(S.done===workshop&&!S.restored)anticipate('ines');
+ else if(kind==='smith'&&S.tier)anticipate('camara');
+ else if(S.bridge&&S.done===workshop+1)anticipate('guardianes');
  on('#start',()=>{if(!busy)start()});on('#more',()=>{if(!busy)alt()});live(title);
 }
 function gallery(){

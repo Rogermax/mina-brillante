@@ -8,7 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>El valle olvidado · Mina Brillante</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315202d'/%3E%3Cpath fill='%23ffcf75' d='M32 3 39 25 61 32 39 39 32 61 25 39 3 32 25 25Z'/%3E%3C/svg%3E">
-<style>@font-face {
+<style>:root{--img-caverna:url('../fuente/caverna.webp');--img-guardianes:url('../fuente/guardianes.webp');--img-arboleda:url('../fuente/olvidado/arte/arboleda.webp');--img-ines:url('../fuente/olvidado/arte/ines.webp');--img-panorama:url('../fuente/panorama.webp');--img-camara:url('../fuente/valle/arte/camara.webp');--img-ruina:url('../fuente/valle/arte/ruina.webp');--img-valle:url('../fuente/valle/arte/valle.webp');}
+@font-face {
   font-family: 'Atkinson Hyperlegible';
   font-style: normal;
   font-weight: 400;
@@ -39,7 +40,7 @@ svg{display:block;flex:none;pointer-events:none}
 .icon{width:1.4em;height:1.4em;display:inline-block;vertical-align:middle}
 .tool{width:3.4em;filter:drop-shadow(0 3px 3px #0106199c);overflow:visible}
 .sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#sky{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0b1224b5,#0a102141 42%,#07121fef),url('../fuente/caverna.webp') center/cover}
+#sky{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0b1224b5,#0a102141 42%,#07121fef),var(--img-caverna) center/cover}
 #stage{height:100vh;height:100dvh;min-height:305px;max-width:1130px;margin:auto;display:flex;flex-direction:column;
  padding:max(env(safe-area-inset-top),8px) max(env(safe-area-inset-right),var(--margin)) max(env(safe-area-inset-bottom),9px) max(env(safe-area-inset-left),var(--margin));
  font-size:calc(1rem * var(--zoom))}
@@ -84,6 +85,9 @@ h2{font-size:1.45em}
 .square.cue:after{content:'';position:absolute;inset:0;border:2px solid #fff6c1;box-shadow:inset 0 0 8px #fbc367,0 0 12px #fff4949c;border-radius:inherit;animation:mark 1.45s ease-in-out infinite alternate}
 @keyframes mark{from{opacity:1}to{opacity:.52}}
 .square:focus-visible{outline-offset:-3px}
+#board.guided .square:not(.cue){filter:brightness(.62) saturate(.78)}
+#board.guided .square.cue{z-index:2}
+#board.guided .square.cue:after{border-width:3px;box-shadow:0 0 12px #fff69a,inset 0 0 6px #ffe29a}
 #hint{width:100%;display:grid;place-items:center;font-size:1em;font-weight:700;line-height:1.22;
  min-height:2.55em;text-align:center;text-wrap:balance;text-shadow:0 2px 4px #000,0 0 6px #000}
 .under{display:grid;gap:4px}
@@ -108,7 +112,7 @@ dialog p strong{color:var(--gold)}
 .swing{position:absolute;width:165%;z-index:5;pointer-events:none}
 .swing .tool{width:100%}
 @media(min-aspect-ratio:6/5) and (min-width:500px){
- #sky{background:linear-gradient(90deg,#091521e6,#11132573 60%,#08162482),url('../fuente/panorama.webp') center/cover}
+ #sky{background:linear-gradient(90deg,#091521e6,#11132573 60%,#08162482),var(--img-panorama) center/cover}
  .play{grid-template-columns:minmax(0,4fr) minmax(0,6fr);grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr);column-gap:4%;row-gap:10px}
  .info{grid-column:1;grid-row:2;align-self:end;gap:clamp(6px,1.9dvh,18px)}
  .under{grid-column:1;grid-row:3;align-self:start}
@@ -176,12 +180,12 @@ body[data-scene=valley] #sky,body[data-scene=smith] #sky{
  box-shadow:0 12px 32px #04081173,0 0 0 3px #0f17268c;background:#080e1d;isolation:isolate}
 .land:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,#07091c6e 105%);
  border:1px solid #efc57947;border-radius:inherit;z-index:2;pointer-events:none}
-.landscape{position:relative;width:100%;height:100%;background:url('../fuente/valle/arte/ruina.webp') 50% 56%/cover}
-.mill,.span{position:absolute;background:url('../fuente/valle/arte/valle.webp') 50% 56%/cover;inset:0;opacity:0;transition:opacity 1.15s ease-in-out}
+.landscape{position:relative;width:100%;height:100%;background:var(--img-ruina) 50% 56%/cover}
+.mill,.span,.tower{position:absolute;background:var(--img-valle) 50% 56%/cover;inset:0;opacity:0;transition:opacity 1.15s ease-in-out}
 .mill{clip-path:polygon(71% 43%,84% 43%,100% 55%,100% 84%,61% 83%,59% 63%)}
 .span{clip-path:polygon(21% 49%,56% 45%,66% 55%,57% 69%,22% 68%)}
 .lit .mill,.crossed .span{opacity:1}
-.land.smith .landscape{background-image:url('../fuente/olvidado/arte/ines.webp');background-position:50% 26%}
+.land.smith .landscape{background-image:var(--img-ines);background-position:50% 26%}
 .land:not(.valley) .landscape>*{display:none}
 .land.valley{container-type:size}
 .valley .landscape{position:absolute;top:56%;left:46%;transform:translate(-46%,-56%);width:max(100cqw,150cqh);height:max(66.67cqw,100cqh)}
@@ -276,10 +280,12 @@ button:disabled{opacity:.4;cursor:default}
  .level .info{gap:5px}
  .large .level #hint{font-size:.85em}
 }
+
+@media(min-width:650px) and (min-height:630px){.page h1{line-height:1.10}}
 body[data-scene=grove] #sky{background:radial-gradient(ellipse at 50% 30%,#465749,#142c2b 61%,#081820)}
-.land.grove .landscape{background-image:url('../fuente/olvidado/arte/arboleda.webp');background-position:49% 56%}
-body[data-scene=forest] #sky{background:linear-gradient(#04181ece,#0a1c23a6 38%,#03141af7),url('../fuente/olvidado/arte/arboleda.webp') center/cover}
-body[data-scene=forge] #sky{background:linear-gradient(180deg,#12152780,#25142573 42%,#0a1422f5),url('../fuente/valle/arte/camara.webp') center/cover}
+.land.grove .landscape{background-image:var(--img-arboleda);background-position:49% 56%}
+body[data-scene=forest] #sky{background:linear-gradient(#04181ece,#0a1c23a6 38%,#03141af7),var(--img-arboleda) center/cover}
+body[data-scene=forge] #sky{background:linear-gradient(180deg,#12152780,#25142573 42%,#0a1422f5),var(--img-camara) center/cover}
 .pair{display:flex;width:100%;gap:8px}
 .unlock{font-size:.92em;color:#ffdb9a;min-height:1.35em}
 .rhythm{display:flex;justify-content:center;align-items:center;gap:12px;padding:7px 0}
@@ -334,15 +340,15 @@ body[data-scene=forge] #sky{background:linear-gradient(180deg,#12152780,#2514257
 }
 /* El río y el guardián se ven antes de entrar y durante el duelo. */
 body[data-scene=sentinel] #sky{background:radial-gradient(ellipse at 50% 30%,#295261,#112c32 61%,#081820)}
-.land.sentinel .landscape{background-image:url('../fuente/guardianes.webp');background-size:cover;background-position:86% 0}
+.land.sentinel .landscape{background-image:var(--img-guardianes);background-size:cover;background-position:86% 0}
 @supports (width:1cqw){
  .land.sentinel{container-type:size}
  .land.sentinel .landscape{background-size:max(100cqw,301cqh) auto}
 }
-.mask{height:clamp(49px,9dvh,108px);background:linear-gradient(90deg,#08101bec,transparent 70%),url('../fuente/guardianes.webp') 82% 6%/100% auto no-repeat;
+.mask{height:clamp(49px,9dvh,108px);background:linear-gradient(90deg,#08101bec,transparent 70%),var(--img-guardianes) 82% 6%/100% auto no-repeat;
  border:1px solid #dcb2718c;border-radius:12px;justify-content:flex-start;padding:3px 4%;overflow:hidden}
 .info .mask .tool{width:2.4em}
-.tower{position:absolute;background:url('../fuente/valle/arte/valle.webp') 50% 56%/cover;inset:0;opacity:0;transition:opacity 1.35s ease-in-out}
+.tower{transition-duration:1.35s}
 .stars .tower{opacity:1}
 .cards{width:100%;height:100%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);background:radial-gradient(#493626,#0e1828 65%);gap:2%;padding:2%;border-radius:5%}
 .memoryCard,.mould{position:relative;min-width:0;min-height:0;display:grid;place-items:center;isolation:isolate;border-radius:16%}
@@ -1041,12 +1047,30 @@ const chapters=[
 const storeName='mb-olvidado-v1';
 const workshop=6;
 let S=null,lastSave=null,volatile=false;
+// Enlaces para revisar un momento concreto sin leer ni modificar el
+// guardado del jugador. Nunca aparecen en el recorrido de la campaña.
+function previewStart(){
+ const wins=chapterPreview==='taller'?workshop:chapterPreview==='guardian'?gate:workshop+1;
+ S.done=wins;
+ for(let i=0;i<wins;i++){
+  const [stone,coins]=chapters[i].loot;
+  S.stone+=stone;S.coins+=coins;
+ }
+ if(wins>workshop){
+  S.stone-=16;S.coins-=24;S.tier=1;S.restored=true;S.records[workshop]=6;
+ }
+ if(chapterPreview==='arboleda'||chapterPreview==='guardian'){
+  S.coins-=12;S.axe=true;S.paid=true;
+ }
+ if(chapterPreview==='guardian'){S.bridge=true;S.grove=groves.length}
+}
 function boot(){
  let source;
- try{lastSave=localStorage.getItem(storeName);source=JSON.parse(lastSave)}catch{volatile=true}
+ if(!chapterPreview)try{lastSave=localStorage.getItem(storeName);source=JSON.parse(lastSave)}catch{volatile=true}
  S={version:1,done:0,coins:0,stone:0,wood:0,bridge:false,restored:false,tier:0,records:{},active:null,
     large:false,sound:true,paid:false,axe:false,song:null,grove:0,cut:[],practice:0};
- if(source?.version===1&&Number.isInteger(source.done)&&source.done>=0){
+ if(chapterPreview)previewStart();
+ else if(source?.version===1&&Number.isInteger(source.done)&&source.done>=0){
   if(source.done>chapters.length){return incompatible()}
   Object.assign(S,source);
  }else if(lastSave){return incompatible()}
@@ -1069,7 +1093,7 @@ function incompatible(){
  on('#refresh',()=>location.reload());
 }
 function writeSave(){
- if(volatile)return;
+ if(chapterPreview||volatile)return;
  try{
   if(lastSave!==localStorage.getItem(storeName)){location.reload();return}
   const value=JSON.stringify(S);localStorage.setItem(storeName,value);lastSave=value;
@@ -1148,6 +1172,10 @@ function story({kind='valley',kicker,title,words='',extra='',action,start,other=
   <div class="actions">${mainButton('start',action)}${other?mainButton('more',other,'quiet'):''}</div>
   ${volatile?'<p class="warn">En este navegador la partida no se guarda.</p>':''}
   </section></div>`);
+ if(!S.done)anticipate(matchMedia('(min-aspect-ratio:6/5) and (min-width:500px)').matches?'panorama':'caverna');
+ else if(S.done===workshop&&!S.restored)anticipate('ines');
+ else if(kind==='smith'&&S.tier)anticipate('camara');
+ else if(S.bridge&&S.done===workshop+1)anticipate('guardianes');
  on('#start',()=>{if(!busy)start()});on('#more',()=>{if(!busy)alt()});live(title);
 }
 function gallery(){
@@ -1247,6 +1275,7 @@ function payClass(){
   if(S.coins<12)return;
   S.coins-=12;S.paid=true;S.song=phrase(3);writeSave();
  }
+ anticipate('arboleda');
  rhythm(S.song,home,()=>{
   S.axe=true;S.song=null;writeSave();
   return {message:'¡Has forjado tu hacha!',next:home};
@@ -1625,6 +1654,8 @@ function observatory(more){
 
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
+const previewParam=params.get('probar');
+const chapterPreview=!lab&&['taller','clase','arboleda','guardian'].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -1639,9 +1670,20 @@ const mainButton=(id,label,cls='primary')=>`<button class="${cls}" id="${id}">${
 const soundIcon=()=>icon(enabled?'i-sound':'i-mute');
 function header(title,goBack=false){
  return `<header class="bar">${goBack?`<button aria-label="Salir del nivel" class="round" id="back">${icon('i-back')}</button>`:icon('i-compass','brand')}
- <span>${title}</span>
+ <span>${chapterPreview?(goBack?'Ensayo · '+title:'Ensayo sin guardar'):title}</span>
  <button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
  <button class="round" aria-label="Sonido" aria-pressed="${enabled}" id="sound">${soundIcon()}</button></header>`;
+}
+// Precargar únicamente el paisaje del paso siguiente mientras se juega.
+// Las direcciones, incluidos los datos del archivo portátil, están en CSS.
+let upcoming=null;
+function anticipate(name){
+ if(!name||upcoming?.name===name)return;
+ const url=getComputedStyle(document.documentElement).getPropertyValue('--img-'+name).trim();
+ if(!url.startsWith('url('))return;
+ upcoming=new Image();upcoming.name=name;
+ upcoming.src=url.slice(4,-1).replace(/^['"]|['"]$/g,'');
+ if(upcoming.decode)upcoming.decode().catch(()=>{});
 }
 function show(scene,html){
  clearTimeout(hintTimer);close();document.body.dataset.scene=scene;
@@ -1697,6 +1739,7 @@ function grid(previous,focus=-1){
  if(previous)previous.forEach((v,i)=>{if(v)positions.set(v.id,i)});
  for(const c of MINA.candidates(g))if(c.grp)for(const i of c.grp)groups.set(i,c.grp.length);
  board.style.setProperty('--cols',g.W);
+ board.classList.toggle('guided',!g.used&&(!!g.L.first||g.L.rocket!=null));
  board.innerHTML=g.cells.map((c,i)=>{
   if(!c)return '<div></div>';
   return `<button type="button" class="square ${(Math.floor(i/g.W)+i)%2?'light':''}" data-tile="${i}" aria-label="${pieceName(c,i,groups)}">${badge(c)}</button>`;
@@ -1735,14 +1778,15 @@ function guide(){
  if(g.L.guard&&g.cells.some(c=>c?.k==='p'))return 'Lanza el cohete para ganar 2 jugadas.';
  if(g.cells.some(c=>c?.k==='p'))return 'Toca el cohete para barrer una línea.';
  if(g.L.guard)return g.tier>1?'¡Rompe la coraza con tu pico de hierro!':'Junta 5 gemas para crear un cohete.';
- if(g.L.first&&!g.used)return 'Toca un rubí. Dos iguales van juntos.';
+ if(g.L.first&&!g.used)return 'Toca uno de los dos rubíes con luz.';
  if(g.L.first&&g.used===1)return '¡Bien! Toca otro grupo de dos o más.';
+ if(g.index===workshop&&g.tier>1)return '¡Ahora tienes un pico de hierro!';
  return g.L.tip||'Toca dos o más gemas iguales juntas.';
 }
 async function hit(i,keyboard){
  if(!game||busy||game.over||dialog.open)return;
  const g=game,prev=g.cells.slice(),c=g.cells[i],old=ORE.remaining(g);
- if(g.L.first&&!g.used&&i!==0&&i!==1){hint(guide());return}
+ if(g.L.first&&!g.used&&i!==0&&i!==1){hint('Empieza por los dos rubíes de arriba.');cue(true);return}
  if(g.L.rocket!=null&&!g.used&&!MINA.group(g,g.L.rocket).includes(i)){hint(guide());cue(true);return}
  const frames=ORE.tap(g,i);
  if(!frames){
@@ -1752,6 +1796,7 @@ async function hit(i,keyboard){
   cue(true);return;
  }
  busy=true;clearTimeout(hintTimer);
+ Q('#board').classList.remove('guided');
  document.querySelectorAll('.cue').forEach(el=>el.classList.remove('cue'));
  if(!lab)saveTurn();
  await explode(g,frames);
@@ -1768,7 +1813,10 @@ async function hit(i,keyboard){
   chord();await sleep(motion()?850:650);
  }else{
   const loss=old-ORE.remaining(g);
-  hint(g.L.guard&&c.k==='p'?'¡Cohete! Ganas 2 jugadas.':g.L.lab&&loss>1?'¡Qué golpe! '+loss+' puntos de fuerza.':guide());
+  if(g.L.guard&&c.k==='p')hint('¡Cohete! Ganas 2 jugadas.');
+  else if(g.L.lab&&loss>1)hint('¡Qué golpe! '+loss+' puntos de fuerza.');
+  else if(loss>ORE.power(g.tier)&&(g.L.bonus||g.L.largeGroup))hint('¡Golpe doble! '+(g.L.largeGroup?'Busca otro grupo de 4.':'Busca otra roca cercana.'));
+  else hint(guide());
   await sleep(motion()?215:90);
  }
  busy=false;
@@ -1790,6 +1838,8 @@ function loadBoard(){
   <div id="hint"></div>
   ${lab?mainButton('retry',icon('i-again')+' Repetir la veta','quiet'):''}
  </div></div>`);
+ if(!lab&&g.index===workshop-1)anticipate('ines');
+ if(!lab&&g.index===workshop+1)anticipate('guardianes');
  const board=Q('#board');fit();resize.observe(Q('.grid-space'));
  grid();refreshMeter();hint(guide());
  board.onclick=e=>{

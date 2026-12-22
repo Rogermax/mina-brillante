@@ -1,5 +1,7 @@
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
+const previewParam=params.get('probar');
+const chapterPreview=!lab&&['taller','clase','arboleda','guardian'].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -14,9 +16,20 @@ const mainButton=(id,label,cls='primary')=>`<button class="${cls}" id="${id}">${
 const soundIcon=()=>icon(enabled?'i-sound':'i-mute');
 function header(title,goBack=false){
  return `<header class="bar">${goBack?`<button aria-label="Salir del nivel" class="round" id="back">${icon('i-back')}</button>`:icon('i-compass','brand')}
- <span>${title}</span>
+ <span>${chapterPreview?(goBack?'Ensayo · '+title:'Ensayo sin guardar'):title}</span>
  <button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
  <button class="round" aria-label="Sonido" aria-pressed="${enabled}" id="sound">${soundIcon()}</button></header>`;
+}
+// Precargar únicamente el paisaje del paso siguiente mientras se juega.
+// Las direcciones, incluidos los datos del archivo portátil, están en CSS.
+let upcoming=null;
+function anticipate(name){
+ if(!name||upcoming?.name===name)return;
+ const url=getComputedStyle(document.documentElement).getPropertyValue('--img-'+name).trim();
+ if(!url.startsWith('url('))return;
+ upcoming=new Image();upcoming.name=name;
+ upcoming.src=url.slice(4,-1).replace(/^['"]|['"]$/g,'');
+ if(upcoming.decode)upcoming.decode().catch(()=>{});
 }
 function show(scene,html){
  clearTimeout(hintTimer);close();document.body.dataset.scene=scene;
@@ -72,6 +85,7 @@ function grid(previous,focus=-1){
  if(previous)previous.forEach((v,i)=>{if(v)positions.set(v.id,i)});
  for(const c of MINA.candidates(g))if(c.grp)for(const i of c.grp)groups.set(i,c.grp.length);
  board.style.setProperty('--cols',g.W);
+ board.classList.toggle('guided',!g.used&&(!!g.L.first||g.L.rocket!=null));
  board.innerHTML=g.cells.map((c,i)=>{
   if(!c)return '<div></div>';
   return `<button type="button" class="square ${(Math.floor(i/g.W)+i)%2?'light':''}" data-tile="${i}" aria-label="${pieceName(c,i,groups)}">${badge(c)}</button>`;
@@ -110,14 +124,15 @@ function guide(){
  if(g.L.guard&&g.cells.some(c=>c?.k==='p'))return 'Lanza el cohete para ganar 2 jugadas.';
  if(g.cells.some(c=>c?.k==='p'))return 'Toca el cohete para barrer una línea.';
  if(g.L.guard)return g.tier>1?'¡Rompe la coraza con tu pico de hierro!':'Junta 5 gemas para crear un cohete.';
- if(g.L.first&&!g.used)return 'Toca un rubí. Dos iguales van juntos.';
+ if(g.L.first&&!g.used)return 'Toca uno de los dos rubíes con luz.';
  if(g.L.first&&g.used===1)return '¡Bien! Toca otro grupo de dos o más.';
+ if(g.index===workshop&&g.tier>1)return '¡Ahora tienes un pico de hierro!';
  return g.L.tip||'Toca dos o más gemas iguales juntas.';
 }
 async function hit(i,keyboard){
  if(!game||busy||game.over||dialog.open)return;
  const g=game,prev=g.cells.slice(),c=g.cells[i],old=ORE.remaining(g);
- if(g.L.first&&!g.used&&i!==0&&i!==1){hint(guide());return}
+ if(g.L.first&&!g.used&&i!==0&&i!==1){hint('Empieza por los dos rubíes de arriba.');cue(true);return}
  if(g.L.rocket!=null&&!g.used&&!MINA.group(g,g.L.rocket).includes(i)){hint(guide());cue(true);return}
  const frames=ORE.tap(g,i);
  if(!frames){
@@ -127,6 +142,7 @@ async function hit(i,keyboard){
   cue(true);return;
  }
  busy=true;clearTimeout(hintTimer);
+ Q('#board').classList.remove('guided');
  document.querySelectorAll('.cue').forEach(el=>el.classList.remove('cue'));
  if(!lab)saveTurn();
  await explode(g,frames);
@@ -143,7 +159,10 @@ async function hit(i,keyboard){
   chord();await sleep(motion()?850:650);
  }else{
   const loss=old-ORE.remaining(g);
-  hint(g.L.guard&&c.k==='p'?'¡Cohete! Ganas 2 jugadas.':g.L.lab&&loss>1?'¡Qué golpe! '+loss+' puntos de fuerza.':guide());
+  if(g.L.guard&&c.k==='p')hint('¡Cohete! Ganas 2 jugadas.');
+  else if(g.L.lab&&loss>1)hint('¡Qué golpe! '+loss+' puntos de fuerza.');
+  else if(loss>ORE.power(g.tier)&&(g.L.bonus||g.L.largeGroup))hint('¡Golpe doble! '+(g.L.largeGroup?'Busca otro grupo de 4.':'Busca otra roca cercana.'));
+  else hint(guide());
   await sleep(motion()?215:90);
  }
  busy=false;
@@ -165,6 +184,8 @@ function loadBoard(){
   <div id="hint"></div>
   ${lab?mainButton('retry',icon('i-again')+' Repetir la veta','quiet'):''}
  </div></div>`);
+ if(!lab&&g.index===workshop-1)anticipate('ines');
+ if(!lab&&g.index===workshop+1)anticipate('guardianes');
  const board=Q('#board');fit();resize.observe(Q('.grid-space'));
  grid();refreshMeter();hint(guide());
  board.onclick=e=>{
