@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>El valle olvidado · Mina Brillante</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315202d'/%3E%3Cpath fill='%23ffcf75' d='M32 3 39 25 61 32 39 39 32 61 25 39 3 32 25 25Z'/%3E%3C/svg%3E">
-<style>:root{--img-caverna:url('../fuente/caverna.webp');--img-guardianes:url('../fuente/guardianes.webp');--img-abandono:url('../fuente/olvidado/arte/abandono.webp');--img-arboleda:url('../fuente/olvidado/arte/arboleda.webp');--img-aserradero:url('../fuente/olvidado/arte/aserradero.webp');--img-hierro:url('../fuente/olvidado/arte/hierro.webp');--img-ines:url('../fuente/olvidado/arte/ines.webp');--img-tomas:url('../fuente/olvidado/arte/tomas.webp');--img-panorama:url('../fuente/panorama.webp');--img-aurora:url('../fuente/tren/arte/aurora.webp');--img-cobre:url('../fuente/tren/arte/cobre.webp');--img-jardin:url('../fuente/tren/arte/jardin.webp');--img-camara:url('../fuente/valle/arte/camara.webp');--img-ruina:url('../fuente/valle/arte/ruina.webp');--img-valle:url('../fuente/valle/arte/valle.webp');}
+<style>:root{--img-caverna:url('../fuente/caverna.webp');--img-guardianes:url('../fuente/guardianes.webp');--img-abandono:url('../fuente/olvidado/arte/abandono.webp');--img-arboleda:url('../fuente/olvidado/arte/arboleda.webp');--img-aserradero:url('../fuente/olvidado/arte/aserradero.webp');--img-crater:url('../fuente/olvidado/arte/crater.webp');--img-elia:url('../fuente/olvidado/arte/elia.webp');--img-hierro:url('../fuente/olvidado/arte/hierro.webp');--img-ines:url('../fuente/olvidado/arte/ines.webp');--img-tomas:url('../fuente/olvidado/arte/tomas.webp');--img-umbral:url('../fuente/olvidado/arte/umbral.webp');--img-panorama:url('../fuente/panorama.webp');--img-aurora:url('../fuente/tren/arte/aurora.webp');--img-cobre:url('../fuente/tren/arte/cobre.webp');--img-jardin:url('../fuente/tren/arte/jardin.webp');--img-camara:url('../fuente/valle/arte/camara.webp');--img-ruina:url('../fuente/valle/arte/ruina.webp');--img-valle:url('../fuente/valle/arte/valle.webp');}
 @font-face {
   font-family: 'Atkinson Hyperlegible';
   font-style: normal;
@@ -524,6 +524,61 @@ body #sky.journey{background:linear-gradient(180deg,#071222bd,#0a142886 43%,#061
  .roadText{font-size:.92em}
 }
 @media(prefers-reduced-motion:reduce){.carriage.travel{animation:none}}
+body[data-scene=crater] #sky,body[data-scene=portal] #sky,body[data-scene=astronomer] #sky{
+ background:radial-gradient(ellipse at 60% 25%,#3b4058,#151d37 55%,#090f20)}
+.land.crater .landscape{background-image:var(--img-crater);background-position:49% 53%}
+.land.portal .landscape{background-image:var(--img-umbral);background-position:50% 45%}
+.land.astronomer .landscape{background-image:var(--img-elia);background-position:50% 29%}
+body[data-scene=moonMine] #sky{background:linear-gradient(#0b102b8c,#101734ad 35%,#070e29e8),var(--img-crater) 50% 44%/cover}
+body[data-scene=skyChart] #sky{background:linear-gradient(#101626ae,#0b0a1fc2 44%,#060d20f7),var(--img-camara) 50% 42%/cover}
+body[data-scene=moonMine] .tray,.chart .tray{background:linear-gradient(147deg,#878bdf,#ebf6ff 20%,#595685,#b9bbff 59%,#7b819e 87%,#f1ffff);
+ box-shadow:0 0 0 2px #1f2749,0 8px 32px #000b,0 0 0 5px #b29dda48}
+body[data-scene=moonMine] .gauge i{background:linear-gradient(#f7f9ff,#b6aefd,#82ceee)}
+body[data-scene=moonMine] .square:has(.moonGem){background:radial-gradient(ellipse,#333c67,#0e1327);box-shadow:inset 0 0 0 1.5px #b8916160}
+#board.guided .square:has(.moonGem){filter:brightness(.97)}
+.square>.piece.moonGem{width:100%;height:100%;top:0;left:0}
+.square>.piece.star{filter:drop-shadow(0 0 5px #efb159)}
+.tokenSky .icon{width:clamp(40px,7dvh,91px);height:auto;aspect-ratio:1;filter:drop-shadow(0 0 12px #fbcb6357)}
+.tool.t4{filter:drop-shadow(0 0 6px #d299ff83)}
+.seals{display:flex;justify-content:center;align-items:center;width:min(100%,375px);gap:4%;height:clamp(42px,8.5dvh,85px)}
+.seal{color:#8095b2;width:20%;height:100%;opacity:.45}
+.seal.lit{color:#fff3ae;filter:drop-shadow(0 0 6px #ffdb6740);opacity:1}
+.seals .tool{width:27%;height:120%}
+.starField{position:relative;width:100%;height:100%;isolation:isolate;border-radius:4%;
+ background:radial-gradient(ellipse at 30% 0%,#324968b5,transparent 65%),
+ radial-gradient(ellipse at 75% 100%,#563768b5,transparent 65%),#0a142f;box-shadow:inset 0 0 0 2px #070d21}
+.starField:before{content:'';position:absolute;inset:0;opacity:.5;border-radius:inherit;
+ background-image:radial-gradient(1.3px at 10% 27%,#fce5a2,transparent),radial-gradient(1.6px at 42% 73%,#e0e0ff,transparent),
+ radial-gradient(1.6px at 87% 68%,#fce6ec,transparent),radial-gradient(1px at 36% 30%,#c7fdff,transparent);
+ background-size:67px 71px,103px 61px,77px 93px,47px 49px}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.skyLine{filter:drop-shadow(0 0 2px #ffc55e)}
+.skyDot{position:absolute;translate:-50% -50%;width:calc(95% / var(--cells));aspect-ratio:1;min-width:40px;min-height:40px;display:grid;place-items:center;
+ color:#bcd8ff;border-radius:50%;background:radial-gradient(closest-side,#142039 22%,#202e5196 63%,transparent 99%)}
+.skyDot .icon{width:58%;height:58%;filter:drop-shadow(0 1px 5px #6187f398)}
+.skyDot.sun .icon,.skyDot.moon .icon{width:75%;height:75%}
+.skyDot.near:after,.skyDot.now:after,.skyDot.litTip:after{content:'';position:absolute;inset:10%;border-radius:50%;border:2px solid #9cceff}
+.skyDot.done{color:#ffd46e}
+.skyDot.done .icon{filter:drop-shadow(0 0 6px #ffe7958a)}
+.skyDot.now:after{border-color:#ffbe50;box-shadow:inset 0 0 13px #faab506b}
+.skyDot.litTip:after,#undoStar.litTip{border-color:#fff1b0;box-shadow:0 0 0 2px #faaf42,0 0 15px #ffd17a99;animation:mark 1.35s ease-in-out infinite alternate}
+.finished .skyLine{stroke:#fff8bc;stroke-width:2}
+.finished .skyDot.done .icon{filter:drop-shadow(0 0 9px #fff3b1);color:#fff0a5}
+#chartCount{font-variant-numeric:tabular-nums}
+.chart .pair{justify-content:center;max-width:400px}
+.chart button.secondary{padding:10px 6px;font-size:1em}
+.chart button:disabled{opacity:.52}
+@media(min-aspect-ratio:6/5) and (max-height:405px){
+ .tale:has(.seals,.tokenSky) .eyebrow{display:none}
+ .tale:has(.seals,.tokenSky) .page{gap:4px}
+ .seals{height:36px}
+ .chart .pair{gap:6px}
+ .chart button.secondary{font-size:.93em}
+}
+@media(max-height:575px) and (max-aspect-ratio:6/5){
+ .play.level.chart{gap:8px}
+ .chart .under{gap:5px}
+}
 </style>
 </head>
 <body>
@@ -665,6 +720,47 @@ body #sky.journey{background:linear-gradient(180deg,#071222bd,#0a142886 43%,#061
   <circle cx="133" cy="67" r="16"/><circle cx="167" cy="73" r="10"/>
  </g>
  <path d="M95 67H133" stroke="#c5e1e9" stroke-width="6" stroke-linecap="round"/>
+</symbol>
+<linearGradient id="lunarSilver" x2=".6" y2="1">
+ <stop stop-color="#fff"/><stop offset=".23" stop-color="#9ab0d4"/><stop offset=".47" stop-color="#e6fbff"/>
+ <stop offset=".71" stop-color="#a1b2c8"/><stop offset=".91" stop-color="#4f6381"/><stop offset="1" stop-color="#9aa5d2"/>
+</linearGradient>
+<radialGradient id="starDust" cx=".49" cy=".35" r=".74">
+ <stop stop-color="#9c7dff"/><stop offset=".49" stop-color="#54308b"/><stop offset=".84" stop-color="#251948"/><stop offset="1" stop-color="#100f38"/>
+</radialGradient>
+<symbol id="sunDisk" viewBox="0 0 100 100">
+ <path d="M50 0 57 21 75 7 72 29 94 25 78 43 100 50 79 57 94 75 72 71 75 94 57 79 50 100 43 79 25 94 28 71 6 75 21 57 0 50 21 43 6 25 28 29 25 7 43 21Z" fill="url(#brass)"/>
+ <circle cx="50" cy="50" r="26" fill="#fa9a36" stroke="#fff4ba" stroke-width="4"/>
+ <circle cx="47" cy="47" r="18" fill="#ffda76"/><ellipse cx="42" cy="38" rx="8" ry="5" fill="#fffada"/>
+</symbol>
+<symbol id="halfMoon" viewBox="0 0 100 100">
+ <path d="M57 9A41 41 0 1 0 92 61A34 34 0 0 1 57 9Z" fill="url(#lunarSilver)" stroke="#faffff" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M68 20 72 32 84 36 72 39 68 51 64 39 52 36 64 32Z" fill="#ffdb7c"/>
+</symbol>
+<symbol id="lunarGem" viewBox="0 0 100 100">
+ <path d="M34 5Q50 0 66 5L86 18Q95 27 96 44L94 68Q90 83 77 88L58 96Q50 98 42 96L23 88Q10 83 6 68L4 44Q5 27 14 18Z" fill="url(#lunarSilver)" stroke="#344664" stroke-width="3"/>
+ <path d="M6 48 18 43 25 21 35 6 13 19ZM66 6 81 30 95 43 85 17ZM6 62 25 79 22 89 9 77ZM65 93 79 76 94 67 83 86Z" fill="#eefaff"/>
+ <circle cx="50" cy="50" r="35.5" fill="#182744" stroke="#6579a1" stroke-width="3"/>
+ <path d="M25 29Q54 7 78 38Q62 32 23 62Q14 46 25 29Z" fill="#30426a"/>
+ <use href="#halfMoon" x="17" y="17" width="66" height="66"/>
+ <path d="M13 21 30 13" stroke="white" stroke-width="4" stroke-linecap="round"/>
+</symbol>
+<symbol id="sealedGem" viewBox="0 0 100 100">
+ <use href="#lunarGem"/>
+ <circle cx="50" cy="50" r="43" fill="none" stroke="#3b241d" stroke-width="9"/>
+ <circle cx="50" cy="50" r="43" fill="none" stroke="url(#brass)" stroke-width="6.5"/>
+ <circle cx="50" cy="50" r="34" fill="none" stroke="#ffcf63" stroke-width="4"/>
+</symbol>
+<symbol id="skyPoint" viewBox="0 0 100 100">
+ <path d="M50 4 58 34 79 21 67 42 96 50 67 58 79 79 58 67 50 96 42 67 20 79 33 58 4 50 33 42 20 21 42 34Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M50 10 54 46 88 50 54 54 50 90 46 54 12 50 46 46Z" fill="#fffcec"/>
+</symbol>
+<symbol id="starPower" viewBox="0 0 100 100">
+ <circle cx="50" cy="50" r="43" stroke="url(#brass)" stroke-width="4" fill="url(#starDust)"/>
+ <circle cx="50" cy="50" r="33" stroke="#c4bfff" stroke-dasharray="2 6" stroke-width="3" fill="none"/>
+ <path d="M50 3 61 39 97 50 61 61 50 97 39 61 3 50 39 39Z" stroke="#fff9ba" stroke-width="3" stroke-linejoin="round" fill="url(#brass)"/>
+ <path d="M50 14 53 47 88 50 53 53 50 86 47 53 12 50 47 47Z" fill="#fffdea"/>
+ <path d="M50 28 57 42 71 50 57 58 50 72 43 58 29 50 43 42Z" fill="#fffacf"/>
 </symbol>
 </defs></svg>
 <div id="sky" aria-hidden="true"></div>
@@ -1038,8 +1134,9 @@ const ORE=(()=>{
  function create(stage,tier,skills={}){
   const level={...stage,goals:{rocks:!stage.haul&&stage.parcel==null,gold:stage.haul||0,gems:stage.gems||{}}};
   const trained=skills.forge&&!stage.first;
+  const star=trained&&skills.starlight;
   const G=MINA.newGame(level,{seed:stage.seed,layout:stage.layout,
-   extraMoves:skills.carriage?1:0,powerTier:trained?2:stage.powers||0,pow:trained?[5,6,9]:undefined,
+   extraMoves:skills.carriage?1:0,powerTier:star?3:trained?2:stage.powers||0,pow:trained?[5,6,star?8:9]:undefined,
    // En las vetas de hierro las bombas quintuplican el impacto y los cohetes lo triplican.
    talents:stage.forge&&trained?{honda:50,mechas:25}:{}});
   G.tier=tier;G.strength=power(tier)+(tier===2&&skills.tip?3:0);
@@ -1052,6 +1149,14 @@ const ORE=(()=>{
  }
  function strike(G,group,adjacent,hit){
   let energy=G.strength??power(G.tier);
+  if(G.L.crystal){
+   if(G.tier>=4){
+    // Al volver con acero la onda llega un paso más lejos y rompe los
+    // dos anillos de un golpe.
+    for(const i of rocks(G))if(group.some(j=>distance(G,i,j)<=2))hit(i,2);
+   }else for(const i of adjacent)hit(i,1);
+   return;
+  }
   if(G.L.sample!=null){hit(G.L.sample,energy);return}
   if(G.L.largeGroup&&group.length>=4)energy*=2;
   if(!G.L.lab&&G.L.bonus&&adjacent.size)energy*=2;
@@ -1068,7 +1173,7 @@ const ORE=(()=>{
   // La pista marca un grupo entero. Usar la misma casilla de origen en
   // todo el grupo evita cambiar el lugar de la bomba o el orden de caída
   // por haber tocado un extremo en vez del otro.
-  if((G.L.rail||G.L.haul||G.L.forge)&&G.cells[i]?.k==='g'){
+  if((G.L.rail||G.L.haul||G.L.forge||G.L.crystal||G.L.eclipse)&&G.cells[i]?.k==='g'){
    const part=MINA.group(G,i);
    i=!G.used&&part.includes(G.L.teach)?G.L.teach:Math.min(...part);
   }
@@ -1093,13 +1198,27 @@ const ORE=(()=>{
   const gems=area.filter(i=>G.cells[i]?.k==='g'&&G.cells[i].c===G.L.parcel).length;
   return 12*gems+area.length+(!c.p&&area.length>=5?5:0);
  }
+ // Una veta del cráter solo se abre desde los cuatro lados. Se valora
+ // antes romper el último sello que fabricar otro poder lejos de él.
+ function veinValue(G,c){
+  const area=c.p?MINA.powerArea(G,c.i,c.p):c.grp;
+  let points=0;
+  for(const i of rocks(G)){
+   const direct=c.p&&area.includes(i);
+   const nearby=area.some(j=>(!c.p||j===c.i||G.cells[j]?.k==='g')&&distance(G,i,j)===1);
+   const wave=!c.p&&G.tier>=4&&area.some(j=>distance(G,i,j)===2);
+   if(direct||nearby||wave)points+=G.cells[i].hp===1||direct||G.tier>=4?32:22;
+  }
+  const made=c.p?null:MINA.powerFor(G,c.grp);
+  return points+(made==='star'?23:made==='bomb'?15:made?9:0)+Math.min(11,area.length);
+ }
  function suggest(G){
   if(G.L.teach!=null&&!G.used)return MINA.group(G,G.L.teach);
   let max=-1,best=null;
   for(const c of MINA.candidates(G)){
    const g=c.grp||[c.i];
    const near=rocks(G).some(i=>g.some(j=>distance(G,i,j)===1));
-   const score=G.L.parcel!=null?parcelValue(G,c):G.L.haul?descent(G,c):c.p?35:g.length+(near&&G.L.bonus?15:0)+(G.goal.g[G.cells[c.i].c]>0?10:0);
+   const score=G.L.crystal?veinValue(G,c):G.L.parcel!=null?parcelValue(G,c):G.L.haul?descent(G,c):c.p?35:g.length+(near&&G.L.bonus?15:0)+(G.goal.g[G.cells[c.i].c]>0?10:0);
    if(score>max){best=g;max=score}
   }
   return best||[];
@@ -1114,7 +1233,8 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
 function tool(t,axe=false){
  const look=[
   ['#eac58c','#99532a','#592e20','#f4be79'],['#ddd2bb','#817978','#4e4350','#f8eaca'],
-  ['#e0f6ff','#7897b3','#3d5069','#f9ffff'],['#70fafa','#1d97da','#253ca0','#e4ffff']
+  ['#e0f6ff','#7897b3','#3d5069','#f9ffff'],['#70fafa','#1d97da','#253ca0','#e4ffff'],
+  ['#fff8ff','#b095ff','#382868','#fff8c7']
  ][t];
  const [light,mid,dark,high]=look;
  return `<svg aria-hidden="true" viewBox="0 0 120 120" class="tool t${t}">
@@ -1130,6 +1250,7 @@ function tool(t,axe=false){
   ${t===0?'<path d="m36 17 3 19m2-18 4 18m37-18-4 18m-3-18-4 18" stroke="#794227" stroke-width="4"/>':t===1?'<path d="m29 22 8 6-4 6m45-17 4 7-6 5 3 6" fill="none" stroke="#574a48" stroke-width="2"/>':'<path d="M33 16 39 35 45 34 41 15ZM86 16 80 35 74 34 78 15Z" fill="url(#brass)"/>'}
   <path d="M47 12 60 7 73 12 72 38 60 46 48 38Z" stroke="#6b4427" stroke-width="2" fill="url(#brass)"/>
   <path d="M60 12 70 25 60 40 50 25Z" stroke="#593720" stroke-width="1.5" fill="${mid}"/><path d="M60 12 60 26 50 25Z" fill="${high}"/>
+  ${t===4?'<path d="M1 43 19 24 48 17 45 26 21 33ZM119 43 101 24 72 17 75 26 99 33Z" fill="url(#lunarSilver)"/><circle cx="60" cy="26" r="15" stroke="#ffda83" stroke-width="2.7" fill="#312159"/><use href="#halfMoon" x="47" y="13" width="26" height="26"/>':''}
   ${t===3?'<path d="M0 47 17 29 44 26 28 32ZM120 47 98 28 80 26 89 32Z" fill="#56edff"/><path d="m97 7 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z" fill="#fff"/>':''}`}
   </g></svg>`;
 }
@@ -1154,7 +1275,7 @@ function tone(f,d=.16,vol=.07,dt=0,w='sine',end=f){
 const chord=(notes=[392,494,587,784],s=.085)=>notes.forEach((f,i)=>{
  tone(f,.55,.09,i*s);tone(f*2,.24,.018,i*s+.02);
 });
-function forgeNote(n){tone([330,440,554,660][n],.53,.1,0,'triangle');tone([990,1320,1662,1980][n],.32,.045)}
+function forgeNote(n){tone([330,440,554,660,784][n],.53,.1,0,'triangle');tone([990,1320,1662,1980,2352][n],.32,.045)}
 function thud(tier){
  tone(162+tier*20,.16+tier*.08,.17,0,'triangle',43);
  tone(499+tier*159,.07,.07,0,'triangle',90);
@@ -1239,6 +1360,13 @@ async function explode(game,frames){
   const hits=f.cl.filter(e=>!e.dmg),p=tile(at),tier=game.tier;
   const target=tile(stones[0]?.i);
   if(['dynH','dynV','cross'].includes(f.fx.type))launchRocket(game,at,f.fx.type);
+  if(p&&['star','star2','all'].includes(f.fx.type)){
+   const star=p.firstElementChild;
+   star.animate([{scale:1},{scale:1.55,rotate:'80deg',filter:'brightness(1.7)'},{scale:.5,rotate:'180deg',opacity:0}],{duration:480,fill:'forwards'});
+   tone(493,.42,.074,0,'sine',1480);flare(p,'#ffffac',2.4);
+   for(const hit of hits)if(hit.i!==at)arc(p,tile(hit.i),410);
+   await sleep(175);
+  }
   if(p&&['bomb','mega','big'].includes(f.fx.type)){
    p.firstElementChild.style.opacity='0';
    flare(p,'#ffb541',3.3);sparks(p,['#fff9cf','#ff8241','#ffcb5b'],48,1.55);
@@ -1268,17 +1396,24 @@ async function explode(game,frames){
   await sleep(165);
   thud(tier);quake(tier);
   if(tier>0)flare(target,tier>1?'#96f5ff':'#ffe6a4',1+tier*.46);
-  const speed=tier===3?55:Math.min(83,300/stones.length);
+  const speed=tier>=3?55:Math.min(83,300/stones.length);
   for(let j=0;j<stones.length;j++){
    const h=stones[j],el=tile(h.i);
    if(!el)continue;
-   if(j>0){arc(tile(stones[j-1].i),el,speed+75);await sleep(speed)}
+   if(game.L.crystal){
+    const from=hits.find(e=>ORE.distance(game,e.i,h.i)===1);
+    arc(from?tile(from.i):p,el,speed+155);
+    if(j)await sleep(speed);
+   }else if(j>0){arc(tile(stones[j-1].i),el,speed+75);await sleep(speed)}
    const pic=el.firstElementChild;
    pic?.animate([{filter:'brightness(2.6)',transform:'scale(1.14)'},
     {filter:'brightness(1)',transform:h.hp?'scale(.92)':'rotate(18deg) scale(.1)',opacity:h.hp?1:0}],
     {duration:205,fill:'forwards'});
    if(j)tone(130+j*41,.21,.067,0,'triangle',74);
-   if(!h.hp){sparks(el,['#fee493','#ac9781','#ffb438','#fffadb','#786061'],18,tier===3?1.26:.96);tone(730+j*64,.35,.035)}
+   if(game.L.crystal&&!h.hp){
+    sparks(el,['#99ceff','#f2efdc','#fff','#b9acff'],22,1.1);tone(740+j*71,.28,.05);
+    arc(el,Q('.metric .icon'),395);
+   }else if(!h.hp){sparks(el,['#fee493','#ac9781','#ffb438','#fffadb','#786061'],18,tier===3?1.26:.96);tone(730+j*64,.35,.035)}
    else sparks(el,['#ffe7a4','#d29b56'],11,.67);
   }
   await sleep(130);
@@ -1315,7 +1450,7 @@ let S=null,lastSave=null,volatile=false;
 // Enlaces para revisar un momento concreto sin leer ni modificar el
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
- if(['hierro','oficios','tren','diamante'].includes(chapterPreview))return previewNorth();
+ if(['hierro','oficios','tren','diamante',...moonPreviews].includes(chapterPreview))return previewNorth();
  const wins=chapterPreview==='taller'?workshop:chapterPreview==='guardian'?gate:workshop+1;
  S.done=wins;
  for(let i=0;i<wins;i++){
@@ -1368,12 +1503,14 @@ function writeSave(){
 function preferences(){S.sound=enabled;S.large=large;writeSave()}
 function saveTurn(){S.active=MINA.snapshot(game);writeSave()}
 function clearTurn(){game=null;S.active=null;writeSave()}
-const pickName=()=>S.tier===3?'Pico de diamante':S.north?.tools.forge?'Pico de trueno':'Pico de '+ORE.tools[S.tier].toLowerCase();
+const pickName=()=>S.tier===4?'Pico de acero lunar':S.tier===3?'Pico de diamante':S.north?.tools.forge?'Pico de trueno':'Pico de '+ORE.tools[S.tier].toLowerCase();
 const axeName=()=>S.north?.tools.wood?'Hacha gemela':'Hacha de Inés';
 function levelIntro(){
  return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>${pickName()}</span></div>`;
 }
 function mine(i){
+ if(i===endMoon&&S.tier<4)return;
+ if(i>=firstMoon&&(!S.north?.secret||!S.moon||chapters[i]?.part>S.moon.count))return;
  if(i>=firstRail&&(!S.north?.departed||chapters[i]?.station>(S.north.diamonds||0)))return;
  if(i>=firstLoad&&!S.north||i>=firstForge&&!S.north?.tools.forge)return;
  if(busy||!chapters[i]||i>S.done||i===workshop&&!S.tier||i>workshop&&!S.bridge)return;
@@ -1420,6 +1557,8 @@ function finishTurn(){
  }
  const [stone,coins]=L.loot;
  S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
+ if(L.eclipse)return eclipseWon();
+ if(L.crystal)return minedMoon(L);
  if(L.rail)return sendFreight(L.station);
  if(L.haul)return loadWon(game);
  if(L.forge)return forgeWon(game);
@@ -1984,6 +2123,7 @@ function newNorth(){
 function previewNorth(){
  Object.assign(S,{done:firstLoad,coins:0,stone:0,wood:0,restored:true,tier:2,bridge:true,stars:true,
   axe:true,paid:true,grove:groves.length,records:{6:6,7:7,8:5},north:newNorth()});
+ if(moonPreviews.includes(chapterPreview))return previewMoon();
  if(chapterPreview==='tren'||chapterPreview==='diamante')return previewRail();
  if(chapterPreview==='oficios'){
   S.north.wheel=true;S.done=firstForge;S.coins=12;
@@ -2360,9 +2500,9 @@ for(const [station,route] of routes.entries()){
 }
 
 function previewRail(){
- const last=chapterPreview==='diamante',diamonds=last?routes.length:0;
+ const last=chapterPreview!=='tren',diamonds=last?routes.length:0;
  Object.assign(S.north,{wheel:true,saw:true,sluice:true,running:true,departed:true,diamonds,tools:railKit(diamonds)});
- S.done=last?chapters.length:firstRail;S.grove=groves.length+northWoods.length;
+ S.done=last?routes[routes.length-1].end:firstRail;S.grove=groves.length+northWoods.length;
 }
 const stationArt=i=>'rail stop'+i;
 function diamondCount(){
@@ -2381,7 +2521,7 @@ function railMeter(i,animate=false){
 }
 function railHome(more){
  const n=S.north,i=n.diamonds||0;
- if(S.tier===3)return vaultHome(more);
+ if(S.tier>=3)return vaultHome(more);
  if(i===routes.length)return story({...more,kind:'smith',kicker:'La fragua de Inés',title:'Seis diamantes',
   words:'«Con ellos puedo hacerte un pico que atraviese la roca del río de un golpe».',
   extra:diamondCount(),action:'Forjar el pico de diamante',start:makeDiamond});
@@ -2446,9 +2586,7 @@ function vaultHome(more){
  if(!S.north.secret)return story({...more,kicker:'El valle olvidado',title:'Vuelve al río',
   words:'Hay luz tras la roca. Ábrela de un golpe.',
   extra:`<div class="held">${tool(3)} Pico de diamante</div>`,action:'Romper la roca',start:()=>mine(workshop)});
- story({kind:'vault',kicker:'Capítulo IV completado',title:'La cámara celeste',
-  words:'Has recuperado el valle. Tu pico de diamante te acompaña en todas las galerías.',
-  action:'Volver a jugar',start:gallery});
+ craterHome(more);
 }
 function findVault(used){
  S.north.secret=true;clearTurn();
@@ -2458,10 +2596,324 @@ function findVault(used){
  on('#continue',home);
 }
 
+// Cada tramo del cráter entrega las piezas de una carta celeste. El avance
+// en la mina y el dibujo de la carta se guardan por separado.
+const firstMoon=chapters.length;
+const moonBlueprints=[
+ ['El primer cristal',['.....','..1..','.....','....1','.....']],
+ ['A ambos lados',['.....','.1.1.','.....','.1.1.','.....']],
+ ['Un arco de luz',['......','.1..1.','1....1','......','.1..1.','..11..']],
+ ['La corona',['.1..1.','..11..','......','1....1','..11..','.1..1.']],
+ ['Doble capa',['......','.2..2.','......','......','.2..2.','......']],
+ ['Las escaleras',['....1.','...2..','..1..2','.2..1.','1..2..','......']],
+ ['El espejo',['..11..','1....1','.2..2.','..11..','.1..1.','......']],
+ ['La espiral',['......','.1221.','.1..2.','....1.','.1..1.','.211..']],
+ ['La estrella',['1....1','..2...','......','......','...2..','1....1']],
+ ['El lucero',['...1..','1.2..1','....2.','.2....','1..2.1','..1...']],
+ ['Dos lunas',['.1..1.','2....2','1....1','2....2','.1..1.','......']],
+ ['La luna nueva',['..21..','.1..2.','2....1','1....2','.2..1.','..12..']],
+ ['El cinturón',['1....1','..22..','1....2','.2..1.','..11..','2....2']],
+ ['Hielo azul',['2..1.2','......','.2..2.','..22..','......','2.1..2']],
+ ['La grieta',['.2.1..','...2.1','.1.1..','2...2.','..2...','1.1.21']],
+ ['El laberinto',['....1.','.12.2.','.2..1.','.1..2.','.2.21.','.1....']],
+ ['La oscuridad',['.2..2.','1.11.1','.2..2.','.2..2.','1....1','..22..']],
+ ['El eclipse',['..22..','.2..2.','2.11.2','2....2','.2..2.','..22..']]
+];
+const atlas=[
+ {name:'El rayo',length:4,size:4,stars:[0,1,2,6,10,11,15]},
+ {name:'La copa',length:4,size:4,stars:[0,4,8,9,5,6,10,11,7,3]},
+ {name:'El cisne',length:5,size:5,stars:[21,20,15,10,11,16,17,12,7,2,3,4,9]},
+ {name:'El dragón',length:5,size:5,stars:[0,1,2,7,8,9,14,13,18,23,22,21,16,15,10,11,12,17]}
+];
+const moonTuning=[
+ [50289,4,3],[50828,4,3],[51294,6,3],[51794,8,4],[52280,8,3],[52784,8,3],
+ [53285,9,4],[53789,10,4],[54354,6,3],[54820,9,4],[55290,10,4],[55779,10,4],
+ [56279,12,5],[56780,11,4],[57295,11,4],[57802,10,5],[58290,14,4],[58780,15,4],
+];
+function moonRock(k,seed,moves,colors){
+ const [title,map]=moonBlueprints[k];
+ const L={title,seed,moves,colors,map,loot:[0,0],crystal:true,tip:'Toca grupos al lado de los cristales.'};
+ if(k===0)Object.assign(L,{teach:11,layout:['21122','12021','10012','21121','12022']});
+ if(k===4)L.tip='Dos anillos, dos golpes. Busca sus lados.';
+ if(k===8)Object.assign(L,{teach:13,layout:['210121','121122','100001','200002','122211','210120']});
+ return L;
+}
+for(const [part,chart] of atlas.entries()){
+ chart.first=chapters.length;
+ for(let j=0;j<chart.length;j++){
+  const k=chapters.length-firstMoon;
+  chapters.push({...moonRock(k,...moonTuning[k]),part});
+ }
+ chart.end=chapters.length;
+}
+const endMoon=chapters.length;
+const moonPreviews=['crater','carta','estrella','acero'];
+const newMoon=()=>({count:0,line:[],gift:false});
+function previewMoon(){
+ previewRail();
+ S.tier=3;S.north.secret=true;
+ if(chapterPreview==='crater')return;
+ const m=S.moon=newMoon();
+ if(chapterPreview==='carta')S.done=atlas[0].end;
+ else{
+  const ready=chapterPreview==='acero';
+  m.count=ready?atlas.length:2;m.gift=!ready;
+  S.north.tools.starlight=true;
+  S.done=ready?endMoon:atlas[2].first;
+ }
+}
+function beginMoon(){
+ if(S.moon||S.done!==firstMoon)return;
+ S.moon=newMoon();writeSave();home();
+}
+function chartBar(part){
+ const a=atlas[part];
+ return jobProgress('Fragmentos',S.done-a.first,a.length,'lunarGem');
+}
+function craterHome(more){
+ const m=S.moon;
+ if(!m)return story({...more,kind:'vault',kicker:'Capítulo V',title:'La cámara celeste',
+  words:'Una vía cruza la puerta y llega a la Luna. Al otro lado te espera Elia.',
+  action:'Viajar al cráter',start:beginMoon});
+ if(m.count===atlas.length)return lunarSmith(more);
+ const a=atlas[m.count],teacher=m.count===0&&S.done===firstMoon;
+ if(m.gift){
+  const special=m.count===2;
+  return story({...more,kind:'astronomer',kicker:'Elia · Astrónoma',title:special?'¡Poder de estrella!':'¡'+atlas[m.count-1].name+'!',
+   words:special?'«Toca un grupo de ocho gemas o más. La estrella elimina todas las del color que más abunda».':
+    m.count===1?'«Con cuatro constelaciones podremos forjar acero lunar. Ya tienes la primera».':
+    '«Solo falta una constelación para conseguir tu nuevo pico».',
+   extra:special?`<div class="tokenSky">${icon('starPower')}</div>`:skySeals(),
+   action:special?'Probar la estrella':'Volver al cráter',start:()=>{
+    m.gift=false;writeSave();mine(S.done);
+   }});
+ }
+ if(S.done===a.end){
+  const saved=m.line.length>1;
+  return story({...more,kind:'astronomer',kicker:'Elia · Astrónoma',title:a.name,
+   words:'«Une todas las estrellas de una en una. Empieza en el sol y acaba en la luna».',
+   action:saved?'Continuar el dibujo':'Unir las estrellas',start:()=>traceChart()});
+ }
+ return story({...more,kind:'crater',kicker:'Constelación '+(m.count+1)+' de 4',title:'El cráter lunar',
+  words:teacher?'Los cristales guardan un mapa. Toca grupos de gemas a su lado para abrirlos.':
+   'Completa el mapa de '+a.name+' para encender otra constelación.',
+  extra:chartBar(m.count),action:teacher?'Buscar el primer cristal':'Jugar la galería '+(S.done+1),start:()=>mine(S.done)});
+}
+function minedMoon(L){
+ const more=S.done<atlas[L.part].end;
+ clearTurn();
+ sheet(more?'¡Un fragmento!':'¡Mapa completo!',`${chartBar(L.part)}
+ ${mainButton('continue',more?'Siguiente galería':'Visitar a Elia')}
+ ${more?mainButton('valley','Volver al valle','quiet'):''}`,home);
+ on('#continue',()=>more?mine(S.done):home());on('#valley',home);
+}
+function skySeals(){
+ return `<div class="seals" aria-label="${S.moon.count} de 4 constelaciones">
+  ${atlas.map((a,i)=>`<svg class="seal ${i<S.moon.count?'lit':''}" viewBox="0 0 100 100" aria-label="${a.name}">
+  <circle cx="50" cy="50" r="48" stroke="currentColor" fill="#091a34" stroke-width="2"/>
+  ${skySigil(a)}</svg>`).join('')}</div>`;
+}
+function lunarSmith(more){
+ if(S.tier===4)return afterForge(more);
+ story({...more,kind:'smith',kicker:'Inés · Forja del cráter',title:'El acero lunar',
+  words:'«Con tus cuatro constelaciones puedo triplicar la fuerza del pico».',
+  extra:skySeals(),action:'Forjar el pico lunar',start:forgeLunar});
+}
+async function forgeLunar(){
+ if(S.tier!==3||S.moon.count!==atlas.length)return;
+ S.tier=4;writeSave();busy=true;
+ const rack=Q('.seals');
+ Q('.actions').innerHTML='<div class="celebrate">¡Acero lunar!</div>';live('¡Acero lunar!');
+ if(motion())for(const [i,el] of [...rack.children].entries()){
+  el.animate([{translate:'0px'},{translate:((1.5-i)*el.clientWidth)+'px 0px',rotate:'125deg',scale:.3,opacity:0}],
+   {duration:705,fill:'forwards',easing:'ease-in'});
+ }
+ thud(3);await sleep(730);
+ rack.innerHTML=tool(4);sparks(rack,['#c29bff','#fff3bd','#acebff'],45,1.35);forgeNote(4);
+ await sleep(1450);busy=false;home();
+}
+// La misma veta del río, ahora reforzada. Nueve rocas de fuerza 27.
+// Con acero lunar se ven caer tres de un golpe.
+chapters.push({...ORE.trial,title:'La puerta lunar',lab:false,part:atlas.length,
+ eclipse:true,hp:27,moves:3,loot:[0,0],tip:'Con tu pico puedes romper tres rocas de un golpe.'});
+function afterForge(more){
+ if(S.done===endMoon)return story({...more,kind:'crater',kicker:'El cráter lunar',title:'¡Acero lunar!',
+  words:'Un muro tapa la vía. Prueba tu pico en la puerta del cráter.',
+  extra:`<div class="held">${tool(4)} Pico de acero lunar</div>`,action:'Abrir la puerta',start:()=>mine(endMoon)});
+ portalHome(more);
+}
+function eclipseWon(){
+ clearTurn();anticipate('umbral');
+ sheet('¡Vía libre!',`<div class="prize">${tool(4)}</div>
+  <p>Nueve rocas en ${one(S.records[endMoon],'golpe')}. La puerta se ha abierto.</p>
+  ${mainButton('continue','Mirar al otro lado')}`,home);
+ on('#continue',home);
+}
+function portalHome(more){
+ story({kind:'portal',kicker:'Capítulo V completado',title:'El portal',
+  words:'La vía conduce a otro valle. Puedes volver a tus galerías con el pico de acero lunar.',
+  action:'Volver a jugar',start:gallery});
+}
+
+// Se conoce un camino al crear la carta, pero se acepta cualquier recorrido
+// que visite cada estrella una vez y alcance la luna en el último paso.
+let chartGame=null;
+const skyPoint=(a,i)=>[(i%a.size+.5)*100/a.size,(Math.floor(i/a.size)+.5)*100/a.size];
+const skyNear=(a,i,j)=>Math.abs(i%a.size-j%a.size)+Math.abs(Math.floor(i/a.size)-Math.floor(j/a.size))===1;
+function skyEdges(a){
+ return a.stars.flatMap(i=>a.stars.filter(j=>i<j&&skyNear(a,i,j)).map(j=>
+  `M${skyPoint(a,i).join(' ')}L${skyPoint(a,j).join(' ')}`)).join('');
+}
+const skyPolyline=(a,steps)=>steps.map(i=>skyPoint(a,i).join(',')).join(' ');
+function skySigil(a){
+ return `<g transform="translate(11 11) scale(.78)">
+ <polyline points="${skyPolyline(a,a.stars)}" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
+ ${a.stars.map(i=>{const [x,y]=skyPoint(a,i);return `<circle cx="${x}" cy="${y}" r="4.3" fill="currentColor"/>`}).join('')}</g>`;
+}
+function skyOptions(a,line){
+ const end=a.stars.at(-1),last=line.at(-1);
+ return a.stars.filter(j=>!line.includes(j)&&skyNear(a,last,j)&&(j!==end||line.length===a.stars.length-1));
+}
+function skyTip(a,line){
+ // Buscar una continuación desde el trazado real. Las cartas tienen
+ // como máximo 25 casillas, así que cabe el conjunto en un entero.
+ const avoid=new Set();
+ const canFinish=(path,mask)=>{
+  if(path.length===a.stars.length)return path.at(-1)===a.stars.at(-1);
+  const key=mask*32+path.at(-1);
+  if(avoid.has(key))return false;
+  const ok=skyOptions(a,path).some(i=>canFinish(path.concat(i),mask|(1<<i)));
+  if(!ok)avoid.add(key);
+  return ok;
+ };
+ const mask=line.reduce((s,j)=>s|(1<<j),0);
+ return skyOptions(a,line).find(i=>canFinish(line.concat(i),mask|(1<<i)));
+}
+function traceChart(){
+ const m=S.moon,a=atlas[m.count];
+ if(!a||S.done!==a.end)return;
+ openChart(a,m,()=>{
+  m.count++;m.gift=m.count<atlas.length;
+  if(m.count===2)S.north.tools.starlight=true;
+ });
+}
+function openChart(a,owner,win){
+ if(busy||chartGame)return;
+ if(!owner.line?.length)owner.line=[a.stars[0]];
+ const play=chartGame={a,owner,win,line:owner.line};
+ const buttons=a.stars.slice().sort((i,j)=>i-j).map(i=>{
+  const [x,y]=skyPoint(a,i),sun=i===a.stars[0],moon=i===a.stars.at(-1);
+  return `<button type="button" class="skyDot ${sun?'sun':moon?'moon':''}" data-star="${i}"
+   aria-label="${sun?'Sol':moon?'Luna':'Estrella'}, fila ${Math.floor(i/a.size)+1}, columna ${i%a.size+1}"
+   style="left:${x}%;top:${y}%">${icon(sun?'sunDisk':moon?'halfMoon':'skyPoint')}</button>`;
+ }).join('');
+ resize.disconnect();
+ show('skyChart',`${header('Carta celeste',true)}
+ <div class="play level chart">
+  <section class="info"><h1>${a.name}</h1>
+   <div id="chartCount" class="held"></div>
+  </section>
+  <div class="grid-space"><div class="tray">
+   <div class="starField" role="group" aria-label="Une las estrellas para llegar a la luna" style="--cells:${a.size}">
+    <svg class="wires" viewBox="0 0 100 100" aria-hidden="true">
+     <path d="${skyEdges(a)}" stroke="#93b9dd" opacity=".69" stroke-dasharray="1.6 1.4" stroke-width=".66" fill="none"/>
+     <polyline class="skyLine" fill="none" stroke="#ffd681" stroke-width="1.45" stroke-linejoin="round"/>
+    </svg>
+    ${buttons}
+   </div>
+  </div></div>
+  <section class="under">
+   <div id="hint"></div>
+   <div class="pair">${mainButton('undoStar','Deshacer','secondary')}${mainButton('tipStar','Pista','secondary')}</div>
+  </section>
+ </div>`);
+ fit();resize.observe(Q('.grid-space'));on('#back',exitChart);
+ on('#undoStar',()=>undoStar(play));on('#tipStar',()=>showStarTip(play));
+ for(const btn of root.querySelectorAll('[data-star]'))btn.onclick=()=>addStar(play,+btn.dataset.star);
+ drawChart(play);
+}
+const starNode=i=>Q('[data-star="'+i+'"]');
+function exitChart(){
+ if(!chartGame||busy)return;
+ chartGame=null;home();
+}
+function drawChart(play){
+ const {a,line}=play,now=line.at(-1),left=a.stars.length-line.length-1;
+ clearTimeout(hintTimer);
+ Q('#chartCount').textContent=left<0?'¡Carta completa!':left?(left===1?'Queda una estrella':'Quedan '+left+' estrellas'):'Solo falta la luna';
+ play.restartAt=0;
+ Q('#undoStar').textContent='Deshacer';
+ Q('#undoStar').disabled=line.length===1;
+ Q('#undoStar').classList.remove('litTip');
+ Q('.skyLine').setAttribute('points',skyPolyline(a,line));
+ const next=skyOptions(a,line);
+ for(const i of a.stars){
+  const btn=starNode(i);
+  btn.classList.toggle('now',i===now);
+  btn.classList.toggle('done',line.includes(i));
+  btn.classList.toggle('near',next.includes(i));
+  btn.classList.remove('litTip');
+  btn.setAttribute('aria-pressed',String(line.includes(i)));
+ }
+ if(left<0)return;
+ if(!next.length)return suggestUndo();
+ hint(left===0?'Termina tocando la luna.':line.length===1?'Toca una estrella junto al sol.':'Sigue las líneas sin repetir estrellas.');
+ if(next.length===1&&(line.length===1||!left))starNode(next[0]).classList.add('litTip');
+ hintTimer=setTimeout(()=>showStarTip(play),12500);
+}
+function suggestUndo(){
+ const {line,a}=chartGame;
+ // Una ayuda explícita o un final sin salida permiten volver de un toque
+ // hasta la última posición que aún tiene solución.
+ let n=line.length-1;
+ while(n>1&&skyTip(a,line.slice(0,n))==null)n--;
+ chartGame.restartAt=n;
+ Q('#undoStar').classList.add('litTip');
+ Q('#undoStar').textContent='Volver atrás';
+ hint('Sin salida. Vuelve al último cruce.');
+}
+function showStarTip(play){
+ if(chartGame!==play||busy)return;
+ const i=skyTip(play.a,play.line);
+ if(i==null)return suggestUndo();
+ starNode(i).classList.add('litTip');
+ hint('Prueba el punto que brilla.');
+}
+function undoStar(play,oneStep=false){
+ if(busy||chartGame!==play||play.line.length<2)return;
+ const rewind=!oneStep&&play.restartAt;
+ play.line.length=rewind||play.line.length-1;
+ writeSave();tone(311,.15,.06);drawChart(play);
+ if(rewind)showStarTip(play);
+}
+async function addStar(play,i){
+ if(chartGame!==play||busy)return;
+ const {a,line,owner,win}=play;
+ if(line.at(-2)===i)return undoStar(play,true);
+ if(!skyOptions(a,line).includes(i)){
+  if(!skyOptions(a,line).length)return suggestUndo();
+  hint(i===a.stars.at(-1)?'Pasa por cada estrella antes de la luna.':
+   line.includes(i)?'Ya has pasado por ahí.':'Toca una estrella unida a la anterior.');
+  tone(202,.23,.043,0,'triangle',138);return;
+ }
+ line.push(i);
+ const node=starNode(i),won=line.length===a.stars.length;
+ if(won){busy=true;owner.line=[];win()}
+ writeSave();drawChart(play);
+ const scale=[330,392,440,494,587,660,784];
+ tone(scale[(line.length-2)%scale.length],.37,.074);
+ sparks(node,['#f5e1a3','#96edff','#e1e9ff'],won?42:9,won?1.35:.5);
+ if(!won)return;
+ Q('#tipStar').disabled=Q('#undoStar').disabled=true;
+ Q('.starField').classList.add('finished');
+ hint('¡Constelación completa!');chord([330,392,494,587,660,784,988],.12);
+ await sleep(1780);chartGame=null;busy=false;home();
+}
+
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
 const previewParam=params.get('probar');
-const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante'].includes(previewParam)?previewParam:null;
+const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -2522,7 +2974,7 @@ function leftToWin(g){
 function points(){
  const g=game;
  if(g.L.first)return '';
- const art=g.L.parcel!=null?'cielo-g'+g.L.parcel:g.L.haul?'cart':'ore';
+ const art=g.L.crystal?'lunarGem':g.L.parcel!=null?'cielo-g'+g.L.parcel:g.L.haul?'cart':'ore';
  return `<div class="status">
  <div class="metric">${icon(art)}<span>${g.L.haul?'Hierro':g.L.lab?'Rocas':'Faltan'}</span><b id="remain">${leftToWin(g)}</b></div>
  <div class="metric moves"><span>${g.L.lab?'Toques':'Jugadas'}</span><b id="turns">${g.L.lab?g.used:g.moves}</b></div>
@@ -2537,14 +2989,16 @@ function refreshMeter(){
 }
 function badge(c){
  if(c.k==='n')return icon('ingot','piece ingot');
+ if(c.k==='r'&&game.L.crystal)return icon(c.hp>1?'sealedGem':'lunarGem','piece moonGem');
  if(c.k==='r')return `<svg class="ore piece" aria-hidden="true"><use href="#ore"/>${c.hp<c.max?'<use href="#crack"/>':''}</svg>`;
- if(c.k==='p')return icon(c.p==='bomb'?'i-bomb':'i-rocket','piece '+c.p);
+ if(c.k==='p')return icon(c.p==='star'?'starPower':c.p==='bomb'?'i-bomb':'i-rocket','piece '+c.p);
  return icon('cielo-g'+c.c,'piece gem');
 }
 function pieceName(c,i,groups){
  if(c.k==='n')return 'Lingote de hierro. Toca un grupo al lado o debajo.';
+ if(c.k==='r'&&game.L.crystal)return 'Cristal lunar, '+one(c.hp,'golpe')+'. Toca un grupo a su lado.';
  if(c.k==='r')return 'Roca, resistencia '+c.hp;
- if(c.k==='p')return c.p==='bomb'?'Bomba':c.p==='dynH'?'Cohete horizontal':'Cohete vertical';
+ if(c.k==='p')return c.p==='star'?'Estrella':c.p==='bomb'?'Bomba':c.p==='dynH'?'Cohete horizontal':'Cohete vertical';
  return ORE.gems[c.c]+(groups.get(i)?', grupo de '+groups.get(i):', sin grupo');
 }
 function grid(previous,focus=-1){
@@ -2586,8 +3040,11 @@ function cue(now=false){
 }
 function guide(){
  const g=game;
+ if(g.L.crystal&&g.tier===4&&(g.used||g.L.teach==null))return 'El acero golpea hasta dos casillas más allá.';
+ if(g.L.crystal&&g.L.teach!=null&&!g.used)return g.L.part===0?'Toca los rubíes que hay junto a la luna.':'Toca los ocho rubíes para crear una estrella.';
  if(g.L.forge&&g.L.teach!=null&&!g.used)return 'Toca los seis rubíes para crear una bomba.';
  const power=g.cells.some(c=>c?.k==='p')?g.cells[ORE.suggest(g)[0]]?.p:null;
+ if(power==='star')return 'Toca la estrella. Se llevará un color entero.';
  if(power==='bomb')return g.L.guard?'Con la bomba ganas 2 jugadas.':'Toca la bomba para romper lo que la rodea.';
  if(g.L.haul){
   if(power)return 'Lanza el cohete para abrir paso.';
@@ -2613,7 +3070,7 @@ async function hit(i,keyboard){
  if(g.L.rocket!=null&&!g.used&&!MINA.group(g,g.L.rocket).includes(i)){hint(guide());cue(true);return}
  const frames=ORE.tap(g,i);
  if(!frames){
-  hint(c?.k==='n'?'Toca las gemas de debajo.':c?.k==='g'?'Está sola. Toca un grupo de iguales.':'Golpea la roca tocando un grupo de gemas.');
+  hint(c?.k==='n'?'Toca las gemas de debajo.':c?.k==='g'?'Está sola. Toca un grupo de iguales.':g.L.crystal?'Toca un grupo junto a la luna.':'Golpea la roca tocando un grupo de gemas.');
   tone(175,.1,.047);
   if(motion())tile(i)?.firstElementChild?.animate([{translate:'-3px'},{translate:'3px'},{translate:'0px'}],{duration:175});
   cue(true);return;
@@ -2633,11 +3090,12 @@ async function hit(i,keyboard){
    const el=tile(e.i)?.firstElementChild;if(el)el.style.visibility='hidden';
   }
   const n=prev.filter(r=>r?.k==='r').length;
-  hint(g.L.parcel!=null?'¡Ya están todas las gemas!':g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
+  hint(g.L.crystal?'¡La veta vuelve a brillar!':g.L.parcel!=null?'¡Ya están todas las gemas!':g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
   chord();await sleep(motion()?850:650);
  }else{
   const loss=old-ORE.remaining(g);
-  if(g.L.haul&&frames.some(f=>f.fx?.type==='gold'))hint('¡Lingote recogido!');
+  if(g.L.crystal&&!loss&&!g.cells.some(c=>c?.k==='p'))hint('Acércate a una luna para romperla.');
+  else if(g.L.haul&&frames.some(f=>f.fx?.type==='gold'))hint('¡Lingote recogido!');
   else if(g.L.guard&&c.k==='p')hint('¡Ganas 2 jugadas!');
   else if(g.L.lab&&loss>1)hint('¡Qué golpe! '+loss+' puntos de fuerza.');
   else if(loss>(g.strength??ORE.power(g.tier))&&(g.L.bonus||g.L.largeGroup))hint('¡Golpe doble! '+(g.L.largeGroup?'Busca otro grupo de 4.':'Busca otra roca cercana.'));
@@ -2646,12 +3104,12 @@ async function hit(i,keyboard){
  }
  busy=false;
  if(g.over)return lab?labFinish():finishTurn();
- cue((g.L.rocket!=null||g.L.forge&&g.L.teach!=null)&&g.used===1);
+ cue((g.L.rocket!=null||g.L.teach!=null)&&g.used===1);
 }
 function loadBoard(){
  const g=game;
  resize.disconnect();
- show(g.L.haul?'haul':'mine',`${header(lab?'Prueba de picos':'Galería '+(g.index+1),!lab)}
+ show(g.L.crystal||g.L.eclipse?'moonMine':g.L.haul?'haul':'mine',`${header(lab?'Prueba de picos':'Galería '+(g.index+1),!lab)}
  <div class="play ${g.L.forge?'deep ':''}${lab?'lab':'level'}">
  <section class="info">
   <h1>${g.L.title}</h1>
@@ -2663,6 +3121,8 @@ function loadBoard(){
   <div id="hint"></div>
   ${lab?mainButton('retry',icon('i-again')+' Repetir la veta','quiet'):''}
  </div></div>`);
+ if(g.L.crystal)anticipate('elia');
+ if(g.L.eclipse)anticipate('umbral');
  if(g.L.rail)Q('#sky').className='journey stop'+g.L.station;
  if(!lab&&g.index===firstForge-1)anticipate('abandono');
  if(!lab&&g.index===workshop&&S.stars)anticipate('hierro');
@@ -2696,7 +3156,7 @@ function labFinish(){
  on('#nextTool',()=>practice((t+1)%4));on('#repeat',()=>practice(t));
 }
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
- if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+ if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 if(lab)practice(0);else boot();

@@ -14,8 +14,9 @@ const ORE=(()=>{
  function create(stage,tier,skills={}){
   const level={...stage,goals:{rocks:!stage.haul&&stage.parcel==null,gold:stage.haul||0,gems:stage.gems||{}}};
   const trained=skills.forge&&!stage.first;
+  const star=trained&&skills.starlight;
   const G=MINA.newGame(level,{seed:stage.seed,layout:stage.layout,
-   extraMoves:skills.carriage?1:0,powerTier:trained?2:stage.powers||0,pow:trained?[5,6,9]:undefined,
+   extraMoves:skills.carriage?1:0,powerTier:star?3:trained?2:stage.powers||0,pow:trained?[5,6,star?8:9]:undefined,
    // En las vetas de hierro las bombas quintuplican el impacto y los cohetes lo triplican.
    talents:stage.forge&&trained?{honda:50,mechas:25}:{}});
   G.tier=tier;G.strength=power(tier)+(tier===2&&skills.tip?3:0);
@@ -28,6 +29,14 @@ const ORE=(()=>{
  }
  function strike(G,group,adjacent,hit){
   let energy=G.strength??power(G.tier);
+  if(G.L.crystal){
+   if(G.tier>=4){
+    // Al volver con acero la onda llega un paso más lejos y rompe los
+    // dos anillos de un golpe.
+    for(const i of rocks(G))if(group.some(j=>distance(G,i,j)<=2))hit(i,2);
+   }else for(const i of adjacent)hit(i,1);
+   return;
+  }
   if(G.L.sample!=null){hit(G.L.sample,energy);return}
   if(G.L.largeGroup&&group.length>=4)energy*=2;
   if(!G.L.lab&&G.L.bonus&&adjacent.size)energy*=2;
@@ -44,7 +53,7 @@ const ORE=(()=>{
   // La pista marca un grupo entero. Usar la misma casilla de origen en
   // todo el grupo evita cambiar el lugar de la bomba o el orden de caída
   // por haber tocado un extremo en vez del otro.
-  if((G.L.rail||G.L.haul||G.L.forge)&&G.cells[i]?.k==='g'){
+  if((G.L.rail||G.L.haul||G.L.forge||G.L.crystal||G.L.eclipse)&&G.cells[i]?.k==='g'){
    const part=MINA.group(G,i);
    i=!G.used&&part.includes(G.L.teach)?G.L.teach:Math.min(...part);
   }
@@ -69,13 +78,27 @@ const ORE=(()=>{
   const gems=area.filter(i=>G.cells[i]?.k==='g'&&G.cells[i].c===G.L.parcel).length;
   return 12*gems+area.length+(!c.p&&area.length>=5?5:0);
  }
+ // Una veta del cráter solo se abre desde los cuatro lados. Se valora
+ // antes romper el último sello que fabricar otro poder lejos de él.
+ function veinValue(G,c){
+  const area=c.p?MINA.powerArea(G,c.i,c.p):c.grp;
+  let points=0;
+  for(const i of rocks(G)){
+   const direct=c.p&&area.includes(i);
+   const nearby=area.some(j=>(!c.p||j===c.i||G.cells[j]?.k==='g')&&distance(G,i,j)===1);
+   const wave=!c.p&&G.tier>=4&&area.some(j=>distance(G,i,j)===2);
+   if(direct||nearby||wave)points+=G.cells[i].hp===1||direct||G.tier>=4?32:22;
+  }
+  const made=c.p?null:MINA.powerFor(G,c.grp);
+  return points+(made==='star'?23:made==='bomb'?15:made?9:0)+Math.min(11,area.length);
+ }
  function suggest(G){
   if(G.L.teach!=null&&!G.used)return MINA.group(G,G.L.teach);
   let max=-1,best=null;
   for(const c of MINA.candidates(G)){
    const g=c.grp||[c.i];
    const near=rocks(G).some(i=>g.some(j=>distance(G,i,j)===1));
-   const score=G.L.parcel!=null?parcelValue(G,c):G.L.haul?descent(G,c):c.p?35:g.length+(near&&G.L.bonus?15:0)+(G.goal.g[G.cells[c.i].c]>0?10:0);
+   const score=G.L.crystal?veinValue(G,c):G.L.parcel!=null?parcelValue(G,c):G.L.haul?descent(G,c):c.p?35:g.length+(near&&G.L.bonus?15:0)+(G.goal.g[G.cells[c.i].c]>0?10:0);
    if(score>max){best=g;max=score}
   }
   return best||[];

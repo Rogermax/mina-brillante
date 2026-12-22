@@ -86,9 +86,9 @@ for(const [station,route] of routes.entries()){
 }
 
 function previewRail(){
- const last=chapterPreview==='diamante',diamonds=last?routes.length:0;
+ const last=chapterPreview!=='tren',diamonds=last?routes.length:0;
  Object.assign(S.north,{wheel:true,saw:true,sluice:true,running:true,departed:true,diamonds,tools:railKit(diamonds)});
- S.done=last?chapters.length:firstRail;S.grove=groves.length+northWoods.length;
+ S.done=last?routes[routes.length-1].end:firstRail;S.grove=groves.length+northWoods.length;
 }
 const stationArt=i=>'rail stop'+i;
 function diamondCount(){
@@ -107,7 +107,7 @@ function railMeter(i,animate=false){
 }
 function railHome(more){
  const n=S.north,i=n.diamonds||0;
- if(S.tier===3)return vaultHome(more);
+ if(S.tier>=3)return vaultHome(more);
  if(i===routes.length)return story({...more,kind:'smith',kicker:'La fragua de Inés',title:'Seis diamantes',
   words:'«Con ellos puedo hacerte un pico que atraviese la roca del río de un golpe».',
   extra:diamondCount(),action:'Forjar el pico de diamante',start:makeDiamond});
@@ -172,9 +172,7 @@ function vaultHome(more){
  if(!S.north.secret)return story({...more,kicker:'El valle olvidado',title:'Vuelve al río',
   words:'Hay luz tras la roca. Ábrela de un golpe.',
   extra:`<div class="held">${tool(3)} Pico de diamante</div>`,action:'Romper la roca',start:()=>mine(workshop)});
- story({kind:'vault',kicker:'Capítulo IV completado',title:'La cámara celeste',
-  words:'Has recuperado el valle. Tu pico de diamante te acompaña en todas las galerías.',
-  action:'Volver a jugar',start:gallery});
+ craterHome(more);
 }
 function findVault(used){
  S.north.secret=true;clearTurn();

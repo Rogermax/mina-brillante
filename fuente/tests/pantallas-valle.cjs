@@ -22,13 +22,13 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    const test=(label)=>{
     fit();const rect=s=>Q(s)?.getBoundingClientRect();
     const errs=[];
-    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones']){
+    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.chart .pair','#chartCount']){
      const el=Q(s);if(!el)continue;
      const r=rect(s);if(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1||el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2)errs.push([s,Math.round(r.top),Math.round(r.bottom),el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]);
     }
     if(rect('#hint')){
      const hintField=Q('#hint'),initial=hintField.textContent,hh=hintField.clientHeight;
-     for(const s of ['¡Golpe doble! Busca otra roca cercana.','Golpea la roca tocando un grupo de gemas.','¡Bien! Toca otro grupo de dos o más.','Junto a una roca, el golpe vale el doble.','¡El pico de piedra golpea el triple!','¡Rompe la coraza con tu pico de hierro!','Toca el cohete para barrer una línea.','Son distintos. Recuerda dónde están.','Cada cohete que lances da 2 jugadas.','Lanza el cohete para ganar 2 jugadas.','¡Derrumbe! 11 rocas de un golpe.','Mira el orden de los 3 golpes.','Busca su pareja.','Toca la bomba para romper lo que la rodea.','Un golpe une las flechas libres del mismo sentido.','Mira el principio y prueba otra gema.']){
+     for(const s of ['¡Golpe doble! Busca otra roca cercana.','Golpea la roca tocando un grupo de gemas.','¡Bien! Toca otro grupo de dos o más.','Junto a una roca, el golpe vale el doble.','¡El pico de piedra golpea el triple!','¡Rompe la coraza con tu pico de hierro!','Toca el cohete para barrer una línea.','Son distintos. Recuerda dónde están.','Cada cohete que lances da 2 jugadas.','Lanza el cohete para ganar 2 jugadas.','¡Derrumbe! 11 rocas de un golpe.','Mira el orden de los 3 golpes.','Busca su pareja.','Toca la bomba para romper lo que la rodea.','Un golpe une las flechas libres del mismo sentido.','Mira el principio y prueba otra gema.','Toca la estrella. Se llevará un color entero.','Sin salida. Vuelve al último cruce.']){
       hintField.textContent=s;
       if(Math.abs(hintField.clientHeight-hh)>2){errs.push(['jump',hh,hintField.clientHeight,s.slice(0,8)]);break}
      }
@@ -100,7 +100,19 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    }
    S.tier=3;home();test('diamond');mine(workshop);test('last');
    game.over=game.win=true;game.used=1;finishTurn();test('hidden');close();home();test('vault');
-   S.north=null;
+   S.moon=newMoon();
+   for(const [i,a] of atlas.entries()){
+    S.moon.count=i;S.moon.gift=i>0;S.done=a.first;home();test('seal'+i);
+    S.moon.gift=false;home();test('moon'+i);
+    for(const j of [a.first,a.end-1]){
+     S.done=j;mine(j);test('crystal'+j);game.over=game.win=true;finishTurn();test('found'+j);close();
+    }
+    home();test('Elia'+i);traceChart();test('chart'+i);chartGame=null;S.moon.line=[];
+   }
+   S.moon.count=4;home();test('lunarForge');
+   S.tier=4;home();test('steel');mine(endMoon);test('wall');game.over=game.win=true;game.used=3;
+   finishTurn();test('opened');close();home();test('portal');
+   S.moon=S.north=null;
    return errors;
   });
   if(all.length)errors.push([w,h,largeType,all.slice(0,3)]);

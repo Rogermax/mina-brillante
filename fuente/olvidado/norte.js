@@ -22,6 +22,7 @@ function newNorth(){
 function previewNorth(){
  Object.assign(S,{done:firstLoad,coins:0,stone:0,wood:0,restored:true,tier:2,bridge:true,stars:true,
   axe:true,paid:true,grove:groves.length,records:{6:6,7:7,8:5},north:newNorth()});
+ if(moonPreviews.includes(chapterPreview))return previewMoon();
  if(chapterPreview==='tren'||chapterPreview==='diamante')return previewRail();
  if(chapterPreview==='oficios'){
   S.north.wheel=true;S.done=firstForge;S.coins=12;

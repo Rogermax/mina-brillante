@@ -1,7 +1,7 @@
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
 const previewParam=params.get('probar');
-const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante'].includes(previewParam)?previewParam:null;
+const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -62,7 +62,7 @@ function leftToWin(g){
 function points(){
  const g=game;
  if(g.L.first)return '';
- const art=g.L.parcel!=null?'cielo-g'+g.L.parcel:g.L.haul?'cart':'ore';
+ const art=g.L.crystal?'lunarGem':g.L.parcel!=null?'cielo-g'+g.L.parcel:g.L.haul?'cart':'ore';
  return `<div class="status">
  <div class="metric">${icon(art)}<span>${g.L.haul?'Hierro':g.L.lab?'Rocas':'Faltan'}</span><b id="remain">${leftToWin(g)}</b></div>
  <div class="metric moves"><span>${g.L.lab?'Toques':'Jugadas'}</span><b id="turns">${g.L.lab?g.used:g.moves}</b></div>
@@ -77,14 +77,16 @@ function refreshMeter(){
 }
 function badge(c){
  if(c.k==='n')return icon('ingot','piece ingot');
+ if(c.k==='r'&&game.L.crystal)return icon(c.hp>1?'sealedGem':'lunarGem','piece moonGem');
  if(c.k==='r')return `<svg class="ore piece" aria-hidden="true"><use href="#ore"/>${c.hp<c.max?'<use href="#crack"/>':''}</svg>`;
- if(c.k==='p')return icon(c.p==='bomb'?'i-bomb':'i-rocket','piece '+c.p);
+ if(c.k==='p')return icon(c.p==='star'?'starPower':c.p==='bomb'?'i-bomb':'i-rocket','piece '+c.p);
  return icon('cielo-g'+c.c,'piece gem');
 }
 function pieceName(c,i,groups){
  if(c.k==='n')return 'Lingote de hierro. Toca un grupo al lado o debajo.';
+ if(c.k==='r'&&game.L.crystal)return 'Cristal lunar, '+one(c.hp,'golpe')+'. Toca un grupo a su lado.';
  if(c.k==='r')return 'Roca, resistencia '+c.hp;
- if(c.k==='p')return c.p==='bomb'?'Bomba':c.p==='dynH'?'Cohete horizontal':'Cohete vertical';
+ if(c.k==='p')return c.p==='star'?'Estrella':c.p==='bomb'?'Bomba':c.p==='dynH'?'Cohete horizontal':'Cohete vertical';
  return ORE.gems[c.c]+(groups.get(i)?', grupo de '+groups.get(i):', sin grupo');
 }
 function grid(previous,focus=-1){
@@ -126,8 +128,11 @@ function cue(now=false){
 }
 function guide(){
  const g=game;
+ if(g.L.crystal&&g.tier===4&&(g.used||g.L.teach==null))return 'El acero golpea hasta dos casillas más allá.';
+ if(g.L.crystal&&g.L.teach!=null&&!g.used)return g.L.part===0?'Toca los rubíes que hay junto a la luna.':'Toca los ocho rubíes para crear una estrella.';
  if(g.L.forge&&g.L.teach!=null&&!g.used)return 'Toca los seis rubíes para crear una bomba.';
  const power=g.cells.some(c=>c?.k==='p')?g.cells[ORE.suggest(g)[0]]?.p:null;
+ if(power==='star')return 'Toca la estrella. Se llevará un color entero.';
  if(power==='bomb')return g.L.guard?'Con la bomba ganas 2 jugadas.':'Toca la bomba para romper lo que la rodea.';
  if(g.L.haul){
   if(power)return 'Lanza el cohete para abrir paso.';
@@ -153,7 +158,7 @@ async function hit(i,keyboard){
  if(g.L.rocket!=null&&!g.used&&!MINA.group(g,g.L.rocket).includes(i)){hint(guide());cue(true);return}
  const frames=ORE.tap(g,i);
  if(!frames){
-  hint(c?.k==='n'?'Toca las gemas de debajo.':c?.k==='g'?'Está sola. Toca un grupo de iguales.':'Golpea la roca tocando un grupo de gemas.');
+  hint(c?.k==='n'?'Toca las gemas de debajo.':c?.k==='g'?'Está sola. Toca un grupo de iguales.':g.L.crystal?'Toca un grupo junto a la luna.':'Golpea la roca tocando un grupo de gemas.');
   tone(175,.1,.047);
   if(motion())tile(i)?.firstElementChild?.animate([{translate:'-3px'},{translate:'3px'},{translate:'0px'}],{duration:175});
   cue(true);return;
@@ -173,11 +178,12 @@ async function hit(i,keyboard){
    const el=tile(e.i)?.firstElementChild;if(el)el.style.visibility='hidden';
   }
   const n=prev.filter(r=>r?.k==='r').length;
-  hint(g.L.parcel!=null?'¡Ya están todas las gemas!':g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
+  hint(g.L.crystal?'¡La veta vuelve a brillar!':g.L.parcel!=null?'¡Ya están todas las gemas!':g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
   chord();await sleep(motion()?850:650);
  }else{
   const loss=old-ORE.remaining(g);
-  if(g.L.haul&&frames.some(f=>f.fx?.type==='gold'))hint('¡Lingote recogido!');
+  if(g.L.crystal&&!loss&&!g.cells.some(c=>c?.k==='p'))hint('Acércate a una luna para romperla.');
+  else if(g.L.haul&&frames.some(f=>f.fx?.type==='gold'))hint('¡Lingote recogido!');
   else if(g.L.guard&&c.k==='p')hint('¡Ganas 2 jugadas!');
   else if(g.L.lab&&loss>1)hint('¡Qué golpe! '+loss+' puntos de fuerza.');
   else if(loss>(g.strength??ORE.power(g.tier))&&(g.L.bonus||g.L.largeGroup))hint('¡Golpe doble! '+(g.L.largeGroup?'Busca otro grupo de 4.':'Busca otra roca cercana.'));
@@ -186,12 +192,12 @@ async function hit(i,keyboard){
  }
  busy=false;
  if(g.over)return lab?labFinish():finishTurn();
- cue((g.L.rocket!=null||g.L.forge&&g.L.teach!=null)&&g.used===1);
+ cue((g.L.rocket!=null||g.L.teach!=null)&&g.used===1);
 }
 function loadBoard(){
  const g=game;
  resize.disconnect();
- show(g.L.haul?'haul':'mine',`${header(lab?'Prueba de picos':'Galería '+(g.index+1),!lab)}
+ show(g.L.crystal||g.L.eclipse?'moonMine':g.L.haul?'haul':'mine',`${header(lab?'Prueba de picos':'Galería '+(g.index+1),!lab)}
  <div class="play ${g.L.forge?'deep ':''}${lab?'lab':'level'}">
  <section class="info">
   <h1>${g.L.title}</h1>
@@ -203,6 +209,8 @@ function loadBoard(){
   <div id="hint"></div>
   ${lab?mainButton('retry',icon('i-again')+' Repetir la veta','quiet'):''}
  </div></div>`);
+ if(g.L.crystal)anticipate('elia');
+ if(g.L.eclipse)anticipate('umbral');
  if(g.L.rail)Q('#sky').className='journey stop'+g.L.station;
  if(!lab&&g.index===firstForge-1)anticipate('abandono');
  if(!lab&&g.index===workshop&&S.stars)anticipate('hierro');
@@ -236,7 +244,7 @@ function labFinish(){
  on('#nextTool',()=>practice((t+1)%4));on('#repeat',()=>practice(t));
 }
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
- if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+ if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 if(lab)practice(0);else boot();

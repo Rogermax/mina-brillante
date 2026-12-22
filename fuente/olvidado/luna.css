@@ -1,0 +1,55 @@
+body[data-scene=crater] #sky,body[data-scene=portal] #sky,body[data-scene=astronomer] #sky{
+ background:radial-gradient(ellipse at 60% 25%,#3b4058,#151d37 55%,#090f20)}
+.land.crater .landscape{background-image:url('@@olvidado/arte/crater.webp');background-position:49% 53%}
+.land.portal .landscape{background-image:url('@@olvidado/arte/umbral.webp');background-position:50% 45%}
+.land.astronomer .landscape{background-image:url('@@olvidado/arte/elia.webp');background-position:50% 29%}
+body[data-scene=moonMine] #sky{background:linear-gradient(#0b102b8c,#101734ad 35%,#070e29e8),url('@@olvidado/arte/crater.webp') 50% 44%/cover}
+body[data-scene=skyChart] #sky{background:linear-gradient(#101626ae,#0b0a1fc2 44%,#060d20f7),url('@@valle/arte/camara.webp') 50% 42%/cover}
+body[data-scene=moonMine] .tray,.chart .tray{background:linear-gradient(147deg,#878bdf,#ebf6ff 20%,#595685,#b9bbff 59%,#7b819e 87%,#f1ffff);
+ box-shadow:0 0 0 2px #1f2749,0 8px 32px #000b,0 0 0 5px #b29dda48}
+body[data-scene=moonMine] .gauge i{background:linear-gradient(#f7f9ff,#b6aefd,#82ceee)}
+body[data-scene=moonMine] .square:has(.moonGem){background:radial-gradient(ellipse,#333c67,#0e1327);box-shadow:inset 0 0 0 1.5px #b8916160}
+#board.guided .square:has(.moonGem){filter:brightness(.97)}
+.square>.piece.moonGem{width:100%;height:100%;top:0;left:0}
+.square>.piece.star{filter:drop-shadow(0 0 5px #efb159)}
+.tokenSky .icon{width:clamp(40px,7dvh,91px);height:auto;aspect-ratio:1;filter:drop-shadow(0 0 12px #fbcb6357)}
+.tool.t4{filter:drop-shadow(0 0 6px #d299ff83)}
+.seals{display:flex;justify-content:center;align-items:center;width:min(100%,375px);gap:4%;height:clamp(42px,8.5dvh,85px)}
+.seal{color:#8095b2;width:20%;height:100%;opacity:.45}
+.seal.lit{color:#fff3ae;filter:drop-shadow(0 0 6px #ffdb6740);opacity:1}
+.seals .tool{width:27%;height:120%}
+.starField{position:relative;width:100%;height:100%;isolation:isolate;border-radius:4%;
+ background:radial-gradient(ellipse at 30% 0%,#324968b5,transparent 65%),
+ radial-gradient(ellipse at 75% 100%,#563768b5,transparent 65%),#0a142f;box-shadow:inset 0 0 0 2px #070d21}
+.starField:before{content:'';position:absolute;inset:0;opacity:.5;border-radius:inherit;
+ background-image:radial-gradient(1.3px at 10% 27%,#fce5a2,transparent),radial-gradient(1.6px at 42% 73%,#e0e0ff,transparent),
+ radial-gradient(1.6px at 87% 68%,#fce6ec,transparent),radial-gradient(1px at 36% 30%,#c7fdff,transparent);
+ background-size:67px 71px,103px 61px,77px 93px,47px 49px}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.skyLine{filter:drop-shadow(0 0 2px #ffc55e)}
+.skyDot{position:absolute;translate:-50% -50%;width:calc(95% / var(--cells));aspect-ratio:1;min-width:40px;min-height:40px;display:grid;place-items:center;
+ color:#bcd8ff;border-radius:50%;background:radial-gradient(closest-side,#142039 22%,#202e5196 63%,transparent 99%)}
+.skyDot .icon{width:58%;height:58%;filter:drop-shadow(0 1px 5px #6187f398)}
+.skyDot.sun .icon,.skyDot.moon .icon{width:75%;height:75%}
+.skyDot.near:after,.skyDot.now:after,.skyDot.litTip:after{content:'';position:absolute;inset:10%;border-radius:50%;border:2px solid #9cceff}
+.skyDot.done{color:#ffd46e}
+.skyDot.done .icon{filter:drop-shadow(0 0 6px #ffe7958a)}
+.skyDot.now:after{border-color:#ffbe50;box-shadow:inset 0 0 13px #faab506b}
+.skyDot.litTip:after,#undoStar.litTip{border-color:#fff1b0;box-shadow:0 0 0 2px #faaf42,0 0 15px #ffd17a99;animation:mark 1.35s ease-in-out infinite alternate}
+.finished .skyLine{stroke:#fff8bc;stroke-width:2}
+.finished .skyDot.done .icon{filter:drop-shadow(0 0 9px #fff3b1);color:#fff0a5}
+#chartCount{font-variant-numeric:tabular-nums}
+.chart .pair{justify-content:center;max-width:400px}
+.chart button.secondary{padding:10px 6px;font-size:1em}
+.chart button:disabled{opacity:.52}
+@media(min-aspect-ratio:6/5) and (max-height:405px){
+ .tale:has(.seals,.tokenSky) .eyebrow{display:none}
+ .tale:has(.seals,.tokenSky) .page{gap:4px}
+ .seals{height:36px}
+ .chart .pair{gap:6px}
+ .chart button.secondary{font-size:.93em}
+}
+@media(max-height:575px) and (max-aspect-ratio:6/5){
+ .play.level.chart{gap:8px}
+ .chart .under{gap:5px}
+}

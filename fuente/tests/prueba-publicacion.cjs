@@ -71,7 +71,7 @@ const server=http.createServer((req,res)=>{
   await p.goto(url+'?probar=tren');await tap('#start');
   assert.equal(await ev(()=>game.index),18);
   await ev(async()=>{
-   for(const name of ['tomas','hierro','abandono','aserradero','cobre','jardin','aurora']){
+   for(const name of ['tomas','hierro','abandono','aserradero','cobre','jardin','aurora','elia','crater','umbral']){
     anticipate(name);await upcoming.decode();
     if(!upcoming.naturalWidth)throw Error(name);
    }
