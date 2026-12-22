@@ -112,7 +112,22 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    S.moon.count=4;home();test('lunarForge');
    S.tier=4;home();test('steel');mine(endMoon);test('wall');game.over=game.win=true;game.used=3;
    finishTurn();test('opened');close();home();test('portal');
-   S.moon=S.north=null;
+   S.lake=newLake();S.north.tools.starlight=true;
+   for(const stage of [0,1,2,3,4,5,6,7,8,2321]){
+    S.lake.built=stage;
+    for(const step of [0,3,4]){
+     S.lake.step=step;home();test('house'+stage+'-'+step);
+    }
+   }
+   gallery();Q('#lakeGallery').click();test('seals');close();
+   S.lake.built=5;S.lake.trial=true;home();test('boost');
+   for(const serial of [0,1,2,3,4,7,15,19]){
+    S.lake.built=yearOf(serial);S.lake.step=serial%4;
+    S.lake.trial=false;delete S.lake.plan;
+    goLake();test('lake'+serial);game=forest=chartGame=null;
+    S.lake.step++;lakePrize();test('prize'+serial);close();
+   }
+   S.lake=S.moon=S.north=null;
    return errors;
   });
   if(all.length)errors.push([w,h,largeType,all.slice(0,3)]);

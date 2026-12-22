@@ -54,6 +54,7 @@ const newMoon=()=>({count:0,line:[],gift:false});
 function previewMoon(){
  previewRail();
  S.tier=3;S.north.secret=true;
+ if(lakePreviews.includes(chapterPreview))return previewLake();
  if(chapterPreview==='crater')return;
  const m=S.moon=newMoon();
  if(chapterPreview==='carta')S.done=atlas[0].end;
@@ -152,7 +153,9 @@ function eclipseWon(){
  on('#continue',home);
 }
 function portalHome(more){
- story({kind:'portal',kicker:'Capítulo V completado',title:'El portal',
-  words:'La vía conduce a otro valle. Puedes volver a tus galerías con el pico de acero lunar.',
-  action:'Volver a jugar',start:gallery});
+ if(S.lake)return lakeHome(more);
+ anticipate('ruinas');
+ story({...more,kind:'portal',kicker:'Capítulo V completado',title:'El portal',
+  words:'Tras el portal hay una casa abandonada a orillas de un lago. Podría ser tu refugio.',
+  action:'Cruzar el portal',start:settle});
 }

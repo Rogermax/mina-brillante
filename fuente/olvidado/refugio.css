@@ -1,0 +1,56 @@
+body[data-scene=refuge] #sky{background:radial-gradient(ellipse at 68% 28%,#66475a,#1e3046 53%,#101728 87%)}
+.land.refuge{container-type:size}
+.land.refuge .landscape{position:absolute;left:50%;top:var(--focus);translate:-50% calc(-1 * var(--focus));
+ --focus:52%;width:max(100cqw,150cqh);height:max(66.67cqw,100cqh);
+ background:url('@@olvidado/arte/ruinas.webp') center/100% 100%}
+.land.refuge .landscape:has(.stage0){--focus:93%}
+.land.refuge .landscape:has(.stage1){--focus:70%}
+.land.refuge .landscape:has(.stage3,.stage4){--focus:0%}
+.land.refuge .landscape>.restoration{position:absolute;display:block;inset:0}
+.restoration>div{position:absolute;inset:0;opacity:0;transition:opacity 1.15s ease;
+ background:url('@@olvidado/arte/refugio.webp') center/100% 100%}
+.restoration>div.made{opacity:1}
+.restoration .pier{clip-path:polygon(36% 100%,40% 74%,43% 68%,57% 68%,58% 74%,61% 74%,63% 72%,72% 74%,79% 77%,76% 90%,64% 89%,65% 100%)}
+.restoration .flowers{clip-path:polygon(0 56%,17% 49%,23% 55%,43% 55%,44% 64%,56% 64%,57% 55%,77% 55%,83% 49%,100% 53%,100% 71%,0 74%)}
+.restoration .house{clip-path:polygon(0 0,40% 0,40% 24%,46% 33%,50% 27%,54% 33%,60% 24%,60% 0,100% 0,100% 100%,0 100%)}
+.restoration .dome{clip-path:polygon(37% 0,63% 0,63% 32%,50% 38%,38% 32%)}
+.stage4 .dome{clip-path:none}
+.firelight,.nova{position:absolute;display:block;pointer-events:none;opacity:0}
+.firelight{width:24%;height:34%;top:33%;left:38%;background:radial-gradient(ellipse,#ffb53b63,transparent 70%);mix-blend-mode:screen}
+.made.house~.firelight{animation:light 2.8s ease-in-out infinite alternate}
+.nova{width:5%;height:7.5%;left:47.5%;top:.3%;border-radius:50%;
+ background:radial-gradient(closest-side,#fff,#fffbc778,transparent);mix-blend-mode:screen}
+.stage4 .nova{animation:light 1.6s ease-in-out infinite alternate}
+.stage4 .nova.made{animation:lakeFlash 1.8s ease-out}
+@keyframes lakeFlash{0%{scale:1;opacity:.5}46%{scale:23;opacity:1}100%{scale:1;opacity:.7}}
+.rune .icon{width:1.75em;height:1.75em}
+.rune{gap:4px}
+#lakeGallery{flex:.65}
+@media(min-aspect-ratio:6/5) and (max-height:430px){
+ .tale:has(.refuge) .page{gap:4px}
+ .tale:has(.refuge) .eyebrow{display:none}
+}
+
+.workSite{position:absolute;width:14%;height:4%;left:43%;top:45%}
+.stage0 .workSite{top:79%}
+.stage1 .workSite{top:61%;left:55%}
+.stage3 .workSite{top:14%}
+/* Dos láminas de cuatro destinos. El recorte siempre se calcula sobre
+   las proporciones de una sola vista, en la postal, la partida y el valle. */
+body[data-scene~=shore] #sky{background:radial-gradient(ellipse at 60% 20%,#49526a,#1a3140 50%,#081326)}
+.shore{position:relative;overflow:hidden;container-type:size;--col:1.75%;--row:1.75%;--x:50%;--y:45%;--art:url('@@olvidado/arte/islas.webp')}
+.island4,.island5,.island6,.island7{--art:url('@@olvidado/arte/costas.webp')}
+.island1,.island3,.island5,.island7{--col:98.25%}
+.island2,.island3,.island6,.island7{--row:98.25%}
+.island1,.island3,.island4,.island5,.island7{--y:30%}
+.island5{--x:72%}
+.island7{--x:67%}
+body #sky.shore{position:absolute;background:#0e1929}
+.shore .landscape,#sky.shore:before,.postcard:before{content:'';position:absolute;
+ left:var(--x);top:var(--y);translate:calc(-1 * var(--x)) calc(-1 * var(--y));
+ width:max(100cqw,150cqh);height:max(66.67cqw,100cqh);
+ background:var(--art) var(--col) var(--row)/204% 204%}
+#sky.shore:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#071222d9,#0a142886 43%,#061524ef)}
+.postcard{width:100%;height:min(24dvh,204px);flex:none;border-radius:12px;box-shadow:0 0 0 1px #e4be84ad}
+@media(max-height:575px){.postcard{display:none}}
+@media(prefers-reduced-motion:reduce){.restoration i{animation:none!important}}

@@ -12,10 +12,10 @@ def data(name):
 def generate():
     fonts=read('../android/fonts.css')
     fonts='\n'.join(f for f in re.findall(r'@font-face\s*{[^}]+}',fonts) if 'Atkinson' in f)
-    markup=read("base.html").replace("/*FUENTES*/",fonts).replace("/*CSS*/",read('valle.css')+read('historia.css')+read('oficios.css')+read('norte.css')+read('tren.css')+read('luna.css'))
+    markup=read("base.html").replace("/*FUENTES*/",fonts).replace("/*CSS*/",read('valle.css')+read('historia.css')+read('oficios.css')+read('norte.css')+read('tren.css')+read('luna.css')+read('refugio.css'))
     svg=''.join(gemas())+''.join(colecciones())+read('oficios.svg')+read('luna.svg')
     code=read('../engine.js').split('// ENGINE END')[0]+'\n'
-    code+='\n'.join(read(path) for path in ('reglas.js','efectos.js','aventura.js','fragua.js','bosque.js','guardian.js','norte.js','maestros.js','tren.js','crater.js','cartas.js','pantalla.js'))
+    code+='\n'.join(read(path) for path in ('reglas.js','efectos.js','aventura.js','fragua.js','bosque.js','guardian.js','norte.js','maestros.js','tren.js','crater.js','cartas.js','rutas.js','refugio.js','pantalla.js'))
     markup=markup.replace('<!--ARTE-->',svg).replace('/*JUEGO*/',code)
     assets=sorted(set(re.findall(r'@@([a-z0-9_./-]+\.webp)',markup)))
     # Una sola copia por paisaje, también en el HTML portátil.

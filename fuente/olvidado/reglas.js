@@ -39,6 +39,7 @@ const ORE=(()=>{
   }
   if(G.L.sample!=null){hit(G.L.sample,energy);return}
   if(G.L.largeGroup&&group.length>=4)energy*=2;
+  if(G.L.rune!=null&&G.L.rune===G.strikeColor)energy*=3;
   if(!G.L.lab&&G.L.bonus&&adjacent.size)energy*=2;
   const pool=rocks(G);
   const gap=i=>Math.min(...group.map(j=>distance(G,i,j)));
@@ -58,6 +59,7 @@ const ORE=(()=>{
    i=!G.used&&part.includes(G.L.teach)?G.L.teach:Math.min(...part);
   }
   const boost=G.L.guard&&G.cells[i]?.k==='p';
+  if(G.L.rune!=null)G.strikeColor=G.cells[i]?.c;
   const frames=MINA.tap(G,i,strike);
   if(frames&&boost&&!G.win)MINA.addMoves(G,2);
   return frames;
@@ -98,7 +100,7 @@ const ORE=(()=>{
   for(const c of MINA.candidates(G)){
    const g=c.grp||[c.i];
    const near=rocks(G).some(i=>g.some(j=>distance(G,i,j)===1));
-   const score=G.L.crystal?veinValue(G,c):G.L.parcel!=null?parcelValue(G,c):G.L.haul?descent(G,c):c.p?35:g.length+(near&&G.L.bonus?15:0)+(G.goal.g[G.cells[c.i].c]>0?10:0);
+   const score=G.L.rune!=null?(c.p?4:(G.cells[c.i].c===G.L.rune?30:0)+g.length):G.L.crystal?veinValue(G,c):G.L.parcel!=null?parcelValue(G,c):G.L.haul?descent(G,c):c.p?35:g.length+(near&&G.L.bonus?15:0)+(G.goal.g[G.cells[c.i].c]>0?10:0);
    if(score>max){best=g;max=score}
   }
   return best||[];

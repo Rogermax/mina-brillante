@@ -28,7 +28,7 @@ let S=null,lastSave=null,volatile=false;
 // Enlaces para revisar un momento concreto sin leer ni modificar el
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
- if(['hierro','oficios','tren','diamante',...moonPreviews].includes(chapterPreview))return previewNorth();
+ if(['hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews].includes(chapterPreview))return previewNorth();
  const wins=chapterPreview==='taller'?workshop:chapterPreview==='guardian'?gate:workshop+1;
  S.done=wins;
  for(let i=0;i<wins;i++){
@@ -57,6 +57,7 @@ function boot(){
  document.body.classList.toggle('large',large);
  if(S.active){
   const g=MINA.resume(S.active);
+  if(canResumeLake(g)){game=g;loadBoard();if(g.over)finishTurn();return}
   if(g&&chapters[g.index]&&g.index<=S.done&&g.tier===S.tier){
    game=g;game.L={...game.L,...chapters[g.index]};
    loadBoard();if(g.over)finishTurn();return;
@@ -84,6 +85,7 @@ function clearTurn(){game=null;S.active=null;writeSave()}
 const pickName=()=>S.tier===4?'Pico de acero lunar':S.tier===3?'Pico de diamante':S.north?.tools.forge?'Pico de trueno':'Pico de '+ORE.tools[S.tier].toLowerCase();
 const axeName=()=>S.north?.tools.wood?'Hacha gemela':'Hacha de Inés';
 function levelIntro(){
+ if(game.L.rune!=null)return `<div class="held rune">${icon('cielo-g'+game.L.rune)} ${ORE.gems[game.L.rune]} · Golpe triple</div>`;
  return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>${pickName()}</span></div>`;
 }
 function mine(i){
@@ -98,8 +100,11 @@ function leaveLevel(){
  if(busy||dialog.open||!game)return;
  if(!game.used){game=null;home();return}
  const resume=()=>{close();cue()};
- sheet('¿Volver al valle?',`<p>Al volver empezarás esta galería desde el principio. Conservas tus materiales.</p>
- ${mainButton('stay','Seguir jugando')}${mainButton('leave','Volver al valle','quiet')}`,resume);
+ const out=game.L.expedition?'Salir del encargo':'Volver al valle';
+ const body=game.L.expedition?'El encargo empezará de nuevo. Conservas lo que ya has ganado.':
+  'Al volver empezarás esta galería desde el principio. Conservas tus materiales.';
+ sheet('¿'+out+'?',`<p>${body}</p>
+ ${mainButton('stay','Seguir jugando')}${mainButton('leave',out,'quiet')}`,resume);
  on('#stay',resume);on('#leave',()=>{clearTurn();home()});
 }
 function mats(stone,coins,plus=false){
@@ -115,18 +120,22 @@ function replay(i,previous,used){
   ${mainButton('continue','Volver al valle')}${mainButton('retry','Repetir','quiet')}`,home);
  on('#continue',home);on('#retry',()=>mine(i));
 }
-function retryMine(){const i=game.index;clearTurn();mine(i)}
+function retryMine(){
+ const {index,L}=game;clearTurn();
+ if(L.expedition)goLake(L.serial);else mine(index);
+}
 function missed(){
  if(game.L.guard&&S.tier<2)return suggestIron();
  if(!game.helped)return askHelp();
  const back=()=>{clearTurn();home()};
  sheet('Queda poco',`<p>${game.L.tip}</p>${mainButton('retry','Volver a intentar')}
- ${mainButton('leave','Volver al valle','quiet')}`,back);
+ ${mainButton('leave',game.L.expedition?'Salir del encargo':'Volver al valle','quiet')}`,back);
  on('#retry',retryMine);on('#leave',back);
 }
 function finishTurn(){
  if(!game?.over)return;
  if(!game.win)return missed();
+ if(game.L.expedition)return lakeWon();
  const {index:i,used,L}=game;
  if(i===workshop&&S.stars&&S.tier>=2&&!S.north)return findMine(used);
  if(i===workshop&&S.tier===3&&!S.north?.secret)return findVault(used);
@@ -152,7 +161,7 @@ function finishTurn(){
 }
 function view(kind){
  return `<div class="land ${kind} ${!S.done?'arrival':S.done<=workshop?'workshop':''}" aria-hidden="true"><div class="landscape ${S.stars?'stars':''} ${S.restored?'lit':''} ${S.bridge?'crossed':''}">
-  <div class="tower"></div><div class="mill"></div><div class="span"></div><i class="glow"></i>${kind==='sawmill'?millView():''}
+  <div class="tower"></div><div class="mill"></div><div class="span"></div><i class="glow"></i>${kind==='sawmill'?millView():kind==='refuge'?lakeView():''}
  </div></div>`;
 }
 function story({kind='valley',kicker,title,words='',extra='',action,start,other='',alt}){
@@ -171,20 +180,22 @@ function story({kind='valley',kicker,title,words='',extra='',action,start,other=
  on('#start',()=>{if(!busy)start()});on('#more',()=>{if(!busy)alt()});live(title);
 }
 function gallery(){
- let wood=false,i=S.done-1;
+ let wood=false,island=false,i=S.done-1;
+ const seals=S.lake&&lakeRank();
  function choose(){
-  const last=wood?S.grove-1:S.done-1;
+  const last=island?seals-1:wood?S.grove-1:S.done-1;
   sheet('Volver a jugar',`${S.grove?`<div class="selection">
-   ${mainButton('toMine','Mina',!wood?'primary':'secondary')}${mainButton('toGrove','Arboleda',wood?'primary':'secondary')}
-   </div>`:''}
-  <p class="repeatText">${wood?axeName():pickName()} · Premio recogido</p>
+   ${mainButton('toMine','Mina',!wood&&!island?'primary':'secondary')}${mainButton('toGrove','Arboleda',wood?'primary':'secondary')}
+   ${seals?mainButton('lakeGallery','Lago',island?'primary':'secondary'):''}</div>`:''}
+  <p class="repeatText">${island?'Acero lunar de grado '+seals:(wood?axeName():pickName())+' · Premio recogido'}</p>
   <div class="pager">
    <button id="prev" class="round" aria-label="Anterior" ${i===0?'disabled':''}>${icon('i-back')}</button>
-   <b>${i+1} · ${wood?groveAt(i).name:chapters[i].title}</b>
+   <b>${i+1} · ${island?lakes[i%lakes.length]:wood?groveAt(i).name:chapters[i].title}</b>
    <button id="next" class="round" aria-label="Siguiente" ${i===last?'disabled':''}>${icon('i-back')}</button>
   </div>${mainButton('again','Jugar de nuevo')}${mainButton('cancel','Volver','quiet')}`,close);
-  on('#again',()=>wood?enterWood(i):mine(i));on('#cancel',close);
-  on('#toMine',()=>{wood=false;i=S.done-1;choose()});on('#toGrove',()=>{wood=true;i=S.grove-1;choose()});
+  on('#lakeGallery',()=>{wood=false;island=true;i=seals-1;choose()});
+  on('#again',()=>island?goLake(sealIndex(i+1)):wood?enterWood(i):mine(i));on('#cancel',close);
+  on('#toMine',()=>{island=false;wood=false;i=S.done-1;choose()});on('#toGrove',()=>{island=false;wood=true;i=S.grove-1;choose()});
   on('#prev',()=>{i--;choose()});on('#next',()=>{i++;choose()});
  }
  choose();

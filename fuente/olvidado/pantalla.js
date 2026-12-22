@@ -1,7 +1,7 @@
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
 const previewParam=params.get('probar');
-const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews].includes(previewParam)?previewParam:null;
+const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -147,7 +147,8 @@ function guide(){
  if(g.L.first&&!g.used)return 'Toca uno de los dos rubíes con luz.';
  if(g.L.first&&g.used===1)return '¡Bien! Toca otro grupo de dos o más.';
  if(g.index===workshop&&g.tier===3)return '¡Prueba tu pico de diamante!';
- if(g.index===workshop&&g.tier>1)return '¡Ahora tienes un pico de hierro!';
+ if(g.index===workshop&&g.tier===4)return '¡Ahora tienes un pico de acero lunar!';
+ if(g.index===workshop&&g.tier===2)return '¡Ahora tienes un pico de hierro!';
  return g.L.tip||'Toca dos o más gemas iguales juntas.';
 }
 async function hit(i,keyboard){
@@ -184,6 +185,7 @@ async function hit(i,keyboard){
   const loss=old-ORE.remaining(g);
   if(g.L.crystal&&!loss&&!g.cells.some(c=>c?.k==='p'))hint('Acércate a una luna para romperla.');
   else if(g.L.haul&&frames.some(f=>f.fx?.type==='gold'))hint('¡Lingote recogido!');
+  else if(g.L.rune!=null&&c.c===g.L.rune)hint('¡Golpe triple! Busca otro grupo igual.');
   else if(g.L.guard&&c.k==='p')hint('¡Ganas 2 jugadas!');
   else if(g.L.lab&&loss>1)hint('¡Qué golpe! '+loss+' puntos de fuerza.');
   else if(loss>(g.strength??ORE.power(g.tier))&&(g.L.bonus||g.L.largeGroup))hint('¡Golpe doble! '+(g.L.largeGroup?'Busca otro grupo de 4.':'Busca otra roca cercana.'));
@@ -197,7 +199,7 @@ async function hit(i,keyboard){
 function loadBoard(){
  const g=game;
  resize.disconnect();
- show(g.L.crystal||g.L.eclipse?'moonMine':g.L.haul?'haul':'mine',`${header(lab?'Prueba de picos':'Galería '+(g.index+1),!lab)}
+ show(g.L.crystal||g.L.eclipse?'moonMine':g.L.haul?'haul':'mine',`${header(lab?'Prueba de picos':g.L.expedition?'Encargo '+(g.L.serial+1):'Galería '+(g.index+1),!lab)}
  <div class="play ${g.L.forge?'deep ':''}${lab?'lab':'level'}">
  <section class="info">
   <h1>${g.L.title}</h1>
@@ -209,9 +211,11 @@ function loadBoard(){
   <div id="hint"></div>
   ${lab?mainButton('retry',icon('i-again')+' Repetir la veta','quiet'):''}
  </div></div>`);
- if(g.L.crystal)anticipate('elia');
+ if(g.L.expedition)anticipate('refugio');
+ else if(g.L.crystal)anticipate('elia');
  if(g.L.eclipse)anticipate('umbral');
- if(g.L.rail)Q('#sky').className='journey stop'+g.L.station;
+ if(g.L.expedition&&yearOf(g.L.serial)>=works.length)Q('#sky').className=shore(yearOf(g.L.serial)-works.length);
+ else if(g.L.rail&&!g.L.expedition)Q('#sky').className='journey stop'+g.L.station;
  if(!lab&&g.index===firstForge-1)anticipate('abandono');
  if(!lab&&g.index===workshop&&S.stars)anticipate('hierro');
  if(!lab&&g.index===workshop-1)anticipate('ines');

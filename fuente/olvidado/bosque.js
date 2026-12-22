@@ -92,9 +92,13 @@ function enterWood(index=S.grove){
  const twin=!!S.north?.tools.wood;
  if(!S.axe||!groveAt(index)||index>S.grove||!twin&&index>=groves.length)return;
  const taken=index===S.grove?S.cut.slice():[];
- const b=forest={...groveAt(index),index,taken,twin};
+ showWood({...groveAt(index),index,taken,twin});
+}
+function showWood(b){
+ forest=b;
+ const {index,taken,twin}=b;
  resize.disconnect();
- show('forest',`${header('Arboleda · '+(index+1),true)}
+ show('forest',`${header(b.expedition?'Arboleda del lago':'Arboleda · '+(index+1),true)}
  <div class="play level">
   <section class="info"><h1>${b.name}</h1>
    <div class="held">${tool(twin?2:1,true)}<span>${axeName()}</span></div>
@@ -128,7 +132,8 @@ async function chop(b,i){
  const group=chainCut(b,i),north=b.index>=groves.length;
  b.taken.push(...group);
  const last=b.taken.length===b.logs.length,fresh=b.index===S.grove;
- if(fresh){
+ if(b.expedition)lakeWood(b.taken,last);
+ else if(fresh){
   if(last){S.grove++;S.wood++;S.cut=[];if(north)S.coins+=2}else S.cut=b.taken.slice();
   writeSave();
  }
@@ -150,9 +155,9 @@ async function chop(b,i){
  await sleep(motion()?410:group.length>1?500:180);
  group.forEach(pos=>timber(pos).remove());
  if(!last){busy=false;if(group.length===1)hint(forestGuide(b));woodCue(b);return}
- chord();hint(!fresh?'¡Claro despejado!':north?'¡Una viga para el canal!':'¡Una viga para el puente!');
+ chord();hint(b.expedition?'¡Madera para el refugio!':!fresh?'¡Claro despejado!':north?'¡Una viga para el canal!':'¡Una viga para el puente!');
  await sleep(1230);busy=false;forest=null;
- if(fresh&&north)timberWon();else endWood(fresh);
+ if(b.expedition)lakePrize();else if(fresh&&north)timberWon();else endWood(fresh);
 }
 function beams(){
  return `<div class="stack" aria-label="${S.wood} vigas de ${groves.length}">
