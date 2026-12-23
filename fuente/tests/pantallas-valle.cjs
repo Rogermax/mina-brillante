@@ -22,7 +22,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    const test=(label)=>{
     fit();const rect=s=>Q(s)?.getBoundingClientRect();
     const errs=[];
-    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.lamps','.optic','.collection','.pages','.found','.summary','#journal','.mosaic','.challenge','#photoCount','#direction','#colShot','#rowShot','.chart .pair','#chartCount']){
+    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.lamps','.optic','.collection','.pages','.found','.summary','#hideGame','#wanted','#cover','#inviteHide','#journal','.mosaic','.challenge','#photoCount','#direction','#colShot','#rowShot','.chart .pair','#chartCount']){
      const el=Q(s);if(!el)continue;
      const r=rect(s);if(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1||el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2)errs.push([s,Math.round(r.top),Math.round(r.bottom),el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]);
     }
@@ -167,6 +167,20 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    albumHome();test('album8');displayPhoto(0);test('card');
    displayPhoto(2,true);test('bug');delete S.album;
    S.lake=S.moon=S.north=null;
+   for(const count of [4,6,8]){
+    S.done=count===8?67:count===6?52:18;S.lake=count===8?{...newLake(),built:12}:null;
+    game=null;S.album={pages:[],spent:0,drafts:{}};albumHome();test('open'+count);
+    startHide();test('remember'+count);
+    const top=rect=>Math.round(Q(rect).getBoundingClientRect().top),start=['.tray','#cover'].map(top);
+    const r=hiding.r;
+    r.peek=false;r.cards=Array.from({length:count},(_,i)=>i);r.targets[0]=0;
+    paintHide();test('search'+count);
+    r.peek=r.review=true;paintHide();test('review'+count);r.peek=false;
+    hiding.won=true;paintHide();test('claimed'+count);
+    if(start.some((y,i)=>Math.abs(y-top(['.tray','#cover'][i]))>1))errors.push(['salto',count,start,['.tray','#cover'].map(top)]);
+    hiding=null;
+   }
+   S.lake=null;delete S.album;
    return errors;
   });
   if(all.length)errors.push([w,h,largeType,all.slice(0,3)]);

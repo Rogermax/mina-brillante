@@ -67,6 +67,7 @@ function boot(){
   S.active=null;
  }
  if(chapterPreview==='album')return albumHome();
+ if(hidePreviews.includes(chapterPreview)||S.album?.hide?.open&&canHide())return startHide();
  if(S.album?.open!=null&&discovered(S.album.open))return startPage(S.album.open);
  home();
 }

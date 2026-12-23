@@ -883,6 +883,54 @@ body[data-scene=album] #sky{
  .status:has(.waitingBug) .metric{gap:3px}
  .waitingBug{width:1.24em;height:1.24em;margin-right:2px}
 }
+body[data-scene=hiding] #sky{
+ background:radial-gradient(ellipse at 50% 32%,#0d34403d,#041728ed 94%),linear-gradient(180deg,#06112c99,#0a172ca3),var(--img-arboleda) center/cover}
+#hideGame{max-width:390px;align-self:center;gap:7px;min-height:44px;padding:5px;font-size:1em}
+#hideGame .icon{width:1.75em;height:1.75em}
+.tracker .tray{padding:clamp(4px,1.3vmin,9px);border-radius:5%;background:#102a31c9;box-shadow:0 6px 26px #0008,inset 0 0 0 2px #c0995c}
+.wild{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:2%;height:100%}
+.wild.deck4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.den,.flip,.night,.trackFace{border-radius:10%}
+.den{position:relative;min-width:0;min-height:0;isolation:isolate;perspective:650px;container-type:size}
+.den:disabled{opacity:1;cursor:default}
+.flip,.night,.trackFace,.den .print{position:absolute;inset:0;pointer-events:none}
+.flip{box-shadow:0 2px 6px #0008;transform:rotateY(0);transform-style:preserve-3d}
+.trackFace,.night{overflow:hidden;backface-visibility:hidden}
+.den .print{top:0;left:50%;width:max(100cqw,100cqh);aspect-ratio:1;transform:translateX(-50%)}
+.trackFace:after,.night:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 2px #dfbe82;border-radius:inherit}
+.night{display:grid;place-items:center;transform:rotateY(180deg);background:
+ repeating-linear-gradient(45deg,#d9e7ff09,#d9e7ff09 1px,transparent 1px,transparent 5px),
+ radial-gradient(circle,#20636b,#13344e 76%);color:#eac285}
+.night .icon{width:80%;height:80%}
+.den.covered .flip{transform:rotateY(180deg)}
+.den b,.den i{position:absolute;display:grid;place-items:center;width:1.52em;aspect-ratio:1;border:1.5px solid #e6c382;
+ background:#081927ed;color:#fff4d8;font:700 clamp(15px,15cqw,22px)/1 'Atkinson Hyperlegible',sans-serif;
+ border-radius:50%;top:5%;left:5%;box-shadow:0 2px 3px #0008;pointer-events:none}
+.den i{display:none;background:#105a48;border-color:#b3fad5;color:white;left:auto;right:5%}
+.den.tracked i{display:grid}
+.den.tracked{box-shadow:0 0 0 2px #adffd0,0 0 9px #88ecb599}
+.nest{display:grid;place-items:center;background:radial-gradient(#ffbd5845,transparent 70%)}
+.nest .icon{width:64%;height:auto;aspect-ratio:1}
+#wanted{height:clamp(42px,8dvh,68px);font-size:1.09em}
+#wanted .print,#wanted .icon{height:98%;width:auto;aspect-ratio:1}
+#wanted .print{border:2px solid #ebc582;border-radius:50%;box-shadow:0 2px 7px #0008}
+#wanted small{font-size:.79em;white-space:nowrap;color:var(--cream);padding-left:.54em;border-left:1px solid #f5d99288}
+#cover{max-width:390px;justify-self:center;min-height:52px;padding-block:6px;font-size:1.08em}
+@media (prefers-reduced-motion:no-preference){.den .flip{transition:transform .32s ease}}
+@media(max-height:600px),(max-width:350px){
+ #wanted{height:39px;font-size:.95em;gap:4px}
+ #cover{min-height:44px;font-size:.98em}
+}
+@media(max-height:500px) and (min-aspect-ratio:6/5){
+ #wanted{font-size:.87em;height:41px}
+ .tracker h1{font-size:1.25em}
+ .tracker #hint{font-size:.82em}
+ #hideGame{font-size:.91em;min-height:44px}
+}
+
+.den .tag{position:absolute;bottom:0;left:0;right:0;padding:19% 5% 7%;text-shadow:0 1px 3px #000;
+ background:linear-gradient(transparent,#071a29cc 47%,#041425fa);font-size:clamp(14px,calc(14cqw * var(--zoom)),1.09em);line-height:1.04;font-weight:700;color:#fff4d9}
+@container(max-height:94px){.den .tag{display:none}}
 </style>
 </head>
 <body>
@@ -1189,6 +1237,17 @@ body[data-scene=album] #sky{
   <path id="wingsLeft" d="M44 44Q14 2 6 23Q-2 42 39 48Q3 51 9 67Q20 81 44 44Z" fill="url(#wing)" stroke="#f8ffe9"/>
   <use href="#wingsLeft" transform="translate(100) scale(-1 1)"/>
   <path d="M39 54Q50 58 61 54" fill="none" stroke-width="3"/>
+ </g>
+</symbol>
+<symbol id="starRose" viewBox="0 0 100 100">
+ <g stroke="currentColor" fill="none" stroke-width="1">
+  <path d="M50 3 97 50 50 97 3 50Z M50 9 91 50 50 91 9 50Z"/>
+  <circle cx="50" cy="50" r="32"/><circle cx="50" cy="50" r="29" stroke-dasharray="1 3"/>
+  <path d="M50 13V87M13 50H87M24 24 76 76M24 76 76 24"/>
+  <path d="M50 13Q52 49 87 50Q52 51 50 87Q48 51 13 50Q48 49 50 13Z" fill="#dfbc76"/>
+  <circle cx="50" cy="50" r="8" fill="#153348"/>
+  <circle cx="50" cy="50" r="4" fill="currentColor"/>
+  <path d="m18 44 2 6-2 6-2-6zM82 44l2 6-2 6-2-6z" fill="#fff1ce"/>
  </g>
 </symbol>
 </defs></svg>
@@ -1924,6 +1983,7 @@ function boot(){
   S.active=null;
  }
  if(chapterPreview==='album')return albumHome();
+ if(hidePreviews.includes(chapterPreview)||S.album?.hide?.open&&canHide())return startHide();
  if(S.album?.open!=null&&discovered(S.album.open))return startPage(S.album.open);
  home();
 }
@@ -4157,7 +4217,10 @@ function book(){
  return {pages:Array.from({length:old},(_,i)=>i),spent:0,drafts:{}};
 }
 const keepBook=()=>S.album??=book();
-const lightsLeft=()=>book().pages.length-book().spent;
+function lightsLeft(){
+ const b=book();
+ return b.pages.length-b.spent+(b.spark?1:0);
+}
 function discovered(id){
  if(id<0||id>=views.length)return false;
  if(book().pages.includes(id))return true;
@@ -4175,12 +4238,12 @@ function collectPhoto(id){
  b.pages.push(id);return true;
 }
 function bookButton(){
- const fresh=availablePhotos().some(i=>!book().pages.includes(i));
- return `<button type="button" class="journal ${fresh?'fresh':''}" id="journal" aria-label="Mi álbum${fresh?', hay postales por montar':''}">
+ const fresh=canHide()||availablePhotos().some(i=>!book().pages.includes(i));
+ return `<button type="button" class="journal ${fresh?'fresh':''}" id="journal" aria-label="Mi álbum${fresh?', hay un reto disponible':''}">
   ${icon('fieldBook')} Álbum</button>`;
 }
 function offerPhoto(id){
- if(!discovered(id)||book().pages.includes(id))return;
+ if(!discovered(id)||book().pages.includes(id))return inviteHide();
  const next=Q('#continue').onclick;
  Q('#valley')?.remove();
  Q('#continue').insertAdjacentHTML('afterend',`<button class="found" id="found">
@@ -4202,7 +4265,9 @@ function albumHome(){
     <span class="caption">${open?title:label}</span>
    </button>`;
  }).join('');
- const text=availablePhotos().length>n?'Monta una postal y gana 2 jugadas de reserva.':
+ const left=(b.nextHide||0)-routeWins();
+ const text=!b.spark&&left>0?'El escondite vuelve en '+one(left,'victoria')+'.':
+  availablePhotos().length>n?'Monta una postal y gana 2 jugadas de reserva.':
   n===views.length?'¡Colección completa! Toca una postal para verla.':'Sigue jugando para encontrar más postales.';
  resize.disconnect();
  show('album',`${header('Mi álbum','Volver al valle')}
@@ -4210,15 +4275,15 @@ function albumHome(){
    <h1>Postales del valle</h1>
    <div class="summary"><span>${n} de ${views.length}</span><span>${icon('glowBug')}${one(count,'luciérnaga')}</span></div>
    <div class="pages">${prints}</div>
-   <p>${text}</p>
+   ${canHide()?mainButton('hideGame',icon('glowBug')+(b.hide?'Seguir el escondite':'Ganar una luciérnaga')):`<p>${text}</p>`}
   </section>`);
- on('#back',home);
+ on('#back',home);on('#hideGame',()=>startHide());
  for(const el of root.querySelectorAll('[data-postal]'))el.onclick=()=>{
   const id=+el.dataset.postal;
   if(b.pages.includes(id))displayPhoto(id);
   else startPage(id);
  };
- live('Mi álbum. '+n+' postales completas. '+text);
+ live('Mi álbum. '+n+' postales completas. '+(canHide()?'Puedes ganar una luciérnaga.':text));
 }
 function startPage(id,next){
  if(!discovered(id)||busy||mosaic||game)return;
@@ -4280,7 +4345,9 @@ function bugReady(g){
 }
 function spendLight(g){
  if(!g.over||g.win||g.moves!==0||!bugReady(g))return false;
- keepBook().spent++;g.savedByLight=true;MINA.addMoves(g,2);
+ const b=keepBook();
+ if(b.spark)delete b.spark;else b.spent++;
+ g.savedByLight=true;MINA.addMoves(g,2);
  return true;
 }
 async function flyLight(){
@@ -4299,9 +4366,141 @@ async function flyLight(){
  refreshMeter();await sleep(motion()?810:1400);
 }
 
+// El escondite guarda una sola luz extra, incluso sin postales montadas. Solo cuentan las galerías y los
+// encargos nuevos. Construir la obra tras el cuarto encargo no suma dos veces.
+const hidePreviews=['escondite','escondite6','escondite8'];
+const routeWins=()=>S.done+(S.lake?lakeIndex():0);
+function canHide(){
+ const b=book();
+ return !b.spark&&discovered(3)&&routeWins()>=(b.nextHide||0);
+}
+function inviteHide(){
+ if(!canHide()||!Q('#continue'))return;
+ // La invitación breve acompaña una victoria de cada cuatro. Entre
+ // invitaciones, la partida sigue disponible en el álbum.
+ if(S.lake?S.lake.step!==4:(S.done-19)%4!==0)return;
+ const next=Q('#continue').onclick;
+ Q('#continue').insertAdjacentHTML('afterend',`<button class="found" id="inviteHide">
+  ${picture(2)}<span><b>El escondite</b><span>Gana una luciérnaga</span></span>${icon('glowBug')}
+ </button>`);
+ on('#inviteHide',()=>startHide(next));
+}
+function deal(list){
+ const a=list.slice();
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+function newHide(){
+ const ids=availablePhotos(),trial=hidePreviews.indexOf(chapterPreview);
+ const n=trial<0?2*Math.floor(ids.length/2):4+trial*2;
+ const cards=deal(ids).slice(0,n);
+ return {cards,targets:deal(cards).slice(0,n/2-1),step:0,peek:true};
+}
+let hiding=null;
+function startHide(next){
+ if(game||hiding||mosaic||busy||!canHide())return;
+ const b=keepBook(),r=b.hide??=newHide();
+ if(r.open&&r.advance&&!next)next=home;
+ r.open=true;r.advance=!!next;writeSave();
+ const back=next?home:albumHome;
+ hiding={r,next:next||back,back,locked:false,won:false};
+ resize.disconnect();
+ const ring=r.cards.length===8;
+ show('hiding',`${header(next?'El valle':'Mi álbum',next?'Volver al valle':'Volver al álbum')}
+ <div class="play level tracker">
+  <section class="info"><h1></h1><div class="held" id="wanted"></div></section>
+  <div class="grid-space"><div class="tray">
+   <div class="wild deck${r.cards.length}" role="group" aria-label="Animales">
+    ${r.cards.map((id,i)=>`${ring&&i===4?'<span class="nest">'+icon('glowBug')+'</span>':''}
+    <button class="den" data-den="${i}">
+     <span class="flip" aria-hidden="true"><span class="trackFace">${picture(id)}<span class="tag">${views[id]}</span></span><span class="night">${icon('starRose')}</span></span>
+     <b>${i+1}</b><i aria-hidden="true">✓</i>
+    </button>`).join('')}
+   </div>
+  </div></div>
+  <section class="under"><div id="hint"></div>${mainButton('cover','Tapar las cartas')}</section>
+ </div>`);
+ on('#back',exitHide);
+ on('#cover',()=>{
+  if(!hiding||hiding.locked)return;
+  if(hiding.won){const go=hiding.next;hiding=null;go();return}
+  r.peek=!r.peek;r.review=r.peek;delete r.miss;
+  writeSave();paintHide();tone(r.peek?523:392,.2);
+ });
+ for(const el of root.querySelectorAll('.den'))el.onclick=()=>{
+  findAnimal(+el.dataset.den);
+ };
+ paintHide();fit();resize.observe(Q('.grid-space'));
+}
+function exitHide(){
+ if(!hiding||hiding.locked)return;
+ const {r,back}=hiding;
+ hiding=null;delete r.open;delete r.advance;writeSave();back();
+}
+function paintHide(){
+ const {r,won}=hiding;
+ const id=r.targets[r.step],target=Q('#wanted'),study=r.peek&&!r.review;
+ Q('h1').textContent=won?'¡Muy bien!':study?'El escondite':'¿Dónde está?';
+ target.innerHTML=won?icon('glowBug')+'¡Una luciérnaga!':study?
+  icon('glowBug')+'Gana una luciérnaga':picture(id)+views[id]+
+  (r.targets.length===1?'':`<small>${r.step+1} de ${r.targets.length}</small>`);
+ for(const el of root.querySelectorAll('.den')){
+  const i=+el.dataset.den,animal=r.cards[i],seen=r.targets.indexOf(animal);
+  const found=seen>=0&&seen<r.step,open=won||r.peek||found||i===r.miss;
+  el.classList.toggle('covered',!open);
+  el.classList.toggle('tracked',found);
+  el.setAttribute('aria-label','Carta '+(i+1)+(open?', '+views[animal]:', tapada')+
+   (found?', encontrada':''));
+  el.disabled=open;
+ }
+ const btn=Q('#cover');
+ btn.textContent=won?(r.advance?'Seguir jugando':'Volver al álbum'):r.peek?'Tapar las cartas':'Volver a mirar';
+ btn.className=won||r.peek?'primary':'secondary';
+ if(won)btn.removeAttribute('aria-expanded');else btn.setAttribute('aria-expanded',String(r.peek));
+ const message=won?'Dos jugadas más cuando te hagan falta.':
+  study?'Recuerda dónde está cada animal.':
+  r.peek?'Fíjate en su sitio y tapa las cartas.':
+  r.miss!=null?views[r.cards[r.miss]]+'. Sigue buscando.':'Toca la carta de este animal.';
+ hint(message);
+ if(!study&&!won)live('¿Dónde está? '+views[id]+'. '+message);
+}
+async function findAnimal(i){
+ const h=hiding;
+ if(!h||h.locked||h.won||h.r.peek)return;
+ const {r}=h,el=Q('[data-den="'+i+'"]');
+ if(!el||el.disabled)return;
+ // El error permanece a la vista hasta que el jugador elige otra carta.
+ if(r.cards[i]!==r.targets[r.step]){
+  r.miss=i;writeSave();paintHide();tone(330,.22);return;
+ }
+ if(r.miss!=null){
+  Q('[data-den="'+r.miss+'"]').classList.add('covered');
+  delete r.miss;
+ }
+ h.locked=true;
+ r.step++;
+ const b=keepBook();
+ h.won=r.step===r.targets.length;
+ // La recompensa y el cierre se guardan juntos antes de la animación.
+ if(h.won){b.spark=true;b.nextHide=routeWins()+4;delete b.hide}
+ writeSave();
+ el.classList.remove('covered');el.classList.add('tracked');
+ hint(h.won?'¡Lo has conseguido!':'¡Muy bien!');chord([523,659,784]);
+ await sleep(310);sparks(el,['#ffe3a2','#fff5dc','#87ffdd'],22);
+ await sleep(h.won?900:690);
+ paintHide();h.locked=false;
+ if(h.won){
+  chord([392,523,659,784,1047]);sparks(Q('#wanted'),['#ffed97','#a7fff5'],22);
+  Q('#cover').focus({preventScroll:true});
+ }
+}
+
 // Las cuatro obras y las expediciones se guardan aparte de las galerías.
 // 'step' llega a cuatro al ganar. La obra se entrega al tocar el botón.
-const lakePreviews=['album','refugio','muelle','lago','imbuir',...lightPreviews,...boatPreviews];
+const lakePreviews=['album',...hidePreviews,'refugio','muelle','lago','imbuir',...lightPreviews,...boatPreviews];
 const newLake=()=>({built:0,step:0,line:[],cut:[],trial:false,last:0});
 const lakeRank=()=>Math.max(0,S.lake.built-works.length);
 const lakeIndex=()=>S.lake.built*4+S.lake.step;
@@ -4310,7 +4509,7 @@ function previewLake(){
  S.tier=4;S.done=endMoon+1;S.north.tools.starlight=true;
  S.moon={count:atlas.length,line:[],gift:false};
  const n=S.lake=newLake();
- if(chapterPreview==='album'){
+ if(chapterPreview==='album'||hidePreviews.includes(chapterPreview)){
   n.built=12;n.light={count:1,gift:false};S.album={pages:[0,1,2],spent:2,drafts:{}};return;
  }
  if(boatPreviews.includes(chapterPreview))return boatPreview(n);
@@ -4440,7 +4639,7 @@ function lakePrize(){
   ${mainButton('continue',ready?atDock(n)?'Ir al astillero':docked(n)?'Volver al barco':'Volver al refugio':lakeTasks[nextLakeTask()])}
   ${ready?'':mainButton('valley',works[n.built]?'Volver al refugio':'Ver el destino','quiet')}`,home);
  on('#continue',()=>ready?home():goLake());on('#valley',home);
- if(ready&&(n.built===0||n.built===11))offerPhoto(n.built===0?6:7);
+ if(ready)offerPhoto(n.built===0?6:n.built===11?7:-1);
 }
 
 const params=new URLSearchParams(location.search);
@@ -4713,7 +4912,7 @@ function labFinish(){
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
  // Evitar que el navegador cierre también el diálogo que se abre al volver.
  e.preventDefault();
- if(mosaic)exitPhoto();else if(Q('.collection,.framed'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+ if(hiding)exitHide();else if(mosaic)exitPhoto();else if(Q('.collection,.framed'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 if(lab)practice(0);else boot();

@@ -11,7 +11,10 @@ function book(){
  return {pages:Array.from({length:old},(_,i)=>i),spent:0,drafts:{}};
 }
 const keepBook=()=>S.album??=book();
-const lightsLeft=()=>book().pages.length-book().spent;
+function lightsLeft(){
+ const b=book();
+ return b.pages.length-b.spent+(b.spark?1:0);
+}
 function discovered(id){
  if(id<0||id>=views.length)return false;
  if(book().pages.includes(id))return true;
@@ -29,12 +32,12 @@ function collectPhoto(id){
  b.pages.push(id);return true;
 }
 function bookButton(){
- const fresh=availablePhotos().some(i=>!book().pages.includes(i));
- return `<button type="button" class="journal ${fresh?'fresh':''}" id="journal" aria-label="Mi álbum${fresh?', hay postales por montar':''}">
+ const fresh=canHide()||availablePhotos().some(i=>!book().pages.includes(i));
+ return `<button type="button" class="journal ${fresh?'fresh':''}" id="journal" aria-label="Mi álbum${fresh?', hay un reto disponible':''}">
   ${icon('fieldBook')} Álbum</button>`;
 }
 function offerPhoto(id){
- if(!discovered(id)||book().pages.includes(id))return;
+ if(!discovered(id)||book().pages.includes(id))return inviteHide();
  const next=Q('#continue').onclick;
  Q('#valley')?.remove();
  Q('#continue').insertAdjacentHTML('afterend',`<button class="found" id="found">
@@ -56,7 +59,9 @@ function albumHome(){
     <span class="caption">${open?title:label}</span>
    </button>`;
  }).join('');
- const text=availablePhotos().length>n?'Monta una postal y gana 2 jugadas de reserva.':
+ const left=(b.nextHide||0)-routeWins();
+ const text=!b.spark&&left>0?'El escondite vuelve en '+one(left,'victoria')+'.':
+  availablePhotos().length>n?'Monta una postal y gana 2 jugadas de reserva.':
   n===views.length?'¡Colección completa! Toca una postal para verla.':'Sigue jugando para encontrar más postales.';
  resize.disconnect();
  show('album',`${header('Mi álbum','Volver al valle')}
@@ -64,15 +69,15 @@ function albumHome(){
    <h1>Postales del valle</h1>
    <div class="summary"><span>${n} de ${views.length}</span><span>${icon('glowBug')}${one(count,'luciérnaga')}</span></div>
    <div class="pages">${prints}</div>
-   <p>${text}</p>
+   ${canHide()?mainButton('hideGame',icon('glowBug')+(b.hide?'Seguir el escondite':'Ganar una luciérnaga')):`<p>${text}</p>`}
   </section>`);
- on('#back',home);
+ on('#back',home);on('#hideGame',()=>startHide());
  for(const el of root.querySelectorAll('[data-postal]'))el.onclick=()=>{
   const id=+el.dataset.postal;
   if(b.pages.includes(id))displayPhoto(id);
   else startPage(id);
  };
- live('Mi álbum. '+n+' postales completas. '+text);
+ live('Mi álbum. '+n+' postales completas. '+(canHide()?'Puedes ganar una luciérnaga.':text));
 }
 function startPage(id,next){
  if(!discovered(id)||busy||mosaic||game)return;
@@ -134,7 +139,9 @@ function bugReady(g){
 }
 function spendLight(g){
  if(!g.over||g.win||g.moves!==0||!bugReady(g))return false;
- keepBook().spent++;g.savedByLight=true;MINA.addMoves(g,2);
+ const b=keepBook();
+ if(b.spark)delete b.spark;else b.spent++;
+ g.savedByLight=true;MINA.addMoves(g,2);
  return true;
 }
 async function flyLight(){

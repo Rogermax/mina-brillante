@@ -268,7 +268,7 @@ function labFinish(){
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
  // Evitar que el navegador cierre también el diálogo que se abre al volver.
  e.preventDefault();
- if(mosaic)exitPhoto();else if(Q('.collection,.framed'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+ if(hiding)exitHide();else if(mosaic)exitPhoto();else if(Q('.collection,.framed'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 if(lab)practice(0);else boot();

@@ -1,6 +1,6 @@
 // Las cuatro obras y las expediciones se guardan aparte de las galerías.
 // 'step' llega a cuatro al ganar. La obra se entrega al tocar el botón.
-const lakePreviews=['album','refugio','muelle','lago','imbuir',...lightPreviews,...boatPreviews];
+const lakePreviews=['album',...hidePreviews,'refugio','muelle','lago','imbuir',...lightPreviews,...boatPreviews];
 const newLake=()=>({built:0,step:0,line:[],cut:[],trial:false,last:0});
 const lakeRank=()=>Math.max(0,S.lake.built-works.length);
 const lakeIndex=()=>S.lake.built*4+S.lake.step;
@@ -9,7 +9,7 @@ function previewLake(){
  S.tier=4;S.done=endMoon+1;S.north.tools.starlight=true;
  S.moon={count:atlas.length,line:[],gift:false};
  const n=S.lake=newLake();
- if(chapterPreview==='album'){
+ if(chapterPreview==='album'||hidePreviews.includes(chapterPreview)){
   n.built=12;n.light={count:1,gift:false};S.album={pages:[0,1,2],spent:2,drafts:{}};return;
  }
  if(boatPreviews.includes(chapterPreview))return boatPreview(n);
@@ -139,5 +139,5 @@ function lakePrize(){
   ${mainButton('continue',ready?atDock(n)?'Ir al astillero':docked(n)?'Volver al barco':'Volver al refugio':lakeTasks[nextLakeTask()])}
   ${ready?'':mainButton('valley',works[n.built]?'Volver al refugio':'Ver el destino','quiet')}`,home);
  on('#continue',()=>ready?home():goLake());on('#valley',home);
- if(ready&&(n.built===0||n.built===11))offerPhoto(n.built===0?6:7);
+ if(ready)offerPhoto(n.built===0?6:n.built===11?7:-1);
 }

@@ -7,6 +7,12 @@ Pensado para jugadores mayores, con texto grande, sin prisas y en español.
 
 **El valle olvidado** · [Jugar la aventura](https://rogermax.github.io/mina-brillante/prueba/). Repara el taller, aprende a forjar un hacha con Inés y consigue seis vigas en la arboleda. El puente abre la octava galería, con cohetes. En la novena puedes vencer al guardián con tu pico de piedra o aprender a trabajar el hierro y regresar más fuerte. El oro de la victoria permite encender el observatorio.
 
+**El escondite.** Puedes ensayar con [cuatro animales](https://rogermax.github.io/mina-brillante/prueba/?probar=escondite), [seis](https://rogermax.github.io/mina-brillante/prueba/?probar=escondite6) u [ocho](https://rogermax.github.io/mina-brillante/prueba/?probar=escondite8) sin cambiar tu partida. Mira las cartas y tápalas cuando quieras. Encuentra los animales que te pide el juego, de uno en uno. «Volver a mirar» mantiene el animal que buscas y todos los aciertos.
+
+En la aventura aparece en el álbum tras la galería 18. La primera invitación durante el viaje llega al ganar la 19. Puedes seguir directamente a la siguiente galería. Al descubrir cuatro, seis u ocho animales tendrás que encontrar uno, dos o tres, respectivamente. Cuentan las postales descubiertas aunque sigan sin montar.
+
+Ganas una luciérnaga adicional de dos jugadas. Se usa antes que las del álbum. Para ganar otra en el escondite hay que haber usado la anterior y sumar cuatro victorias nuevas desde el último premio. Cuentan las galerías y los encargos del lago. Repetir una pantalla conserva la reserva y el contador.
+
 **Postales del valle.** [Encontrar la primera postal](https://rogermax.github.io/mina-brillante/prueba/?probar=hallazgo) · [Ver la luciérnaga en la mina](https://rogermax.github.io/mina-brillante/prueba/?probar=luz) · [Abrir un álbum avanzado](https://rogermax.github.io/mina-brillante/prueba/?probar=album). Estos enlaces de ensayo dejan tu partida intacta.
 
 Al ganar la tercera galería aparece el álbum. Puedes montar la postal al ganar o seguir directamente a la cuarta. Hay ocho animales por descubrir en las galerías 3, 8, 11, 18, 25 y 52, el muelle y la Aurora. También cuentan los lugares ya visitados y las postales que resolviste antes de tener álbum.
@@ -337,5 +343,7 @@ Con el aserradero ya en marcha, `node fuente/tests/tren-valle.cjs` juega hasta l
 `node fuente/tests/postales.cjs` agota la cuarta galería jugando. Comprueba los intercambios, las pistas, la vuelta a la secuencia, los tres premios, las recargas durante la celebración y que el tablero conserva las mismas gemas y el mismo azar.
 
 `node fuente/tests/album.cjs` juega hasta el primer hallazgo, carga una postal a medias y comprueba la reserva al ganar, repetir, agotar las jugadas y recargar durante el vuelo. También verifica la llegada al álbum desde una partida antigua del lago, los premios únicos y los tres ensayos temporales.
+
+`node fuente/tests/escondite.cjs` juega la primera galería del tren, busca animales, prueba un error y el repaso, y comprueba la reserva y las recargas en mitad de la búsqueda y al cobrar. Incluye una partida avanzada del lago, la espera entre premios y los tres enlaces de ensayo. Admite `WEBKIT=1`, `ANIMACION=1`, `CAPTURAS` y `PRUEBA_URL`.
 
 Para revisar las primeras etapas con ese servidor, `node fuente/tests/episodio.cjs` juega desde el principio hasta la apertura de la mina de hierro y verifica que los cuatro atajos conservan la partida. Con `CAPTURAS=/ruta/a/carpeta` guarda 18 pantallas. `node fuente/tests/pantallas-valle.cjs` comprueba los tamaños de pantalla y los cambios de texto en las ayudas. `node fuente/tests/prueba-publicacion.cjs` levanta su propio servidor y prueba la vuelta a la campaña sin conexión. Puedes indicarle una carpeta anterior de la prueba con `PRUEBA_PREVIA` o probar una web publicada con `PRUEBA_URL`.
