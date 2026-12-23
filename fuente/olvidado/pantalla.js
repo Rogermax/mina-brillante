@@ -1,7 +1,7 @@
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
 const previewParam=params.get('probar');
-const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews].includes(previewParam)?previewParam:null;
+const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -261,7 +261,9 @@ function labFinish(){
  on('#nextTool',()=>practice((t+1)%4));on('#repeat',()=>practice(t));
 }
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
- if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+ // Evitar que el navegador cierre también el diálogo que se abre al volver.
+ e.preventDefault();
+ if(mosaic)exitPhoto();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 if(lab)practice(0);else boot();

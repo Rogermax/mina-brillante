@@ -52,6 +52,10 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    }
    assert(await ev(()=>dialog.scrollHeight<=dialog.clientHeight+1));
    assert.equal(await ev(()=>Q('#practice').textContent),'Jugar por +'+turns+' jugadas');
+   if(d){
+    assert(await ev(()=>!!Q('.challenge .print')));
+    await tap('#changeTask');
+   }
    await tap('#practice');
    if(!d){await tap('#back');await tap('#practice')}
    await answer();await again();

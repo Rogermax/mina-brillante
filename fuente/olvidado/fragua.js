@@ -26,28 +26,69 @@ function payClass(){
   return {message:'¡Has forjado tu hacha!',next:home};
  });
 }
-function askHelp(d=S.practice){
- const rule=stepsForHelp[d];
- const unlockNext=d===S.practice&&d<stepsForHelp.length-1;
+// Un único rescate por partida. Los retos comparten la dificultad
+// desbloqueada y los premios. Se guarda cada tablero por separado.
+function previewHelp(){
+ const d=photoPreviews.indexOf(chapterPreview);
+ Object.assign(S,{done:3,stone:6,coins:8,practice:2,helpLevel:d,helpMode:'photo',prints:[0,1,7][d]});
+ const trial=ORE.create(chapters[3],0);
+ trial.index=3;
+ for(const i of [0,4,3,10,4,1,1,0])ORE.tap(trial,i);
+ S.active=MINA.snapshot(trial);
+}
+const helpPicture=()=>(S.prints||0)%views.length;
+function askHelp(d=S.helpLevel??S.practice,mode=S.helpMode||'echo'){
+ const rule=stepsForHelp[d],photo=mode==='photo';
  const back=()=>{clearTurn();home()};
- sheet('Gana más jugadas',`<p>Recuerda el orden de ${rule.notes} golpes.</p>
-  ${S.practice?`<div class="pager">
+ const level=S.practice?`<div class="pager">
     <button id="prev" class="round" aria-label="Más fácil" ${d?'':'disabled'}>${icon('i-back')}</button>
     <b>${rule.name}</b>
-    <button id="next" class="round" aria-label="Más difícil" ${d<S.practice?'':'disabled'}>${icon('i-back')}</button></div>`:''}
-  <p class="unlock">${unlockNext?'Acierta para abrir otro reto.':'Puedes repetir sin coste.'}</p>
-  ${mainButton('practice','Jugar por +'+rule.turns+' jugadas')}
-  <div class="pair">${mainButton('retry','Reiniciar','quiet')}${mainButton('leave','Salir','quiet')}</div>`,back);
- on('#practice',()=>rhythm(phrase(rule.notes),()=>{loadBoard();askHelp(d)},()=>{
-  MINA.addMoves(game,rule.turns);game.helped=true;
-  const before=S.practice;
-  S.practice=Math.max(S.practice,Math.min(stepsForHelp.length-1,d+1));saveTurn();
-  return {message:'¡Bien! +'+rule.turns+' jugadas.',next:()=>{
-   loadBoard();if(S.practice>before)hint('Nuevo reto disponible. ¡Sigue jugando!');
-  }};
- }));
- on('#prev',()=>askHelp(d-1));on('#next',()=>askHelp(d+1));
+    <button id="next" class="round" aria-label="Más difícil" ${d<S.practice?'':'disabled'}>${icon('i-back')}</button></div>`:'';
+ const task=photo?'Ordena '+(d+2)**2+' piezas':'Recuerda '+rule.notes+' golpes';
+ sheet('Gana más jugadas',`<div class="challenge">
+  ${photo?picture(helpPicture()):'<span class="echoIcon">'+icon('cielo-g0')+icon('cielo-g1')+'</span>'}
+  <div><b>${task}</b><button id="changeTask">${photo?'Cambiar a memoria':'Cambiar a postal'}</button></div>
+ </div>
+ ${level}
+ ${mainButton('practice','Jugar por +'+rule.turns+' jugadas')}
+ <div class="pair">${mainButton('retry','Reiniciar','quiet')}${mainButton('leave','Salir','quiet')}</div>`,back);
+ Q('#practice').focus({preventScroll:true});
+ const select=(next,type,focus)=>{
+  askHelp(next,type);
+  const el=Q(focus);(el.disabled?Q('#practice'):el).focus({preventScroll:true});
+  live((type==='photo'?'Postal. ':'Fragua. ')+stepsForHelp[next].turns+' jugadas.');
+ };
+ on('#changeTask',()=>select(d,photo?'echo':'photo','#changeTask'));
+ on('#practice',()=>beginHelp(d,mode));
+ on('#prev',()=>select(d-1,mode,'#prev'));on('#next',()=>select(d+1,mode,'#next'));
  on('#retry',retryMine);on('#leave',back);
+}
+function beginHelp(level,mode){
+ const g=game;
+ if(!g?.over||g.win||g.helped||level<0||level>S.practice)return;
+ const photo=mode==='photo',rule=stepsForHelp[level];
+ const draft=g.rescue??={};
+ Object.assign(draft,{level,mode,playing:true});
+ const task=draft[mode+level]??=(photo?newPostcard(helpPicture(),level):phrase(rule.notes));
+ saveTurn();
+ const back=()=>{
+  draft.playing=false;saveTurn();loadBoard();askHelp(level,mode);
+ };
+ const reward=()=>{
+  MINA.addMoves(g,rule.turns);g.helped=true;delete g.rescue;
+  const before=S.practice;
+  S.practice=Math.max(S.practice,Math.min(stepsForHelp.length-1,level+1));
+  S.helpLevel=before===level?S.practice:level;
+  S.helpMode=photo?'echo':'photo';
+  if(photo)S.prints=(S.prints||0)+1;
+  saveTurn();
+  return {message:'¡Bien! +'+rule.turns+' jugadas.',next:()=>{
+   loadBoard();
+   hint(S.practice>before?'¡Has desbloqueado un reto más difícil!':'¡Tienes '+rule.turns+' jugadas más!');
+  }};
+ };
+ if(!photo)return rhythm(task,back,reward);
+ mountPhoto(task,{heading:'Por '+rule.turns+' jugadas',back,change:won=>won?reward():saveTurn()});
 }
 function stopRhythm(){
  if(!lesson||lesson.won)return;

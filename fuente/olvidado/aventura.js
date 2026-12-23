@@ -28,6 +28,7 @@ let S=null,lastSave=null,volatile=false;
 // Enlaces para revisar un momento concreto sin leer ni modificar el
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
+ if(photoPreviews.includes(chapterPreview))return previewHelp();
  if(['hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews].includes(chapterPreview))return previewNorth();
  const wins=chapterPreview==='taller'?workshop:chapterPreview==='guardian'?gate:workshop+1;
  S.done=wins;
@@ -127,6 +128,10 @@ function retryMine(){
  if(L.expedition)goLake(L.serial);else mine(index);
 }
 function missed(){
+ if(game.rescue&&!game.helped){
+  const {level,mode,playing}=game.rescue;
+  return playing?beginHelp(level,mode):askHelp(level,mode);
+ }
  if(game.L.guard&&S.tier<2)return suggestIron();
  if(!game.helped)return askHelp();
  const back=()=>{clearTurn();home()};

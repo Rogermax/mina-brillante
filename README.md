@@ -33,7 +33,17 @@ En el séptimo viaje vuelve el faro. Cada tres viajes habrá una señal distinta
 
 [Reparar el casco](https://rogermax.github.io/mina-brillante/prueba/?probar=astillero) · [Girar los espejos](https://rogermax.github.io/mina-brillante/prueba/?probar=senales) · [Probar la bomba](https://rogermax.github.io/mina-brillante/prueba/?probar=bomba) · [Encender la estrella de la Aurora](https://rogermax.github.io/mina-brillante/prueba/?probar=goleta) · [Abrir el sello](https://rogermax.github.io/mina-brillante/prueba/?probar=estela). Ensayos sin guardar.
 
-Si te quedas sin jugadas en la mina, puedes ganar más recordando una secuencia. Hay tres dificultades, con 2, 4 y 6 jugadas de premio. El avance se guarda en este navegador, separado de la campaña habitual. Se puede cerrar en mitad de una galería y volver por el mismo enlace.
+**Gana jugadas.** Si te quedas sin jugadas, puedes recordar una secuencia o reconstruir una postal con dos toques por intercambio. Los retos se alternan y puedes cambiar de uno a otro. Sin reloj y con pistas gratuitas. Cada dificultad desbloquea la siguiente. Puedes volver a una más fácil. Se conserva cada intercambio al cerrar o cambiar de reto. Hay un premio por intento de galería.
+
+| Dificultad | Fragua | Postal | Jugadas |
+|---|---:|---|---:|
+| Fácil | 2 golpes | [Martín pescador · 4 piezas](https://rogermax.github.io/mina-brillante/prueba/?probar=postal) | +2 |
+| Media | 3 golpes | [El zorro · 9 piezas](https://rogermax.github.io/mina-brillante/prueba/?probar=postal9) | +4 |
+| Difícil | 5 golpes | [La garza · 16 piezas](https://rogermax.github.io/mina-brillante/prueba/?probar=postal16) | +6 |
+
+Estos tres enlaces permiten ensayar con una roca pendiente en la cuarta galería, sin guardar.
+
+El avance se guarda en este navegador, separado de la campaña habitual. Se puede cerrar en mitad de una galería y volver por el mismo enlace.
 
 Puedes ensayar directamente [el taller](https://rogermax.github.io/mina-brillante/prueba/?probar=taller), [la clase](https://rogermax.github.io/mina-brillante/prueba/?probar=clase), [la arboleda](https://rogermax.github.io/mina-brillante/prueba/?probar=arboleda) o [el guardián](https://rogermax.github.io/mina-brillante/prueba/?probar=guardian). Estos enlaces abren una partida temporal sin leer ni cambiar tu avance.
 
@@ -317,5 +327,7 @@ Con el aserradero ya en marcha, `node fuente/tests/tren-valle.cjs` juega hasta l
 `node fuente/tests/astillero.cjs` recorre los 16 encargos siguientes en una partida de prueba desde el regreso de la quinta expedición. Comprueba los premios, los giros de espejo al recargar, la fuerza del pico en un sello anterior y los enlaces temporales. `ENCARGOS=20000 node fuente/tests/ritmo-refugio.cjs` prueba los regalos y las señales, el uso de pistas y las repeticiones con uno, dos y tres grados de ventaja. En partidas anteriores, un claro o una carta a medias tienen prioridad sobre la nueva señal hasta terminar ese encargo.
 
 `node fuente/tests/progreso-lago.cjs` compara los mismos mil sellos desde el viaje 10 al volver con uno, dos y tres grados de ventaja. Juega con las pistas, con decisiones al azar y con la regla de tocar siempre un poder o el grupo mayor. Comprueba en cada grupo inicial cuándo basta un golpe. También verifica la pista desde todas las orientaciones posibles en los tres ejercicios y las primeras 2.500 señales de viaje.
+
+`node fuente/tests/postales.cjs` agota la cuarta galería jugando. Comprueba los intercambios, las pistas, la vuelta a la secuencia, los tres premios, las recargas durante la celebración y que el tablero conserva las mismas gemas y el mismo azar.
 
 Para revisar las primeras etapas con ese servidor, `node fuente/tests/episodio.cjs` juega desde el principio hasta la apertura de la mina de hierro y verifica que los cuatro atajos conservan la partida. Con `CAPTURAS=/ruta/a/carpeta` guarda 18 pantallas. `node fuente/tests/pantallas-valle.cjs` comprueba los tamaños de pantalla y los cambios de texto en las ayudas. `node fuente/tests/prueba-publicacion.cjs` levanta su propio servidor y prueba la vuelta a la campaña sin conexión. Puedes indicarle una carpeta anterior de la prueba con `PRUEBA_PREVIA` o probar una web publicada con `PRUEBA_URL`.

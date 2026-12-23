@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>El valle olvidado · Mina Brillante</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315202d'/%3E%3Cpath fill='%23ffcf75' d='M32 3 39 25 61 32 39 39 32 61 25 39 3 32 25 25Z'/%3E%3C/svg%3E">
-<style>:root{--img-caverna:url('../fuente/caverna.webp');--img-guardianes:url('../fuente/guardianes.webp');--img-abandono:url('../fuente/olvidado/arte/abandono.webp');--img-aparejo:url('../fuente/olvidado/arte/aparejo.webp');--img-arboleda:url('../fuente/olvidado/arte/arboleda.webp');--img-aserradero:url('../fuente/olvidado/arte/aserradero.webp');--img-costas:url('../fuente/olvidado/arte/costas.webp');--img-crater:url('../fuente/olvidado/arte/crater.webp');--img-elia:url('../fuente/olvidado/arte/elia.webp');--img-faro:url('../fuente/olvidado/arte/faro.webp');--img-goleta:url('../fuente/olvidado/arte/goleta.webp');--img-hierro:url('../fuente/olvidado/arte/hierro.webp');--img-ines:url('../fuente/olvidado/arte/ines.webp');--img-islas:url('../fuente/olvidado/arte/islas.webp');--img-marina:url('../fuente/olvidado/arte/marina.webp');--img-naufragio:url('../fuente/olvidado/arte/naufragio.webp');--img-refugio:url('../fuente/olvidado/arte/refugio.webp');--img-ruinas:url('../fuente/olvidado/arte/ruinas.webp');--img-tomas:url('../fuente/olvidado/arte/tomas.webp');--img-umbral:url('../fuente/olvidado/arte/umbral.webp');--img-panorama:url('../fuente/panorama.webp');--img-aurora:url('../fuente/tren/arte/aurora.webp');--img-cobre:url('../fuente/tren/arte/cobre.webp');--img-jardin:url('../fuente/tren/arte/jardin.webp');--img-camara:url('../fuente/valle/arte/camara.webp');--img-ruina:url('../fuente/valle/arte/ruina.webp');--img-valle:url('../fuente/valle/arte/valle.webp');}
+<style>:root{--img-caverna:url('../fuente/caverna.webp');--img-guardianes:url('../fuente/guardianes.webp');--img-abandono:url('../fuente/olvidado/arte/abandono.webp');--img-aparejo:url('../fuente/olvidado/arte/aparejo.webp');--img-arboleda:url('../fuente/olvidado/arte/arboleda.webp');--img-aserradero:url('../fuente/olvidado/arte/aserradero.webp');--img-costas:url('../fuente/olvidado/arte/costas.webp');--img-crater:url('../fuente/olvidado/arte/crater.webp');--img-cumbres:url('../fuente/olvidado/arte/cumbres.webp');--img-elia:url('../fuente/olvidado/arte/elia.webp');--img-faro:url('../fuente/olvidado/arte/faro.webp');--img-goleta:url('../fuente/olvidado/arte/goleta.webp');--img-hierro:url('../fuente/olvidado/arte/hierro.webp');--img-ines:url('../fuente/olvidado/arte/ines.webp');--img-islas:url('../fuente/olvidado/arte/islas.webp');--img-marina:url('../fuente/olvidado/arte/marina.webp');--img-naufragio:url('../fuente/olvidado/arte/naufragio.webp');--img-refugio:url('../fuente/olvidado/arte/refugio.webp');--img-ribera:url('../fuente/olvidado/arte/ribera.webp');--img-ruinas:url('../fuente/olvidado/arte/ruinas.webp');--img-tomas:url('../fuente/olvidado/arte/tomas.webp');--img-umbral:url('../fuente/olvidado/arte/umbral.webp');--img-panorama:url('../fuente/panorama.webp');--img-aurora:url('../fuente/tren/arte/aurora.webp');--img-cobre:url('../fuente/tren/arte/cobre.webp');--img-jardin:url('../fuente/tren/arte/jardin.webp');--img-camara:url('../fuente/valle/arte/camara.webp');--img-ruina:url('../fuente/valle/arte/ruina.webp');--img-valle:url('../fuente/valle/arte/valle.webp');}
 @font-face {
   font-family: 'Atkinson Hyperlegible';
   font-style: normal;
@@ -727,6 +727,68 @@ body[data-scene=shipyard] #sky{background:radial-gradient(ellipse at 75% 30%,#66
 .tale:has(.shipyard) .page{gap:clamp(10px,2dvh,22px)}
 @media(max-height:600px){
  .tale:has(.shipyard) .page{gap:5px}
+}
+:root{--watercolours:var(--img-ribera);--peaks:var(--img-cumbres)}
+body[data-scene=postcard] #sky{
+ background:radial-gradient(ellipse at 50% 30%,#061b2273,#061425dc 87%),linear-gradient(180deg,#1215288c,transparent 58%,#0a1422c9),var(--img-camara) center/cover}
+.print{display:block;background:var(--art) var(--left) var(--top)/var(--size) var(--size) no-repeat}
+.jigsaw .tray{border-radius:4%;padding:5px}
+.jigsaw .held{font-size:1.04em;min-height:1.35em;font-variant-numeric:tabular-nums}
+.jigsaw .pair{margin:8px auto 0;max-width:410px}
+.jigsaw .secondary{min-height:46px;color:#faeed6;border-color:#c9955c}
+.jigsaw .secondary[aria-pressed=true]{color:var(--gold);background:#493423}
+.mosaic{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);width:100%;height:100%;
+ background:#211815;isolation:isolate;border-radius:3%;box-shadow:0 0 0 2px #553320;overflow:hidden}
+.panel{display:block;position:relative;min-width:0;min-height:0;border-radius:7%;overflow:hidden;isolation:isolate}
+.panel .print,.panel:after,.mosaic .model{position:absolute;inset:0;pointer-events:none}
+.panel:after{content:'';border-radius:inherit;box-shadow:inset 0 0 0 1.5px #180f0e,inset 0 0 0 3px #ffd284c9,inset 0 0 10px 4px #0e0b0c5c}
+.panel:disabled{opacity:1}
+.panel.placed{border-radius:0;cursor:default}
+.placed:after{box-shadow:inset 0 0 0 .65px #fff4bf61}
+.placed:before{content:'✓';position:absolute;top:5%;right:5%;z-index:1;display:grid;place-items:center;
+ font:700 clamp(14px,3.8vmin,21px)/1 Arial,sans-serif;width:1.45em;height:1.45em;border-radius:50%;
+ color:#e4ffeb;background:#104338ed;border:1.5px solid #bbf2cf;box-shadow:0 2px 6px #051216aa}
+.panel.suggested:after{box-shadow:inset 0 0 0 4px #fffbd4,inset 0 0 14px 10px #f4ae22bb;animation:pinLight .85s ease-in-out infinite alternate}
+.panel[aria-pressed=true]{z-index:3}
+.panel[aria-pressed=true]:after{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px #1bcffd,inset 0 0 12px 10px #07597f77}
+.panel:focus-visible{outline-offset:-5px}
+@keyframes pinLight{to{box-shadow:inset 0 0 0 5px white,inset 0 0 20px 11px #ffbd2b}}
+.model{opacity:0;transition:opacity .28s;z-index:10}
+.showModel .model,.photoDone .model{opacity:1}
+.mosaic.showModel .model{pointer-events:auto;cursor:pointer}
+.photoDone .model{animation:litPrint 1.4s ease-out}
+@keyframes litPrint{25%{filter:brightness(1.35)}to{filter:none}}
+@media(max-height:600px){
+ .jigsaw .pair{margin-top:4px}
+ .jigsaw .secondary{font-size:.92em;min-height:44px;padding:4px}
+ .jigsaw .info{gap:4px}
+ .jigsaw .held{font-size:.9em}
+}
+@media(min-aspect-ratio:6/5) and (max-height:420px){
+ .jigsaw .secondary{font-size:.84em}
+ .jigsaw #hint{font-size:.81em;min-height:3.72em}
+}
+.challenge{display:flex;align-items:center;width:100%;padding:5px 10px;gap:14px;text-align:left;background:linear-gradient(115deg,#273e50,#101e30);
+ border:1px solid #728997;border-radius:17px;box-shadow:inset 0 2px #ffffff10,0 4px 8px #0001}
+.challenge>.print,.echoIcon{width:3.5em;height:3.5em;position:relative;flex:none;border-radius:13px;border:1px solid #e1bc71;box-shadow:0 2px 6px #0005}
+.echoIcon{background:radial-gradient(circle,#455276,#061127)}
+.echoIcon .icon{position:absolute;width:60%;height:60%;top:5%;left:5%;filter:drop-shadow(0 3px 4px #0005)}
+.echoIcon .icon+.icon{left:36%;top:36%}
+.challenge>div{display:grid;gap:0;text-wrap:pretty;justify-items:start;padding-top:5px}
+#changeTask{font-size:.95em;text-align:left;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+dialog:has(.challenge) h2{font-size:clamp(23px,7vw,1.49em)}
+dialog:has(.challenge) .pager b{min-height:0}
+dialog:has(.challenge) .pair .quiet{border:1px solid #aebfe943}
+@media(max-width:363px){
+ .challenge{padding:7px;gap:10px;font-size:.92em}
+ .challenge>.print,.echoIcon{width:3.0em;height:3em}
+}
+@media(max-height:390px){
+ dialog:has(.challenge)[open]{padding:10px 14px;gap:6px}
+ .challenge{padding:5px 10px;font-size:.93em}
+ .challenge>.print,.echoIcon{width:2.55em;height:2.55em}
+ .challenge>div{padding-top:0}
+ #changeTask{min-height:36px}
 }
 </style>
 </head>
@@ -1690,6 +1752,7 @@ let S=null,lastSave=null,volatile=false;
 // Enlaces para revisar un momento concreto sin leer ni modificar el
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
+ if(photoPreviews.includes(chapterPreview))return previewHelp();
  if(['hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews].includes(chapterPreview))return previewNorth();
  const wins=chapterPreview==='taller'?workshop:chapterPreview==='guardian'?gate:workshop+1;
  S.done=wins;
@@ -1789,6 +1852,10 @@ function retryMine(){
  if(L.expedition)goLake(L.serial);else mine(index);
 }
 function missed(){
+ if(game.rescue&&!game.helped){
+  const {level,mode,playing}=game.rescue;
+  return playing?beginHelp(level,mode):askHelp(level,mode);
+ }
  if(game.L.guard&&S.tier<2)return suggestIron();
  if(!game.helped)return askHelp();
  const back=()=>{clearTurn();home()};
@@ -1949,28 +2016,69 @@ function payClass(){
   return {message:'¡Has forjado tu hacha!',next:home};
  });
 }
-function askHelp(d=S.practice){
- const rule=stepsForHelp[d];
- const unlockNext=d===S.practice&&d<stepsForHelp.length-1;
+// Un único rescate por partida. Los retos comparten la dificultad
+// desbloqueada y los premios. Se guarda cada tablero por separado.
+function previewHelp(){
+ const d=photoPreviews.indexOf(chapterPreview);
+ Object.assign(S,{done:3,stone:6,coins:8,practice:2,helpLevel:d,helpMode:'photo',prints:[0,1,7][d]});
+ const trial=ORE.create(chapters[3],0);
+ trial.index=3;
+ for(const i of [0,4,3,10,4,1,1,0])ORE.tap(trial,i);
+ S.active=MINA.snapshot(trial);
+}
+const helpPicture=()=>(S.prints||0)%views.length;
+function askHelp(d=S.helpLevel??S.practice,mode=S.helpMode||'echo'){
+ const rule=stepsForHelp[d],photo=mode==='photo';
  const back=()=>{clearTurn();home()};
- sheet('Gana más jugadas',`<p>Recuerda el orden de ${rule.notes} golpes.</p>
-  ${S.practice?`<div class="pager">
+ const level=S.practice?`<div class="pager">
     <button id="prev" class="round" aria-label="Más fácil" ${d?'':'disabled'}>${icon('i-back')}</button>
     <b>${rule.name}</b>
-    <button id="next" class="round" aria-label="Más difícil" ${d<S.practice?'':'disabled'}>${icon('i-back')}</button></div>`:''}
-  <p class="unlock">${unlockNext?'Acierta para abrir otro reto.':'Puedes repetir sin coste.'}</p>
-  ${mainButton('practice','Jugar por +'+rule.turns+' jugadas')}
-  <div class="pair">${mainButton('retry','Reiniciar','quiet')}${mainButton('leave','Salir','quiet')}</div>`,back);
- on('#practice',()=>rhythm(phrase(rule.notes),()=>{loadBoard();askHelp(d)},()=>{
-  MINA.addMoves(game,rule.turns);game.helped=true;
-  const before=S.practice;
-  S.practice=Math.max(S.practice,Math.min(stepsForHelp.length-1,d+1));saveTurn();
-  return {message:'¡Bien! +'+rule.turns+' jugadas.',next:()=>{
-   loadBoard();if(S.practice>before)hint('Nuevo reto disponible. ¡Sigue jugando!');
-  }};
- }));
- on('#prev',()=>askHelp(d-1));on('#next',()=>askHelp(d+1));
+    <button id="next" class="round" aria-label="Más difícil" ${d<S.practice?'':'disabled'}>${icon('i-back')}</button></div>`:'';
+ const task=photo?'Ordena '+(d+2)**2+' piezas':'Recuerda '+rule.notes+' golpes';
+ sheet('Gana más jugadas',`<div class="challenge">
+  ${photo?picture(helpPicture()):'<span class="echoIcon">'+icon('cielo-g0')+icon('cielo-g1')+'</span>'}
+  <div><b>${task}</b><button id="changeTask">${photo?'Cambiar a memoria':'Cambiar a postal'}</button></div>
+ </div>
+ ${level}
+ ${mainButton('practice','Jugar por +'+rule.turns+' jugadas')}
+ <div class="pair">${mainButton('retry','Reiniciar','quiet')}${mainButton('leave','Salir','quiet')}</div>`,back);
+ Q('#practice').focus({preventScroll:true});
+ const select=(next,type,focus)=>{
+  askHelp(next,type);
+  const el=Q(focus);(el.disabled?Q('#practice'):el).focus({preventScroll:true});
+  live((type==='photo'?'Postal. ':'Fragua. ')+stepsForHelp[next].turns+' jugadas.');
+ };
+ on('#changeTask',()=>select(d,photo?'echo':'photo','#changeTask'));
+ on('#practice',()=>beginHelp(d,mode));
+ on('#prev',()=>select(d-1,mode,'#prev'));on('#next',()=>select(d+1,mode,'#next'));
  on('#retry',retryMine);on('#leave',back);
+}
+function beginHelp(level,mode){
+ const g=game;
+ if(!g?.over||g.win||g.helped||level<0||level>S.practice)return;
+ const photo=mode==='photo',rule=stepsForHelp[level];
+ const draft=g.rescue??={};
+ Object.assign(draft,{level,mode,playing:true});
+ const task=draft[mode+level]??=(photo?newPostcard(helpPicture(),level):phrase(rule.notes));
+ saveTurn();
+ const back=()=>{
+  draft.playing=false;saveTurn();loadBoard();askHelp(level,mode);
+ };
+ const reward=()=>{
+  MINA.addMoves(g,rule.turns);g.helped=true;delete g.rescue;
+  const before=S.practice;
+  S.practice=Math.max(S.practice,Math.min(stepsForHelp.length-1,level+1));
+  S.helpLevel=before===level?S.practice:level;
+  S.helpMode=photo?'echo':'photo';
+  if(photo)S.prints=(S.prints||0)+1;
+  saveTurn();
+  return {message:'¡Bien! +'+rule.turns+' jugadas.',next:()=>{
+   loadBoard();
+   hint(S.practice>before?'¡Has desbloqueado un reto más difícil!':'¡Tienes '+rule.turns+' jugadas más!');
+  }};
+ };
+ if(!photo)return rhythm(task,back,reward);
+ mountPhoto(task,{heading:'Por '+rule.turns+' jugadas',back,change:won=>won?reward():saveTurn()});
 }
 function stopRhythm(){
  if(!lesson||lesson.won)return;
@@ -3724,6 +3832,167 @@ async function repairShip(){
  forgeNote(4);await sleep(1360);busy=false;home();
 }
 
+// Cada lámina contiene cuatro escenas. La pieza usa la misma imagen
+// de fondo que el modelo, también en el archivo portátil sin conexión.
+const views=[
+ 'Martín pescador','El zorro','La lechuza','El ciervo',
+ 'El lince','El lobo','La nutria','La garza'
+];
+const photoPreviews=['postal','postal9','postal16'];
+const sheetArt=id=>id<4?'ribera':'cumbres';
+function landscapeAt(id,n=1,piece=0){
+ const span=n/.496;
+ const offset=(half,i)=>100*((.002+half/2)*span+i)/(span-1);
+ return `--art:var(--img-${sheetArt(id)});--size:${100*span}%;--left:${offset(id%2,piece%n)}%;--top:${offset((id%4)>>1,Math.floor(piece/n))}%`;
+}
+const picture=(id,cls='')=>`<span class="print ${cls}" aria-hidden="true" style="${landscapeAt(id)}"></span>`;
+function newPostcard(id,d){
+ const n=d+2,slots=Array.from({length:n*n},(_,i)=>i),order=slots.slice();
+ // Se barajan ciclos de posiciones distintas. El número de cambios
+ // mínimos es conocido y nunca se entrega una imagen ya terminada.
+ const take=()=>slots.splice(Math.floor(Math.random()*slots.length),1)[0];
+ for(const count of [[2,2],[3,3,2],[5,4,3,2]][d]){
+  const cycle=Array.from({length:count},take);
+  cycle.forEach((v,i)=>order[v]=cycle[(i+1)%count]);
+ }
+ return {id,n,order};
+}
+const fixedPieces=photo=>photo.order.filter((v,i)=>v===i).length;
+function photoHint({photo,selected}){
+ // Si se ha seleccionado una pieza, se coloca esa misma en su destino.
+ // El origen y el destino estarán libres en toda permutación no resuelta.
+ const i=selected??photo.order.findIndex((v,i)=>i!==v);
+ return [i,photo.order[i]];
+}
+let mosaic=null;
+const panel=i=>Q('[data-panel="'+i+'"]');
+const swapText='Toca dos piezas para intercambiarlas.';
+function mountPhoto(photo,handlers){
+ const {id,n,order}=photo;
+ const row=mosaic={photo,handlers,selected:null,locked:false,model:false};
+ resize.disconnect();
+ show('postcard',`${header(handlers.heading,true)}
+ <div class="play level jigsaw">
+  <section class="info"><h1>${views[id]}</h1>
+   <div class="held" id="photoCount"></div>
+  </section>
+  <div class="grid-space"><div class="tray">
+   <div class="mosaic" role="group" aria-label="Piezas de la postal" style="--n:${n}">
+    ${order.map((_,i)=>`<button class="panel" data-panel="${i}" aria-pressed="false"><span class="print"></span></button>`).join('')}
+    ${picture(id,'model')}
+   </div>
+  </div></div>
+  <section class="under">
+   <div id="hint"></div><div class="pair">
+    ${mainButton('model','Ver postal','secondary')}${mainButton('photoHint','Pista','secondary')}
+   </div>
+  </section>
+ </div>`);
+ fit();resize.observe(Q('.grid-space'));on('#back',exitPhoto);
+ for(const el of root.querySelectorAll('.panel'))el.onclick=()=>choosePanel(row,+el.dataset.panel);
+ on('#model',()=>showModel(row,!row.model));
+ on('#photoHint',()=>pointPanels(row));
+ on('.model',()=>showModel(row,false));
+ paintPhoto(row);hint(swapText);awaitHint(row);
+}
+function awaitHint(row){
+ clearTimeout(hintTimer);
+ if(!row.locked&&!row.model)hintTimer=setTimeout(()=>{
+  if(mosaic===row&&!row.locked&&!row.model)pointPanels(row);
+ },16000);
+}
+function exitPhoto(){
+ if(!mosaic||mosaic.locked)return;
+ const {back}=mosaic.handlers;
+ clearTimeout(hintTimer);mosaic=null;back();
+}
+function paintPhoto(row){
+ const {photo:{id,order,n},selected}=row;
+ const cell=i=>'fila '+(1+Math.floor(i/n))+', columna '+(1+i%n);
+ order.forEach((piece,i)=>{
+  const el=panel(i),placed=piece===i;
+  el.firstElementChild.setAttribute('style',landscapeAt(id,n,piece));
+  el.classList.toggle('placed',placed);
+  el.classList.remove('suggested');
+  el.setAttribute('aria-pressed',String(selected===i));
+  el.setAttribute('aria-label','Pieza en '+cell(i)+(placed?', bien colocada':'. Va en '+cell(piece)));
+  el.disabled=placed||row.model||row.locked;
+ });
+ Q('#photoCount').textContent=fixedPieces(row.photo)+' de '+order.length+' en su sitio';
+}
+function showModel(row,showing){
+ if(mosaic!==row||row.locked)return;
+ row.model=showing;
+ Q('.mosaic').classList.toggle('showModel',showing);
+ Q('#model').textContent=showing?'Volver':'Ver postal';
+ Q('#model').setAttribute('aria-pressed',String(showing));
+ Q('#photoHint').disabled=showing;
+ paintPhoto(row);
+ hint(showing?'Así quedará la postal.':row.selected==null?swapText:'Toca la otra pieza.');
+ awaitHint(row);
+}
+function pointPanels(row){
+ if(row!==mosaic||row.locked||row.model)return;
+ clearTimeout(hintTimer);
+ const [i,j]=photoHint(row);
+ if(i<0)return;
+ paintPhoto(row);
+ if(row.selected==null)panel(i).classList.add('suggested');
+ panel(j).classList.add('suggested');
+ hint(row.selected==null?'Intercambia las dos piezas iluminadas.':'Ahora toca la pieza iluminada.');
+}
+async function choosePanel(row,i){
+ if(row!==mosaic||row.locked||row.model)return;
+ const {photo,selected:j,handlers}=row,{order}=photo;
+ if(order[i]===i)return;
+ if(j==null||j===i){
+  row.selected=j==null?i:null;
+  const guided=panel(i).classList.contains('suggested');
+  paintPhoto(row);tone(j==null?443:330,.17,.055);
+  hint(j==null?'Toca la otra pieza.':swapText);
+  awaitHint(row);
+  if(guided&&j==null)pointPanels(row);
+  return;
+ }
+ row.locked=true;row.selected=null;clearTimeout(hintTimer);
+ [order[i],order[j]]=[order[j],order[i]];
+ const placed=[i,j].filter(k=>order[k]===k);
+ const won=fixedPieces(photo)===order.length;
+ // Guardar primero. Al cerrar durante el último vuelo ya se ha entregado
+ // el premio y al recargar no se puede volver a cobrar.
+ const result=handlers.change(won);
+ const a=panel(i),b=panel(j);
+ for(const el of root.querySelectorAll('.panel')){
+  el.classList.remove('suggested');el.setAttribute('aria-pressed','false');
+ }
+ if(motion()){
+  const x=a.offsetLeft-b.offsetLeft,y=a.offsetTop-b.offsetTop;
+  for(const [el,sign] of [[a,-1],[b,1]]){
+   const dx=sign*x,dy=sign*y;
+   el.animate([{transform:'none'},{transform:`translate(${dx*.5-dy*.09}px,${dy*.5+dx*.09}px) scale(.91)`},
+    {transform:`translate(${dx}px,${dy}px)`}],{duration:380,easing:'ease-in-out',fill:'forwards'});
+   el.style.zIndex=sign+5;
+  }
+  await sleep(385);
+  for(const el of [a,b]){el.getAnimations().forEach(a=>a.cancel());el.style.zIndex=''}
+ }else await sleep(95);
+ if(row!==mosaic)return;
+ row.locked=won;paintPhoto(row);
+ for(const k of placed)sparks(panel(k),['#ffde87','#fff9d1','#96ffdb'],14,.85);
+ if(!won){
+  if(placed.length)chord([523,659,784]);else tone(330,.22,.07);
+  hint(placed.length===2?'¡Las dos en su sitio!':placed.length?'¡Esa encaja!':'Busca dónde encaja cada pieza.');
+  awaitHint(row);return;
+ }
+ Q('.mosaic').classList.add('photoDone');
+ Q('#photoHint').disabled=Q('#model').disabled=true;
+ Q('#photoCount').textContent='¡Postal completa!';
+ hint(result.message);chord([392,494,587,784,988]);
+ await sleep(440);sparks(Q('.model'),['#ffeeac','#caf4ff','#ffbf63'],36,1.35);
+ await sleep(1490);
+ if(mosaic===row){mosaic=null;result.next()}
+}
+
 // Las cuatro obras y las expediciones se guardan aparte de las galerías.
 // 'step' llega a cuatro al ganar. La obra se entrega al tocar el botón.
 const lakePreviews=['refugio','muelle','lago','imbuir',...lightPreviews,...boatPreviews];
@@ -3867,7 +4136,7 @@ function lakePrize(){
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
 const previewParam=params.get('probar');
-const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews].includes(previewParam)?previewParam:null;
+const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -4127,7 +4396,9 @@ function labFinish(){
  on('#nextTool',()=>practice((t+1)%4));on('#repeat',()=>practice(t));
 }
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
- if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+ // Evitar que el navegador cierre también el diálogo que se abre al volver.
+ e.preventDefault();
+ if(mosaic)exitPhoto();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 if(lab)practice(0);else boot();

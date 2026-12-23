@@ -22,7 +22,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    const test=(label)=>{
     fit();const rect=s=>Q(s)?.getBoundingClientRect();
     const errs=[];
-    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.lamps','.optic','#direction','#colShot','#rowShot','.chart .pair','#chartCount']){
+    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.lamps','.optic','.mosaic','.challenge','#photoCount','#direction','#colShot','#rowShot','.chart .pair','#chartCount']){
      const el=Q(s);if(!el)continue;
      const r=rect(s);if(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1||el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2)errs.push([s,Math.round(r.top),Math.round(r.bottom),el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]);
     }
@@ -58,7 +58,15 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    gallery();test('gallery2');Q('#toGrove').click();test('galleryW');close();
    endWood(true);test('ew');close();
    S.wood=S.grove=6;home();test('bridge');S.wood=0;S.bridge=true;home();test('across');mine(7);test('rocket');
-   S.practice=1;askHelp(1);test('help');close();
+   S.practice=2;
+   askHelp(1,'echo');test('help');close();
+   askHelp(2,'photo');test('rescue');close();
+   for(let d=0;d<3;d++){
+    const photo=newPostcard(d?7:0,d);
+    mountPhoto(photo,{heading:'Por 2 jugadas'});test('photo'+d);
+    showModel(mosaic,true);test('model'+d);mosaic=null;
+   }
+   S.practice=1;
    game=null;S.done=8;home();test('beyond');S.done=7;S.tier=1;S.paid=S.axe=S.bridge=false;S.grove=0;S.coins=12;home();test('class');
    rhythm([0,2,1],home,()=>{});test('rhythm');lesson=null;
    Object.assign(S,{done:8,tier:1,restored:true,coins:10,stone:3,bridge:true,axe:true,paid:true,grove:6,wood:0,defeat:false,stars:false});
