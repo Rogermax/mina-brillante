@@ -90,6 +90,9 @@ const server=http.createServer((req,res)=>{
   await p.goto(url+'?probar=postal16');await tap('#practice');
   await tap('#photoHint');await tap('.panel.suggested');await tap('.panel.suggested');
   await p.waitForFunction(()=>!mosaic.locked&&fixedPieces(mosaic.photo)>2);
+  await p.goto(url+'?probar=album');await tap('[data-postal="2"]');await p.waitForSelector('.whole');
+  await p.goto(url+'?probar=luz');await tap('[data-tile="1"]');
+  await p.waitForFunction(()=>!busy&&game.savedByLight&&game.moves===2);
   assert.equal(await pilot(),save);
   await p.goto(url);
   assert.deepEqual(await ev(()=>[game.index,game.used,game.tier]),[0,1,0]);
@@ -100,6 +103,6 @@ const server=http.createServer((req,res)=>{
   await p.goto(root);assert.equal(await ev(()=>window.MINA_WEB),'4.2.1');
   assert.deepEqual(await ev(()=>window.__ev('[S.lvl,S.coins]')),[41,617]);assert.equal(await pilot(),changed);
   assert.deepEqual(err,[]);
-  console.log('OK ·',wk?'WebKit':'Chrome','·',publicUrl?'Pages':'servidor local','· 4.2.1, picos, oficios, tren, cráter, refugio, faro, goleta y postales con dos cachés. Sin red, nivel 41 y galería 1 intactos.',count,'archivos del valle.');
+  console.log('OK ·',wk?'WebKit':'Chrome','·',publicUrl?'Pages':'servidor local','· 4.2.1, picos, oficios, tren, cráter, refugio, faro, goleta, postales y álbum con dos cachés. Sin red, nivel 41 y galería 1 intactos.',count,'archivos del valle.');
  }finally{await b.close();server.close()}
 })().catch(err=>{server.close();console.error(err);process.exitCode=1});

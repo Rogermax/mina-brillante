@@ -7,6 +7,12 @@ Pensado para jugadores mayores, con texto grande, sin prisas y en español.
 
 **El valle olvidado** · [Jugar la aventura](https://rogermax.github.io/mina-brillante/prueba/). Repara el taller, aprende a forjar un hacha con Inés y consigue seis vigas en la arboleda. El puente abre la octava galería, con cohetes. En la novena puedes vencer al guardián con tu pico de piedra o aprender a trabajar el hierro y regresar más fuerte. El oro de la victoria permite encender el observatorio.
 
+**Postales del valle.** [Encontrar la primera postal](https://rogermax.github.io/mina-brillante/prueba/?probar=hallazgo) · [Ver la luciérnaga en la mina](https://rogermax.github.io/mina-brillante/prueba/?probar=luz) · [Abrir un álbum avanzado](https://rogermax.github.io/mina-brillante/prueba/?probar=album). Estos enlaces de ensayo dejan tu partida intacta.
+
+Al ganar la tercera galería aparece el álbum. Puedes montar la postal al ganar o seguir directamente a la cuarta. Hay ocho animales por descubrir en las galerías 3, 8, 11, 18, 25 y 52, el muelle y la Aurora. También cuentan los lugares ya visitados y las postales que resolviste antes de tener álbum.
+
+La primera vez que montas cada postal, en el álbum o al ganar jugadas, recibes una luciérnaga. Si agotas los turnos en una galería o encargo pendiente, una luciérnaga te da dos jugadas automáticamente. Se usa una como máximo por intento. Después aún puedes ganar jugadas con un reto. Repetir niveles superados conserva la reserva. Cada postal guarda las piezas que has colocado y puedes montarla otra vez por diversión.
+
 **Capítulo III.** Vuelve a la roca del río con un pico de hierro. Aparecerá el paso al aserradero. En las galerías 10 a 13 puedes bajar ocho lingotes para reparar la rueda. [Probar directamente la mina de hierro](https://rogermax.github.io/mina-brillante/prueba/?probar=hierro).
 
 **Los oficios del aserradero** · [Elegir una clase sin guardar](https://rogermax.github.io/mina-brillante/prueba/?probar=oficios). Inés enseña a fabricar bombas con seis gemas. Tomás enseña a sacar varios troncos con un golpe. Elige por dónde empezar. Las cinco galerías de Inés dan metal para la sierra y los seis claros de Tomás dan vigas para el canal. El primer encargo financia la otra clase y el segundo paga el aceite. Al encender el aserradero conservas las dos mejoras.
@@ -329,5 +335,7 @@ Con el aserradero ya en marcha, `node fuente/tests/tren-valle.cjs` juega hasta l
 `node fuente/tests/progreso-lago.cjs` compara los mismos mil sellos desde el viaje 10 al volver con uno, dos y tres grados de ventaja. Juega con las pistas, con decisiones al azar y con la regla de tocar siempre un poder o el grupo mayor. Comprueba en cada grupo inicial cuándo basta un golpe. También verifica la pista desde todas las orientaciones posibles en los tres ejercicios y las primeras 2.500 señales de viaje.
 
 `node fuente/tests/postales.cjs` agota la cuarta galería jugando. Comprueba los intercambios, las pistas, la vuelta a la secuencia, los tres premios, las recargas durante la celebración y que el tablero conserva las mismas gemas y el mismo azar.
+
+`node fuente/tests/album.cjs` juega hasta el primer hallazgo, carga una postal a medias y comprueba la reserva al ganar, repetir, agotar las jugadas y recargar durante el vuelo. También verifica la llegada al álbum desde una partida antigua del lago, los premios únicos y los tres ensayos temporales.
 
 Para revisar las primeras etapas con ese servidor, `node fuente/tests/episodio.cjs` juega desde el principio hasta la apertura de la mina de hierro y verifica que los cuatro atajos conservan la partida. Con `CAPTURAS=/ruta/a/carpeta` guarda 18 pantallas. `node fuente/tests/pantallas-valle.cjs` comprueba los tamaños de pantalla y los cambios de texto en las ayudas. `node fuente/tests/prueba-publicacion.cjs` levanta su propio servidor y prueba la vuelta a la campaña sin conexión. Puedes indicarle una carpeta anterior de la prueba con `PRUEBA_PREVIA` o probar una web publicada con `PRUEBA_URL`.

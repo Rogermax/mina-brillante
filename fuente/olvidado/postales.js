@@ -37,7 +37,7 @@ function mountPhoto(photo,handlers){
  const {id,n,order}=photo;
  const row=mosaic={photo,handlers,selected:null,locked:false,model:false};
  resize.disconnect();
- show('postcard',`${header(handlers.heading,true)}
+ show('postcard',`${header(handlers.heading,handlers.backLabel||true)}
  <div class="play level jigsaw">
   <section class="info"><h1>${views[id]}</h1>
    <div class="held" id="photoCount"></div>

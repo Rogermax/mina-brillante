@@ -94,6 +94,8 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    if(d<2){
     // Repetir exactamente la misma prueba conservando los desbloqueos.
     await p.evaluate(original=>{
+     // Aislar el rescate normal. El gasto de la reserva se prueba en album.cjs.
+     S.album.spent=S.album.pages.length;
      Object.assign(S,original,{practice:S.practice});writeSave();
     },start);
    }

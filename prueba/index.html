@@ -790,6 +790,99 @@ dialog:has(.challenge) .pair .quiet{border:1px solid #aebfe943}
  .challenge>div{padding-top:0}
  #changeTask{min-height:36px}
 }
+.journal{display:flex;align-items:center;gap:6px;padding:1px 9px 1px 1px;position:relative;
+ border-radius:14px;color:#ffe9bb;font-weight:700;font-size:.95em;text-shadow:0 2px 6px #000}
+.journal .icon{width:39px;height:39px;filter:drop-shadow(0 3px 4px #0008)}
+.fresh:after{content:'';position:absolute;left:28px;top:3px;width:10px;height:10px;background:#ffe37e;
+ border:1.5px solid #612a08;border-radius:50%;box-shadow:0 0 7px #ffd45f}
+.found{width:100%;display:flex;align-items:center;gap:12px;padding:7px 9px;border:1px solid #82ada4;
+ background:linear-gradient(112deg,#24484f,#14313a);border-radius:15px;text-align:left}
+.found .print{width:3.26em;aspect-ratio:1;border:1px solid #ffe2aa;border-radius:9px;box-shadow:0 2px 7px #0006}
+.found>span+span{display:grid;gap:2px;flex:1}
+.found b{color:#fff3d4;font-size:1.06em}
+.found span span{font-size:.92em}
+.found .icon{width:2.33em;height:2.33em;rotate:18deg;filter:drop-shadow(0 0 6px #ebce4e65)}
+.waitingBug{width:1.4em;height:1.4em;position:absolute;right:100%;margin-right:5px;z-index:5;pointer-events:none;
+ filter:drop-shadow(0 0 6px #f4cb4e80)}
+.moves:has(.waitingBug){position:relative}
+body[data-scene=album] #sky{
+ background:radial-gradient(ellipse at 42% 10%,#24546546,#051720a8 83%),linear-gradient(180deg,#0b2132c9,#0d2130da),var(--img-arboleda) center/cover}
+.collection{
+ flex:1;width:min(100%,865px);min-height:0;align-self:center;display:grid;justify-items:center;
+ grid-template-rows:auto auto minmax(0,1fr) auto;align-content:center;
+ gap:clamp(7px,1.3dvh,16px);padding:clamp(7px,1.9dvh,18px) 0}
+.collection h1{font-size:clamp(1.47em,min(8.7vw,5.3dvh),2.72em)}
+.summary{width:100%;display:flex;align-items:center;justify-content:center;gap:5%;font-weight:700;color:#ffe7ab;font-size:1em}
+.summary span{display:flex;align-items:center;gap:5px;line-height:1.1}
+.summary span+span:before{content:'';margin-right:1vw;width:1px;height:1.2em;background:#efcf94aa}
+.summary .icon{width:1.75em;height:1.75em;filter:drop-shadow(0 2px 6px #eebe4980)}
+.pages{display:grid;position:relative;width:min(100%,max(400px,52dvh));grid-template-columns:repeat(2,minmax(0,1fr));
+ grid-template-rows:repeat(4,minmax(0,1fr));gap:clamp(6px,1.6vmin,16px);max-height:896px;
+ border:1px solid #b69158;padding:clamp(8px,2.4vmin,18px);border-radius:18px;
+ background:repeating-linear-gradient(45deg,#ffffff04,#0001 3px,#0001 4px,#ffffff03 5px),
+  linear-gradient(90deg,#153844,#274954 28%,#15323d 47%,#091e25 50%,#14313b 53%,#224a54 65%,#102b32);
+ box-shadow:inset 0 0 0 3px #142628,inset 0 0 0 4px #ccab6d80,0 6px 21px #021016ad}
+.pageStamp{position:relative;container-type:size;display:grid;overflow:hidden;isolation:isolate;border-radius:10px;min-height:0;
+ place-items:center;border:1px solid #d59d57;box-shadow:0 3px 7px #071722;align-content:end}
+.pageStamp:not(:disabled):after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ box-shadow:inset 0 0 0 2px #fbe0ad69,inset 0 0 12px #100f0966}
+.pageStamp .print{position:absolute;top:10%;left:50%;width:max(100cqw,100cqh);aspect-ratio:1;transform:translate(-50%,-10%);z-index:-1}
+.pageStamp .caption{width:100%;padding:20px 2px 7px;line-height:1.05;font-size:clamp(.79em,4vw,.99em);
+ background:linear-gradient(transparent,#05131ed6 59%,#05131ef5);font-weight:700;color:#fff4d4;text-shadow:0 1px 4px #000}
+.pageStamp>i{position:absolute;top:5px;right:5px;display:grid;place-items:center;
+ width:1.45em;height:1.45em;line-height:1;font-family:Arial,sans-serif;font-style:normal;font-weight:bold;
+ background:#15473e;color:#b9ffdf;border:1px solid #ceffde;border-radius:50%}
+.pageStamp:disabled{opacity:1;cursor:default;border:1px solid #61797e;
+ background:radial-gradient(ellipse at center,#1c3e4a77,#0d232edb),repeating-linear-gradient(55deg,transparent 0 8px,#73939910 8px 10px);
+ display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;box-shadow:inset 0 2px 6px #02151f}
+.pageStamp:disabled .icon{width:1.65em;height:1.65em;color:#cec69f;max-height:40%}
+.pageStamp:disabled .caption{color:#d8e1de;background:none;padding:0 1px;font-weight:400;text-shadow:none}
+.collection p,.framed p{font-weight:bold;text-align:center;text-wrap:balance;max-width:38ch;text-shadow:0 1px 5px #000}
+.framed .whole{height:100%;width:100%;border-radius:3%}
+.framed .litBug{position:absolute;bottom:5%;right:5%;width:21%;height:21%;rotate:17deg;
+ filter:drop-shadow(0 0 14px #ffe684) drop-shadow(0 3px 6px #55320e);animation:hoverBug 2.8s ease-in-out infinite alternate}
+@keyframes hoverBug{to{translate:-12% -15%;rotate:-11deg}}
+.framed .under{gap:12px;justify-items:center}
+.framed .primary{max-width:380px}
+@media(min-aspect-ratio:9/10) and (min-width:500px){
+ .pages{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));max-height:420px;width:100%;height:100%;align-self:center}
+ .collection{grid-template-rows:auto auto minmax(0,426px) auto}
+ .collection p{max-width:100%}
+}
+@media(max-width:365px),(max-height:655px){
+ .journal{gap:3px;font-size:.88em;padding-right:2px}
+ .collection{gap:5px;padding:5px 0}
+ .collection h1{font-size:1.35em}
+ .collection p,.summary,.framed p{font-size:.9em}
+ .pageStamp .caption{font-size:.82em;padding-bottom:5px}
+ .found{font-size:.93em;gap:6px}
+ .found .print{width:2.7em}
+ .found .icon{width:1.85em;height:1.85em}
+ .waitingBug{width:1.39em;height:1.39em;margin-right:3px}
+ .framed .under{gap:5px}
+ .framed .primary{min-height:44px;padding-block:6px;font-size:1.03em}
+}
+@media(max-height:500px) and (min-aspect-ratio:6/5){
+ .collection{grid-template-columns:auto auto;grid-template-rows:auto minmax(0,1fr) auto;gap:5px;padding:2px 0}
+ .collection h1{font-size:1.16em}
+ .collection .pages,.collection p{grid-column:1/-1}
+ .collection p,.summary{font-size:.84em}
+ .found{padding-block:3px;font-size:.9em}
+ .found .print{width:2.5em}
+ dialog:has(.found)[open]{gap:6px;padding-block:9px}
+}
+
+@container (max-height:97px){
+ .pageStamp>i{font-size:15px;top:3px;right:3px}
+ .pageStamp .caption{padding:9px 2px 3px;font-size:clamp(14px,10.7cqw,17px)}
+ .pageStamp:disabled .caption{padding:0 2px}
+}
+
+@media(min-aspect-ratio:6/5) and (max-width:640px){
+ .status:has(.waitingBug){padding-inline:0}
+ .status:has(.waitingBug) .metric{gap:3px}
+ .waitingBug{width:1.24em;height:1.24em;margin-right:2px}
+}
 </style>
 </head>
 <body>
@@ -1056,6 +1149,46 @@ dialog:has(.challenge) .pair .quiet{border:1px solid #aebfe943}
  <path d="M46 35L65 56 46 78 27 56Z" fill="url(#rocketEnamel)" stroke="#ffdc90" stroke-width="3"/>
  <path d="M46 45L49 53 56 56 49 59 46 68 43 59 36 56 43 53Z" fill="#fff8d3"/>
  <path d="M20 49Q23 38 32 34" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+ </g>
+</symbol>
+<linearGradient id="forestCloth" x2=".95" y2="1">
+ <stop stop-color="#529792"/><stop offset=".33" stop-color="#15575e"/><stop offset=".84" stop-color="#0b343a"/><stop offset="1" stop-color="#31634d"/>
+</linearGradient>
+<symbol id="fieldBook" viewBox="0 0 100 100">
+ <g transform="rotate(-7 50 50)" stroke-linejoin="round" stroke-width="2.6">
+  <path d="M22 13H86V93H22Q10 93 10 82V25Q10 13 22 13Z" fill="#192d32" stroke="#996243"/>
+  <path d="M22 75H83V89H21Q8 86 15 78Z" fill="#ffefc0" stroke="#905a30"/>
+  <path d="M23 82H81M21 86H83" stroke="#af8554" stroke-width="1.5"/>
+  <path d="M22 6H84V78H20Q13 78 10 85V16Q10 6 22 6Z" fill="url(#forestCloth)" stroke="url(#laiton)"/>
+  <path d="M24 7V77M15 10V76M30 14H78V70H30Z" stroke="#efd286" fill="none" stroke-width="1.6"/>
+  <path d="M10 19H23M10 25H23M10 58H23M10 64H23" stroke="url(#laiton)" stroke-width="4"/>
+  <path d="M66 21Q67 54 44 58Q31 36 66 21Z" fill="url(#laiton)" stroke="#fff1b1" stroke-width="1.5"/>
+  <path d="M37 67L62 29M51 46L60 43M49 49L47 39" stroke="#73442d" stroke-width="2"/>
+  <path d="M81 8H67L81 23ZM81 76H67L81 61Z" fill="url(#laiton)"/>
+ </g>
+</symbol>
+<symbol id="albumLock" viewBox="0 0 100 100">
+ <path d="M30 47V32A20 20 0 1 1 70 32V47" stroke="currentColor" fill="none" stroke-width="9"/>
+ <rect x="18" y="40" width="64" height="50" rx="9" stroke="currentColor" fill="#152938" stroke-width="5"/>
+ <circle cx="50" cy="61" r="8" fill="currentColor"/>
+ <path d="M50 63V74" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+</symbol>
+<radialGradient id="bugBeam">
+ <stop stop-color="#ffffde"/><stop offset=".27" stop-color="#fcffa8"/><stop offset=".53" stop-color="#ffee54"/><stop offset="1" stop-color="#ffc151" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="wing" x2=".6" y2="1">
+ <stop stop-color="white"/><stop offset=".42" stop-color="#a1fff1"/><stop offset="1" stop-color="#37778f"/>
+</linearGradient>
+<symbol id="glowBug" viewBox="0 0 100 100">
+ <circle cx="50" cy="63" r="37" fill="url(#bugBeam)"/>
+ <g fill="#47231d" stroke-linejoin="round" stroke="#fddc77" stroke-width="2.75">
+  <path d="M49 29Q44 11 34 9M51 29Q56 11 66 9" fill="none" stroke-linecap="round"/>
+  <ellipse cx="50" cy="52" rx="13" ry="22"/>
+  <path d="M37 58Q50 63 63 58Q61 75 50 78Q38 74 37 58Z" fill="#fffdb1" stroke="#ffffdb"/>
+  <circle cx="50" cy="30" r="10"/>
+  <path id="wingsLeft" d="M44 44Q14 2 6 23Q-2 42 39 48Q3 51 9 67Q20 81 44 44Z" fill="url(#wing)" stroke="#f8ffe9"/>
+  <use href="#wingsLeft" transform="translate(100) scale(-1 1)"/>
+  <path d="M39 54Q50 58 61 54" fill="none" stroke-width="3"/>
  </g>
 </symbol>
 </defs></svg>
@@ -1753,6 +1886,7 @@ let S=null,lastSave=null,volatile=false;
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
  if(photoPreviews.includes(chapterPreview))return previewHelp();
+ if(albumPreviews.includes(chapterPreview))return previewPage();
  if(['hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews].includes(chapterPreview))return previewNorth();
  const wins=chapterPreview==='taller'?workshop:chapterPreview==='guardian'?gate:workshop+1;
  S.done=wins;
@@ -1789,6 +1923,8 @@ function boot(){
   }
   S.active=null;
  }
+ if(chapterPreview==='album')return albumHome();
+ if(S.album?.open!=null&&discovered(S.album.open))return startPage(S.album.open);
  home();
 }
 function incompatible(){
@@ -1876,6 +2012,10 @@ function finishTurn(){
  }
  const [stone,coins]=L.loot;
  S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
+ galleryPrize(i,L,stone,coins,used);
+ offerPhoto(mailStops.indexOf(S.done));
+}
+function galleryPrize(i,L,stone,coins,used){
  if(L.eclipse)return eclipseWon();
  if(L.crystal)return minedMoon(L);
  if(L.rail)return sendFreight(L.station);
@@ -2020,13 +2160,22 @@ function payClass(){
 // desbloqueada y los premios. Se guarda cada tablero por separado.
 function previewHelp(){
  const d=photoPreviews.indexOf(chapterPreview);
- Object.assign(S,{done:3,stone:6,coins:8,practice:2,helpLevel:d,helpMode:'photo',prints:[0,1,7][d]});
+ Object.assign(S,{done:3,stone:6,coins:8,practice:2,helpLevel:d,helpMode:'photo',prints:0});
  const trial=ORE.create(chapters[3],0);
  trial.index=3;
  for(const i of [0,4,3,10,4,1,1,0])ORE.tap(trial,i);
  S.active=MINA.snapshot(trial);
 }
-const helpPicture=()=>(S.prints||0)%views.length;
+function helpPicture(){
+ const pending=game?.rescue;
+ if(pending){
+  const scene=pending.art??pending.photo0?.id??pending.photo1?.id??pending.photo2?.id;
+  if(scene!=null)return scene;
+ }
+ if(photoPreviews.includes(chapterPreview))return [0,1,7][photoPreviews.indexOf(chapterPreview)];
+ const ids=availablePhotos(),b=book();
+ return ids.find(id=>!b.pages.includes(id))??(ids.length?ids[(S.prints||0)%ids.length]:0);
+}
 function askHelp(d=S.helpLevel??S.practice,mode=S.helpMode||'echo'){
  const rule=stepsForHelp[d],photo=mode==='photo';
  const back=()=>{clearTurn();home()};
@@ -2059,6 +2208,7 @@ function beginHelp(level,mode){
  const photo=mode==='photo',rule=stepsForHelp[level];
  const draft=g.rescue??={};
  Object.assign(draft,{level,mode,playing:true});
+ if(photo)draft.art??=helpPicture();
  const task=draft[mode+level]??=(photo?newPostcard(helpPicture(),level):phrase(rule.notes));
  saveTurn();
  const back=()=>{
@@ -2070,15 +2220,16 @@ function beginHelp(level,mode){
   S.practice=Math.max(S.practice,Math.min(stepsForHelp.length-1,level+1));
   S.helpLevel=before===level?S.practice:level;
   S.helpMode=photo?'echo':'photo';
+  const fresh=photo&&collectPhoto(task.id);
   if(photo)S.prints=(S.prints||0)+1;
   saveTurn();
   return {message:'¡Bien! +'+rule.turns+' jugadas.',next:()=>{
    loadBoard();
-   hint(S.practice>before?'¡Has desbloqueado un reto más difícil!':'¡Tienes '+rule.turns+' jugadas más!');
+   hint(fresh?'¡Postal en tu álbum! Ganas una luciérnaga.':S.practice>before?'¡Has desbloqueado un reto más difícil!':'¡Tienes '+rule.turns+' jugadas más!');
   }};
  };
  if(!photo)return rhythm(task,back,reward);
- mountPhoto(task,{heading:'Por '+rule.turns+' jugadas',back,change:won=>won?reward():saveTurn()});
+ mountPhoto(task,{heading:'Por '+rule.turns+' jugadas',backLabel:'Volver a los retos',back,change:won=>won?reward():saveTurn()});
 }
 function stopRhythm(){
  if(!lesson||lesson.won)return;
@@ -3871,7 +4022,7 @@ function mountPhoto(photo,handlers){
  const {id,n,order}=photo;
  const row=mosaic={photo,handlers,selected:null,locked:false,model:false};
  resize.disconnect();
- show('postcard',`${header(handlers.heading,true)}
+ show('postcard',`${header(handlers.heading,handlers.backLabel||true)}
  <div class="play level jigsaw">
   <section class="info"><h1>${views[id]}</h1>
    <div class="held" id="photoCount"></div>
@@ -3993,9 +4144,164 @@ async function choosePanel(row,i){
  if(mosaic===row){mosaic=null;result.next()}
 }
 
+// Cada postal se descubre por el avance real del valle. Una partida que
+// ya pasó por esos lugares puede abrir el álbum sin repetir la campaña.
+const mailStops=[3,8,11,18,25,52];
+const habitats=['La roca del río','La arboleda','El observatorio','El aserradero',
+ 'El viaducto','El cráter lunar','El embarcadero','La Aurora'];
+const albumPreviews=['hallazgo','luz'];
+function book(){
+ if(S.album)return S.album;
+ // Antes del álbum, las postales de rescate salían por orden.
+ const old=Math.min(views.length,S.prints||0);
+ return {pages:Array.from({length:old},(_,i)=>i),spent:0,drafts:{}};
+}
+const keepBook=()=>S.album??=book();
+const lightsLeft=()=>book().pages.length-book().spent;
+function discovered(id){
+ if(id<0||id>=views.length)return false;
+ if(book().pages.includes(id))return true;
+ if(id<mailStops.length)return S.done>=mailStops[id];
+ const n=S.lake;
+ return !!n&&n.built*4+n.step>=(id===6?4:48);
+}
+function availablePhotos(){
+ return views.map((_,i)=>i).filter(discovered);
+}
+function collectPhoto(id){
+ const b=keepBook();
+ delete b.drafts[id];
+ if(b.pages.includes(id))return false;
+ b.pages.push(id);return true;
+}
+function bookButton(){
+ const fresh=availablePhotos().some(i=>!book().pages.includes(i));
+ return `<button type="button" class="journal ${fresh?'fresh':''}" id="journal" aria-label="Mi álbum${fresh?', hay postales por montar':''}">
+  ${icon('fieldBook')} Álbum</button>`;
+}
+function offerPhoto(id){
+ if(!discovered(id)||book().pages.includes(id))return;
+ const next=Q('#continue').onclick;
+ Q('#valley')?.remove();
+ Q('#continue').insertAdjacentHTML('afterend',`<button class="found" id="found">
+   ${picture(id)}
+   <span><b>Montar postal</b><span>+2 jugadas de reserva</span></span>
+   ${icon('glowBug')}
+  </button>`);
+ on('#found',()=>startPage(id,next));
+}
+function albumHome(){
+ const b=book(),n=b.pages.length,count=lightsLeft();
+ const prints=views.map((title,id)=>{
+  const open=discovered(id),done=b.pages.includes(id);
+  const label=id<6?'Galería '+mailStops[id]:id===6?'El muelle':'La Aurora';
+  return `<button class="pageStamp ${done?'stamped':''}" data-postal="${id}"
+   ${open?'':'disabled'} aria-label="${open?title+(done?', ver postal':', montar postal'):'Se abre en '+label}">
+    ${open?picture(id):icon('albumLock')}
+    ${done?'<i aria-hidden="true">✓</i>':''}
+    <span class="caption">${open?title:label}</span>
+   </button>`;
+ }).join('');
+ const text=availablePhotos().length>n?'Monta una postal y gana 2 jugadas de reserva.':
+  n===views.length?'¡Colección completa! Toca una postal para verla.':'Sigue jugando para encontrar más postales.';
+ resize.disconnect();
+ show('album',`${header('Mi álbum','Volver al valle')}
+  <section class="collection">
+   <h1>Postales del valle</h1>
+   <div class="summary"><span>${n} de ${views.length}</span><span>${icon('glowBug')}${one(count,'luciérnaga')}</span></div>
+   <div class="pages">${prints}</div>
+   <p>${text}</p>
+  </section>`);
+ on('#back',home);
+ for(const el of root.querySelectorAll('[data-postal]'))el.onclick=()=>{
+  const id=+el.dataset.postal;
+  if(b.pages.includes(id))displayPhoto(id);
+  else startPage(id);
+ };
+ live('Mi álbum. '+n+' postales completas. '+text);
+}
+function startPage(id,next){
+ if(!discovered(id)||busy||mosaic||game)return;
+ const b=keepBook();
+ if(b.open===id&&b.advance&&!next)next=home;
+ if(next)b.advance=true;else delete b.advance;
+ const draft=b.drafts[id]??=newPostcard(id,id<2?0:id<6?1:2);
+ b.open=id;writeSave();
+ mountPhoto(draft,{
+  heading:next?'Nueva postal':'Mi álbum',backLabel:next?'Volver al valle':'Volver al álbum',
+  back:()=>{delete b.open;delete b.advance;writeSave();if(next)home();else albumHome()},
+  change:won=>{
+   if(!won){writeSave();return}
+   delete b.open;delete b.advance;
+   const fresh=collectPhoto(id);
+   writeSave();
+   return {message:fresh?'¡Has ganado una luciérnaga!':'¡Muy bien!',next:()=>displayPhoto(id,fresh,next)};
+  }
+ });
+}
+function displayPhoto(id,fresh=false,next){
+ const back=next?home:albumHome;
+ const info=fresh?'Si te quedas sin jugadas en un nivel nuevo, te dará dos más.':'Puedes volver a montarla sin gastar tu reserva.';
+ resize.disconnect();
+ show('postcard',`${header('Mi álbum',next?'Volver al valle':'Volver al álbum')}
+ <div class="play level jigsaw framed">
+  <section class="info"><h1>${views[id]}</h1>
+   <div class="held">${fresh?'¡Una luciérnaga!':habitats[id]}</div></section>
+  <div class="grid-space"><div class="tray">
+   ${picture(id,'whole')}${fresh?icon('glowBug','litBug'):''}
+  </div></div>
+  <section class="under">
+   <p>${info}</p>
+   ${mainButton('continue',next?'Seguir jugando':fresh?'Ver el álbum':'Montar otra vez')}
+  </section>
+ </div>`);
+ on('#back',back);
+ on('#continue',next||(fresh?albumHome:()=>startPage(id)));
+ fit();resize.observe(Q('.grid-space'));live(info);
+}
+function previewPage(){
+ const bug=chapterPreview==='luz',index=bug?5:2;
+ for(let i=0;i<index;i++){
+  const [stone,coins]=chapters[i].loot;
+  S.stone+=stone;S.coins+=coins;
+ }
+ S.done=index;
+ if(bug)collectPhoto(0);
+ const trial=ORE.create(chapters[index],0);
+ trial.index=index;
+ for(const i of bug?[2,3,8,2,4,4,7,1]:[4,2,2,1])ORE.tap(trial,i);
+ S.active=MINA.snapshot(trial);
+}
+// La reserva se activa como máximo una vez antes de la ayuda habitual.
+// Funciona en la galería o el encargo actual, nunca en una repetición.
+function bugReady(g){
+ if(lab||!lightsLeft()||g.savedByLight||g.helped||g.L.aimLesson)return false;
+ return g.L.expedition?g.L.serial===lakeIndex()&&S.lake.step<4:g.index===S.done;
+}
+function spendLight(g){
+ if(!g.over||g.win||g.moves!==0||!bugReady(g))return false;
+ keepBook().spent++;g.savedByLight=true;MINA.addMoves(g,2);
+ return true;
+}
+async function flyLight(){
+ const light=Q('.waitingBug'),target=Q('#turns');
+ refreshMeter();target.textContent='0';
+ hint('¡Una luciérnaga! Dos jugadas más.');
+ chord([392,494,659,784,1047],.115);
+ if(light&&motion()){
+  const a=light.getBoundingClientRect(),b=target.getBoundingClientRect();
+  const dx=b.left-a.left+(b.width-a.width)/2,dy=b.top-a.top;
+  light.animate([{transform:'scale(1)',opacity:1},{opacity:1,transform:`translate(${-a.left*.32}px,45px) scale(2.2) rotate(-17deg)`,offset:.49},
+   {transform:`translate(${dx}px,${dy}px) scale(.8)`,opacity:0}],{duration:1060,easing:'ease-in-out',fill:'forwards'});
+  await sleep(1010);
+ }
+ light?.remove();Q('#reserve')?.remove();sparks(target,['#ffce57','#ffffc8','#8bf5d7'],24,1.3);
+ refreshMeter();await sleep(motion()?810:1400);
+}
+
 // Las cuatro obras y las expediciones se guardan aparte de las galerías.
 // 'step' llega a cuatro al ganar. La obra se entrega al tocar el botón.
-const lakePreviews=['refugio','muelle','lago','imbuir',...lightPreviews,...boatPreviews];
+const lakePreviews=['album','refugio','muelle','lago','imbuir',...lightPreviews,...boatPreviews];
 const newLake=()=>({built:0,step:0,line:[],cut:[],trial:false,last:0});
 const lakeRank=()=>Math.max(0,S.lake.built-works.length);
 const lakeIndex=()=>S.lake.built*4+S.lake.step;
@@ -4004,6 +4310,9 @@ function previewLake(){
  S.tier=4;S.done=endMoon+1;S.north.tools.starlight=true;
  S.moon={count:atlas.length,line:[],gift:false};
  const n=S.lake=newLake();
+ if(chapterPreview==='album'){
+  n.built=12;n.light={count:1,gift:false};S.album={pages:[0,1,2],spent:2,drafts:{}};return;
+ }
  if(boatPreviews.includes(chapterPreview))return boatPreview(n);
  if(lightPreviews.includes(chapterPreview))return beaconPreview(n);
  if(chapterPreview==='muelle')n.step=4;
@@ -4131,12 +4440,13 @@ function lakePrize(){
   ${mainButton('continue',ready?atDock(n)?'Ir al astillero':docked(n)?'Volver al barco':'Volver al refugio':lakeTasks[nextLakeTask()])}
   ${ready?'':mainButton('valley',works[n.built]?'Volver al refugio':'Ver el destino','quiet')}`,home);
  on('#continue',()=>ready?home():goLake());on('#valley',home);
+ if(ready&&(n.built===0||n.built===11))offerPhoto(n.built===0?6:7);
 }
 
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
 const previewParam=params.get('probar');
-const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews].includes(previewParam)?previewParam:null;
+const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...albumPreviews].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -4150,8 +4460,9 @@ function sheet(title,content,back){
 const mainButton=(id,label,cls='primary')=>`<button class="${cls}" id="${id}">${label}</button>`;
 const soundIcon=()=>icon(enabled?'i-sound':'i-mute');
 function header(title,goBack=false){
- return `<header class="bar">${goBack?`<button aria-label="Salir del nivel" class="round" id="back">${icon('i-back')}</button>`:icon('i-compass','brand')}
- <span>${chapterPreview?(goBack?'Ensayo · '+title:'Ensayo sin guardar'):title}</span>
+ const showBook=!goBack&&!lab&&discovered(0);
+ return `<header class="bar">${goBack?`<button aria-label="${typeof goBack==='string'?goBack:'Salir del nivel'}" class="round" id="back">${icon('i-back')}</button>`:showBook?bookButton():icon('i-compass','brand')}
+ <span>${chapterPreview?(goBack?'Ensayo · '+title:'Ensayo sin guardar'):showBook?'':title}</span>
  <button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
  <button class="round" aria-label="Sonido" aria-pressed="${enabled}" id="sound">${soundIcon()}</button></header>`;
 }
@@ -4171,6 +4482,7 @@ function show(scene,html){
  clearTimeout(hintTimer);close();document.body.dataset.scene=scene;
  Q('#sky').className='';
  root.innerHTML=html;
+ on('#journal',()=>{if(!busy)albumHome()});
  on('#sound',()=>{
   enabled=!enabled;unlock();Q('#sound').innerHTML=soundIcon();Q('#sound').setAttribute('aria-pressed',String(enabled));
   if(enabled)chord([440,660]);if(!lab)preferences();
@@ -4201,7 +4513,7 @@ function points(){
  const art=g.L.crystal?'lunarGem':g.L.parcel!=null?'cielo-g'+g.L.parcel:g.L.haul?'cart':'ore';
  return `<div class="status">
  <div class="metric">${icon(art)}<span>${g.L.haul?'Hierro':g.L.lab?'Rocas':'Faltan'}</span><b id="remain">${leftToWin(g)}</b></div>
- <div class="metric moves"><span>${g.L.lab?'Toques':'Jugadas'}</span><b id="turns">${g.L.lab?g.used:g.moves}</b></div>
+ <div class="metric moves">${bugReady(g)?icon('glowBug','waitingBug')+'<span class="sr" id="reserve">Dos jugadas de reserva.</span>':''}<span>${g.L.lab?'Toques':'Jugadas'}</span><b id="turns">${g.L.lab?g.used:g.moves}</b></div>
  </div>${meter()}`;
 }
 function refreshMeter(){
@@ -4314,11 +4626,12 @@ async function hit(i,keyboard,aimed=false){
  busy=true;clearTimeout(hintTimer);
  Q('#board').classList.remove('guided');
  document.querySelectorAll('.cue').forEach(el=>el.classList.remove('cue'));
+ const rescued=spendLight(g);
  if(!lab&&!g.L.aimLesson)saveTurn();
  await explode(g,frames);
  if(g.L.haul)await landCargo(prev,frames);
  if(game!==g)return;
- refreshMeter();
+ if(!rescued)refreshMeter();
  if(!g.win)grid(prev,keyboard?i:-1);
  else document.querySelectorAll('#board .piece').forEach(el=>el.getAnimations().length&&el.getAnimations().forEach(a=>a.finish()));
  if(g.win){
@@ -4328,6 +4641,8 @@ async function hit(i,keyboard,aimed=false){
   const n=prev.filter(r=>r?.k==='r').length;
   hint(g.L.crystal?'¡La veta vuelve a brillar!':g.L.parcel!=null?'¡Ya están todas las gemas!':g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
   chord();await sleep(motion()?850:650);
+ }else if(rescued){
+  await flyLight();
  }else{
   const loss=old-ORE.remaining(g);
   if(g.starWake&&g.used===1)hint('¡Una estrella! Tócala para quitar un color.');
@@ -4398,7 +4713,7 @@ function labFinish(){
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
  // Evitar que el navegador cierre también el diálogo que se abre al volver.
  e.preventDefault();
- if(mosaic)exitPhoto();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+ if(mosaic)exitPhoto();else if(Q('.collection,.framed'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 if(lab)practice(0);else boot();

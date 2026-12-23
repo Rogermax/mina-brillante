@@ -1,7 +1,7 @@
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
 const previewParam=params.get('probar');
-const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews].includes(previewParam)?previewParam:null;
+const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...albumPreviews].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -15,8 +15,9 @@ function sheet(title,content,back){
 const mainButton=(id,label,cls='primary')=>`<button class="${cls}" id="${id}">${label}</button>`;
 const soundIcon=()=>icon(enabled?'i-sound':'i-mute');
 function header(title,goBack=false){
- return `<header class="bar">${goBack?`<button aria-label="Salir del nivel" class="round" id="back">${icon('i-back')}</button>`:icon('i-compass','brand')}
- <span>${chapterPreview?(goBack?'Ensayo · '+title:'Ensayo sin guardar'):title}</span>
+ const showBook=!goBack&&!lab&&discovered(0);
+ return `<header class="bar">${goBack?`<button aria-label="${typeof goBack==='string'?goBack:'Salir del nivel'}" class="round" id="back">${icon('i-back')}</button>`:showBook?bookButton():icon('i-compass','brand')}
+ <span>${chapterPreview?(goBack?'Ensayo · '+title:'Ensayo sin guardar'):showBook?'':title}</span>
  <button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
  <button class="round" aria-label="Sonido" aria-pressed="${enabled}" id="sound">${soundIcon()}</button></header>`;
 }
@@ -36,6 +37,7 @@ function show(scene,html){
  clearTimeout(hintTimer);close();document.body.dataset.scene=scene;
  Q('#sky').className='';
  root.innerHTML=html;
+ on('#journal',()=>{if(!busy)albumHome()});
  on('#sound',()=>{
   enabled=!enabled;unlock();Q('#sound').innerHTML=soundIcon();Q('#sound').setAttribute('aria-pressed',String(enabled));
   if(enabled)chord([440,660]);if(!lab)preferences();
@@ -66,7 +68,7 @@ function points(){
  const art=g.L.crystal?'lunarGem':g.L.parcel!=null?'cielo-g'+g.L.parcel:g.L.haul?'cart':'ore';
  return `<div class="status">
  <div class="metric">${icon(art)}<span>${g.L.haul?'Hierro':g.L.lab?'Rocas':'Faltan'}</span><b id="remain">${leftToWin(g)}</b></div>
- <div class="metric moves"><span>${g.L.lab?'Toques':'Jugadas'}</span><b id="turns">${g.L.lab?g.used:g.moves}</b></div>
+ <div class="metric moves">${bugReady(g)?icon('glowBug','waitingBug')+'<span class="sr" id="reserve">Dos jugadas de reserva.</span>':''}<span>${g.L.lab?'Toques':'Jugadas'}</span><b id="turns">${g.L.lab?g.used:g.moves}</b></div>
  </div>${meter()}`;
 }
 function refreshMeter(){
@@ -179,11 +181,12 @@ async function hit(i,keyboard,aimed=false){
  busy=true;clearTimeout(hintTimer);
  Q('#board').classList.remove('guided');
  document.querySelectorAll('.cue').forEach(el=>el.classList.remove('cue'));
+ const rescued=spendLight(g);
  if(!lab&&!g.L.aimLesson)saveTurn();
  await explode(g,frames);
  if(g.L.haul)await landCargo(prev,frames);
  if(game!==g)return;
- refreshMeter();
+ if(!rescued)refreshMeter();
  if(!g.win)grid(prev,keyboard?i:-1);
  else document.querySelectorAll('#board .piece').forEach(el=>el.getAnimations().length&&el.getAnimations().forEach(a=>a.finish()));
  if(g.win){
@@ -193,6 +196,8 @@ async function hit(i,keyboard,aimed=false){
   const n=prev.filter(r=>r?.k==='r').length;
   hint(g.L.crystal?'¡La veta vuelve a brillar!':g.L.parcel!=null?'¡Ya están todas las gemas!':g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
   chord();await sleep(motion()?850:650);
+ }else if(rescued){
+  await flyLight();
  }else{
   const loss=old-ORE.remaining(g);
   if(g.starWake&&g.used===1)hint('¡Una estrella! Tócala para quitar un color.');
@@ -263,7 +268,7 @@ function labFinish(){
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
  // Evitar que el navegador cierre también el diálogo que se abre al volver.
  e.preventDefault();
- if(mosaic)exitPhoto();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+ if(mosaic)exitPhoto();else if(Q('.collection,.framed'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 if(lab)practice(0);else boot();

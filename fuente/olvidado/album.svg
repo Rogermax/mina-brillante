@@ -1,0 +1,40 @@
+<linearGradient id="forestCloth" x2=".95" y2="1">
+ <stop stop-color="#529792"/><stop offset=".33" stop-color="#15575e"/><stop offset=".84" stop-color="#0b343a"/><stop offset="1" stop-color="#31634d"/>
+</linearGradient>
+<symbol id="fieldBook" viewBox="0 0 100 100">
+ <g transform="rotate(-7 50 50)" stroke-linejoin="round" stroke-width="2.6">
+  <path d="M22 13H86V93H22Q10 93 10 82V25Q10 13 22 13Z" fill="#192d32" stroke="#996243"/>
+  <path d="M22 75H83V89H21Q8 86 15 78Z" fill="#ffefc0" stroke="#905a30"/>
+  <path d="M23 82H81M21 86H83" stroke="#af8554" stroke-width="1.5"/>
+  <path d="M22 6H84V78H20Q13 78 10 85V16Q10 6 22 6Z" fill="url(#forestCloth)" stroke="url(#laiton)"/>
+  <path d="M24 7V77M15 10V76M30 14H78V70H30Z" stroke="#efd286" fill="none" stroke-width="1.6"/>
+  <path d="M10 19H23M10 25H23M10 58H23M10 64H23" stroke="url(#laiton)" stroke-width="4"/>
+  <path d="M66 21Q67 54 44 58Q31 36 66 21Z" fill="url(#laiton)" stroke="#fff1b1" stroke-width="1.5"/>
+  <path d="M37 67L62 29M51 46L60 43M49 49L47 39" stroke="#73442d" stroke-width="2"/>
+  <path d="M81 8H67L81 23ZM81 76H67L81 61Z" fill="url(#laiton)"/>
+ </g>
+</symbol>
+<symbol id="albumLock" viewBox="0 0 100 100">
+ <path d="M30 47V32A20 20 0 1 1 70 32V47" stroke="currentColor" fill="none" stroke-width="9"/>
+ <rect x="18" y="40" width="64" height="50" rx="9" stroke="currentColor" fill="#152938" stroke-width="5"/>
+ <circle cx="50" cy="61" r="8" fill="currentColor"/>
+ <path d="M50 63V74" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+</symbol>
+<radialGradient id="bugBeam">
+ <stop stop-color="#ffffde"/><stop offset=".27" stop-color="#fcffa8"/><stop offset=".53" stop-color="#ffee54"/><stop offset="1" stop-color="#ffc151" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="wing" x2=".6" y2="1">
+ <stop stop-color="white"/><stop offset=".42" stop-color="#a1fff1"/><stop offset="1" stop-color="#37778f"/>
+</linearGradient>
+<symbol id="glowBug" viewBox="0 0 100 100">
+ <circle cx="50" cy="63" r="37" fill="url(#bugBeam)"/>
+ <g fill="#47231d" stroke-linejoin="round" stroke="#fddc77" stroke-width="2.75">
+  <path d="M49 29Q44 11 34 9M51 29Q56 11 66 9" fill="none" stroke-linecap="round"/>
+  <ellipse cx="50" cy="52" rx="13" ry="22"/>
+  <path d="M37 58Q50 63 63 58Q61 75 50 78Q38 74 37 58Z" fill="#fffdb1" stroke="#ffffdb"/>
+  <circle cx="50" cy="30" r="10"/>
+  <path id="wingsLeft" d="M44 44Q14 2 6 23Q-2 42 39 48Q3 51 9 67Q20 81 44 44Z" fill="url(#wing)" stroke="#f8ffe9"/>
+  <use href="#wingsLeft" transform="translate(100) scale(-1 1)"/>
+  <path d="M39 54Q50 58 61 54" fill="none" stroke-width="3"/>
+ </g>
+</symbol>

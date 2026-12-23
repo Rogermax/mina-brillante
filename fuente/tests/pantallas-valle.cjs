@@ -22,7 +22,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    const test=(label)=>{
     fit();const rect=s=>Q(s)?.getBoundingClientRect();
     const errs=[];
-    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.lamps','.optic','.mosaic','.challenge','#photoCount','#direction','#colShot','#rowShot','.chart .pair','#chartCount']){
+    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.lamps','.optic','.collection','.pages','.found','.summary','#journal','.mosaic','.challenge','#photoCount','#direction','#colShot','#rowShot','.chart .pair','#chartCount']){
      const el=Q(s);if(!el)continue;
      const r=rect(s);if(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1||el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2)errs.push([s,Math.round(r.top),Math.round(r.bottom),el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]);
     }
@@ -36,6 +36,13 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
     }
     const a=rect('.info'),t=rect('.tray'),u=rect('.under'),b=rect('.bar');
     if(a&&(b.bottom>a.top+1||a.bottom>u.top+1||a.right>t.left+1&&a.bottom>t.top+1||t.width<211))errs.push(['board',Math.round(a.top),t.width,Math.round(t.top-a.bottom)]);
+    if(rect('.waitingBug')&&rect('.metric').right>=rect('.waitingBug').left-2)errs.push(['lights']);
+    if(rect('.collection')){
+     for(const btn of root.querySelectorAll('.pageStamp')){
+      const r=btn.getBoundingClientRect();
+      if(r.height<44||btn.clientHeight<btn.scrollHeight-1&&btn.querySelector('.caption').offsetHeight>=r.height)errs.push(['stamp',r.height]);
+     }
+    }
     if(rect('.page')&&rect('.page').top<b.bottom-1)errs.push(['page']);
     if(errs.length)errors.push([label,errs]);
    };
@@ -67,7 +74,9 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
     showModel(mosaic,true);test('model'+d);mosaic=null;
    }
    S.practice=1;
-   game=null;S.done=8;home();test('beyond');S.done=7;S.tier=1;S.paid=S.axe=S.bridge=false;S.grove=0;S.coins=12;home();test('class');
+   S.album={pages:[0],spent:0,drafts:{}};S.done=3;game=null;
+   albumHome();test('album1');displayPhoto(0,true);test('firstBug');
+   S.done=8;home();test('beyond');S.done=7;S.tier=1;S.paid=S.axe=S.bridge=false;S.grove=0;S.coins=12;home();test('class');
    rhythm([0,2,1],home,()=>{});test('rhythm');lesson=null;
    Object.assign(S,{done:8,tier:1,restored:true,coins:10,stone:3,bridge:true,axe:true,paid:true,grove:6,wood:0,defeat:false,stars:false});
    home();test('boss');mine(8);test('duel');game.over=true;game.moves=0;missed();test('goSmith');
@@ -154,6 +163,9 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
     goLake();test('voyage'+serial);optics=game=forest=chartGame=null;
    }
    S.lake.step=4;home();test('mooring');
+   S.lake={...newLake(),built:11,step:4};lakePrize();test('finalCard');close();
+   albumHome();test('album8');displayPhoto(0);test('card');
+   displayPhoto(2,true);test('bug');delete S.album;
    S.lake=S.moon=S.north=null;
    return errors;
   });

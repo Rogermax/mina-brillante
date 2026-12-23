@@ -30,13 +30,22 @@ function payClass(){
 // desbloqueada y los premios. Se guarda cada tablero por separado.
 function previewHelp(){
  const d=photoPreviews.indexOf(chapterPreview);
- Object.assign(S,{done:3,stone:6,coins:8,practice:2,helpLevel:d,helpMode:'photo',prints:[0,1,7][d]});
+ Object.assign(S,{done:3,stone:6,coins:8,practice:2,helpLevel:d,helpMode:'photo',prints:0});
  const trial=ORE.create(chapters[3],0);
  trial.index=3;
  for(const i of [0,4,3,10,4,1,1,0])ORE.tap(trial,i);
  S.active=MINA.snapshot(trial);
 }
-const helpPicture=()=>(S.prints||0)%views.length;
+function helpPicture(){
+ const pending=game?.rescue;
+ if(pending){
+  const scene=pending.art??pending.photo0?.id??pending.photo1?.id??pending.photo2?.id;
+  if(scene!=null)return scene;
+ }
+ if(photoPreviews.includes(chapterPreview))return [0,1,7][photoPreviews.indexOf(chapterPreview)];
+ const ids=availablePhotos(),b=book();
+ return ids.find(id=>!b.pages.includes(id))??(ids.length?ids[(S.prints||0)%ids.length]:0);
+}
 function askHelp(d=S.helpLevel??S.practice,mode=S.helpMode||'echo'){
  const rule=stepsForHelp[d],photo=mode==='photo';
  const back=()=>{clearTurn();home()};
@@ -69,6 +78,7 @@ function beginHelp(level,mode){
  const photo=mode==='photo',rule=stepsForHelp[level];
  const draft=g.rescue??={};
  Object.assign(draft,{level,mode,playing:true});
+ if(photo)draft.art??=helpPicture();
  const task=draft[mode+level]??=(photo?newPostcard(helpPicture(),level):phrase(rule.notes));
  saveTurn();
  const back=()=>{
@@ -80,15 +90,16 @@ function beginHelp(level,mode){
   S.practice=Math.max(S.practice,Math.min(stepsForHelp.length-1,level+1));
   S.helpLevel=before===level?S.practice:level;
   S.helpMode=photo?'echo':'photo';
+  const fresh=photo&&collectPhoto(task.id);
   if(photo)S.prints=(S.prints||0)+1;
   saveTurn();
   return {message:'¡Bien! +'+rule.turns+' jugadas.',next:()=>{
    loadBoard();
-   hint(S.practice>before?'¡Has desbloqueado un reto más difícil!':'¡Tienes '+rule.turns+' jugadas más!');
+   hint(fresh?'¡Postal en tu álbum! Ganas una luciérnaga.':S.practice>before?'¡Has desbloqueado un reto más difícil!':'¡Tienes '+rule.turns+' jugadas más!');
   }};
  };
  if(!photo)return rhythm(task,back,reward);
- mountPhoto(task,{heading:'Por '+rule.turns+' jugadas',back,change:won=>won?reward():saveTurn()});
+ mountPhoto(task,{heading:'Por '+rule.turns+' jugadas',backLabel:'Volver a los retos',back,change:won=>won?reward():saveTurn()});
 }
 function stopRhythm(){
  if(!lesson||lesson.won)return;

@@ -29,6 +29,7 @@ let S=null,lastSave=null,volatile=false;
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
  if(photoPreviews.includes(chapterPreview))return previewHelp();
+ if(albumPreviews.includes(chapterPreview))return previewPage();
  if(['hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews].includes(chapterPreview))return previewNorth();
  const wins=chapterPreview==='taller'?workshop:chapterPreview==='guardian'?gate:workshop+1;
  S.done=wins;
@@ -65,6 +66,8 @@ function boot(){
   }
   S.active=null;
  }
+ if(chapterPreview==='album')return albumHome();
+ if(S.album?.open!=null&&discovered(S.album.open))return startPage(S.album.open);
  home();
 }
 function incompatible(){
@@ -152,6 +155,10 @@ function finishTurn(){
  }
  const [stone,coins]=L.loot;
  S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
+ galleryPrize(i,L,stone,coins,used);
+ offerPhoto(mailStops.indexOf(S.done));
+}
+function galleryPrize(i,L,stone,coins,used){
  if(L.eclipse)return eclipseWon();
  if(L.crystal)return minedMoon(L);
  if(L.rail)return sendFreight(L.station);
