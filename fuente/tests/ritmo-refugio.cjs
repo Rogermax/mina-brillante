@@ -1,11 +1,7 @@
 'use strict';
 // Verifica ejemplos de cada encargo sin acceder al navegador ni al guardado.
 const assert=require('node:assert/strict');
-const fs=require('node:fs'),path=require('node:path');
-const src=path.resolve(__dirname,'../olvidado');
-const files=['../engine.js','reglas.js','aventura.js','bosque.js','guardian.js','norte.js','tren.js','crater.js','cartas.js','espejos.js','rutas.js'];
-const code=files.map(name=>fs.readFileSync(path.join(src,name),'utf8').split('// ENGINE END')[0]).join('\n');
-const {ORE,MINA,lakeForest,lakeChart,skyTip,chainCut,nextCut,lakeStage,routeGame,routeType,yearOf,routeDice,works,signalChart,lightSolutions,lightPath,bestMirror,turnsToLight}=new Function(code+'\nreturn {ORE,MINA,lakeForest,lakeChart,skyTip,chainCut,nextCut,lakeStage,routeGame,routeType,yearOf,routeDice,works,signalChart,lightSolutions,lightPath,bestMirror,turnsToLight}')();
+const {ORE,MINA,lakeForest,lakeChart,skyTip,chainCut,nextCut,lakeStage,routeGame,routeType,yearOf,routeDice,works,signalChart,lightSolutions,lightPath,bestMirror,turnsToLight}=require('./motor-lago.cjs');
 const dice=routeDice(34211),n=Number(process.env.ENCARGOS||2000),names={r:'roca',g:'gemas',h:'hierro',c:'cristal',w:'bosque',a:'carta',m:'señal'};
 function play(l,rank,random){
  const g=routeGame(l,rank);
