@@ -1,0 +1,60 @@
+<linearGradient id="laiton" x1="0" x2=".7" y1="0" y2="1">
+ <stop stop-color="#ffe081"/><stop offset=".18" stop-color="#eb9c4a"/><stop offset=".35" stop-color="#fff5c2"/><stop offset=".56" stop-color="#c27424"/><stop offset=".8" stop-color="#ffd67c"/><stop offset="1" stop-color="#875326"/>
+</linearGradient>
+<linearGradient id="azogue" x1="0" x2=".62" y1="0" y2=".85">
+ <stop stop-color="#57d4f8"/><stop offset=".24" stop-color="#eaffff"/><stop offset=".29" stop-color="#92e7ff"/><stop offset=".45" stop-color="#31acdd"/><stop offset=".62" stop-color="#beffff"/><stop offset=".65" stop-color="#f0ffff"/><stop offset=".7" stop-color="#70d7ff"/><stop offset=".9" stop-color="#3684b0"/><stop offset="1" stop-color="#11466f"/>
+</linearGradient>
+<radialGradient id="sunGlass" cx=".49" cy=".35" r=".59">
+ <stop stop-color="#fff"/><stop offset=".33" stop-color="#fffcc6"/><stop offset=".78" stop-color="#ffdb41"/><stop offset="1" stop-color="#df690d"/>
+</radialGradient>
+<symbol id="optic" viewBox="0 0 100 100">
+ <circle cx="50" cy="50" r="44" stroke="#151525" stroke-width="8" fill="#163048"/>
+ <circle cx="50" cy="50" r="43" stroke="url(#laiton)" stroke-width="6" fill="#1e4860"/>
+ <circle cx="50" cy="50" r="36" fill="#0c253e" stroke="#8bd4f9" stroke-width="1.5" stroke-dasharray="1 9.28"/>
+ <g transform="rotate(45 50 50)">
+  <rect x="4" y="39" width="92" height="22" rx="8" fill="url(#laiton)" stroke="#180e0d" stroke-width="2"/>
+  <rect x="9" y="42" width="82" height="16" rx="5" fill="url(#azogue)" stroke="#014562" stroke-width="1.9"/>
+  <path d="M12 45H88M12 55H88" stroke="#eeffff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M4 42V58M96 42V58" stroke="#efa854" stroke-width="5" stroke-linecap="round"/>
+ </g>
+</symbol>
+<symbol id="lampSource" viewBox="0 0 100 100">
+ <circle cx="50" cy="50" r="36" stroke="#321e16" stroke-width="5" fill="url(#laiton)"/>
+ <circle cx="50" cy="50" r="30" stroke="#704024" stroke-width="3" fill="#311e1e"/>
+ <path d="M50 2L58 29 84 16 71 42 98 50 71 58 84 84 58 71 50 98 42 71 16 84 29 58 2 50 29 42 16 16 42 29Z" fill="url(#laiton)" stroke="#ffe0a2" stroke-width="2"/>
+ <circle cx="50" cy="50" r="22" fill="url(#sunGlass)" stroke="#924015" stroke-width="2"/>
+ <path d="M50 36L54 46 64 50 54 54 50 64 46 54 36 50 46 46Z" fill="#fff"/>
+</symbol>
+<symbol id="lampTower" viewBox="0 0 100 100">
+ <g stroke="#191526" stroke-linejoin="round" stroke-width="3.5">
+  <path d="M50 4V21" stroke="#ffa848" stroke-width="5"/><path d="M22 30L50 10 78 30Z" fill="#ef613e"/>
+  <path d="M32 29H68V51H32Z" fill="currentColor"/>
+  <path d="M37 50L27 90H73L63 50Z" fill="#ffefc3"/>
+  <path d="M34 59L66 59 69 70H31Z" fill="#cb312c" stroke="none"/>
+  <path d="M22 86H78L82 94H18Z" fill="url(#laiton)"/><path d="M44 86V78Q50 70 56 78V86" fill="#5b2820"/>
+  <rect x="23" y="47" width="54" height="7" rx="2" fill="url(#laiton)"/>
+ </g>
+ <path d="M39 32V44M61 32V44" stroke="#744932" stroke-width="3"/>
+ <path d="M28 27L50 12 72 27" fill="none" stroke="#ffd377" stroke-width="3"/>
+</symbol>
+<linearGradient id="rocketEnamel" x1="0" x2="1" y1=".5" y2=".5">
+ <stop stop-color="#590f1b"/><stop offset=".18" stop-color="#e8372a"/><stop offset=".28" stop-color="#ffab70"/><stop offset=".4" stop-color="#ff4828"/><stop offset=".8" stop-color="#ad1223"/><stop offset="1" stop-color="#620f23"/>
+</linearGradient>
+<linearGradient id="rocketCase" x1="0" x2="1" y1="0" y2=".1">
+ <stop stop-color="#375772"/><stop offset=".18" stop-color="#9adfff"/><stop offset=".34" stop-color="#fdfff6"/><stop offset=".68" stop-color="#84caef"/><stop offset=".86" stop-color="#295487"/><stop offset="1" stop-color="#173565"/>
+</linearGradient>
+<symbol id="beamRocket" viewBox="0 0 100 100">
+ <path d="M37 67Q31 78 50 99Q68 77 63 67" fill="#ff833e" stroke="#ffda59" stroke-width="2"/>
+ <path d="M45 70Q39 78 50 91Q61 78 55 70" fill="#ffef82"/>
+ <g stroke="#3b1c1b" stroke-width="2.5" stroke-linejoin="round">
+  <path d="M31 43Q14 53 13 83Q22 73 38 68H62Q79 73 87 83Q86 53 69 43" fill="url(#rocketEnamel)"/>
+  <path d="M15 80Q22 65 34 63H66Q79 65 85 80L64 70H36Z" fill="url(#laiton)"/>
+  <path d="M50 3Q19 27 33 67H67Q81 27 50 3Z" fill="url(#rocketCase)"/>
+  <path d="M50 3Q35 13 31 29Q50 22 69 29Q65 13 50 3Z" fill="url(#rocketEnamel)"/>
+  <path d="M31 27Q50 20 69 27" stroke="url(#laiton)" stroke-width="4" fill="none"/>
+  <path d="M31 63Q50 58 69 63L65 73H35Z" fill="url(#laiton)"/>
+  <circle cx="50" cy="43" r="13" fill="url(#laiton)"/>
+ </g>
+ <circle cx="50" cy="43" r="9" fill="#113457"/><path d="M50 34L53 40 59 43 53 46 50 52 47 46 41 43 47 40Z" fill="#d9ffff"/>
+ <path d="M43 32Q39 34 37 39M41 19L47 10" stroke="#fffacc" stroke-width="3" stroke-linecap="round"/>
+</symbol>

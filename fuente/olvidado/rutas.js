@@ -1,5 +1,6 @@
 // Cada expedición tiene su propia semilla. Una vuelta conserva el tablero,
 // incluso si se juega con un pico de una expedición posterior.
+const firstBeacon=4;
 const works=[
  {title:'El embarcadero',jobs:'rhgw',action:'Reparar el muelle',result:'¡Ya tenemos barca!'},
  {title:'El jardín',jobs:'hgwc',action:'Plantar el jardín',result:'¡Primeras flores!'},
@@ -86,6 +87,11 @@ function lakeSpec(serial,dice){
 // antiguo cada baño de luz triplica el golpe. Tres bastan para romper
 // la veta más dura completa, incluso tras miles de expediciones.
 function routeGame(l,rank){
+ const g=baseRoute(l,rank);
+ if(rank>=firstBeacon&&l.serial%4===0&&yearOf(l.serial)>=works.length+firstBeacon)dockRocket(g);
+ return g;
+}
+function baseRoute(l,rank){
  const g=ORE.create(l,4,lakeKit);
  g.index=-1;
  g.pw=[rank>=1?4:5,rank>=2?5:6,rank>=3?7:8];
@@ -106,13 +112,13 @@ function lakeStage(serial){
  let best,score=Infinity;
  for(let attempt=0;attempt<10;attempt++){
   const l=lakeSpec(serial,dice);
-  const g=routeGame(l,rank);
+  const g=baseRoute(l,rank);
   while(!g.over&&g.used<18){
    if(!ORE.tap(g,ORE.suggest(g)[0]))break;
   }
   if(!g.win)continue;
   if(l.rune!=null){
-   const start=routeGame(l,rank);
+   const start=baseRoute(l,rank);
    if(!MINA.candidates(start).some(c=>start.cells[c.i].c===l.rune))continue;
   }
   const diff=Math.max(0,(type==='c'?4:6)-g.used,g.used-13);
@@ -123,4 +129,49 @@ function lakeStage(serial){
  // Respaldo acotado y reproducible para móviles lentos o semillas extremas.
  const ref={h:chapters[firstRail+1],g:chapters[firstRail+2],c:chapters[endMoon-1],r:chapters[firstRail]}[type];
  return {...ref,expedition:true,serial,moves:16,...(type==='r'?{hp:82,rune:0,tip:'Con rubíes golpeas el triple.'}:{})};
+}
+
+// El cohete de Marina ocupa una gema y trae su propia jugada. Se ensayan
+// primero las líneas con más objetivos sin cambiar la semilla ni la caída
+// de la partida. Solo se eligen posiciones con una solución comprobada.
+function dockRocket(g){
+ const options=[],lines=new Set();
+ for(let i=0;i<g.cells.length;i++){
+  const c=g.cells[i];
+  if(c?.k!=='g'||c.c===g.L.parcel)continue;
+  for(const p of ['dynH','dynV']){
+   // Varias posiciones de la misma línea eliminan las mismas piezas.
+   const id=p+(p==='dynH'?Math.floor(i/g.W):i%g.W);
+   if(lines.has(id))continue;
+   lines.add(id);
+   const line=MINA.powerArea(g,i,p);
+   let score;
+   if(g.L.haul)score=ORE.cargo(g).reduce((n,j)=>n+line.filter(k=>k>j&&(k-j)%g.W===0).length,0);
+   else if(g.L.crystal)score=ORE.rocks(g).reduce((n,j)=>n+(line.includes(j)?2:line.some(k=>ORE.distance(g,j,k)===1)?1:0),0);
+   else score=line.filter(j=>g.cells[j]?.c===g.L.parcel).length;
+   options.push({i,p,score});
+  }
+ }
+ options.sort((a,b)=>b.score-a.score);
+ const base=JSON.stringify(MINA.snapshot(g));
+ const arm=(board,{i,p})=>{
+  board.cells[i]={id:board.cells[i].id,k:'p',p};
+  board.starter=i;board.moves++;
+ };
+ let best,needed=Infinity;
+ for(const option of options){
+  const copy=MINA.resume(JSON.parse(base));
+  arm(copy,option);copy.moves=32;
+  while(!copy.over&&ORE.tap(copy,ORE.suggest(copy)[0])){}
+  if(copy.win&&copy.used<needed){
+   best=option;needed=copy.used;
+   if(needed<=g.moves)break;
+  }
+ }
+ // El cohete altera el orden de las gemas. Si ninguna de sus líneas
+ // funciona con el margen inicial, conservar una jugada de cortesía.
+ if(best){
+  arm(g,best);
+  g.moves=Math.max(g.moves,needed+1);
+ }
 }

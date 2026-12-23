@@ -1,6 +1,6 @@
 // Las cuatro obras y las expediciones se guardan aparte de las galerías.
 // 'step' llega a cuatro al ganar. La obra se entrega al tocar el botón.
-const lakePreviews=['refugio','muelle','lago','imbuir'];
+const lakePreviews=['refugio','muelle','lago','imbuir',...lightPreviews];
 const newLake=()=>({built:0,step:0,line:[],cut:[],trial:false,last:0});
 const lakeRank=()=>Math.max(0,S.lake.built-works.length);
 const lakeIndex=()=>S.lake.built*4+S.lake.step;
@@ -9,6 +9,7 @@ function previewLake(){
  S.tier=4;S.done=endMoon+1;S.north.tools.starlight=true;
  S.moon={count:atlas.length,line:[],gift:false};
  const n=S.lake=newLake();
+ if(lightPreviews.includes(chapterPreview))return beaconPreview(n);
  if(chapterPreview==='muelle')n.step=4;
  if(['lago','imbuir'].includes(chapterPreview))n.built=works.length;
  if(chapterPreview==='imbuir'){n.step=4;n.pending=7}
@@ -32,6 +33,7 @@ function lakeView(){
 const lakeMeter=()=>jobProgress('Encargos',S.lake.step,4,works[S.lake.built]?'ore':'skyPoint');
 function lakeHome(more){
  const n=S.lake,work=works[n.built],rank=lakeRank(),ready=n.step===4;
+ if(beaconDue(n))return beaconHome(more);
  const next=routeType(lakeIndex());
  const away=!work&&!n.trial&&!ready&&(rank||n.step);
  const kind=away?shore(rank):'refuge';
@@ -45,10 +47,13 @@ function lakeHome(more){
   ['Reúne materiales para llegar en barca.','Devuelve el color a la orilla.','Arregla el tejado y abre las ventanas.','Elia necesita una cúpula para mirar el cielo.'][n.built]:
   rank===0?'Completa el viaje para imbuir tu pico con luz lunar.':
   !n.step&&rank<4?['','Cuatro gemas juntas ya crean un cohete.','Cinco gemas juntas ya crean una bomba.','Siete gemas juntas ya crean una estrella.'][rank]:
+  !n.step&&rank>=4?'Marina te deja un cohete al empezar cada viaje.':
   'Acero lunar de grado '+rank+'. Gana otro baño de luz.';
  const action=ready?work?.action||'Imbuir el pico':next==='r'&&!work?'Romper el sello':
   n.cut.length?'Seguir cortando':n.line.length?'Seguir el dibujo':lakeTasks[next];
- story({...more,kind,kicker,title,words:ready?work?'Ya tienes los materiales.':'La luz triplicará tu fuerza en los sellos anteriores.':words,
+ const prize=work?'Ya tienes los materiales.':rank+1===firstBeacon?
+  'El cuarto baño te abrirá la escuela del faro.':'La luz triplicará tu fuerza en los sellos anteriores.';
+ story({...more,kind,kicker,title,words:ready?prize:words,
   extra:lakeMeter(),action,start:ready?restoreLake:()=>goLake()});
 }
 async function restoreLake(){

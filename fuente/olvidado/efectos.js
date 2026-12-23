@@ -110,7 +110,7 @@ function launchRocket(g,at,type){
   arc(origin,target,365);
   const a=origin.getBoundingClientRect(),b=target.getBoundingClientRect(),dx=b.left-a.left,dy=b.top-a.top;
   const rocket=document.createElement('span');
-  rocket.innerHTML=icon('i-rocket');
+  rocket.innerHTML=icon('beamRocket');
   Object.assign(rocket.style,{position:'fixed',zIndex:12,pointerEvents:'none',top:a.top+'px',left:a.left+'px',
    width:a.width+'px',height:a.height+'px',rotate:(Math.atan2(dy,dx)*180/Math.PI+90)+'deg'});
   Object.assign(rocket.firstElementChild.style,{width:'100%',height:'100%'});

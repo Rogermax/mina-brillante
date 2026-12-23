@@ -71,7 +71,7 @@ const server=http.createServer((req,res)=>{
   await p.goto(url+'?probar=tren');await tap('#start');
   assert.equal(await ev(()=>game.index),18);
   await ev(async()=>{
-   for(const name of ['tomas','hierro','abandono','aserradero','cobre','jardin','aurora','elia','crater','umbral','ruinas','refugio','islas','costas']){
+   for(const name of ['tomas','hierro','abandono','aserradero','cobre','jardin','aurora','elia','crater','umbral','ruinas','refugio','islas','costas','marina','faro']){
     anticipate(name);await upcoming.decode();
     if(!upcoming.naturalWidth)throw Error(name);
    }
@@ -80,6 +80,10 @@ const server=http.createServer((req,res)=>{
   assert.equal(await ev(()=>chartGame.line.length),2);
   await p.goto(url+'?probar=muelle');await tap('#start');await p.waitForFunction(()=>!busy&&S.lake.built===1);
   await p.goto(url+'?probar=lago');await tap('#start');assert.equal(await ev(()=>game.L.serial),16);
+  await p.goto(url+'?probar=faro');await tap('#start');await tap('[data-glass="0"]');
+  await p.waitForFunction(()=>!busy&&optics&&S.lake.light.step===1);
+  await p.goto(url+'?probar=cohete');await tap('#start');await tap('[data-tile="12"]');
+  await tap('#colShot');await p.waitForSelector('#continue');
   assert.equal(await pilot(),save);
   await p.goto(url);
   assert.deepEqual(await ev(()=>[game.index,game.used,game.tier]),[0,1,0]);
@@ -90,6 +94,6 @@ const server=http.createServer((req,res)=>{
   await p.goto(root);assert.equal(await ev(()=>window.MINA_WEB),'4.2.1');
   assert.deepEqual(await ev(()=>window.__ev('[S.lvl,S.coins]')),[41,617]);assert.equal(await pilot(),changed);
   assert.deepEqual(err,[]);
-  console.log('OK ·',wk?'WebKit':'Chrome','·',publicUrl?'Pages':'servidor local','· 4.2.1, picos, oficios, tren, cráter y refugio con dos cachés. Sin red, nivel 41 y galería 1 intactos.',count,'archivos del valle.');
+  console.log('OK ·',wk?'WebKit':'Chrome','·',publicUrl?'Pages':'servidor local','· 4.2.1, picos, oficios, tren, cráter, refugio y faro con dos cachés. Sin red, nivel 41 y galería 1 intactos.',count,'archivos del valle.');
  }finally{await b.close();server.close()}
 })().catch(err=>{server.close();console.error(err);process.exitCode=1});

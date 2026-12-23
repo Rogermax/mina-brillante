@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>El valle olvidado · Mina Brillante</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315202d'/%3E%3Cpath fill='%23ffcf75' d='M32 3 39 25 61 32 39 39 32 61 25 39 3 32 25 25Z'/%3E%3C/svg%3E">
-<style>:root{--img-caverna:url('../fuente/caverna.webp');--img-guardianes:url('../fuente/guardianes.webp');--img-abandono:url('../fuente/olvidado/arte/abandono.webp');--img-arboleda:url('../fuente/olvidado/arte/arboleda.webp');--img-aserradero:url('../fuente/olvidado/arte/aserradero.webp');--img-costas:url('../fuente/olvidado/arte/costas.webp');--img-crater:url('../fuente/olvidado/arte/crater.webp');--img-elia:url('../fuente/olvidado/arte/elia.webp');--img-hierro:url('../fuente/olvidado/arte/hierro.webp');--img-ines:url('../fuente/olvidado/arte/ines.webp');--img-islas:url('../fuente/olvidado/arte/islas.webp');--img-refugio:url('../fuente/olvidado/arte/refugio.webp');--img-ruinas:url('../fuente/olvidado/arte/ruinas.webp');--img-tomas:url('../fuente/olvidado/arte/tomas.webp');--img-umbral:url('../fuente/olvidado/arte/umbral.webp');--img-panorama:url('../fuente/panorama.webp');--img-aurora:url('../fuente/tren/arte/aurora.webp');--img-cobre:url('../fuente/tren/arte/cobre.webp');--img-jardin:url('../fuente/tren/arte/jardin.webp');--img-camara:url('../fuente/valle/arte/camara.webp');--img-ruina:url('../fuente/valle/arte/ruina.webp');--img-valle:url('../fuente/valle/arte/valle.webp');}
+<style>:root{--img-caverna:url('../fuente/caverna.webp');--img-guardianes:url('../fuente/guardianes.webp');--img-abandono:url('../fuente/olvidado/arte/abandono.webp');--img-arboleda:url('../fuente/olvidado/arte/arboleda.webp');--img-aserradero:url('../fuente/olvidado/arte/aserradero.webp');--img-costas:url('../fuente/olvidado/arte/costas.webp');--img-crater:url('../fuente/olvidado/arte/crater.webp');--img-elia:url('../fuente/olvidado/arte/elia.webp');--img-faro:url('../fuente/olvidado/arte/faro.webp');--img-hierro:url('../fuente/olvidado/arte/hierro.webp');--img-ines:url('../fuente/olvidado/arte/ines.webp');--img-islas:url('../fuente/olvidado/arte/islas.webp');--img-marina:url('../fuente/olvidado/arte/marina.webp');--img-refugio:url('../fuente/olvidado/arte/refugio.webp');--img-ruinas:url('../fuente/olvidado/arte/ruinas.webp');--img-tomas:url('../fuente/olvidado/arte/tomas.webp');--img-umbral:url('../fuente/olvidado/arte/umbral.webp');--img-panorama:url('../fuente/panorama.webp');--img-aurora:url('../fuente/tren/arte/aurora.webp');--img-cobre:url('../fuente/tren/arte/cobre.webp');--img-jardin:url('../fuente/tren/arte/jardin.webp');--img-camara:url('../fuente/valle/arte/camara.webp');--img-ruina:url('../fuente/valle/arte/ruina.webp');--img-valle:url('../fuente/valle/arte/valle.webp');}
 @font-face {
   font-family: 'Atkinson Hyperlegible';
   font-style: normal;
@@ -635,6 +635,68 @@ body #sky.shore{position:absolute;background:#0e1929}
 .postcard{width:100%;height:min(24dvh,204px);flex:none;border-radius:12px;box-shadow:0 0 0 1px #e4be84ad}
 @media(max-height:575px){.postcard{display:none}}
 @media(prefers-reduced-motion:reduce){.restoration i{animation:none!important}}
+body[data-scene=keeper] #sky,body[data-scene=lighthouse] #sky{background:radial-gradient(ellipse at 40% 4%,#354e68,#172843 60%,#0b182c)}
+.land.keeper .landscape{background-image:var(--img-marina);background-position:50% 28%}
+.land.lighthouse{container-type:size}
+.land.lighthouse .landscape{position:absolute;width:max(100cqw,150cqh);height:max(66.67cqw,100cqh);top:13%;left:50%;translate:-50% -13%;
+ background:var(--img-faro) center/100% 100%}
+.land.lighthouse .landscape>.sweep{position:absolute;display:block;inset:0;mix-blend-mode:screen}
+.sweep i{position:absolute;left:50%;width:58%;height:28%;top:3%;transform-origin:0 50%;background:linear-gradient(90deg,#ffdf81ed,#fff3aa12);
+ clip-path:polygon(0 40%,100% 0,100% 100%,0 60%);animation:sweep 6.7s ease-in-out infinite alternate}
+.sweep i:nth-child(2){scale:-1 1;animation-direction:alternate-reverse}
+.sweep b{position:absolute;top:17%;left:50%;width:30%;height:42%;translate:-50% -50%;
+ background:radial-gradient(closest-side,white 4%,#fff5b9 12%,#ffc65892 29%,#ffa13b30 50%,transparent);
+ animation:signalGlow 3.35s ease-in-out infinite alternate}
+@keyframes sweep{0%{transform:rotate(-8deg) scaleX(.85);opacity:.59}60%{opacity:1}100%{transform:rotate(11deg) scaleX(1.1);opacity:.88}}
+@keyframes signalGlow{to{scale:1.26;filter:brightness(1.5)}}
+body[data-scene=reflect] #sky{background:linear-gradient(#041638bc,#08152998,#071126e8),var(--img-faro) center/cover}
+.mirrorGame .tray{box-shadow:0 0 0 2px #271520,0 0 0 5px #f4c07851,0 16px 42px #050818ab}
+.lamps{width:100%;height:100%;position:relative;display:grid;grid-template-columns:repeat(var(--cells),minmax(0,1fr));grid-template-rows:repeat(var(--cells),minmax(0,1fr));
+ border-radius:5%;overflow:hidden;isolation:isolate;box-shadow:inset 0 0 21px #020e24,inset 0 0 0 2px #071729;
+ background:repeating-radial-gradient(ellipse at 0% 50%,transparent 0 25px,#6feaff0a 26px,transparent 28px),
+ radial-gradient(ellipse at 32% 21%,#154c67,#08243d 70%,#091930)}
+.lamps:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,#88cde52e 1px,transparent 1px),
+ linear-gradient(to right,#88cde52e 1px,transparent 1px);background-size:calc(100% / var(--cells)) calc(100% / var(--cells))}
+.pin{display:block;align-self:center;justify-self:center;width:5%;aspect-ratio:1;border-radius:50%;background:#83bacf63;box-shadow:0 0 0 1px #0f3247}
+.ray{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible;
+ fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 7px #ffcc4966)}
+.lamps .source,.lamps .receiver,.optic{display:grid;place-items:center;min-height:0;position:relative;z-index:2;border-radius:50%;color:#457590}
+.lamps .icon{width:90%;height:90%;filter:drop-shadow(0 3px 4px #01061580)}
+.lamps .source .icon{filter:drop-shadow(0 0 10px #ffc623aa);width:84%}
+.optic .icon{transition:rotate .22s}
+.upSlope .icon{rotate:-90deg}
+.optic.reflected .icon{filter:drop-shadow(0 0 5px #ffdb7087)}
+.litTower .receiver{color:#ffffab}
+.litTower .receiver .icon{filter:drop-shadow(0 0 11px #ffcc49)}
+.litTower .receiver:after{content:'';position:absolute;inset:5% 14% 27%;background:radial-gradient(closest-side,#fff 5%,#ffe783cc 26%,transparent);pointer-events:none}
+.pointHere:after{content:'';position:absolute;inset:2.5%;pointer-events:none;
+ border-radius:50%;border:3px solid #fff7c0;box-shadow:0 0 13px #ffc755,inset 0 0 9px #fff3af;animation:mark 1s ease-in-out infinite alternate}
+#lightHint{justify-self:center;max-width:230px;min-height:44px}
+.rocketPrize .icon{width:min(14dvh,118px);height:min(14dvh,118px)}
+.square.rowRay{box-shadow:inset 0 0 0 3px #ffd070;background:#754a25}
+.square.colRay{box-shadow:inset 0 0 0 3px #81eaff;background:#164672}
+.square.offRay{filter:brightness(.5) saturate(.64)}
+.square.launcher{background:#ffda8b42;box-shadow:inset 0 0 0 2px #fff8cc,0 0 8px #fff4bc}
+.under.aiming{position:relative}
+.aiming #hint{visibility:hidden}
+#direction{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.22fr;gap:8px;align-items:center}
+#direction button{padding:5px 3px;min-height:44px;height:100%;font-size:1.03em;gap:6px;line-height:1;border-radius:13px;
+ background:linear-gradient(#fff0b7,#f3b657);color:#3b250f;border:1px solid #fff9d6;box-shadow:inset 0 -3px #7f462c66,0 2px 6px #0006}
+#direction #colShot{background:linear-gradient(#b3f8ff,#52ccf7);color:#082543;border-color:#ddfcff}
+#direction button:focus-visible{outline-offset:3px}
+#direction button span{font-size:1.34em;font-family:Arial,sans-serif}
+#direction button.beamHint{outline:2px solid #fff8cd;outline-offset:2px;box-shadow:0 0 15px #fff584b8}
+@media(min-aspect-ratio:6/5) and (max-width:715px){
+ #direction button{font-size:.92em;gap:3px}
+}
+@media(max-height:570px) and (max-aspect-ratio:6/5),(max-height:405px) and (min-aspect-ratio:6/5){
+ .mirrorGame .info{gap:2px}
+ .mirrorGame #hint{font-size:.87em}
+ .mirrorGame .held{font-size:.88em}
+}
+@media(prefers-reduced-motion:reduce){.optic .icon{transition:none}.sweep *,.pointHere:after{animation:none!important}}
+/* El espacio es el mismo antes y después de apuntar, incluso en apaisado. */
+.play:has(#board) .under{min-height:44px}
 </style>
 </head>
 <body>
@@ -817,6 +879,66 @@ body #sky.shore{position:absolute;background:#0e1929}
  <path d="M50 3 61 39 97 50 61 61 50 97 39 61 3 50 39 39Z" stroke="#fff9ba" stroke-width="3" stroke-linejoin="round" fill="url(#brass)"/>
  <path d="M50 14 53 47 88 50 53 53 50 86 47 53 12 50 47 47Z" fill="#fffdea"/>
  <path d="M50 28 57 42 71 50 57 58 50 72 43 58 29 50 43 42Z" fill="#fffacf"/>
+</symbol>
+<linearGradient id="laiton" x1="0" x2=".7" y1="0" y2="1">
+ <stop stop-color="#ffe081"/><stop offset=".18" stop-color="#eb9c4a"/><stop offset=".35" stop-color="#fff5c2"/><stop offset=".56" stop-color="#c27424"/><stop offset=".8" stop-color="#ffd67c"/><stop offset="1" stop-color="#875326"/>
+</linearGradient>
+<linearGradient id="azogue" x1="0" x2=".62" y1="0" y2=".85">
+ <stop stop-color="#57d4f8"/><stop offset=".24" stop-color="#eaffff"/><stop offset=".29" stop-color="#92e7ff"/><stop offset=".45" stop-color="#31acdd"/><stop offset=".62" stop-color="#beffff"/><stop offset=".65" stop-color="#f0ffff"/><stop offset=".7" stop-color="#70d7ff"/><stop offset=".9" stop-color="#3684b0"/><stop offset="1" stop-color="#11466f"/>
+</linearGradient>
+<radialGradient id="sunGlass" cx=".49" cy=".35" r=".59">
+ <stop stop-color="#fff"/><stop offset=".33" stop-color="#fffcc6"/><stop offset=".78" stop-color="#ffdb41"/><stop offset="1" stop-color="#df690d"/>
+</radialGradient>
+<symbol id="optic" viewBox="0 0 100 100">
+ <circle cx="50" cy="50" r="44" stroke="#151525" stroke-width="8" fill="#163048"/>
+ <circle cx="50" cy="50" r="43" stroke="url(#laiton)" stroke-width="6" fill="#1e4860"/>
+ <circle cx="50" cy="50" r="36" fill="#0c253e" stroke="#8bd4f9" stroke-width="1.5" stroke-dasharray="1 9.28"/>
+ <g transform="rotate(45 50 50)">
+  <rect x="4" y="39" width="92" height="22" rx="8" fill="url(#laiton)" stroke="#180e0d" stroke-width="2"/>
+  <rect x="9" y="42" width="82" height="16" rx="5" fill="url(#azogue)" stroke="#014562" stroke-width="1.9"/>
+  <path d="M12 45H88M12 55H88" stroke="#eeffff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M4 42V58M96 42V58" stroke="#efa854" stroke-width="5" stroke-linecap="round"/>
+ </g>
+</symbol>
+<symbol id="lampSource" viewBox="0 0 100 100">
+ <circle cx="50" cy="50" r="36" stroke="#321e16" stroke-width="5" fill="url(#laiton)"/>
+ <circle cx="50" cy="50" r="30" stroke="#704024" stroke-width="3" fill="#311e1e"/>
+ <path d="M50 2L58 29 84 16 71 42 98 50 71 58 84 84 58 71 50 98 42 71 16 84 29 58 2 50 29 42 16 16 42 29Z" fill="url(#laiton)" stroke="#ffe0a2" stroke-width="2"/>
+ <circle cx="50" cy="50" r="22" fill="url(#sunGlass)" stroke="#924015" stroke-width="2"/>
+ <path d="M50 36L54 46 64 50 54 54 50 64 46 54 36 50 46 46Z" fill="#fff"/>
+</symbol>
+<symbol id="lampTower" viewBox="0 0 100 100">
+ <g stroke="#191526" stroke-linejoin="round" stroke-width="3.5">
+  <path d="M50 4V21" stroke="#ffa848" stroke-width="5"/><path d="M22 30L50 10 78 30Z" fill="#ef613e"/>
+  <path d="M32 29H68V51H32Z" fill="currentColor"/>
+  <path d="M37 50L27 90H73L63 50Z" fill="#ffefc3"/>
+  <path d="M34 59L66 59 69 70H31Z" fill="#cb312c" stroke="none"/>
+  <path d="M22 86H78L82 94H18Z" fill="url(#laiton)"/><path d="M44 86V78Q50 70 56 78V86" fill="#5b2820"/>
+  <rect x="23" y="47" width="54" height="7" rx="2" fill="url(#laiton)"/>
+ </g>
+ <path d="M39 32V44M61 32V44" stroke="#744932" stroke-width="3"/>
+ <path d="M28 27L50 12 72 27" fill="none" stroke="#ffd377" stroke-width="3"/>
+</symbol>
+<linearGradient id="rocketEnamel" x1="0" x2="1" y1=".5" y2=".5">
+ <stop stop-color="#590f1b"/><stop offset=".18" stop-color="#e8372a"/><stop offset=".28" stop-color="#ffab70"/><stop offset=".4" stop-color="#ff4828"/><stop offset=".8" stop-color="#ad1223"/><stop offset="1" stop-color="#620f23"/>
+</linearGradient>
+<linearGradient id="rocketCase" x1="0" x2="1" y1="0" y2=".1">
+ <stop stop-color="#375772"/><stop offset=".18" stop-color="#9adfff"/><stop offset=".34" stop-color="#fdfff6"/><stop offset=".68" stop-color="#84caef"/><stop offset=".86" stop-color="#295487"/><stop offset="1" stop-color="#173565"/>
+</linearGradient>
+<symbol id="beamRocket" viewBox="0 0 100 100">
+ <path d="M37 67Q31 78 50 99Q68 77 63 67" fill="#ff833e" stroke="#ffda59" stroke-width="2"/>
+ <path d="M45 70Q39 78 50 91Q61 78 55 70" fill="#ffef82"/>
+ <g stroke="#3b1c1b" stroke-width="2.5" stroke-linejoin="round">
+  <path d="M31 43Q14 53 13 83Q22 73 38 68H62Q79 73 87 83Q86 53 69 43" fill="url(#rocketEnamel)"/>
+  <path d="M15 80Q22 65 34 63H66Q79 65 85 80L64 70H36Z" fill="url(#laiton)"/>
+  <path d="M50 3Q19 27 33 67H67Q81 27 50 3Z" fill="url(#rocketCase)"/>
+  <path d="M50 3Q35 13 31 29Q50 22 69 29Q65 13 50 3Z" fill="url(#rocketEnamel)"/>
+  <path d="M31 27Q50 20 69 27" stroke="url(#laiton)" stroke-width="4" fill="none"/>
+  <path d="M31 63Q50 58 69 63L65 73H35Z" fill="url(#laiton)"/>
+  <circle cx="50" cy="43" r="13" fill="url(#laiton)"/>
+ </g>
+ <circle cx="50" cy="43" r="9" fill="#113457"/><path d="M50 34L53 40 59 43 53 46 50 52 47 46 41 43 47 40Z" fill="#d9ffff"/>
+ <path d="M43 32Q39 34 37 39M41 19L47 10" stroke="#fffacc" stroke-width="3" stroke-linecap="round"/>
 </symbol>
 </defs></svg>
 <div id="sky" aria-hidden="true"></div>
@@ -1271,6 +1393,7 @@ const ORE=(()=>{
   return points+(made==='star'?23:made==='bomb'?15:made?9:0)+Math.min(11,area.length);
  }
  function suggest(G){
+  if(G.starter!=null&&!G.used)return [G.starter];
   if(G.L.teach!=null&&!G.used)return MINA.group(G,G.L.teach);
   let max=-1,best=null;
   for(const c of MINA.candidates(G)){
@@ -1396,7 +1519,7 @@ function launchRocket(g,at,type){
   arc(origin,target,365);
   const a=origin.getBoundingClientRect(),b=target.getBoundingClientRect(),dx=b.left-a.left,dy=b.top-a.top;
   const rocket=document.createElement('span');
-  rocket.innerHTML=icon('i-rocket');
+  rocket.innerHTML=icon('beamRocket');
   Object.assign(rocket.style,{position:'fixed',zIndex:12,pointerEvents:'none',top:a.top+'px',left:a.left+'px',
    width:a.width+'px',height:a.height+'px',rotate:(Math.atan2(dy,dx)*180/Math.PI+90)+'deg'});
   Object.assign(rocket.firstElementChild.style,{width:'100%',height:'100%'});
@@ -1565,6 +1688,7 @@ function clearTurn(){game=null;S.active=null;writeSave()}
 const pickName=()=>S.tier===4?'Pico de acero lunar':S.tier===3?'Pico de diamante':S.north?.tools.forge?'Pico de trueno':'Pico de '+ORE.tools[S.tier].toLowerCase();
 const axeName=()=>S.north?.tools.wood?'Hacha gemela':'Hacha de Inés';
 function levelIntro(){
+ if(game.L.aimLesson)return '<div class="held">Derriba las cuatro rocas</div>';
  if(game.L.rune!=null)return `<div class="held rune">${icon('cielo-g'+game.L.rune)} ${ORE.gems[game.L.rune]} · Golpe triple</div>`;
  return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>${pickName()}</span></div>`;
 }
@@ -1578,6 +1702,7 @@ function mine(i){
 }
 function leaveLevel(){
  if(busy||dialog.open||!game)return;
+ if(sight)return cancelAim(true);
  if(!game.used){game=null;home();return}
  const resume=()=>{close();cue()};
  const out=game.L.expedition?'Salir del encargo':'Volver al valle';
@@ -1614,6 +1739,7 @@ function missed(){
 }
 function finishTurn(){
  if(!game?.over)return;
+ if(game.L.aimLesson)return lessonShot();
  if(!game.win)return missed();
  if(game.L.expedition)return lakeWon();
  const {index:i,used,L}=game;
@@ -1641,7 +1767,7 @@ function finishTurn(){
 }
 function view(kind){
  return `<div class="land ${kind} ${!S.done?'arrival':S.done<=workshop?'workshop':''}" aria-hidden="true"><div class="landscape ${S.stars?'stars':''} ${S.restored?'lit':''} ${S.bridge?'crossed':''}">
-  <div class="tower"></div><div class="mill"></div><div class="span"></div><i class="glow"></i>${kind==='sawmill'?millView():kind==='refuge'?lakeView():''}
+  <div class="tower"></div><div class="mill"></div><div class="span"></div><i class="glow"></i>${kind==='sawmill'?millView():kind==='refuge'?lakeView():kind==='lighthouse'?beamsView():''}
  </div></div>`;
 }
 function story({kind='valley',kicker,title,words='',extra='',action,start,other='',alt}){
@@ -2989,6 +3115,7 @@ async function addStar(play,i){
 
 // Cada expedición tiene su propia semilla. Una vuelta conserva el tablero,
 // incluso si se juega con un pico de una expedición posterior.
+const firstBeacon=4;
 const works=[
  {title:'El embarcadero',jobs:'rhgw',action:'Reparar el muelle',result:'¡Ya tenemos barca!'},
  {title:'El jardín',jobs:'hgwc',action:'Plantar el jardín',result:'¡Primeras flores!'},
@@ -3075,6 +3202,11 @@ function lakeSpec(serial,dice){
 // antiguo cada baño de luz triplica el golpe. Tres bastan para romper
 // la veta más dura completa, incluso tras miles de expediciones.
 function routeGame(l,rank){
+ const g=baseRoute(l,rank);
+ if(rank>=firstBeacon&&l.serial%4===0&&yearOf(l.serial)>=works.length+firstBeacon)dockRocket(g);
+ return g;
+}
+function baseRoute(l,rank){
  const g=ORE.create(l,4,lakeKit);
  g.index=-1;
  g.pw=[rank>=1?4:5,rank>=2?5:6,rank>=3?7:8];
@@ -3095,13 +3227,13 @@ function lakeStage(serial){
  let best,score=Infinity;
  for(let attempt=0;attempt<10;attempt++){
   const l=lakeSpec(serial,dice);
-  const g=routeGame(l,rank);
+  const g=baseRoute(l,rank);
   while(!g.over&&g.used<18){
    if(!ORE.tap(g,ORE.suggest(g)[0]))break;
   }
   if(!g.win)continue;
   if(l.rune!=null){
-   const start=routeGame(l,rank);
+   const start=baseRoute(l,rank);
    if(!MINA.candidates(start).some(c=>start.cells[c.i].c===l.rune))continue;
   }
   const diff=Math.max(0,(type==='c'?4:6)-g.used,g.used-13);
@@ -3114,9 +3246,288 @@ function lakeStage(serial){
  return {...ref,expedition:true,serial,moves:16,...(type==='r'?{hp:82,rune:0,tip:'Con rubíes golpeas el triple.'}:{})};
 }
 
+// El cohete de Marina ocupa una gema y trae su propia jugada. Se ensayan
+// primero las líneas con más objetivos sin cambiar la semilla ni la caída
+// de la partida. Solo se eligen posiciones con una solución comprobada.
+function dockRocket(g){
+ const options=[],lines=new Set();
+ for(let i=0;i<g.cells.length;i++){
+  const c=g.cells[i];
+  if(c?.k!=='g'||c.c===g.L.parcel)continue;
+  for(const p of ['dynH','dynV']){
+   // Varias posiciones de la misma línea eliminan las mismas piezas.
+   const id=p+(p==='dynH'?Math.floor(i/g.W):i%g.W);
+   if(lines.has(id))continue;
+   lines.add(id);
+   const line=MINA.powerArea(g,i,p);
+   let score;
+   if(g.L.haul)score=ORE.cargo(g).reduce((n,j)=>n+line.filter(k=>k>j&&(k-j)%g.W===0).length,0);
+   else if(g.L.crystal)score=ORE.rocks(g).reduce((n,j)=>n+(line.includes(j)?2:line.some(k=>ORE.distance(g,j,k)===1)?1:0),0);
+   else score=line.filter(j=>g.cells[j]?.c===g.L.parcel).length;
+   options.push({i,p,score});
+  }
+ }
+ options.sort((a,b)=>b.score-a.score);
+ const base=JSON.stringify(MINA.snapshot(g));
+ const arm=(board,{i,p})=>{
+  board.cells[i]={id:board.cells[i].id,k:'p',p};
+  board.starter=i;board.moves++;
+ };
+ let best,needed=Infinity;
+ for(const option of options){
+  const copy=MINA.resume(JSON.parse(base));
+  arm(copy,option);copy.moves=32;
+  while(!copy.over&&ORE.tap(copy,ORE.suggest(copy)[0])){}
+  if(copy.win&&copy.used<needed){
+   best=option;needed=copy.used;
+   if(needed<=g.moves)break;
+  }
+ }
+ // El cohete altera el orden de las gemas. Si ninguna de sus líneas
+ // funciona con el margen inicial, conservar una jugada de cortesía.
+ if(best){
+  arm(g,best);
+  g.moves=Math.max(g.moves,needed+1);
+ }
+}
+
+// Cada espejo tiene dos diagonales. El rayo avanza en el sentido de las
+// agujas del reloj a partir de la derecha. Un giro cambia un solo bit.
+const firstLights=[
+ {size:4,from:4,dir:0,to:14,glass:[6],mask:1},
+ {size:4,from:12,dir:0,to:7,glass:[13,5],mask:0},
+ {size:5,from:20,dir:0,to:23,glass:[21,6,8,2,19],mask:20}
+];
+const rayStep=[[1,0],[0,1],[-1,0],[0,-1]];
+const pointAt=(a,i)=>[i%a.size+.5,Math.floor(i/a.size)+.5];
+function lightPath(a,mask){
+ const {size,from,glass,to}=a;
+ let i=from,d=a.dir;
+ const points=[pointAt(a,i)],active=[],seen=new Set();
+ for(;;){
+  const [dx,dy]=rayStep[d],[x,y]=pointAt(a,i);
+  if(x+dx<0||x+dx>size||y+dy<0||y+dy>size){
+   points.push([x+dx*.5,y+dy*.5]);break;
+  }
+  i+=dy*size+dx;
+  if(i===to||i===from){points.push(pointAt(a,i));break}
+  const j=glass.indexOf(i);
+  if(j<0)continue;
+  const key=i*4+d;
+  points.push(pointAt(a,i));
+  if(seen.has(key))break;
+  seen.add(key);active.push(j);
+  d^=(mask>>j)&1?3:1;
+ }
+ return {points,active,lit:i===to};
+}
+function lightSolutions(a){
+ const masks=[];
+ for(let m=0;m<2**a.glass.length;m++)if(lightPath(a,m).lit)masks.push(m);
+ return masks;
+}
+function turnsToLight(m,target){
+ let n=0;
+ for(let diff=m^target;diff;diff&=diff-1)n++;
+ return n;
+}
+// Elegir la solución más cercana al estado actual. La primera diferencia
+// en el rayo ya visible siempre reduce la distancia en un giro.
+function bestMirror(plan,mask,solutions){
+ let best=Infinity,goal;
+ for(const target of solutions){
+  const n=turnsToLight(mask,target);
+  if(n<best){best=n;goal=target}
+ }
+ return lightPath(plan,mask).active.find(j=>((mask^goal)>>j)&1);
+}
+let optics=null;
+const lightMark=i=>Q('[data-glass="'+i+'"]');
+const lineCoords=points=>points.map(([x,y])=>[x*100,y*100].join(',')).join(' ');
+function lightHint(){
+ if(!optics||busy)return;
+ const {plan,task,solutions}=optics;
+ const i=bestMirror(plan,task.mask,solutions);
+ if(i==null)return;
+ lightMark(i).classList.add('pointHere');hint('Gira el espejo que brilla.');
+}
+function closeGlass(){
+ if(!optics||busy)return;
+ optics=null;home();
+}
+function drawRay(p){
+ const {plan:a,task}=p,ray=lightPath(a,task.mask);
+ for(const line of Q('.ray').children)line.setAttribute('points',lineCoords(ray.points));
+ for(const [j,i] of a.glass.entries()){
+  const m=lightMark(j),up=(task.mask>>j)&1;
+  m.classList.remove('pointHere');
+  m.classList.toggle('reflected',ray.active.includes(j));
+  m.classList.toggle('upSlope',!!up);
+  m.setAttribute('aria-label','Espejo, fila '+(1+Math.floor(i/a.size))+', columna '+(1+i%a.size)+'. Diagonal '+(up?'ascendente':'descendente')+(ray.active.includes(j)?'. Recibe luz.':'.'));
+ }
+ Q('.lamps').classList.toggle('litTower',ray.lit);
+ clearTimeout(hintTimer);
+ if(!ray.lit)hintTimer=setTimeout(lightHint,14500);
+ return ray.lit;
+}
+function glassBoard(plan,task,step,total,win){
+ const p=optics={plan,task,win,solutions:lightSolutions(plan)};
+ const {from,to,size,glass}=plan;
+ const cells=Array.from({length:size*size},(_,i)=>{
+  const j=glass.indexOf(i);
+  if(i===from)return `<div class="source" aria-label="Sol">${icon('lampSource')}</div>`;
+  if(i===to)return `<div class="receiver" aria-label="Faro">${icon('lampTower')}</div>`;
+  if(j<0)return '<i class="pin"></i>';
+  return `<button type="button" class="optic ${(task.mask>>j)&1?'upSlope':''}" data-glass="${j}">${icon('optic')}</button>`;
+ }).join('');
+ const extent=size*100;
+ resize.disconnect();
+ show('reflect',`${header('Marina · Farera',true)}
+  <div class="play level mirrorGame">
+  <section class="info"><h1>Enciende el faro</h1>
+   <div class="held">${total>1?'Rayo '+(step+1)+' de '+total:'Luz del lago'}</div>
+  </section>
+  <div class="grid-space"><div class="tray">
+   <div class="lamps" role="group" aria-label="Lleva la luz del sol al faro" style="--cells:${size}">
+    <svg aria-hidden="true" class="ray" viewBox="0 0 ${extent} ${extent}">
+     <polyline stroke="#f88b16" stroke-width="23" opacity=".29"/>
+     <polyline stroke="#ffce53" stroke-width="10"/>
+     <polyline stroke="#fffde1" stroke-width="5.6"/>
+    </svg>
+    ${cells}
+   </div>
+  </div></div>
+  <section class="under">
+   <div id="hint"></div>${mainButton('lightHint','Pista','secondary')}
+  </section></div>`);
+ fit();resize.observe(Q('.grid-space'));on('#back',closeGlass);on('#lightHint',lightHint);
+ for(const btn of root.querySelectorAll('[data-glass]'))btn.onclick=()=>turnGlass(p,+btn.dataset.glass);
+ drawRay(p);
+ if(glass.length===1){lightMark(0).classList.add('pointHere');hint('Toca el espejo para girarlo.')}
+ else hint('Gira los espejos para llevar la luz al faro.');
+}
+async function turnGlass(p,i){
+ if(optics!==p||busy)return;
+ const {task,win}=p;
+ task.mask^=1<<i;
+ const done=drawRay(p);
+ tone(493+i*36,.28,.053,0,'sine',620+i*37);
+ if(!done){writeSave();hint('Sigue el rayo hasta el faro.');return}
+ busy=true;
+ // Guardar el avance antes de animar. Al recargar nunca se repite el pago.
+ const next=win();writeSave();
+ Q('#lightHint').disabled=true;
+ await sleep(220);
+ const el=Q('.receiver');sparks(el,['#ffe0a6','#f5ffff','#ffd474'],36,1.2);
+ chord([392,493,587,784,987],.13);hint('¡Faro encendido!');
+ await sleep(1510);optics=null;busy=false;next();
+}
+
+// El cuarto baño de luz abre la escuela del faro. Se empieza al terminar
+// una expedición, respetando los cortes y los dibujos de una partida anterior.
+const lightPreviews=['faro','cohete'];
+function beaconPreview(n){
+ n.built=works.length+firstBeacon;
+ if(chapterPreview==='cohete')n.light={count:1,gift:true};
+}
+function beaconDue(n){
+ return n.step===0&&lakeRank()>=firstBeacon&&(!n.light?.count||n.light.gift);
+}
+function beamsView(){
+ return '<div class="sweep"><i></i><i></i><b></b></div>';
+}
+function beaconHome(more){
+ const l=S.lake.light;
+ if(l?.gift)return story({kind:'lighthouse',kicker:'Escuela del faro',title:'¡Ya puedes apuntar!',
+  words:'Toca un cohete y elige si barre su fila o su columna.',
+  action:'Probar el cohete',start:rocketLesson});
+ story({...more,kind:'keeper',kicker:'Marina · Farera',title:'La luz del lago',
+  words:'«Ayúdame a encender el faro y te enseñaré a dirigir los cohetes».',
+  action:l?'Seguir con los espejos':'Girar el primer espejo',start:studyLight});
+}
+function studyLight(){
+ const n=S.lake;
+ if(busy||optics||!beaconDue(n)||n.light?.gift)return;
+ const l=n.light??={count:0,step:0,mask:firstLights[0].mask};
+ const a=firstLights[l.step];
+ writeSave();anticipate('faro');
+ glassBoard(a,l,l.step,firstLights.length,()=>{
+  l.step++;
+  if(firstLights[l.step]){l.mask=firstLights[l.step].mask;return studyLight}
+  n.light={count:1,gift:true};
+  return home;
+ });
+}
+function rocketLesson(){
+ if(busy||!S.lake.light.gift)return;
+ const plan={seed:752,colors:4,moves:1,aimLesson:true,title:'Apunta el cohete',
+  map:['..1..','..1..','.....','..1..','..1..'],tip:'Toca el cohete del centro.'};
+ game=ORE.create(plan,4,{...lakeKit,carriage:false});game.index=-2;
+ game.cells[12]={k:'p',id:game.cells[12].id,p:'dynH'};
+ loadBoard();tile(12).classList.add('cue');
+}
+async function lessonShot(){
+ if(!game.win){
+  busy=true;hint('Las rocas están en la columna.');
+  await sleep(1560);busy=false;rocketLesson();hint('Prueba otra vez. Elige «Columna».');return;
+ }
+ S.lake.light.gift=false;clearTurn();
+ sheet('¡Buen tiro!',`<div class="prize rocketPrize">${icon('beamRocket')}</div>
+  <p>Ya puedes apuntar los cohetes en tus viajes.</p>
+  ${mainButton('continue','Seguir el viaje')}`,home);
+ on('#continue',home);
+}
+// No se toca el motor al seleccionar, cancelar o girar la pantalla.
+// Las parejas de poderes ya tienen una explosión conjunta sin dirección.
+let sight=null;
+function canAim(g,i){
+ if(!S?.lake?.light?.count||!g.cells[i]?.p?.startsWith('dyn'))return false;
+ return !g.cells.some((c,j)=>c?.k==='p'&&ORE.distance(g,i,j)===1);
+}
+function cancelAim(focus=false){
+ if(!sight)return;
+ const {g,i}=sight;sight=null;
+ if(game!==g||!Q('#direction'))return;
+ Q('#direction').remove();Q('.under').classList.remove('aiming');
+ grid(null,focus?i:-1);hint(guide());cue(!!g.L.aimLesson);
+}
+function selectRocket(i,keyboard){
+ const g=game,row=Math.floor(i/g.W),col=i%g.W;
+ const buttons=`<div id="direction" role="group" aria-label="Elige la dirección">
+  <button type="button" class="secondary horizontal" id="rowShot"><span aria-hidden="true">↔</span> Fila</button>
+  <button type="button" class="secondary vertical" id="colShot"><span aria-hidden="true">↕</span> Columna</button>
+ </div>`;
+ clearTimeout(hintTimer);sight={g,i};
+ const ctr=Q('.under');ctr.classList.add('aiming');ctr.insertAdjacentHTML('beforeend',buttons);
+ for(const btn of root.querySelectorAll('[data-tile]')){
+  const j=+btn.dataset.tile;
+  const line=i===j?'launcher':row===Math.floor(j/g.W)?'rowRay':col===j%g.W?'colRay':'offRay';
+  btn.classList.remove('cue');btn.classList.add(line);
+  btn.setAttribute('aria-label',({launcher:'Cancelar',rowRay:'Disparar en fila',colRay:'Disparar en columna',offRay:'Cancelar'})[line]);
+ }
+ on('#rowShot',e=>shoot('dynH',!e.detail));on('#colShot',e=>shoot('dynV',!e.detail));
+ if(keyboard)Q('#rowShot').focus({preventScroll:true});
+ tone(523,.16,.045);live('Elige fila o columna. Toca otra vez el cohete para cancelar.');
+ const tip=()=>{if(sight?.g===g&&sight.i===i)Q(g.L.aimLesson||g.cells[i].p==='dynV'?'#colShot':'#rowShot')?.classList.add('beamHint')};
+ if(g.L.aimLesson)tip();else hintTimer=setTimeout(tip,6400);
+}
+function aimCell(j,keyboard){
+ const {g,i}=sight;
+ if(i!==j&&Math.floor(i/g.W)===Math.floor(j/g.W))return shoot('dynH',keyboard);
+ if(i!==j&&i%g.W===j%g.W)return shoot('dynV',keyboard);
+ cancelAim(keyboard);
+}
+function shoot(axis,keyboard){
+ if(!sight||busy||dialog.open)return;
+ const {g,i}=sight;
+ if(game!==g||!canAim(g,i))return cancelAim();
+ g.cells[i].p=axis;
+ cancelAim();hit(i,keyboard,true);
+}
+
 // Las cuatro obras y las expediciones se guardan aparte de las galerías.
 // 'step' llega a cuatro al ganar. La obra se entrega al tocar el botón.
-const lakePreviews=['refugio','muelle','lago','imbuir'];
+const lakePreviews=['refugio','muelle','lago','imbuir',...lightPreviews];
 const newLake=()=>({built:0,step:0,line:[],cut:[],trial:false,last:0});
 const lakeRank=()=>Math.max(0,S.lake.built-works.length);
 const lakeIndex=()=>S.lake.built*4+S.lake.step;
@@ -3125,6 +3536,7 @@ function previewLake(){
  S.tier=4;S.done=endMoon+1;S.north.tools.starlight=true;
  S.moon={count:atlas.length,line:[],gift:false};
  const n=S.lake=newLake();
+ if(lightPreviews.includes(chapterPreview))return beaconPreview(n);
  if(chapterPreview==='muelle')n.step=4;
  if(['lago','imbuir'].includes(chapterPreview))n.built=works.length;
  if(chapterPreview==='imbuir'){n.step=4;n.pending=7}
@@ -3148,6 +3560,7 @@ function lakeView(){
 const lakeMeter=()=>jobProgress('Encargos',S.lake.step,4,works[S.lake.built]?'ore':'skyPoint');
 function lakeHome(more){
  const n=S.lake,work=works[n.built],rank=lakeRank(),ready=n.step===4;
+ if(beaconDue(n))return beaconHome(more);
  const next=routeType(lakeIndex());
  const away=!work&&!n.trial&&!ready&&(rank||n.step);
  const kind=away?shore(rank):'refuge';
@@ -3161,10 +3574,13 @@ function lakeHome(more){
   ['Reúne materiales para llegar en barca.','Devuelve el color a la orilla.','Arregla el tejado y abre las ventanas.','Elia necesita una cúpula para mirar el cielo.'][n.built]:
   rank===0?'Completa el viaje para imbuir tu pico con luz lunar.':
   !n.step&&rank<4?['','Cuatro gemas juntas ya crean un cohete.','Cinco gemas juntas ya crean una bomba.','Siete gemas juntas ya crean una estrella.'][rank]:
+  !n.step&&rank>=4?'Marina te deja un cohete al empezar cada viaje.':
   'Acero lunar de grado '+rank+'. Gana otro baño de luz.';
  const action=ready?work?.action||'Imbuir el pico':next==='r'&&!work?'Romper el sello':
   n.cut.length?'Seguir cortando':n.line.length?'Seguir el dibujo':lakeTasks[next];
- story({...more,kind,kicker,title,words:ready?work?'Ya tienes los materiales.':'La luz triplicará tu fuerza en los sellos anteriores.':words,
+ const prize=work?'Ya tienes los materiales.':rank+1===firstBeacon?
+  'El cuarto baño te abrirá la escuela del faro.':'La luz triplicará tu fuerza en los sellos anteriores.';
+ story({...more,kind,kicker,title,words:ready?prize:words,
   extra:lakeMeter(),action,start:ready?restoreLake:()=>goLake()});
 }
 async function restoreLake(){
@@ -3273,6 +3689,7 @@ function anticipate(name){
  if(upcoming.decode)upcoming.decode().catch(()=>{});
 }
 function show(scene,html){
+ sight=null;
  clearTimeout(hintTimer);close();document.body.dataset.scene=scene;
  Q('#sky').className='';
  root.innerHTML=html;
@@ -3302,7 +3719,7 @@ function leftToWin(g){
 }
 function points(){
  const g=game;
- if(g.L.first)return '';
+ if(g.L.first||g.L.aimLesson)return '';
  const art=g.L.crystal?'lunarGem':g.L.parcel!=null?'cielo-g'+g.L.parcel:g.L.haul?'cart':'ore';
  return `<div class="status">
  <div class="metric">${icon(art)}<span>${g.L.haul?'Hierro':g.L.lab?'Rocas':'Faltan'}</span><b id="remain">${leftToWin(g)}</b></div>
@@ -3310,7 +3727,7 @@ function points(){
  </div>${meter()}`;
 }
 function refreshMeter(){
- if(game.L.first)return;
+ if(game.L.first||game.L.aimLesson)return;
  Q('#turns').textContent=game.L.lab?game.used:game.moves;
  Q('#remain').textContent=leftToWin(game);
  Q('.gauge i').style.width=(100*ORE.remaining(game)/Math.max(1,game.total))+'%';
@@ -3320,7 +3737,7 @@ function badge(c){
  if(c.k==='n')return icon('ingot','piece ingot');
  if(c.k==='r'&&game.L.crystal)return icon(c.hp>1?'sealedGem':'lunarGem','piece moonGem');
  if(c.k==='r')return `<svg class="ore piece" aria-hidden="true"><use href="#ore"/>${c.hp<c.max?'<use href="#crack"/>':''}</svg>`;
- if(c.k==='p')return icon(c.p==='star'?'starPower':c.p==='bomb'?'i-bomb':'i-rocket','piece '+c.p);
+ if(c.k==='p')return icon(c.p==='star'?'starPower':c.p==='bomb'?'i-bomb':'beamRocket','piece '+c.p);
  return icon('cielo-g'+c.c,'piece gem');
 }
 function pieceName(c,i,groups){
@@ -3362,17 +3779,20 @@ function cue(now=false){
  const g=game;
  const pulse=()=>{
   if(game!==g||!g||busy||dialog.open||g.over)return;
-  const sel=g.L.first&&!g.used?[0,1]:g.L.rocket!=null&&!g.used?MINA.group(g,g.L.rocket):ORE.suggest(g);
+  const sel=g.L.aimLesson?[12]:g.L.first&&!g.used?[0,1]:g.L.rocket!=null&&!g.used?MINA.group(g,g.L.rocket):ORE.suggest(g);
   sel.forEach(i=>tile(i)?.classList.add('cue'));
  };
  if(now)pulse();else hintTimer=setTimeout(pulse,6200);
 }
 function guide(){
  const g=game;
+ if(g.L.aimLesson)return g.L.tip;
+ if(g.starter!=null&&!g.used)return '¡Cohete de regalo! Tócalo para apuntar.';
  if(g.L.crystal&&g.tier===4&&(g.used||g.L.teach==null))return 'El acero golpea hasta dos casillas más allá.';
  if(g.L.crystal&&g.L.teach!=null&&!g.used)return g.L.part===0?'Toca los rubíes que hay junto a la luna.':'Toca los ocho rubíes para crear una estrella.';
  if(g.L.forge&&g.L.teach!=null&&!g.used)return 'Toca los seis rubíes para crear una bomba.';
  const power=g.cells.some(c=>c?.k==='p')?g.cells[ORE.suggest(g)[0]]?.p:null;
+ if(power?.startsWith('dyn')&&canAim(g,ORE.suggest(g)[0]))return 'Toca el cohete para apuntar.';
  if(power==='star')return 'Toca la estrella. Se llevará un color entero.';
  if(power==='bomb')return g.L.guard?'Con la bomba ganas 2 jugadas.':'Toca la bomba para romper lo que la rodea.';
  if(g.L.haul){
@@ -3392,12 +3812,15 @@ function guide(){
  if(g.index===workshop&&g.tier===2)return '¡Ahora tienes un pico de hierro!';
  return g.L.tip||'Toca dos o más gemas iguales juntas.';
 }
-async function hit(i,keyboard){
+async function hit(i,keyboard,aimed=false){
  if(!game||busy||game.over||dialog.open)return;
  const g=game,prev=g.cells.slice(),c=g.cells[i],old=ORE.remaining(g);
  if(g.L.teach!=null&&!g.used&&!MINA.group(g,g.L.teach).includes(i)){hint(guide());cue(true);return}
  if(g.L.first&&!g.used&&i!==0&&i!==1){hint('Empieza por los dos rubíes de arriba.');cue(true);return}
  if(g.L.rocket!=null&&!g.used&&!MINA.group(g,g.L.rocket).includes(i)){hint(guide());cue(true);return}
+ if(sight)return aimCell(i,keyboard);
+ if(g.L.aimLesson&&i!==12){hint('Toca el cohete del centro.');cue(true);return}
+ if(!aimed&&canAim(g,i))return selectRocket(i,keyboard);
  const frames=ORE.tap(g,i);
  if(!frames){
   hint(c?.k==='n'?'Toca las gemas de debajo.':c?.k==='g'?'Está sola. Toca un grupo de iguales.':g.L.crystal?'Toca un grupo junto a la luna.':'Golpea la roca tocando un grupo de gemas.');
@@ -3408,7 +3831,7 @@ async function hit(i,keyboard){
  busy=true;clearTimeout(hintTimer);
  Q('#board').classList.remove('guided');
  document.querySelectorAll('.cue').forEach(el=>el.classList.remove('cue'));
- if(!lab)saveTurn();
+ if(!lab&&!g.L.aimLesson)saveTurn();
  await explode(g,frames);
  if(g.L.haul)await landCargo(prev,frames);
  if(game!==g)return;
@@ -3440,7 +3863,7 @@ async function hit(i,keyboard){
 function loadBoard(){
  const g=game;
  resize.disconnect();
- show(g.L.crystal||g.L.eclipse?'moonMine':g.L.haul?'haul':'mine',`${header(lab?'Prueba de picos':g.L.expedition?'Encargo '+(g.L.serial+1):'Galería '+(g.index+1),!lab)}
+ show(g.L.crystal||g.L.eclipse?'moonMine':g.L.haul?'haul':'mine',`${header(lab?'Prueba de picos':g.L.aimLesson?'Práctica':g.L.expedition?'Encargo '+(g.L.serial+1):'Galería '+(g.index+1),!lab)}
  <div class="play ${g.L.forge?'deep ':''}${lab?'lab':'level'}">
  <section class="info">
   <h1>${g.L.title}</h1>
@@ -3475,7 +3898,7 @@ function loadBoard(){
  root.querySelectorAll('[data-pick]').forEach(btn=>btn.onclick=()=>{if(!busy&&+btn.dataset.pick!==g.tier)practice(+btn.dataset.pick)});
  on('#retry',()=>{if(!busy)practice(g.tier)});
  on('#back',()=>leaveLevel());
- cue(!g.used&&(lab||g.L.first||g.L.rocket!=null||g.L.teach!=null));
+ cue(!g.used&&(lab||g.starter!=null||g.L.first||g.L.rocket!=null||g.L.teach!=null));
 }
 function practice(tier){
  close();busy=false;game=ORE.create(ORE.trial,tier);loadBoard();forgeNote(tier);
@@ -3489,7 +3912,7 @@ function labFinish(){
  on('#nextTool',()=>practice((t+1)%4));on('#repeat',()=>practice(t));
 }
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
- if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+ if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 if(lab)practice(0);else boot();

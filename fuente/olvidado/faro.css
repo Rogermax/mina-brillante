@@ -1,0 +1,62 @@
+body[data-scene=keeper] #sky,body[data-scene=lighthouse] #sky{background:radial-gradient(ellipse at 40% 4%,#354e68,#172843 60%,#0b182c)}
+.land.keeper .landscape{background-image:url('@@olvidado/arte/marina.webp');background-position:50% 28%}
+.land.lighthouse{container-type:size}
+.land.lighthouse .landscape{position:absolute;width:max(100cqw,150cqh);height:max(66.67cqw,100cqh);top:13%;left:50%;translate:-50% -13%;
+ background:url('@@olvidado/arte/faro.webp') center/100% 100%}
+.land.lighthouse .landscape>.sweep{position:absolute;display:block;inset:0;mix-blend-mode:screen}
+.sweep i{position:absolute;left:50%;width:58%;height:28%;top:3%;transform-origin:0 50%;background:linear-gradient(90deg,#ffdf81ed,#fff3aa12);
+ clip-path:polygon(0 40%,100% 0,100% 100%,0 60%);animation:sweep 6.7s ease-in-out infinite alternate}
+.sweep i:nth-child(2){scale:-1 1;animation-direction:alternate-reverse}
+.sweep b{position:absolute;top:17%;left:50%;width:30%;height:42%;translate:-50% -50%;
+ background:radial-gradient(closest-side,white 4%,#fff5b9 12%,#ffc65892 29%,#ffa13b30 50%,transparent);
+ animation:signalGlow 3.35s ease-in-out infinite alternate}
+@keyframes sweep{0%{transform:rotate(-8deg) scaleX(.85);opacity:.59}60%{opacity:1}100%{transform:rotate(11deg) scaleX(1.1);opacity:.88}}
+@keyframes signalGlow{to{scale:1.26;filter:brightness(1.5)}}
+body[data-scene=reflect] #sky{background:linear-gradient(#041638bc,#08152998,#071126e8),url('@@olvidado/arte/faro.webp') center/cover}
+.mirrorGame .tray{box-shadow:0 0 0 2px #271520,0 0 0 5px #f4c07851,0 16px 42px #050818ab}
+.lamps{width:100%;height:100%;position:relative;display:grid;grid-template-columns:repeat(var(--cells),minmax(0,1fr));grid-template-rows:repeat(var(--cells),minmax(0,1fr));
+ border-radius:5%;overflow:hidden;isolation:isolate;box-shadow:inset 0 0 21px #020e24,inset 0 0 0 2px #071729;
+ background:repeating-radial-gradient(ellipse at 0% 50%,transparent 0 25px,#6feaff0a 26px,transparent 28px),
+ radial-gradient(ellipse at 32% 21%,#154c67,#08243d 70%,#091930)}
+.lamps:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,#88cde52e 1px,transparent 1px),
+ linear-gradient(to right,#88cde52e 1px,transparent 1px);background-size:calc(100% / var(--cells)) calc(100% / var(--cells))}
+.pin{display:block;align-self:center;justify-self:center;width:5%;aspect-ratio:1;border-radius:50%;background:#83bacf63;box-shadow:0 0 0 1px #0f3247}
+.ray{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible;
+ fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 7px #ffcc4966)}
+.lamps .source,.lamps .receiver,.optic{display:grid;place-items:center;min-height:0;position:relative;z-index:2;border-radius:50%;color:#457590}
+.lamps .icon{width:90%;height:90%;filter:drop-shadow(0 3px 4px #01061580)}
+.lamps .source .icon{filter:drop-shadow(0 0 10px #ffc623aa);width:84%}
+.optic .icon{transition:rotate .22s}
+.upSlope .icon{rotate:-90deg}
+.optic.reflected .icon{filter:drop-shadow(0 0 5px #ffdb7087)}
+.litTower .receiver{color:#ffffab}
+.litTower .receiver .icon{filter:drop-shadow(0 0 11px #ffcc49)}
+.litTower .receiver:after{content:'';position:absolute;inset:5% 14% 27%;background:radial-gradient(closest-side,#fff 5%,#ffe783cc 26%,transparent);pointer-events:none}
+.pointHere:after{content:'';position:absolute;inset:2.5%;pointer-events:none;
+ border-radius:50%;border:3px solid #fff7c0;box-shadow:0 0 13px #ffc755,inset 0 0 9px #fff3af;animation:mark 1s ease-in-out infinite alternate}
+#lightHint{justify-self:center;max-width:230px;min-height:44px}
+.rocketPrize .icon{width:min(14dvh,118px);height:min(14dvh,118px)}
+.square.rowRay{box-shadow:inset 0 0 0 3px #ffd070;background:#754a25}
+.square.colRay{box-shadow:inset 0 0 0 3px #81eaff;background:#164672}
+.square.offRay{filter:brightness(.5) saturate(.64)}
+.square.launcher{background:#ffda8b42;box-shadow:inset 0 0 0 2px #fff8cc,0 0 8px #fff4bc}
+.under.aiming{position:relative}
+.aiming #hint{visibility:hidden}
+#direction{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.22fr;gap:8px;align-items:center}
+#direction button{padding:5px 3px;min-height:44px;height:100%;font-size:1.03em;gap:6px;line-height:1;border-radius:13px;
+ background:linear-gradient(#fff0b7,#f3b657);color:#3b250f;border:1px solid #fff9d6;box-shadow:inset 0 -3px #7f462c66,0 2px 6px #0006}
+#direction #colShot{background:linear-gradient(#b3f8ff,#52ccf7);color:#082543;border-color:#ddfcff}
+#direction button:focus-visible{outline-offset:3px}
+#direction button span{font-size:1.34em;font-family:Arial,sans-serif}
+#direction button.beamHint{outline:2px solid #fff8cd;outline-offset:2px;box-shadow:0 0 15px #fff584b8}
+@media(min-aspect-ratio:6/5) and (max-width:715px){
+ #direction button{font-size:.92em;gap:3px}
+}
+@media(max-height:570px) and (max-aspect-ratio:6/5),(max-height:405px) and (min-aspect-ratio:6/5){
+ .mirrorGame .info{gap:2px}
+ .mirrorGame #hint{font-size:.87em}
+ .mirrorGame .held{font-size:.88em}
+}
+@media(prefers-reduced-motion:reduce){.optic .icon{transition:none}.sweep *,.pointHere:after{animation:none!important}}
+/* El espacio es el mismo antes y después de apuntar, incluso en apaisado. */
+.play:has(#board) .under{min-height:44px}

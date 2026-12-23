@@ -95,6 +95,7 @@ const ORE=(()=>{
   return points+(made==='star'?23:made==='bomb'?15:made?9:0)+Math.min(11,area.length);
  }
  function suggest(G){
+  if(G.starter!=null&&!G.used)return [G.starter];
   if(G.L.teach!=null&&!G.used)return MINA.group(G,G.L.teach);
   let max=-1,best=null;
   for(const c of MINA.candidates(G)){

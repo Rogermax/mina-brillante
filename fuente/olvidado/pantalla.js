@@ -32,6 +32,7 @@ function anticipate(name){
  if(upcoming.decode)upcoming.decode().catch(()=>{});
 }
 function show(scene,html){
+ sight=null;
  clearTimeout(hintTimer);close();document.body.dataset.scene=scene;
  Q('#sky').className='';
  root.innerHTML=html;
@@ -61,7 +62,7 @@ function leftToWin(g){
 }
 function points(){
  const g=game;
- if(g.L.first)return '';
+ if(g.L.first||g.L.aimLesson)return '';
  const art=g.L.crystal?'lunarGem':g.L.parcel!=null?'cielo-g'+g.L.parcel:g.L.haul?'cart':'ore';
  return `<div class="status">
  <div class="metric">${icon(art)}<span>${g.L.haul?'Hierro':g.L.lab?'Rocas':'Faltan'}</span><b id="remain">${leftToWin(g)}</b></div>
@@ -69,7 +70,7 @@ function points(){
  </div>${meter()}`;
 }
 function refreshMeter(){
- if(game.L.first)return;
+ if(game.L.first||game.L.aimLesson)return;
  Q('#turns').textContent=game.L.lab?game.used:game.moves;
  Q('#remain').textContent=leftToWin(game);
  Q('.gauge i').style.width=(100*ORE.remaining(game)/Math.max(1,game.total))+'%';
@@ -79,7 +80,7 @@ function badge(c){
  if(c.k==='n')return icon('ingot','piece ingot');
  if(c.k==='r'&&game.L.crystal)return icon(c.hp>1?'sealedGem':'lunarGem','piece moonGem');
  if(c.k==='r')return `<svg class="ore piece" aria-hidden="true"><use href="#ore"/>${c.hp<c.max?'<use href="#crack"/>':''}</svg>`;
- if(c.k==='p')return icon(c.p==='star'?'starPower':c.p==='bomb'?'i-bomb':'i-rocket','piece '+c.p);
+ if(c.k==='p')return icon(c.p==='star'?'starPower':c.p==='bomb'?'i-bomb':'beamRocket','piece '+c.p);
  return icon('cielo-g'+c.c,'piece gem');
 }
 function pieceName(c,i,groups){
@@ -121,17 +122,20 @@ function cue(now=false){
  const g=game;
  const pulse=()=>{
   if(game!==g||!g||busy||dialog.open||g.over)return;
-  const sel=g.L.first&&!g.used?[0,1]:g.L.rocket!=null&&!g.used?MINA.group(g,g.L.rocket):ORE.suggest(g);
+  const sel=g.L.aimLesson?[12]:g.L.first&&!g.used?[0,1]:g.L.rocket!=null&&!g.used?MINA.group(g,g.L.rocket):ORE.suggest(g);
   sel.forEach(i=>tile(i)?.classList.add('cue'));
  };
  if(now)pulse();else hintTimer=setTimeout(pulse,6200);
 }
 function guide(){
  const g=game;
+ if(g.L.aimLesson)return g.L.tip;
+ if(g.starter!=null&&!g.used)return '¡Cohete de regalo! Tócalo para apuntar.';
  if(g.L.crystal&&g.tier===4&&(g.used||g.L.teach==null))return 'El acero golpea hasta dos casillas más allá.';
  if(g.L.crystal&&g.L.teach!=null&&!g.used)return g.L.part===0?'Toca los rubíes que hay junto a la luna.':'Toca los ocho rubíes para crear una estrella.';
  if(g.L.forge&&g.L.teach!=null&&!g.used)return 'Toca los seis rubíes para crear una bomba.';
  const power=g.cells.some(c=>c?.k==='p')?g.cells[ORE.suggest(g)[0]]?.p:null;
+ if(power?.startsWith('dyn')&&canAim(g,ORE.suggest(g)[0]))return 'Toca el cohete para apuntar.';
  if(power==='star')return 'Toca la estrella. Se llevará un color entero.';
  if(power==='bomb')return g.L.guard?'Con la bomba ganas 2 jugadas.':'Toca la bomba para romper lo que la rodea.';
  if(g.L.haul){
@@ -151,12 +155,15 @@ function guide(){
  if(g.index===workshop&&g.tier===2)return '¡Ahora tienes un pico de hierro!';
  return g.L.tip||'Toca dos o más gemas iguales juntas.';
 }
-async function hit(i,keyboard){
+async function hit(i,keyboard,aimed=false){
  if(!game||busy||game.over||dialog.open)return;
  const g=game,prev=g.cells.slice(),c=g.cells[i],old=ORE.remaining(g);
  if(g.L.teach!=null&&!g.used&&!MINA.group(g,g.L.teach).includes(i)){hint(guide());cue(true);return}
  if(g.L.first&&!g.used&&i!==0&&i!==1){hint('Empieza por los dos rubíes de arriba.');cue(true);return}
  if(g.L.rocket!=null&&!g.used&&!MINA.group(g,g.L.rocket).includes(i)){hint(guide());cue(true);return}
+ if(sight)return aimCell(i,keyboard);
+ if(g.L.aimLesson&&i!==12){hint('Toca el cohete del centro.');cue(true);return}
+ if(!aimed&&canAim(g,i))return selectRocket(i,keyboard);
  const frames=ORE.tap(g,i);
  if(!frames){
   hint(c?.k==='n'?'Toca las gemas de debajo.':c?.k==='g'?'Está sola. Toca un grupo de iguales.':g.L.crystal?'Toca un grupo junto a la luna.':'Golpea la roca tocando un grupo de gemas.');
@@ -167,7 +174,7 @@ async function hit(i,keyboard){
  busy=true;clearTimeout(hintTimer);
  Q('#board').classList.remove('guided');
  document.querySelectorAll('.cue').forEach(el=>el.classList.remove('cue'));
- if(!lab)saveTurn();
+ if(!lab&&!g.L.aimLesson)saveTurn();
  await explode(g,frames);
  if(g.L.haul)await landCargo(prev,frames);
  if(game!==g)return;
@@ -199,7 +206,7 @@ async function hit(i,keyboard){
 function loadBoard(){
  const g=game;
  resize.disconnect();
- show(g.L.crystal||g.L.eclipse?'moonMine':g.L.haul?'haul':'mine',`${header(lab?'Prueba de picos':g.L.expedition?'Encargo '+(g.L.serial+1):'Galería '+(g.index+1),!lab)}
+ show(g.L.crystal||g.L.eclipse?'moonMine':g.L.haul?'haul':'mine',`${header(lab?'Prueba de picos':g.L.aimLesson?'Práctica':g.L.expedition?'Encargo '+(g.L.serial+1):'Galería '+(g.index+1),!lab)}
  <div class="play ${g.L.forge?'deep ':''}${lab?'lab':'level'}">
  <section class="info">
   <h1>${g.L.title}</h1>
@@ -234,7 +241,7 @@ function loadBoard(){
  root.querySelectorAll('[data-pick]').forEach(btn=>btn.onclick=()=>{if(!busy&&+btn.dataset.pick!==g.tier)practice(+btn.dataset.pick)});
  on('#retry',()=>{if(!busy)practice(g.tier)});
  on('#back',()=>leaveLevel());
- cue(!g.used&&(lab||g.L.first||g.L.rocket!=null||g.L.teach!=null));
+ cue(!g.used&&(lab||g.starter!=null||g.L.first||g.L.rocket!=null||g.L.teach!=null));
 }
 function practice(tier){
  close();busy=false;game=ORE.create(ORE.trial,tier);loadBoard();forgeNote(tier);
@@ -248,7 +255,7 @@ function labFinish(){
  on('#nextTool',()=>practice((t+1)%4));on('#repeat',()=>practice(t));
 }
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
- if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+ if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 if(lab)practice(0);else boot();

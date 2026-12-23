@@ -41,7 +41,9 @@ for(let i=0;i<n;i++){
  }else{
   const l=lakeStage(j);
   assert.deepEqual(lakeStage(j),l);
-  used=play(l,rank,false).used;
+  const guided=play(l,rank,false);
+  used=guided.used;
+  if(j%4===0&&rank>=4)assert(guided.starter!=null,'Falta cohete en '+j);
   s.wins+=Number(play(l,rank,true).win);
   if(l.forge){
    const replay=play(l,rank+3,false);
