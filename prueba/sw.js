@@ -1,6 +1,6 @@
 // Controla solo /prueba/. Ni el nombre de caché ni las claves de guardado
 // coinciden con las de los niveles habituales.
-const base=self.registration.scope,group='mb-olvidado-',version=group+'e001b6f4c4e7';
+const base=self.registration.scope,group='mb-olvidado-',version=group+'a48bd7717ee2';
 const app=new URL('index.html',base).href;
 const pictures=new Set(["../fuente/caverna.webp", "../fuente/guardianes.webp", "../fuente/olvidado/arte/abandono.webp", "../fuente/olvidado/arte/aparejo.webp", "../fuente/olvidado/arte/arboleda.webp", "../fuente/olvidado/arte/aserradero.webp", "../fuente/olvidado/arte/costas.webp", "../fuente/olvidado/arte/crater.webp", "../fuente/olvidado/arte/cumbres.webp", "../fuente/olvidado/arte/elia.webp", "../fuente/olvidado/arte/faro.webp", "../fuente/olvidado/arte/goleta.webp", "../fuente/olvidado/arte/hierro.webp", "../fuente/olvidado/arte/ines.webp", "../fuente/olvidado/arte/islas.webp", "../fuente/olvidado/arte/marina.webp", "../fuente/olvidado/arte/naufragio.webp", "../fuente/olvidado/arte/refugio.webp", "../fuente/olvidado/arte/ribera.webp", "../fuente/olvidado/arte/ruinas.webp", "../fuente/olvidado/arte/tomas.webp", "../fuente/olvidado/arte/umbral.webp", "../fuente/panorama.webp", "../fuente/tren/arte/aurora.webp", "../fuente/tren/arte/cobre.webp", "../fuente/tren/arte/jardin.webp", "../fuente/valle/arte/camara.webp", "../fuente/valle/arte/ruina.webp", "../fuente/valle/arte/valle.webp"].map(path=>new URL(path,base).href));
 self.addEventListener('install',e=>e.waitUntil((async()=>{

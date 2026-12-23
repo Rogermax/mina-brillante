@@ -140,4 +140,5 @@ function lakePrize(){
   ${ready?'':mainButton('valley',works[n.built]?'Volver al refugio':'Ver el destino','quiet')}`,home);
  on('#continue',()=>ready?home():goLake());on('#valley',home);
  if(ready)offerPhoto(n.built===0?6:n.built===11?7:-1);
+ else inviteShot();
 }

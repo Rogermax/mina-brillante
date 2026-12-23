@@ -1,7 +1,7 @@
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
 const previewParam=params.get('probar');
-const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...albumPreviews].includes(previewParam)?previewParam:null;
+const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...albumPreviews,...shotPreviews].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -126,7 +126,8 @@ function cue(now=false){
  const pulse=()=>{
   if(game!==g||!g||busy||dialog.open||g.over)return;
   const sel=g.L.aimLesson?[12]:g.L.first&&!g.used?[0,1]:g.L.rocket!=null&&!g.used?MINA.group(g,g.L.rocket):ORE.suggest(g);
-  sel.forEach(i=>tile(i)?.classList.add('cue'));
+  const suggested=armed(g)?giftHint(g,sel):sel;
+  suggested.forEach(i=>tile(i)?.classList.add('cue'));
  };
  if(now)pulse();else hintTimer=setTimeout(pulse,6200);
 }
@@ -135,6 +136,7 @@ function guide(){
  if(g.L.aimLesson)return g.L.tip;
  if(g.starter!=null&&!g.used)return g.cells[g.starter].p==='bomb'?
   '¡Bomba de regalo! Tócala para usarla.':'¡Cohete de regalo! Tócalo para apuntar.';
+ if(armed(g))return 'Tu primer grupo te dará una bomba.';
  if(g.starWake&&!g.used)return 'Tu primer grupo creará una estrella.';
  if(g.L.frost&&ORE.rocks(g).some(i=>g.cells[i].hp===3))return 'Golpea dos veces las lunas con hielo.';
  if(g.L.crystal&&g.tier===4&&(g.used||g.L.teach==null))return 'El acero golpea hasta dos casillas más allá.';
@@ -171,7 +173,9 @@ async function hit(i,keyboard,aimed=false){
  if(sight)return aimCell(i,keyboard);
  if(g.L.aimLesson&&i!==12){hint('Toca el cohete del centro.');cue(true);return}
  if(!aimed&&canAim(g,i))return selectRocket(i,keyboard);
- const frames=ORE.tap(g,i);
+ const gift=c?.k==='g'&&armed(g);
+ const frames=gift?groupWithGift(g,i):ORE.tap(g,i);
+ if(gift&&frames&&!g.win)delete S.fuse;
  if(!frames){
   hint(c?.k==='n'?'Toca las gemas de debajo.':c?.k==='g'?'Está sola. Toca un grupo de iguales.':g.L.crystal?'Toca un grupo junto a la luna.':'Golpea la roca tocando un grupo de gemas.');
   tone(175,.1,.047);
@@ -200,7 +204,8 @@ async function hit(i,keyboard,aimed=false){
   await flyLight();
  }else{
   const loss=old-ORE.remaining(g);
-  if(g.starWake&&g.used===1)hint('¡Una estrella! Tócala para quitar un color.');
+  if(gift)hint(frames.some(f=>f.fx?.made==='star')?'¡Una estrella! Tócala para usarla.':'¡Bomba de Inés! Tócala para lanzarla.');
+  else if(g.starWake&&g.used===1)hint('¡Una estrella! Tócala para quitar un color.');
   else if(g.L.crystal&&!loss&&!g.cells.some(c=>c?.k==='p'))hint('Acércate a una luna para romperla.');
   else if(g.L.haul&&frames.some(f=>f.fx?.type==='gold'))hint('¡Lingote recogido!');
   else if(g.L.rune!=null&&c.c===g.L.rune)hint('¡Golpe triple! Busca otro grupo igual.');
@@ -268,7 +273,7 @@ function labFinish(){
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
  // Evitar que el navegador cierre también el diálogo que se abre al volver.
  e.preventDefault();
- if(hiding)exitHide();else if(mosaic)exitPhoto();else if(Q('.collection,.framed'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+ if(shooting)exitShot();else if(hiding)exitHide();else if(mosaic)exitPhoto();else if(Q('.collection,.framed'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 if(lab)practice(0);else boot();

@@ -22,7 +22,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    const test=(label)=>{
     fit();const rect=s=>Q(s)?.getBoundingClientRect();
     const errs=[];
-    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.lamps','.optic','.collection','.pages','.found','.summary','#hideGame','#wanted','#cover','#inviteHide','#journal','.mosaic','.challenge','#photoCount','#direction','#colShot','#rowShot','.chart .pair','#chartCount']){
+    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.lamps','.optic','.collection','.pages','.found','.summary','#hideGame','#wanted','#cover','#rangeGoal','#shotAction','#inviteShot','#inviteHide','#journal','.mosaic','.challenge','#photoCount','#direction','#colShot','#rowShot','.chart .pair','#chartCount']){
      const el=Q(s);if(!el)continue;
      const r=rect(s);if(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1||el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2)errs.push([s,Math.round(r.top),Math.round(r.bottom),el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]);
     }
@@ -181,6 +181,12 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
     hiding=null;
    }
    S.lake=null;delete S.album;
+   for(const n of [0,1,7]){
+    startShot(n);test('shot'+n);showShotHint();test('shotHint'+n);
+    Q('#shotAction').className='primary';Q('#shotAction').textContent='Volver a probar';
+    Q('#rangeGoal').textContent='¡Bomba de Inés!';test('shotWin'+n);
+    shooting=null;delete S.range;
+   }
    return errors;
   });
   if(all.length)errors.push([w,h,largeType,all.slice(0,3)]);

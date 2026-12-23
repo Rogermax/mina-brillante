@@ -7,6 +7,12 @@ Pensado para jugadores mayores, con texto grande, sin prisas y en español.
 
 **El valle olvidado** · [Jugar la aventura](https://rogermax.github.io/mina-brillante/prueba/). Repara el taller, aprende a forjar un hacha con Inés y consigue seis vigas en la arboleda. El puente abre la octava galería, con cohetes. En la novena puedes vencer al guardián con tu pico de piedra o aprender a trabajar el hierro y regresar más fuerte. El oro de la victoria permite encender el observatorio.
 
+**A un golpe.** [Apuntar a dos rocas](https://rogermax.github.io/mina-brillante/prueba/?probar=punteria) · [Medir el alcance de una bomba](https://rogermax.github.io/mina-brillante/prueba/?probar=polvora) · [Encender una cadena](https://rogermax.github.io/mina-brillante/prueba/?probar=cadena). Son ensayos sin guardar.
+
+Tras la galería 14, Inés te propone elegir qué poder romperá todas las rocas en un solo tiro. La pista ilumina el recorrido del primer disparo. Un cohete alcanza su fila o columna y puede encender otro poder. Puedes repetir el mismo plano sin gastar jugadas o ir directamente a la siguiente galería.
+
+El primer grupo válido de la siguiente galería nueva crea una bomba y recuperas el movimiento para lanzarla. Si el grupo ya daba una estrella, la conservas. Salir antes de mover y repetir una galería superada conservan el regalo. Hay doce ocasiones durante la campaña y otras en el lago, tras el primer encargo de una obra o expedición de cada dos.
+
 **El escondite.** Puedes ensayar con [cuatro animales](https://rogermax.github.io/mina-brillante/prueba/?probar=escondite), [seis](https://rogermax.github.io/mina-brillante/prueba/?probar=escondite6) u [ocho](https://rogermax.github.io/mina-brillante/prueba/?probar=escondite8) sin cambiar tu partida. Mira las cartas y tápalas cuando quieras. Encuentra los animales que te pide el juego, de uno en uno. «Volver a mirar» mantiene el animal que buscas y todos los aciertos.
 
 En la aventura aparece en el álbum tras la galería 18. La primera invitación durante el viaje llega al ganar la 19. Puedes seguir directamente a la siguiente galería. Al descubrir cuatro, seis u ocho animales tendrás que encontrar uno, dos o tres, respectivamente. Cuentan las postales descubiertas aunque sigan sin montar.
@@ -345,5 +351,7 @@ Con el aserradero ya en marcha, `node fuente/tests/tren-valle.cjs` juega hasta l
 `node fuente/tests/album.cjs` juega hasta el primer hallazgo, carga una postal a medias y comprueba la reserva al ganar, repetir, agotar las jugadas y recargar durante el vuelo. También verifica la llegada al álbum desde una partida antigua del lago, los premios únicos y los tres ensayos temporales.
 
 `node fuente/tests/escondite.cjs` juega la primera galería del tren, busca animales, prueba un error y el repaso, y comprueba la reserva y las recargas en mitad de la búsqueda y al cobrar. Incluye una partida avanzada del lago, la espera entre premios y los tres enlaces de ensayo. Admite `WEBKIT=1`, `ANIMACION=1`, `CAPTURAS` y `PRUEBA_URL`.
+
+`node fuente/tests/tiro.cjs` juega hasta recibir el primer reto de Inés. Comprueba el fallo, la pista, el premio al recargar, las repeticiones, el viaje por el lago y los tres ensayos. `node fuente/tests/ritmo-tiro.cjs` comprueba todos los disparos de los ocho diseños y sus variantes, las doce galerías con premio y las pistas de dos mil encargos con la bomba activa.
 
 Para revisar las primeras etapas con ese servidor, `node fuente/tests/episodio.cjs` juega desde el principio hasta la apertura de la mina de hierro y verifica que los cuatro atajos conservan la partida. Con `CAPTURAS=/ruta/a/carpeta` guarda 18 pantallas. `node fuente/tests/pantallas-valle.cjs` comprueba los tamaños de pantalla y los cambios de texto en las ayudas. `node fuente/tests/prueba-publicacion.cjs` levanta su propio servidor y prueba la vuelta a la campaña sin conexión. Puedes indicarle una carpeta anterior de la prueba con `PRUEBA_PREVIA` o probar una web publicada con `PRUEBA_URL`.

@@ -28,6 +28,7 @@ let S=null,lastSave=null,volatile=false;
 // Enlaces para revisar un momento concreto sin leer ni modificar el
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
+ if(shotPreviews.includes(chapterPreview))return previewShot();
  if(photoPreviews.includes(chapterPreview))return previewHelp();
  if(albumPreviews.includes(chapterPreview))return previewPage();
  if(['hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews].includes(chapterPreview))return previewNorth();
@@ -66,6 +67,7 @@ function boot(){
   }
   S.active=null;
  }
+ if(S.range!=null&&!S.fuse)return startShot(S.range);
  if(chapterPreview==='album')return albumHome();
  if(hidePreviews.includes(chapterPreview)||S.album?.hide?.open&&canHide())return startHide();
  if(S.album?.open!=null&&discovered(S.album.open))return startPage(S.album.open);
@@ -157,7 +159,7 @@ function finishTurn(){
  const [stone,coins]=L.loot;
  S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
  galleryPrize(i,L,stone,coins,used);
- offerPhoto(mailStops.indexOf(S.done));
+ offerPhoto(mailStops.indexOf(S.done));inviteShot();
 }
 function galleryPrize(i,L,stone,coins,used){
  if(L.eclipse)return eclipseWon();
