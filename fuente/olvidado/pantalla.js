@@ -78,13 +78,14 @@ function refreshMeter(){
 }
 function badge(c){
  if(c.k==='n')return icon('ingot','piece ingot');
- if(c.k==='r'&&game.L.crystal)return icon(c.hp>1?'sealedGem':'lunarGem','piece moonGem');
+ if(c.k==='r'&&game.L.crystal)return icon(c.hp>=3?'icyGem':c.hp>1?'sealedGem':'lunarGem','piece moonGem');
  if(c.k==='r')return `<svg class="ore piece" aria-hidden="true"><use href="#ore"/>${c.hp<c.max?'<use href="#crack"/>':''}</svg>`;
- if(c.k==='p')return icon(c.p==='star'?'starPower':c.p==='bomb'?'i-bomb':'beamRocket','piece '+c.p);
+ if(c.k==='p')return icon(c.p==='star'?'starPower':c.p==='bomb'?'seaBomb':'beamRocket','piece '+c.p);
  return icon('cielo-g'+c.c,'piece gem');
 }
 function pieceName(c,i,groups){
  if(c.k==='n')return 'Lingote de hierro. Toca un grupo al lado o debajo.';
+ if(c.k==='r'&&game.L.crystal&&game.tier>=4)return (c.hp>=3?'Luna de hielo, dos golpes.':'Cristal lunar, un golpe.')+' Toca un grupo a dos casillas o menos.';
  if(c.k==='r'&&game.L.crystal)return 'Cristal lunar, '+one(c.hp,'golpe')+'. Toca un grupo a su lado.';
  if(c.k==='r')return 'Roca, resistencia '+c.hp;
  if(c.k==='p')return c.p==='star'?'Estrella':c.p==='bomb'?'Bomba':c.p==='dynH'?'Cohete horizontal':'Cohete vertical';
@@ -130,13 +131,17 @@ function cue(now=false){
 function guide(){
  const g=game;
  if(g.L.aimLesson)return g.L.tip;
- if(g.starter!=null&&!g.used)return '¡Cohete de regalo! Tócalo para apuntar.';
+ if(g.starter!=null&&!g.used)return g.cells[g.starter].p==='bomb'?
+  '¡Bomba de regalo! Tócala para usarla.':'¡Cohete de regalo! Tócalo para apuntar.';
+ if(g.starWake&&!g.used)return 'Tu primer grupo creará una estrella.';
+ if(g.L.frost&&ORE.rocks(g).some(i=>g.cells[i].hp===3))return 'Golpea dos veces las lunas con hielo.';
  if(g.L.crystal&&g.tier===4&&(g.used||g.L.teach==null))return 'El acero golpea hasta dos casillas más allá.';
  if(g.L.crystal&&g.L.teach!=null&&!g.used)return g.L.part===0?'Toca los rubíes que hay junto a la luna.':'Toca los ocho rubíes para crear una estrella.';
  if(g.L.forge&&g.L.teach!=null&&!g.used)return 'Toca los seis rubíes para crear una bomba.';
  const power=g.cells.some(c=>c?.k==='p')?g.cells[ORE.suggest(g)[0]]?.p:null;
  if(power?.startsWith('dyn')&&canAim(g,ORE.suggest(g)[0]))return 'Toca el cohete para apuntar.';
  if(power==='star')return 'Toca la estrella. Se llevará un color entero.';
+ if(power==='bomb'&&g.talents.radio)return 'La bomba alcanza hasta tres casillas.';
  if(power==='bomb')return g.L.guard?'Con la bomba ganas 2 jugadas.':'Toca la bomba para romper lo que la rodea.';
  if(g.L.haul){
   if(power)return 'Lanza el cohete para abrir paso.';
@@ -190,7 +195,8 @@ async function hit(i,keyboard,aimed=false){
   chord();await sleep(motion()?850:650);
  }else{
   const loss=old-ORE.remaining(g);
-  if(g.L.crystal&&!loss&&!g.cells.some(c=>c?.k==='p'))hint('Acércate a una luna para romperla.');
+  if(g.starWake&&g.used===1)hint('¡Una estrella! Tócala para quitar un color.');
+  else if(g.L.crystal&&!loss&&!g.cells.some(c=>c?.k==='p'))hint('Acércate a una luna para romperla.');
   else if(g.L.haul&&frames.some(f=>f.fx?.type==='gold'))hint('¡Lingote recogido!');
   else if(g.L.rune!=null&&c.c===g.L.rune)hint('¡Golpe triple! Busca otro grupo igual.');
   else if(g.L.guard&&c.k==='p')hint('¡Ganas 2 jugadas!');

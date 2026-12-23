@@ -129,3 +129,61 @@ async function turnGlass(p,i){
  chord([392,493,587,784,987],.13);hint('¡Faro encendido!');
  await sleep(1510);optics=null;busy=false;next();
 }
+
+// Señales de la goleta. Primero se traza una ruta desde un borde libre.
+// Después se añaden espejos fuera del haz. Solo se ofrecen señales que
+// aun con los atajos requieren al menos tres giros desde la salida.
+function signalChart(serial){
+ const rand=routeDice(serial+7817),size=5;
+ const pathLength=3+rand(Math.min(4,1+Math.floor((serial-42)/12)));
+ for(let pass=0;pass<72;pass++){
+  let dir=rand(4);
+  const x=rand(size),from=[5*x,x,5*x+4,20+x][dir];
+  const a={size,from,dir,glass:[],to:-1,mask:0};
+  const touched=new Set([from]);
+  let start=from,flips=0;
+  for(let turn=0;turn<=pathLength;turn++){
+   const [dx,dy]=rayStep[dir],line=[];
+   let [u,v]=pointAt(a,start);
+   while(u+dx>=0&&u+dx<size&&v+dy>=0&&v+dy<size){
+    u+=dx;v+=dy;
+    const i=Math.floor(v)*size+Math.floor(u);
+    if(touched.has(i))break;
+    line.push(i);
+   }
+   if(!line.length)break;
+   if(turn===pathLength){
+    a.to=line.at(-1);line.forEach(i=>touched.add(i));break;
+   }
+   const k=rand(line.length);
+   line.slice(0,k+1).forEach(i=>touched.add(i));
+   start=line[k];a.glass.push(start);
+   const options=[1,3].filter(mask=>{
+    const [x,y]=pointAt(a,start),[mx,my]=rayStep[dir^mask];
+    return x+mx>0&&x+mx<size&&y+my>0&&y+my<size&&!touched.has(start+mx+my*size);
+   });
+   if(!options.length)break;
+   const rotate=options[rand(options.length)];
+   if(rotate===3)flips|=1<<turn;
+   dir^=rotate;
+  }
+  if(a.to<0)continue;
+  const pool=Array.from({length:25},(_,j)=>j).filter(j=>!touched.has(j));
+  const other=Math.min(8-pathLength,1+rand(3));
+  for(let i=0;i<other&&pool.length;i++)a.glass.push(pool.splice(rand(pool.length),1)[0]);
+  a.mask=(flips^((1<<pathLength)-1))|(rand(1<<other)<<pathLength);
+  const solutions=lightSolutions(a);
+  if(solutions.length&&solutions.every(m=>turnsToLight(m,a.mask)>=3))return a;
+ }
+ return {...firstLights.at(-1)};
+}
+function sailSignal(serial){
+ const n=S.lake;
+ if(!n.signal){
+  const plan=signalChart(serial);
+  n.signal={plan,mask:plan.mask};writeSave();
+ }
+ glassBoard(n.signal.plan,n.signal,0,1,()=>{
+  delete n.signal;n.step++;return home;
+ });
+}

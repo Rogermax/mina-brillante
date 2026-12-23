@@ -135,6 +135,17 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    }
    S.lake.light={count:1,gift:true};home();test('faro');rocketLesson();test('apuntar');
    selectRocket(12,false);test('fila');cancelAim();game=null;
+   for(let j=0;j<4;j++){
+    S.lake={...newLake(),built:8+j,step:4,pending:7,light:{count:1,gift:false}};
+    home();test('yard'+j);S.lake.built++;S.lake.step=0;S.lake.boatGift=true;
+    home();test('boat'+j);
+   }
+   for(const serial of [42,45,51,55,60,67]){
+    S.lake={...newLake(),built:yearOf(serial),step:serial%4,light:{count:1,gift:false}};
+    home();test('quay'+serial);
+    goLake();test('voyage'+serial);optics=game=forest=chartGame=null;
+   }
+   S.lake.step=4;home();test('mooring');
    S.lake=S.moon=S.north=null;
    return errors;
   });

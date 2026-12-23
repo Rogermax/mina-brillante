@@ -60,7 +60,10 @@ const ORE=(()=>{
   }
   const boost=G.L.guard&&G.cells[i]?.k==='p';
   if(G.L.rune!=null)G.strikeColor=G.cells[i]?.c;
+  const wake=G.starWake&&!G.used&&G.cells[i]?.k==='g',normal=G.pw;
+  if(wake)G.pw=[2,2,2];
   const frames=MINA.tap(G,i,strike);
+  if(wake)G.pw=normal;
   if(frames&&boost&&!G.win)MINA.addMoves(G,2);
   return frames;
  }

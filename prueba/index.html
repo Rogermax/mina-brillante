@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>El valle olvidado · Mina Brillante</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315202d'/%3E%3Cpath fill='%23ffcf75' d='M32 3 39 25 61 32 39 39 32 61 25 39 3 32 25 25Z'/%3E%3C/svg%3E">
-<style>:root{--img-caverna:url('../fuente/caverna.webp');--img-guardianes:url('../fuente/guardianes.webp');--img-abandono:url('../fuente/olvidado/arte/abandono.webp');--img-arboleda:url('../fuente/olvidado/arte/arboleda.webp');--img-aserradero:url('../fuente/olvidado/arte/aserradero.webp');--img-costas:url('../fuente/olvidado/arte/costas.webp');--img-crater:url('../fuente/olvidado/arte/crater.webp');--img-elia:url('../fuente/olvidado/arte/elia.webp');--img-faro:url('../fuente/olvidado/arte/faro.webp');--img-hierro:url('../fuente/olvidado/arte/hierro.webp');--img-ines:url('../fuente/olvidado/arte/ines.webp');--img-islas:url('../fuente/olvidado/arte/islas.webp');--img-marina:url('../fuente/olvidado/arte/marina.webp');--img-refugio:url('../fuente/olvidado/arte/refugio.webp');--img-ruinas:url('../fuente/olvidado/arte/ruinas.webp');--img-tomas:url('../fuente/olvidado/arte/tomas.webp');--img-umbral:url('../fuente/olvidado/arte/umbral.webp');--img-panorama:url('../fuente/panorama.webp');--img-aurora:url('../fuente/tren/arte/aurora.webp');--img-cobre:url('../fuente/tren/arte/cobre.webp');--img-jardin:url('../fuente/tren/arte/jardin.webp');--img-camara:url('../fuente/valle/arte/camara.webp');--img-ruina:url('../fuente/valle/arte/ruina.webp');--img-valle:url('../fuente/valle/arte/valle.webp');}
+<style>:root{--img-caverna:url('../fuente/caverna.webp');--img-guardianes:url('../fuente/guardianes.webp');--img-abandono:url('../fuente/olvidado/arte/abandono.webp');--img-aparejo:url('../fuente/olvidado/arte/aparejo.webp');--img-arboleda:url('../fuente/olvidado/arte/arboleda.webp');--img-aserradero:url('../fuente/olvidado/arte/aserradero.webp');--img-costas:url('../fuente/olvidado/arte/costas.webp');--img-crater:url('../fuente/olvidado/arte/crater.webp');--img-elia:url('../fuente/olvidado/arte/elia.webp');--img-faro:url('../fuente/olvidado/arte/faro.webp');--img-goleta:url('../fuente/olvidado/arte/goleta.webp');--img-hierro:url('../fuente/olvidado/arte/hierro.webp');--img-ines:url('../fuente/olvidado/arte/ines.webp');--img-islas:url('../fuente/olvidado/arte/islas.webp');--img-marina:url('../fuente/olvidado/arte/marina.webp');--img-naufragio:url('../fuente/olvidado/arte/naufragio.webp');--img-refugio:url('../fuente/olvidado/arte/refugio.webp');--img-ruinas:url('../fuente/olvidado/arte/ruinas.webp');--img-tomas:url('../fuente/olvidado/arte/tomas.webp');--img-umbral:url('../fuente/olvidado/arte/umbral.webp');--img-panorama:url('../fuente/panorama.webp');--img-aurora:url('../fuente/tren/arte/aurora.webp');--img-cobre:url('../fuente/tren/arte/cobre.webp');--img-jardin:url('../fuente/tren/arte/jardin.webp');--img-camara:url('../fuente/valle/arte/camara.webp');--img-ruina:url('../fuente/valle/arte/ruina.webp');--img-valle:url('../fuente/valle/arte/valle.webp');}
 @font-face {
   font-family: 'Atkinson Hyperlegible';
   font-style: normal;
@@ -697,6 +697,37 @@ body[data-scene=reflect] #sky{background:linear-gradient(#041638bc,#08152998,#07
 @media(prefers-reduced-motion:reduce){.optic .icon{transition:none}.sweep *,.pointHere:after{animation:none!important}}
 /* El espacio es el mismo antes y después de apuntar, incluso en apaisado. */
 .play:has(#board) .under{min-height:44px}
+body[data-scene=shipyard] #sky{background:radial-gradient(ellipse at 75% 30%,#66414c,#152a42 50%,#081c2c)}
+.tale:has(.shipyard){align-items:center}
+.land.shipyard{container-type:size;width:100%;height:min(100%,max(49dvh,350px),calc(90vw - 20px))}
+.land.shipyard .landscape{--center:6%;position:absolute;
+ width:max(100cqw,150cqh);height:max(66.67cqw,100cqh);left:50%;top:var(--center);translate:-50% calc(-1 * var(--center));
+ background:var(--img-naufragio) center/100% 100%}
+.land.shipyard .landscape:has(.phase0){--center:75%}
+.land.shipyard .landscape:has(.phase1){--center:50%}
+.land.shipyard .landscape>.vessel{position:absolute;inset:0;display:block}
+.vessel>div{position:absolute;inset:0;opacity:0;transition:opacity 1.25s ease-in-out;
+ background:var(--img-aparejo) center/100% 100%}
+.vessel>div.fixed{opacity:1}
+.vessel .hull{clip-path:polygon(0 56%,34% 56%,38.8% 60%,38.8% 64%,43% 64%,51.8% 64%,51.8% 65%,55% 65%,55% 62%,70% 59%,81% 55%,100% 55%,100% 100%,0 100%)}
+.vessel .canvas,.vessel .emblem{background-image:var(--img-goleta)}
+.vessel .canvas{clip-path:inset(0 0 42.6%)}
+.sparkPoint,.polaris{position:absolute;display:block;width:14%;height:4%;top:67%;left:41%}
+.phase1 .sparkPoint{top:29%;left:46%}
+.phase2 .sparkPoint{top:38%;left:52%}
+.polaris{opacity:0;width:18%;height:27%;top:69.45%;left:47.9%;translate:-50% -50%;
+ background:radial-gradient(closest-side,white 4%,#ffe4a180 24%,#ffb73020 63%,transparent);mix-blend-mode:screen}
+.emblem.fixed~.polaris{animation:light 1.85s ease-in-out infinite alternate}
+.polaris.made{animation:lakeFlash 1.9s ease-out!important}
+@media(min-aspect-ratio:6/5) and (min-width:500px){
+ .land.shipyard{height:min(78dvh,555px,44vw)}
+}
+@media(prefers-reduced-motion:reduce){.vessel>.polaris{animation:none!important}}
+
+.tale:has(.shipyard) .page{gap:clamp(10px,2dvh,22px)}
+@media(max-height:600px){
+ .tale:has(.shipyard) .page{gap:5px}
+}
 </style>
 </head>
 <body>
@@ -939,6 +970,31 @@ body[data-scene=reflect] #sky{background:linear-gradient(#041638bc,#08152998,#07
  </g>
  <circle cx="50" cy="43" r="9" fill="#113457"/><path d="M50 34L53 40 59 43 53 46 50 52 47 46 41 43 47 40Z" fill="#d9ffff"/>
  <path d="M43 32Q39 34 37 39M41 19L47 10" stroke="#fffacc" stroke-width="3" stroke-linecap="round"/>
+</symbol>
+<symbol id="icyGem" viewBox="0 0 100 100">
+ <use href="#sealedGem"/>
+ <circle cx="50" cy="50" r="44" fill="#47defa39" stroke="#a9fbfe" stroke-width="8"/>
+ <path id="shard" d="M50 0L60 10 50 24 40 10Z" fill="#eaffff" stroke="#2888c9" stroke-width="2"/>
+ <use href="#shard" transform="rotate(90 50 50)"/><use href="#shard" transform="rotate(180 50 50)"/><use href="#shard" transform="rotate(270 50 50)"/>
+</symbol>
+<radialGradient id="tntSteel" cx=".32" cy=".22" r=".74">
+ <stop stop-color="#fff5c3"/><stop offset=".14" stop-color="#9a91aa"/><stop offset=".4" stop-color="#564f7b"/>
+ <stop offset=".79" stop-color="#201e3e"/><stop offset="1" stop-color="#0e1020"/>
+</radialGradient>
+<symbol id="seaBomb" viewBox="0 0 100 100">
+ <path d="M59 37Q64 2 82 14" stroke="#301e19" stroke-width="9" fill="none"/>
+ <path d="M59 37Q64 2 82 14" stroke="url(#laiton)" stroke-width="5" fill="none" stroke-dasharray="4 1"/>
+ <path d="M83 0L86 10 98 7 92 16 99 24 88 22 82 36 79 23 66 29 73 18 65 10 79 12Z" fill="#ffb446" stroke="#ff7535" stroke-width="2"/>
+ <circle cx="83" cy="17" r="6.5" fill="#fffdb8"/>
+ <g transform="rotate(25 46 58)" stroke-linejoin="round">
+ <rect x="34" y="12" width="24" height="17" rx="4" fill="url(#laiton)" stroke="#33182c" stroke-width="3"/>
+ <circle cx="46" cy="58" r="37" fill="url(#tntSteel)" stroke="#0f1320" stroke-width="5"/>
+ <circle cx="46" cy="58" r="36" fill="none" stroke="url(#laiton)" stroke-width="3.5"/>
+ <path d="M16 66Q46 79 76 66L73 76Q46 89 19 76Z" fill="url(#laiton)" stroke="#653531" stroke-width="1.5"/>
+ <path d="M46 35L65 56 46 78 27 56Z" fill="url(#rocketEnamel)" stroke="#ffdc90" stroke-width="3"/>
+ <path d="M46 45L49 53 56 56 49 59 46 68 43 59 36 56 43 53Z" fill="#fff8d3"/>
+ <path d="M20 49Q23 38 32 34" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+ </g>
 </symbol>
 </defs></svg>
 <div id="sky" aria-hidden="true"></div>
@@ -1358,7 +1414,10 @@ const ORE=(()=>{
   }
   const boost=G.L.guard&&G.cells[i]?.k==='p';
   if(G.L.rune!=null)G.strikeColor=G.cells[i]?.c;
+  const wake=G.starWake&&!G.used&&G.cells[i]?.k==='g',normal=G.pw;
+  if(wake)G.pw=[2,2,2];
   const frames=MINA.tap(G,i,strike);
+  if(wake)G.pw=normal;
   if(frames&&boost&&!G.win)MINA.addMoves(G,2);
   return frames;
  }
@@ -1550,7 +1609,7 @@ async function explode(game,frames){
   }
   if(p&&['bomb','mega','big'].includes(f.fx.type)){
    p.firstElementChild.style.opacity='0';
-   flare(p,'#ffb541',3.3);sparks(p,['#fff9cf','#ff8241','#ffcb5b'],48,1.55);
+   flare(p,'#ffb541',game.talents.radio?4.7:3.3);sparks(p,['#fff9cf','#ff8241','#ffcb5b'],48,1.55);
    tone(138,.4,.15,0,'triangle',43);
    for(const e of stones)arc(p,tile(e.i),260);
   }
@@ -1767,7 +1826,7 @@ function finishTurn(){
 }
 function view(kind){
  return `<div class="land ${kind} ${!S.done?'arrival':S.done<=workshop?'workshop':''}" aria-hidden="true"><div class="landscape ${S.stars?'stars':''} ${S.restored?'lit':''} ${S.bridge?'crossed':''}">
-  <div class="tower"></div><div class="mill"></div><div class="span"></div><i class="glow"></i>${kind==='sawmill'?millView():kind==='refuge'?lakeView():kind==='lighthouse'?beamsView():''}
+  <div class="tower"></div><div class="mill"></div><div class="span"></div><i class="glow"></i>${kind==='sawmill'?millView():kind==='refuge'?lakeView():kind==='lighthouse'?beamsView():kind==='shipyard'?schooner():''}
  </div></div>`;
 }
 function story({kind='valley',kicker,title,words='',extra='',action,start,other='',alt}){
@@ -3127,7 +3186,8 @@ const skyNames=['El águila','La caracola','La cometa','El timón','La ballena',
 const voyages=['hgwr','char','gcwr','ghar','hcwr','cgar'];
 const yearOf=serial=>Math.floor(serial/4);
 const routeType=serial=>{
- const y=yearOf(serial);
+ const y=yearOf(serial),rank=y-works.length;
+ if(rank>=6&&rank%3===0&&serial%4===2)return 'm';
  return (works[y]?.jobs||voyages[(y-works.length)%voyages.length])[serial%4];
 };
 function routeDice(serial){
@@ -3202,8 +3262,25 @@ function lakeSpec(serial,dice){
 // antiguo cada baño de luz triplica el golpe. Tres bastan para romper
 // la veta más dura completa, incluso tras miles de expediciones.
 function routeGame(l,rank){
+ const trip=yearOf(l.serial)-works.length,job=l.serial%4;
+ // Las vetas profundas conservan resistencia y distribución al volver
+ // con una herramienta mejor. Se alcanza el tope a partir del viaje 11.
+ if(l.forge&&trip>=9)l={...l,tide:true,hp:l.hp+(trip===9?12:22),title:'El sello de la marea'};
+ if(l.crystal&&trip>=11)l={...l,frost:true,title:'Lunas de hielo',map:l.map.map(row=>row.replaceAll('2','3'))};
  const g=baseRoute(l,rank);
- if(rank>=firstBeacon&&l.serial%4===0&&yearOf(l.serial)>=works.length+firstBeacon)dockRocket(g);
+ // Las obras ayudan en el viaje nuevo y en las repeticiones. No se toca
+ // el plano del sello ni se regenera una veta que ya estaba en juego.
+ if(rank>=6)g.moves++;
+ if(rank>=7)g.talents.radio=1;
+ if(rank>=8&&l.forge&&trip>=0)g.starWake=true;
+ if(trip>=firstBeacon&&job===0)dockPower(g,['dynH','dynV']);
+ if(trip>=5&&job===1)dockPower(g,['bomb']);
+ if(l.forge&&rank>=7&&rank===trip){
+  const copy=MINA.resume(JSON.parse(JSON.stringify(MINA.snapshot(g))));
+  copy.moves=32;
+  while(!copy.over&&ORE.tap(copy,ORE.suggest(copy)[0])){}
+  if(copy.win)g.moves=Math.max(g.moves,copy.used+1);
+ }
  return g;
 }
 function baseRoute(l,rank){
@@ -3246,17 +3323,17 @@ function lakeStage(serial){
  return {...ref,expedition:true,serial,moves:16,...(type==='r'?{hp:82,rune:0,tip:'Con rubíes golpeas el triple.'}:{})};
 }
 
-// El cohete de Marina ocupa una gema y trae su propia jugada. Se ensayan
+// Cada regalo de Marina ocupa una gema y trae su propia jugada. Se ensayan
 // primero las líneas con más objetivos sin cambiar la semilla ni la caída
 // de la partida. Solo se eligen posiciones con una solución comprobada.
-function dockRocket(g){
+function dockPower(g,powers){
  const options=[],lines=new Set();
  for(let i=0;i<g.cells.length;i++){
   const c=g.cells[i];
   if(c?.k!=='g'||c.c===g.L.parcel)continue;
-  for(const p of ['dynH','dynV']){
+  for(const p of powers){
    // Varias posiciones de la misma línea eliminan las mismas piezas.
-   const id=p+(p==='dynH'?Math.floor(i/g.W):i%g.W);
+   const id=p+(p==='bomb'?i:p==='dynH'?Math.floor(i/g.W):i%g.W);
    if(lines.has(id))continue;
    lines.add(id);
    const line=MINA.powerArea(g,i,p);
@@ -3283,7 +3360,7 @@ function dockRocket(g){
    if(needed<=g.moves)break;
   }
  }
- // El cohete altera el orden de las gemas. Si ninguna de sus líneas
+ // El regalo altera el orden de las gemas. Si ninguna de sus líneas
  // funciona con el margen inicial, conservar una jugada de cortesía.
  if(best){
   arm(g,best);
@@ -3423,6 +3500,64 @@ async function turnGlass(p,i){
  await sleep(1510);optics=null;busy=false;next();
 }
 
+// Señales de la goleta. Primero se traza una ruta desde un borde libre.
+// Después se añaden espejos fuera del haz. Solo se ofrecen señales que
+// aun con los atajos requieren al menos tres giros desde la salida.
+function signalChart(serial){
+ const rand=routeDice(serial+7817),size=5;
+ const pathLength=3+rand(Math.min(4,1+Math.floor((serial-42)/12)));
+ for(let pass=0;pass<72;pass++){
+  let dir=rand(4);
+  const x=rand(size),from=[5*x,x,5*x+4,20+x][dir];
+  const a={size,from,dir,glass:[],to:-1,mask:0};
+  const touched=new Set([from]);
+  let start=from,flips=0;
+  for(let turn=0;turn<=pathLength;turn++){
+   const [dx,dy]=rayStep[dir],line=[];
+   let [u,v]=pointAt(a,start);
+   while(u+dx>=0&&u+dx<size&&v+dy>=0&&v+dy<size){
+    u+=dx;v+=dy;
+    const i=Math.floor(v)*size+Math.floor(u);
+    if(touched.has(i))break;
+    line.push(i);
+   }
+   if(!line.length)break;
+   if(turn===pathLength){
+    a.to=line.at(-1);line.forEach(i=>touched.add(i));break;
+   }
+   const k=rand(line.length);
+   line.slice(0,k+1).forEach(i=>touched.add(i));
+   start=line[k];a.glass.push(start);
+   const options=[1,3].filter(mask=>{
+    const [x,y]=pointAt(a,start),[mx,my]=rayStep[dir^mask];
+    return x+mx>0&&x+mx<size&&y+my>0&&y+my<size&&!touched.has(start+mx+my*size);
+   });
+   if(!options.length)break;
+   const rotate=options[rand(options.length)];
+   if(rotate===3)flips|=1<<turn;
+   dir^=rotate;
+  }
+  if(a.to<0)continue;
+  const pool=Array.from({length:25},(_,j)=>j).filter(j=>!touched.has(j));
+  const other=Math.min(8-pathLength,1+rand(3));
+  for(let i=0;i<other&&pool.length;i++)a.glass.push(pool.splice(rand(pool.length),1)[0]);
+  a.mask=(flips^((1<<pathLength)-1))|(rand(1<<other)<<pathLength);
+  const solutions=lightSolutions(a);
+  if(solutions.length&&solutions.every(m=>turnsToLight(m,a.mask)>=3))return a;
+ }
+ return {...firstLights.at(-1)};
+}
+function sailSignal(serial){
+ const n=S.lake;
+ if(!n.signal){
+  const plan=signalChart(serial);
+  n.signal={plan,mask:plan.mask};writeSave();
+ }
+ glassBoard(n.signal.plan,n.signal,0,1,()=>{
+  delete n.signal;n.step++;return home;
+ });
+}
+
 // El cuarto baño de luz abre la escuela del faro. Se empieza al terminar
 // una expedición, respetando los cortes y los dibujos de una partida anterior.
 const lightPreviews=['faro','cohete'];
@@ -3525,9 +3660,73 @@ function shoot(axis,keyboard){
  cancelAim();hit(i,keyboard,true);
 }
 
+// Cada pieza de la Aurora corresponde a un grado ya ganado. Al recuperar
+// una partida antigua no hay que repetir las expediciones anteriores.
+const boatWork=[
+ {goal:'Abre el camino al viejo astillero.',name:'La vieja goleta',action:'Reparar el casco',title:'¡Casco reparado!',
+  detail:'Con la bodega lista podrás llevar bombas en la Aurora.',
+  benefit:'Recibes una bomba al empezar el segundo encargo de cada viaje.'},
+ {goal:'Traza el rumbo para alzar los mástiles.',name:'Los mástiles',action:'Alzar los mástiles',title:'¡Viento a favor!',
+  detail:'Aprovecha la madera para ganar una jugada en el lago.',
+  benefit:'Tienes una jugada más en cada tablero de gemas del lago.'},
+ {goal:'Enciende la señal para izar las velas.',name:'Las velas',action:'Izar las velas',title:'¡Más alcance!',
+  detail:'Usa la fuerza del viento para ampliar las explosiones.',
+  benefit:'Tus bombas llegan una casilla más lejos en el lago.'},
+ {goal:'Recupera la estrella de la Aurora.',name:'La estrella de proa',action:'Encender la estrella',title:'¡La Aurora navega!',
+  detail:'La luz de la estrella te ayudará a abrir los sellos.',
+  benefit:'Al llegar a un sello, tu primer grupo de gemas creará una estrella.'}
+];
+const boatPreviews=['astillero','goleta','senales','bomba','estela'];
+function boatPreview(n){
+ n.light={count:1,gift:false};
+ const [rank,step]=({astillero:[4,4],goleta:[7,4],senales:[6,2],bomba:[7,1],estela:[8,3]})[chapterPreview];
+ n.built=rank+works.length;n.step=step;
+ if(step===4)n.pending=8;
+}
+const dockAt=n=>boatWork[n.built-works.length-firstBeacon];
+const atDock=n=>n.step===4&&dockAt(n);
+const docked=n=>n.step===4&&lakeRank()>=8&&lakeRank()%2===0;
+const nextLakeTask=()=>{
+ const n=S.lake;
+ // Respetar también los planos de la versión anterior guardados justo
+ // donde ahora puede tocar una prueba de espejos.
+ return n.plan?.logs?'w':n.plan?.stars?'a':n.signal?'m':routeType(lakeIndex());
+};
+function schooner(){
+ const stage=Math.min(4,Math.max(0,lakeRank()-firstBeacon));
+ return `<div class="vessel phase${stage}">
+  ${['hull','spars','canvas','emblem'].map((cls,j)=>`<div class="${cls} ${j<stage?'fixed':''}"></div>`).join('')}
+  <i class="sparkPoint"></i><b class="polaris"></b></div>`;
+}
+function yardHome(more){
+ const n=S.lake,rank=lakeRank(),part=rank-firstBeacon,arrived=n.boatGift;
+ const work=boatWork[arrived?part-1:part];
+ if(arrived)return story({...more,kind:'shipyard',kicker:'Acero lunar · Grado '+rank,
+  title:work.title,words:work.benefit,
+  action:part===boatWork.length?'Zarpar':'Seguir el viaje',start:()=>{
+   delete n.boatGift;writeSave();goLake();
+  }});
+ story({...more,kind:'shipyard',kicker:'Astillero · '+(part+1)+' de 4',
+  title:work.name,words:work.detail,action:work.action,start:repairShip});
+}
+async function repairShip(){
+ const n=S.lake,part=lakeRank()-firstBeacon;
+ if(busy||!atDock(n))return;
+ busy=true;
+ advanceLight(n);n.boatGift=true;writeSave();
+ const el=Q('.vessel'),actions=Q('.actions');
+ actions.style.minHeight=actions.offsetHeight+'px';
+ const msg=boatWork[part].title;
+ actions.innerHTML=`<div class="celebrate">${msg}</div>`;live(msg);
+ thud(1);await sleep(220);thud(2);
+ el.children[part].classList.add('fixed');
+ await sleep(420);sparks(Q('.sparkPoint'),['#ffd674','#ebffe9','#5ce6dc'],40,1.35);
+ forgeNote(4);await sleep(1360);busy=false;home();
+}
+
 // Las cuatro obras y las expediciones se guardan aparte de las galerías.
 // 'step' llega a cuatro al ganar. La obra se entrega al tocar el botón.
-const lakePreviews=['refugio','muelle','lago','imbuir',...lightPreviews];
+const lakePreviews=['refugio','muelle','lago','imbuir',...lightPreviews,...boatPreviews];
 const newLake=()=>({built:0,step:0,line:[],cut:[],trial:false,last:0});
 const lakeRank=()=>Math.max(0,S.lake.built-works.length);
 const lakeIndex=()=>S.lake.built*4+S.lake.step;
@@ -3536,6 +3735,7 @@ function previewLake(){
  S.tier=4;S.done=endMoon+1;S.north.tools.starlight=true;
  S.moon={count:atlas.length,line:[],gift:false};
  const n=S.lake=newLake();
+ if(boatPreviews.includes(chapterPreview))return boatPreview(n);
  if(lightPreviews.includes(chapterPreview))return beaconPreview(n);
  if(chapterPreview==='muelle')n.step=4;
  if(['lago','imbuir'].includes(chapterPreview))n.built=works.length;
@@ -3548,7 +3748,7 @@ function settle(){
 const shore=rank=>'shore island'+(rank%lakes.length);
 const lakeTasks={
  r:'Romper las rocas',h:'Bajar el hierro',g:'Recoger gemas',
- w:'Cortar madera',a:'Unir las estrellas',c:'Abrir cristales'
+ m:'Girar los espejos',w:'Cortar madera',a:'Unir las estrellas',c:'Abrir cristales'
 };
 function lakeView(){
  const stage=Math.min(works.length,S.lake.built);
@@ -3561,9 +3761,10 @@ const lakeMeter=()=>jobProgress('Encargos',S.lake.step,4,works[S.lake.built]?'or
 function lakeHome(more){
  const n=S.lake,work=works[n.built],rank=lakeRank(),ready=n.step===4;
  if(beaconDue(n))return beaconHome(more);
- const next=routeType(lakeIndex());
+ if(atDock(n)||n.boatGift)return yardHome(more);
+ const next=nextLakeTask();
  const away=!work&&!n.trial&&!ready&&(rank||n.step);
- const kind=away?shore(rank):'refuge';
+ const kind=away?shore(rank):docked(n)?'shipyard':'refuge';
  if(!work&&!away)anticipate(rank%8<4?'islas':'costas');
  if(n.trial)return story({kind,kicker:'Acero lunar · Grado 1',title:'¡Triple fuerza!',
   words:'Prueba el pico en el mismo sello. Antes tardaste '+one(n.last,'golpe')+'.',
@@ -3574,24 +3775,31 @@ function lakeHome(more){
   ['Reúne materiales para llegar en barca.','Devuelve el color a la orilla.','Arregla el tejado y abre las ventanas.','Elia necesita una cúpula para mirar el cielo.'][n.built]:
   rank===0?'Completa el viaje para imbuir tu pico con luz lunar.':
   !n.step&&rank<4?['','Cuatro gemas juntas ya crean un cohete.','Cinco gemas juntas ya crean una bomba.','Siete gemas juntas ya crean una estrella.'][rank]:
+  !n.step&&rank>=8?'La Aurora lleva un cohete y una bomba para el viaje.':
   !n.step&&rank>=4?'Marina te deja un cohete al empezar cada viaje.':
+  n.step===3&&rank>=8?'La estrella de la Aurora está lista para el sello.':
+  n.step===3&&dockAt(n)?'Abre el sello y podrás mejorar tu barco.':
+  dockAt(n)?dockAt(n).goal:
   'Acero lunar de grado '+rank+'. Gana otro baño de luz.';
  const action=ready?work?.action||'Imbuir el pico':next==='r'&&!work?'Romper el sello':
-  n.cut.length?'Seguir cortando':n.line.length?'Seguir el dibujo':lakeTasks[next];
+  n.signal?'Seguir con los espejos':n.cut.length?'Seguir cortando':n.line.length?'Seguir el dibujo':lakeTasks[next];
  const prize=work?'Ya tienes los materiales.':rank+1===firstBeacon?
   'El cuarto baño te abrirá la escuela del faro.':'La luz triplicará tu fuerza en los sellos anteriores.';
  story({...more,kind,kicker,title,words:ready?prize:words,
   extra:lakeMeter(),action,start:ready?restoreLake:()=>goLake()});
 }
+function advanceLight(n){
+ if(!works[n.built]){n.last=n.pending;delete n.pending}
+ n.built++;n.step=0;n.trial=lakeRank()===1;
+}
 async function restoreLake(){
  const n=S.lake,work=works[n.built];
  if(n.step!==4||busy)return;
  busy=true;
- const phase=n.built++;
- if(!work){n.last=n.pending;delete n.pending}
- n.step=0;n.trial=lakeRank()===1;writeSave();
+ const phase=n.built;
+ advanceLight(n);writeSave();
  const text=work?.result||'¡Acero de grado '+lakeRank()+'!';
- const el=Q('.restoration'),part=work?el.children[phase]:Q('.nova');
+ const el=Q('.restoration')||Q('.vessel'),part=work?el.children[phase]:Q('.nova')||Q('.polaris');
  const actions=Q('.actions');
  actions.style.minHeight=actions.offsetHeight+'px';
  actions.innerHTML=`<div class="celebrate">${text}</div>`;live(text);
@@ -3610,7 +3818,8 @@ function goLake(serial=lakeIndex()){
  const old=serial!==lakeIndex();
  if(old&&(!lakeRank()||serial>sealIndex(lakeRank())||serial<sealIndex(1)||serial%4!==3))return;
  if(!old&&n.step===4)return;
- const type=routeType(serial);
+ const type=old?routeType(serial):nextLakeTask();
+ if(type==='m')return sailSignal(serial);
  if(type==='w'){
   n.plan??=lakeForest(serial);
   return showWood({...n.plan,expedition:true,index:-1,taken:n.cut.slice()});
@@ -3650,7 +3859,7 @@ function lakePrize(){
  const n=S.lake,ready=n.step===4,title=works[n.built]?.title||lakes[lakeRank()%lakes.length];
  const image=works[n.built]?'':`<div class="postcard ${shore(lakeRank())}" aria-hidden="true"></div>`;
  sheet(ready?'¡Todo listo!':'¡Buen trabajo!',`${image}<p>${title}</p>${lakeMeter()}
-  ${mainButton('continue',ready?'Volver al refugio':lakeTasks[routeType(lakeIndex())])}
+  ${mainButton('continue',ready?atDock(n)?'Ir al astillero':docked(n)?'Volver al barco':'Volver al refugio':lakeTasks[nextLakeTask()])}
   ${ready?'':mainButton('valley',works[n.built]?'Volver al refugio':'Ver el destino','quiet')}`,home);
  on('#continue',()=>ready?home():goLake());on('#valley',home);
 }
@@ -3735,13 +3944,14 @@ function refreshMeter(){
 }
 function badge(c){
  if(c.k==='n')return icon('ingot','piece ingot');
- if(c.k==='r'&&game.L.crystal)return icon(c.hp>1?'sealedGem':'lunarGem','piece moonGem');
+ if(c.k==='r'&&game.L.crystal)return icon(c.hp>=3?'icyGem':c.hp>1?'sealedGem':'lunarGem','piece moonGem');
  if(c.k==='r')return `<svg class="ore piece" aria-hidden="true"><use href="#ore"/>${c.hp<c.max?'<use href="#crack"/>':''}</svg>`;
- if(c.k==='p')return icon(c.p==='star'?'starPower':c.p==='bomb'?'i-bomb':'beamRocket','piece '+c.p);
+ if(c.k==='p')return icon(c.p==='star'?'starPower':c.p==='bomb'?'seaBomb':'beamRocket','piece '+c.p);
  return icon('cielo-g'+c.c,'piece gem');
 }
 function pieceName(c,i,groups){
  if(c.k==='n')return 'Lingote de hierro. Toca un grupo al lado o debajo.';
+ if(c.k==='r'&&game.L.crystal&&game.tier>=4)return (c.hp>=3?'Luna de hielo, dos golpes.':'Cristal lunar, un golpe.')+' Toca un grupo a dos casillas o menos.';
  if(c.k==='r'&&game.L.crystal)return 'Cristal lunar, '+one(c.hp,'golpe')+'. Toca un grupo a su lado.';
  if(c.k==='r')return 'Roca, resistencia '+c.hp;
  if(c.k==='p')return c.p==='star'?'Estrella':c.p==='bomb'?'Bomba':c.p==='dynH'?'Cohete horizontal':'Cohete vertical';
@@ -3787,13 +3997,17 @@ function cue(now=false){
 function guide(){
  const g=game;
  if(g.L.aimLesson)return g.L.tip;
- if(g.starter!=null&&!g.used)return '¡Cohete de regalo! Tócalo para apuntar.';
+ if(g.starter!=null&&!g.used)return g.cells[g.starter].p==='bomb'?
+  '¡Bomba de regalo! Tócala para usarla.':'¡Cohete de regalo! Tócalo para apuntar.';
+ if(g.starWake&&!g.used)return 'Tu primer grupo creará una estrella.';
+ if(g.L.frost&&ORE.rocks(g).some(i=>g.cells[i].hp===3))return 'Golpea dos veces las lunas con hielo.';
  if(g.L.crystal&&g.tier===4&&(g.used||g.L.teach==null))return 'El acero golpea hasta dos casillas más allá.';
  if(g.L.crystal&&g.L.teach!=null&&!g.used)return g.L.part===0?'Toca los rubíes que hay junto a la luna.':'Toca los ocho rubíes para crear una estrella.';
  if(g.L.forge&&g.L.teach!=null&&!g.used)return 'Toca los seis rubíes para crear una bomba.';
  const power=g.cells.some(c=>c?.k==='p')?g.cells[ORE.suggest(g)[0]]?.p:null;
  if(power?.startsWith('dyn')&&canAim(g,ORE.suggest(g)[0]))return 'Toca el cohete para apuntar.';
  if(power==='star')return 'Toca la estrella. Se llevará un color entero.';
+ if(power==='bomb'&&g.talents.radio)return 'La bomba alcanza hasta tres casillas.';
  if(power==='bomb')return g.L.guard?'Con la bomba ganas 2 jugadas.':'Toca la bomba para romper lo que la rodea.';
  if(g.L.haul){
   if(power)return 'Lanza el cohete para abrir paso.';
@@ -3847,7 +4061,8 @@ async function hit(i,keyboard,aimed=false){
   chord();await sleep(motion()?850:650);
  }else{
   const loss=old-ORE.remaining(g);
-  if(g.L.crystal&&!loss&&!g.cells.some(c=>c?.k==='p'))hint('Acércate a una luna para romperla.');
+  if(g.starWake&&g.used===1)hint('¡Una estrella! Tócala para quitar un color.');
+  else if(g.L.crystal&&!loss&&!g.cells.some(c=>c?.k==='p'))hint('Acércate a una luna para romperla.');
   else if(g.L.haul&&frames.some(f=>f.fx?.type==='gold'))hint('¡Lingote recogido!');
   else if(g.L.rune!=null&&c.c===g.L.rune)hint('¡Golpe triple! Busca otro grupo igual.');
   else if(g.L.guard&&c.k==='p')hint('¡Ganas 2 jugadas!');

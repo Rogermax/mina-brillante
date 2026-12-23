@@ -1,0 +1,25 @@
+<symbol id="icyGem" viewBox="0 0 100 100">
+ <use href="#sealedGem"/>
+ <circle cx="50" cy="50" r="44" fill="#47defa39" stroke="#a9fbfe" stroke-width="8"/>
+ <path id="shard" d="M50 0L60 10 50 24 40 10Z" fill="#eaffff" stroke="#2888c9" stroke-width="2"/>
+ <use href="#shard" transform="rotate(90 50 50)"/><use href="#shard" transform="rotate(180 50 50)"/><use href="#shard" transform="rotate(270 50 50)"/>
+</symbol>
+<radialGradient id="tntSteel" cx=".32" cy=".22" r=".74">
+ <stop stop-color="#fff5c3"/><stop offset=".14" stop-color="#9a91aa"/><stop offset=".4" stop-color="#564f7b"/>
+ <stop offset=".79" stop-color="#201e3e"/><stop offset="1" stop-color="#0e1020"/>
+</radialGradient>
+<symbol id="seaBomb" viewBox="0 0 100 100">
+ <path d="M59 37Q64 2 82 14" stroke="#301e19" stroke-width="9" fill="none"/>
+ <path d="M59 37Q64 2 82 14" stroke="url(#laiton)" stroke-width="5" fill="none" stroke-dasharray="4 1"/>
+ <path d="M83 0L86 10 98 7 92 16 99 24 88 22 82 36 79 23 66 29 73 18 65 10 79 12Z" fill="#ffb446" stroke="#ff7535" stroke-width="2"/>
+ <circle cx="83" cy="17" r="6.5" fill="#fffdb8"/>
+ <g transform="rotate(25 46 58)" stroke-linejoin="round">
+ <rect x="34" y="12" width="24" height="17" rx="4" fill="url(#laiton)" stroke="#33182c" stroke-width="3"/>
+ <circle cx="46" cy="58" r="37" fill="url(#tntSteel)" stroke="#0f1320" stroke-width="5"/>
+ <circle cx="46" cy="58" r="36" fill="none" stroke="url(#laiton)" stroke-width="3.5"/>
+ <path d="M16 66Q46 79 76 66L73 76Q46 89 19 76Z" fill="url(#laiton)" stroke="#653531" stroke-width="1.5"/>
+ <path d="M46 35L65 56 46 78 27 56Z" fill="url(#rocketEnamel)" stroke="#ffdc90" stroke-width="3"/>
+ <path d="M46 45L49 53 56 56 49 59 46 68 43 59 36 56 43 53Z" fill="#fff8d3"/>
+ <path d="M20 49Q23 38 32 34" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+ </g>
+</symbol>

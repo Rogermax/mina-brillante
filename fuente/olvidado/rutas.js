@@ -12,7 +12,8 @@ const skyNames=['El águila','La caracola','La cometa','El timón','La ballena',
 const voyages=['hgwr','char','gcwr','ghar','hcwr','cgar'];
 const yearOf=serial=>Math.floor(serial/4);
 const routeType=serial=>{
- const y=yearOf(serial);
+ const y=yearOf(serial),rank=y-works.length;
+ if(rank>=6&&rank%3===0&&serial%4===2)return 'm';
  return (works[y]?.jobs||voyages[(y-works.length)%voyages.length])[serial%4];
 };
 function routeDice(serial){
@@ -87,8 +88,25 @@ function lakeSpec(serial,dice){
 // antiguo cada baño de luz triplica el golpe. Tres bastan para romper
 // la veta más dura completa, incluso tras miles de expediciones.
 function routeGame(l,rank){
+ const trip=yearOf(l.serial)-works.length,job=l.serial%4;
+ // Las vetas profundas conservan resistencia y distribución al volver
+ // con una herramienta mejor. Se alcanza el tope a partir del viaje 11.
+ if(l.forge&&trip>=9)l={...l,tide:true,hp:l.hp+(trip===9?12:22),title:'El sello de la marea'};
+ if(l.crystal&&trip>=11)l={...l,frost:true,title:'Lunas de hielo',map:l.map.map(row=>row.replaceAll('2','3'))};
  const g=baseRoute(l,rank);
- if(rank>=firstBeacon&&l.serial%4===0&&yearOf(l.serial)>=works.length+firstBeacon)dockRocket(g);
+ // Las obras ayudan en el viaje nuevo y en las repeticiones. No se toca
+ // el plano del sello ni se regenera una veta que ya estaba en juego.
+ if(rank>=6)g.moves++;
+ if(rank>=7)g.talents.radio=1;
+ if(rank>=8&&l.forge&&trip>=0)g.starWake=true;
+ if(trip>=firstBeacon&&job===0)dockPower(g,['dynH','dynV']);
+ if(trip>=5&&job===1)dockPower(g,['bomb']);
+ if(l.forge&&rank>=7&&rank===trip){
+  const copy=MINA.resume(JSON.parse(JSON.stringify(MINA.snapshot(g))));
+  copy.moves=32;
+  while(!copy.over&&ORE.tap(copy,ORE.suggest(copy)[0])){}
+  if(copy.win)g.moves=Math.max(g.moves,copy.used+1);
+ }
  return g;
 }
 function baseRoute(l,rank){
@@ -131,17 +149,17 @@ function lakeStage(serial){
  return {...ref,expedition:true,serial,moves:16,...(type==='r'?{hp:82,rune:0,tip:'Con rubíes golpeas el triple.'}:{})};
 }
 
-// El cohete de Marina ocupa una gema y trae su propia jugada. Se ensayan
+// Cada regalo de Marina ocupa una gema y trae su propia jugada. Se ensayan
 // primero las líneas con más objetivos sin cambiar la semilla ni la caída
 // de la partida. Solo se eligen posiciones con una solución comprobada.
-function dockRocket(g){
+function dockPower(g,powers){
  const options=[],lines=new Set();
  for(let i=0;i<g.cells.length;i++){
   const c=g.cells[i];
   if(c?.k!=='g'||c.c===g.L.parcel)continue;
-  for(const p of ['dynH','dynV']){
+  for(const p of powers){
    // Varias posiciones de la misma línea eliminan las mismas piezas.
-   const id=p+(p==='dynH'?Math.floor(i/g.W):i%g.W);
+   const id=p+(p==='bomb'?i:p==='dynH'?Math.floor(i/g.W):i%g.W);
    if(lines.has(id))continue;
    lines.add(id);
    const line=MINA.powerArea(g,i,p);
@@ -168,7 +186,7 @@ function dockRocket(g){
    if(needed<=g.moves)break;
   }
  }
- // El cohete altera el orden de las gemas. Si ninguna de sus líneas
+ // El regalo altera el orden de las gemas. Si ninguna de sus líneas
  // funciona con el margen inicial, conservar una jugada de cortesía.
  if(best){
   arm(g,best);

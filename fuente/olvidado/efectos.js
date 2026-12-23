@@ -141,7 +141,7 @@ async function explode(game,frames){
   }
   if(p&&['bomb','mega','big'].includes(f.fx.type)){
    p.firstElementChild.style.opacity='0';
-   flare(p,'#ffb541',3.3);sparks(p,['#fff9cf','#ff8241','#ffcb5b'],48,1.55);
+   flare(p,'#ffb541',game.talents.radio?4.7:3.3);sparks(p,['#fff9cf','#ff8241','#ffcb5b'],48,1.55);
    tone(138,.4,.15,0,'triangle',43);
    for(const e of stones)arc(p,tile(e.i),260);
   }
