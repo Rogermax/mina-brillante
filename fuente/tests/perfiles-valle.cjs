@@ -81,10 +81,7 @@ const slim=log=>({wins:log.wins.length,stop:log.stop,acts:log.acts,tries:log.win
 
 // Ideas de cambio. Todas viven en memoria. 'stage' altera los datos de la
 // galería y 'tap' el registro del toque.
-const wholeGroup=(G,i)=>ORE.tap(G,G.L.guard&&G.cells[i]?.k==='g'?Math.min(...MINA.group(G,i)):i);
 const ideas=[
- {id:'A',i:8,name:'El guardián. Todo el grupo iluminado vale igual',tap:wholeGroup},
- {id:'B',i:11,name:'El cargadero. Otra caída de gemas (semilla 6855)',stage:{seed:6855}},
  {id:'C',i:39,name:'Galería 40. Una jugada más',stage:{moves:chapters[39].moves+1}}
 ];
 function compare(idea,boards){
@@ -102,10 +99,10 @@ function compare(idea,boards){
   return {id:idea.id,key:b.key,tier:b.tier,before:row(),after:row(idea.stage,idea.tap)};
  });
 }
-// El cargadero con sesenta caídas de gemas seguidas, desde la publicada.
+// El cargadero con sesenta caídas de gemas seguidas, desde la de la 4.3.0.
 // Sirve para saber si el resultado es del mapa o de una caída concreta.
 function drops(b){
- const base=chapters[b.i].seed;
+ const base=6854;
  return Array.from({length:60},(_,n)=>{
   const start=freeze(ORE.create({...chapters[b.i],seed:base+n},b.tier,b.tools));
   return {seed:base+n,hints:play(v,start,'pista').win,goal:sample(b.key,start,'objetivo')};
@@ -139,6 +136,11 @@ async function analyse(){
   }else{assert.deepEqual(plain(twin.start),plain(b.start));boards.push({...b,key:name})}
  }
  const rows=boards.map(b=>measure(b.key,b));
+ // Tocar cualquier casilla iluminada debe ganar ante el guardián, y seguir
+ // el consejo del hierro debe servir en El cargadero.
+ for(const r of rows.filter(r=>r.i===v.gate))assert.equal(r.lit,100,'La pista del guardián debe valer en todo el grupo');
+ const loader=rows.find(r=>r.i===11);
+ assert(loader.objetivo.win&&loader.loose.objetivo===100,'Tocar junto al hierro debe ganar en El cargadero');
  const journeys=[];
  for(const profile of ['grande','objetivo'])for(const route of ['directa','clases'])for(const extra of [false,true]){
   const log=await campaign(profile,{route,rescue:extra});

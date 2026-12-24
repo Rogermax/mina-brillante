@@ -1,6 +1,26 @@
 # ¿Hasta dónde llego jugando siempre igual?
 
-Tanda 1 sobre la 4.3.0 (`23798ba`). El juego, los guardados y la web no cambian.
+## Actualización · Los dos arreglos, aplicados
+
+El resto del informe describe la 4.3.0. La [tabla](perfiles-valle-tabla.md) y el comando miden ya el juego con los cambios. La tabla original está en el commit `107f255`.
+
+- **Guardián.** `ORE.tap` trata todo el grupo por igual. Con piedra y pistas, tocar cualquier casilla iluminada gana siempre (antes, el 46,5 %).
+- **Galería 12.** Semilla **6869**, no la 6855 propuesta abajo. Con la 6855, quien busca el grupo más grande se atascaba en la 12 aunque ganara retos, cuando antes llegaba a la 28. La 6869 es la primera caída posterior a la 6854 en la que ningún perfil sale peor.
+
+| Galería 12 | 6854, antes | 6855, descartada | 6869, aplicada |
+|---|---|---|---|
+| Azar | 10 % | 28,5 % | 29 % |
+| Grupo grande | Pierde, basta un reto de 2 | Pierde, no basta un reto | Pierde, basta un reto de 2 |
+| Grupo grande, empates al azar | 48 % | 8,5 % | 72,5 % |
+| Objetivo | Pierde | Gana, sobra 1 | Gana, sobra 1 |
+| Objetivo, empates al azar | 0 % | 100 % | 100 % |
+| Pistas | Gana, sobran 2 | Gana, sobran 2 | Gana, sobran 2 |
+
+Tocar siempre el objetivo llega ahora a la 40 sin retos (antes, a la 12) y termina la campaña si se ganan retos al perder.
+
+## Informe original
+
+Tanda 1 sobre la 4.3.0 (`23798ba`).
 
 **La dificultad general está bien. Recomiendo dos arreglos concretos, uno en el guardián y otro en la galería 12, y dejar el resto como está.**
 
