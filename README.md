@@ -138,6 +138,8 @@ Para probar en local, ejecuta `python3 -m http.server 8000 --bind 127.0.0.1` en 
 
 `node fuente/tests/publicacion.cjs` comprueba la actualización y el guardado clásico. Con `VERSION_ANTERIOR` apuntando a una copia anterior de la web también prueba el cambio de portada. `node fuente/tests/prueba-publicacion.cjs` comprueba las dos rutas del valle, el guardado compartido y el uso sin conexión. Ambas pruebas usan Chrome y Playwright en perfiles temporales.
 
+`node fuente/tests/cierre-movil.cjs` prueba cierres, dos pestañas y cortes de red. `node fuente/tests/cierre-campana.cjs` cierra el valle en cada guardado de la campaña. Los resultados están en [cierre-movil.md](fuente/tests/cierre-movil.md). Una pestaña con una partida antigua vuelve a leer el guardado antes de escribir. Si la red no contesta en 4 segundos se abre la copia descargada.
+
 ## Niveles y calibrado
 
 Los tableros originales se calibraron con el bot de `fuente/gen/strong.js`. Los dos primeros guardianes están ajustados a mano para poder vencerlos con los poderes aprendidos en la campaña. Si regeneras `0_10.json` o `0_20.json` revisa los movimientos y la resistencia, y ejecuta `node fuente/tests/aprendizaje.cjs` antes de publicar.

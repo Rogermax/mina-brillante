@@ -19,7 +19,11 @@ self.addEventListener('fetch',e=>{
  if(pictures.has(req.url)){
   e.respondWith(caches.match(req.url,{cacheName:version}).then(r=>r||fetch(req)));return;
  }
- if(req.mode==='navigate'&&(path===base||path===app))
-  e.respondWith(fetch(req,{cache:'no-cache'}).then(r=>r.ok?r:Promise.reject()).catch(async()=>
-   (await caches.match(app,{cacheName:version}))||Response.error()));
+ if(req.mode==='navigate'&&(path===base||path===app)){
+  // Con cobertura pero sin respuesta se abre la copia guardada a los 4 segundos.
+  const fresh=fetch(req,{cache:'no-cache'}).then(r=>r.ok?r:Promise.reject());
+  const saved=()=>caches.match(app,{cacheName:version});
+  const late=new Promise(resolve=>setTimeout(resolve,4000)).then(saved);
+  e.respondWith(Promise.race([fresh,late]).catch(saved).then(page=>page||fresh).catch(()=>Response.error()));
+ }
 });
