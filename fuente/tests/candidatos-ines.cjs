@@ -1,5 +1,6 @@
 'use strict';
-// Doce planos candidatos para «A un golpe». El juego no lee este archivo.
+// Doce planos candidatos para «A un golpe». El juego no lee este archivo:
+// los tres elegidos están copiados en latePlans.
 // Mismos símbolos que shotPlans en ../olvidado/tiro.js: 2 roca, h y v
 // cohetes, b bomba. La mayúscula marca la salida para la pista.
 // El orden es el de juego propuesto. validar-ines.cjs lo comprueba.

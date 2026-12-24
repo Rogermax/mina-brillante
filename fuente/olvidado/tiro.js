@@ -10,20 +10,31 @@ const shotPlans=[
  ['.....','b..B2','2..22','v.2h.','.....'],
  ['.....','..b22','...b.','....2','.2v2H']
 ];
+// Planos nuevos con numeración propia. Añadirlos a shotPlans cambiaría el
+// reparto de giros y el tablero de quien tenga un reto a medias.
+const latePlans=[
+ ['.....','...2.','2H..b','...2.','...v.'],
+ ['22...','b..H2','22...','.....','v...h'],
+ ['.H2.v','....2','...2.','.h.v2','..2.b']
+];
+const lateShots=100000;
 const shotDays=[14,17,20,26,32,38,44,50,54,58,62,65];
-const shotPreviews=['punteria','polvora','cadena'];
+const shotPreviews=['punteria','polvora','cadena','mecha','enfrente','relevos'];
 const ammo={v:'dynV',h:'dynH',b:'bomb'};
 function shootingPlan(){
  if(S.lake){
   const n=S.lake;
   return n.step===1&&n.built%2===0?shotDays.length+n.built/2:-1;
  }
- return shotDays.indexOf(S.done);
+ // Tras los ocho diseños base llegan los nuevos en vez de tres repetidos.
+ const turn=shotDays.indexOf(S.done),late=turn-shotPlans.length;
+ return late>=0&&late<latePlans.length?lateShots+late:turn;
 }
 function rangeBoard(number){
+ const late=latePlans[number-lateShots];
  const id=number<shotPlans.length?number:2+(number-2)%(shotPlans.length-2);
- const spin=Math.floor(Math.max(0,number-2)/(shotPlans.length-2))%8;
- const layout=shotPlans[id].join('').split('');
+ const spin=late?0:Math.floor(Math.max(0,number-2)/(shotPlans.length-2))%8;
+ const layout=(late||shotPlans[id]).join('').split('');
  const board=Array(25);
  for(let i=0;i<25;i++){
   let x=i%5,y=Math.floor(i/5),s=layout[i];
@@ -48,10 +59,10 @@ function rangeBoard(number){
 function previewShot(){
  previewNorth();
  const i=shotPreviews.indexOf(chapterPreview);
- S.done=[20,26,32][i];S.grove=groves.length+northWoods.length;
+ S.done=[20,26,32][i]??32;S.grove=groves.length+northWoods.length;
  const diamonds=routes.findIndex(r=>S.done>=r.first&&S.done<r.end);
  Object.assign(S.north,{wheel:true,saw:true,sluice:true,running:true,departed:true,diamonds,tools:railKit(diamonds)});
- S.range=[0,1,7][i];
+ S.range=[0,1,7][i]??lateShots+i-3;
 }
 function inviteShot(){
  if(S.fuse||shootingPlan()<0||!Q('#continue')||Q('#found,#inviteHide'))return;

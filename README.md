@@ -10,6 +10,8 @@ Si ya jugabas en `/prueba/`, continúa en el mismo navegador y dispositivo. Amba
 
 **A un golpe.** [Apuntar a dos rocas](https://rogermax.github.io/mina-brillante/prueba/?probar=punteria) · [Medir el alcance de una bomba](https://rogermax.github.io/mina-brillante/prueba/?probar=polvora) · [Encender una cadena](https://rogermax.github.io/mina-brillante/prueba/?probar=cadena). Son ensayos sin guardar.
 
+Tras las galerías 54, 58 y 62 llegan tres planos nuevos. [Una mecha larga](https://rogermax.github.io/mina-brillante/prueba/?probar=mecha) · [La roca de enfrente](https://rogermax.github.io/mina-brillante/prueba/?probar=enfrente) · [Carrera de relevos](https://rogermax.github.io/mina-brillante/prueba/?probar=relevos).
+
 Tras la galería 14, Inés te propone elegir qué poder romperá todas las rocas en un solo tiro. La pista ilumina el recorrido del primer disparo. Un cohete alcanza su fila o columna y puede encender otro poder. Puedes repetir el mismo plano sin gastar jugadas o ir directamente a la siguiente galería.
 
 El primer grupo válido de la siguiente galería nueva crea una bomba y recuperas el movimiento para lanzarla. Si el grupo ya daba una estrella, la conservas. Salir antes de mover y repetir una galería superada conservan el regalo. Hay doce ocasiones durante la campaña y otras en el lago, tras el primer encargo de una obra o expedición de cada dos.
@@ -363,6 +365,6 @@ Con el aserradero ya en marcha, `node fuente/tests/tren-valle.cjs` juega hasta l
 
 `node fuente/tests/escondite.cjs` juega la primera galería del tren, busca animales, prueba un error y el repaso, y comprueba la reserva y las recargas en mitad de la búsqueda y al cobrar. Incluye una partida avanzada del lago, la espera entre premios y los tres enlaces de ensayo. Admite `WEBKIT=1`, `ANIMACION=1`, `CAPTURAS` y `PRUEBA_URL`.
 
-`node fuente/tests/tiro.cjs` juega hasta recibir el primer reto de Inés. Comprueba el fallo, la pista, el premio al recargar, las repeticiones, el viaje por el lago y los tres ensayos. `node fuente/tests/ritmo-tiro.cjs` comprueba todos los disparos de los ocho diseños y sus variantes, las doce galerías con premio y las pistas de dos mil encargos con la bomba activa.
+`node fuente/tests/tiro.cjs` juega hasta recibir el primer reto de Inés. Comprueba el fallo, la pista, el premio al recargar, las repeticiones, el viaje por el lago y los tres ensayos. `node fuente/tests/ritmo-tiro.cjs` comprueba todos los disparos de los once diseños y sus variantes, que ningún reto guardado cambie de tablero, las doce galerías con premio y las pistas de dos mil encargos con la bomba activa.
 
 Para revisar las primeras etapas con ese servidor, `node fuente/tests/episodio.cjs` juega desde el principio hasta la apertura de la mina de hierro y verifica que los cuatro atajos conservan la partida. Con `CAPTURAS=/ruta/a/carpeta` guarda 18 pantallas. `node fuente/tests/pantallas-valle.cjs` comprueba los tamaños de pantalla y los cambios de texto en las ayudas. `node fuente/tests/prueba-publicacion.cjs` levanta su propio servidor y prueba la vuelta a la campaña sin conexión. Puedes indicarle una carpeta anterior de la prueba con `PRUEBA_PREVIA` o probar una web publicada con `PRUEBA_URL`.

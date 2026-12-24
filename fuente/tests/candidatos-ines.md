@@ -1,6 +1,6 @@
 # Doce problemas candidatos para Inés
 
-Diseños de 5 × 5 para «A un golpe», con los símbolos, rocas, cohetes y bombas de la versión 4.3.0. **No están integrados.** El juego no lee estos archivos.
+Diseños de 5 × 5 para «A un golpe», con los símbolos, rocas, cohetes y bombas de la versión 4.3.0. Los tres elegidos están copiados en `latePlans`, en `tiro.js`. Los otros nueve no están integrados y el juego no lee estos archivos.
 
 ```sh
 node fuente/tests/validar-ines.cjs            # comprobar
@@ -273,8 +273,8 @@ b..h2
 
 F es la fila y C la columna, contadas desde arriba a la izquierda como en el juego. ↔ recorre la fila y ↕ la columna.
 
-## Si se integran
+## Integración
 
-- Añadirlos al final de `shotPlans`. Los dos primeros puestos tienen un texto propio y no giran.
-- Con los tres al final, los planos 0 a 7 quedan iguales. Desde el 8 **cambia el tablero de cada número**, porque `rangeBoard` reparte los giros según la cantidad de planos. Quien tenga a medias un reto con `S.range` de 8 o más vería otro tablero al volver. No pierde premio ni jugadas. Para evitarlo hay que conservar el reparto antiguo para ese reto guardado.
-- `ritmo-tiro.cjs` recorre 50 planos y con once diseños habría que subirlo a 74. En memoria, los 74 salen distintos y con una solución.
+- Los tres elegidos salen tras las galerías 54, 58 y 62, en lugar de tres planos base repetidos con otro giro. No cambian la frecuencia ni el premio.
+- Tienen números propios desde `lateShots`. Añadirlos a `shotPlans` habría cambiado el tablero de los números 8 en adelante, también para quien tuviera un reto a medias.
+- `ritmo-tiro.cjs` compara los tableros de los números 0 a 2.099 con los de la 4.3.0.
