@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.MINA_WEB="4.2.1";if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){if(reg.active&&!reg.installing&&!(await caches.match("index.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();}).catch(function(){});}</script>
+<script>window.MINA_WEB="4.3.0";if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){if(reg.active&&!reg.installing&&!(await caches.match("index.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();}).catch(function(){});}</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -1471,7 +1471,7 @@ body[data-page=reto] .buttons button:only-child{width:100%}
 </defs>
 </svg>
 <header>
- <a class="campaignLink" href="index.html" aria-label="Volver a los niveles de Mina Brillante"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-more"/></svg>Niveles</a>
+ <a class="campaignLink" href="mina.html" aria-label="Volver a los niveles de Mina Brillante"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-more"/></svg>Niveles</a>
  <button class="opinionLink" id="opinion" data-do="opinion">Opinar</button>
  <div class="balance" aria-live="polite"><svg aria-hidden="true"><use href="#s-r3"/></svg><b id="coins">150</b><span> materiales</span></div>
  <button id="info" aria-label="Cómo jugar, opinión y opciones" data-do="info">?</button>
@@ -1648,7 +1648,7 @@ function chargeMove(G){
  const gain=Math.min(bonus,Math.max(0,6-G.savedMoves));
  G.savedMoves+=gain;G.moves+=gain;
 }
-function tap(G,i){
+function tap(G,i,strike=null){
  let made=null;
  if(G.over)return null;const p=G.cells[i];if(!p)return null;G.frames=[];G.lavaHit=false;G.chainMove=false;
  if(p.k==='g'){if(G.ice[i]>0)return null;const grp=group(G,i);if(grp.length<G.min)return null;
@@ -1659,7 +1659,9 @@ function tap(G,i){
   const iceN=new Set();for(const j of grp){collectGem(G,j,cl);for(const n of nb(G,j)){const q=G.cells[n];if(q&&q.k==='r')rocks.add(n);if(q&&q.k==='n')nugs.add(n);if(frozen(G,n))iceN.add(n)}}
   for(const n of iceN)iceHit(G,n,cl,1);
   for(const n of nugs){let b=n+G.W;while(b<G.W*G.H&&(G.hole[b]||(G.cells[b]&&G.cells[b].k==='r')))b+=G.W;if(b<G.W*G.H&&G.cells[b]&&G.cells[b].k==='g'){const t=G.cells[b];G.cells[b]=G.cells[n];G.cells[n]=t}}
-  for(const n of rocks){const q=G.cells[n];damageRock(G,n,cl,q.boss&&grp.length>=5?2:1)}
+  // La galería de prueba puede repartir el golpe del pico entre varias rocas.
+  if(strike)strike(G,grp,rocks,(pos,power)=>damageRock(G,pos,cl,power));
+  else for(const n of rocks){const q=G.cells[n];damageRock(G,n,cl,q.boss&&grp.length>=5?2:1)}
   if(G.goal.g[p.c]>0&&((grp.length>=6&&G.talents.racimo)||(grp.length<=3&&G.talents.pulso))){
    G.goal.g[p.c]--;G.extraGems++;cl[0].bonus++;
   }
@@ -2820,12 +2822,12 @@ async function shareThought(copy){
 
 const $=selector=>document.querySelector(selector);
 const V=Valley,KEY=Journey.valleyKey;
-const campaignKey=Journey.gameKey,trainURL=Journey.link('index.html?tren=1');
-$('.campaignLink').href=Journey.link('index.html');
+const campaignKey=Journey.gameKey,trainURL=Journey.link('mina.html?tren=1');
+$('.campaignLink').href=Journey.link('mina.html');
 const trainOpen=()=>Journey.progress(Journey.read(campaignKey),Journey.village(s)).train;
 function toLevels(){
  const k=Journey.read(campaignKey).lvl;
- return `<a class="quiet trainLink toLevels" href="${Journey.link('index.html')}">${Number.isInteger(k)?'Volver al nivel '+k:'Volver a los niveles'}</a>`;
+ return `<a class="quiet trainLink toLevels" href="${Journey.link('mina.html')}">${Number.isInteger(k)?'Volver al nivel '+k:'Volver a los niveles'}</a>`;
 }
 const ic=(id,clazz='')=>`<svg class="icon ${clazz}" aria-hidden="true" viewBox="0 0 100 100"><use href="#${id}"/></svg>`;
 const action=(act,label,cls='primary',v='',attr='')=>`<button class="${cls}" data-do="${act}" data-v="${v}" ${attr}>${label}</button>`;
@@ -2979,7 +2981,7 @@ function trainCard(){
  return `<div class="chapter"><p class="eyebrow">${q.delivery?'Línea completa':'Ferrocarril del valle'}</p><b>${r.built} / ${Rail.total}</b></div>
   <div class="rail" role="img" aria-label="${r.built} de ${Rail.total} obras terminadas">${Rail.zones.map((_,z)=>`<i style="background:linear-gradient(to right,#ffe19a ${25*Math.max(0,Math.min(4,r.built-z*4))}%,#5e557a 0)"></i>`).join('')}</div>
   <h1>${station.name}</h1>
-  ${r.built?`<a class="trainWindow" href="${Journey.link('index.html?tren=viaje')}" aria-label="Ver todo mi tren y visitar las estaciones">
+  ${r.built?`<a class="trainWindow" href="${Journey.link('mina.html?tren=viaje')}" aria-label="Ver todo mi tren y visitar las estaciones">
    ${trainPainting(r,q.z,{compact:true})}
    <span>${ic('i-eye')}Ver mi tren</span>
    </a><div class="trainCaption"><b>${q.label}</b><span>${status}</span></div>`:
@@ -3219,7 +3221,7 @@ document.addEventListener('click',async e=>{
  e.preventDefault();
  try{
   const cacheName='mina-'+window.MINA_WEB;
-  const ready=await caches.match('index.html',{cacheName});
+  const ready=await caches.match('mina.html',{cacheName});
   if(ready){location.assign(link.href);return}
  }catch(e){}
  modal(`<h2 id="modalName">Falta descargar el taller</h2>

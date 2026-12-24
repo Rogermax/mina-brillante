@@ -1,4 +1,4 @@
-"""Compilar únicamente la prueba, sin cambiar la campaña principal ni su caché."""
+"""Compilar la prueba por defecto. La portada se publica solo con build_web.py."""
 from pathlib import Path
 import base64, hashlib, re, sys, json
 src = Path(__file__).resolve().parent
@@ -9,7 +9,7 @@ def read(name): return (src/name).read_text(encoding="utf-8")
 def data(name):
     return "data:image/webp;base64,"+base64.b64encode((src.parent/name).read_bytes()).decode()
 
-def generate():
+def generate(web=None):
     fonts=read('../android/fonts.css')
     fonts='\n'.join(f for f in re.findall(r'@font-face\s*{[^}]+}',fonts) if 'Atkinson' in f)
     markup=read("base.html").replace("/*FUENTES*/",fonts).replace("/*CSS*/",read('valle.css')+read('historia.css')+read('oficios.css')+read('norte.css')+read('tren.css')+read('luna.css')+read('refugio.css')+read('faro.css')+read('astillero.css')+read('postales.css')+read('album.css')+read('escondite.css')+read('tiro.css'))
@@ -29,6 +29,11 @@ def generate():
     assert '@@' not in markup
     background=''.join(f"--img-{name}:url('@@{a}');" for name,a in pictures.items())
     markup=markup.replace('<style>', '<style>:root{'+background+'}\n',1)
+    # Las pruebas y el archivo portátil no tienen enlaces a la campaña clásica.
+    markup=markup.replace('/*ACCESO_CLASICO*/',web['access'] if web else '')
+    markup=markup.replace('/*ENLACES_ANTIGUOS*/',web['routes'] if web else '')
+    if web:
+        return markup.replace('@@','fuente/').replace('</head>',web['head']+'</head>'), ['fuente/'+a for a in assets]
     if '--archivo' in sys.argv:
         for a in assets: markup=markup.replace('@@'+a,data(a))
         target=root.parent/'Entregas'/'El-valle-olvidado.html'

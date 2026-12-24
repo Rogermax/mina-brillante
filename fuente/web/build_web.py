@@ -1,9 +1,11 @@
-# Genera la web publicada (PWA) en la raíz del repo a partir de fuente/src.html. Uso: python3 fuente/web/build_web.py <versionName>
+# Genera la web publicada (PWA) en la raíz del repo con la aventura y la campaña clásica. Uso: python3 fuente/web/build_web.py <versionName>
 # GitHub Pages sirve la raíz de la rama main, así que tras ejecutarlo basta con commit + push a main.
-import sys,re,os,subprocess,time
+import sys,re,os,subprocess,time,json
 import valle
 M=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; D=os.path.dirname(M.rstrip('/'))+'/'; VN=sys.argv[1] if len(sys.argv)>1 else time.strftime('%Y%m%d%H%M')
-subprocess.run(['python3',M+'build.py'],check=True,stdout=subprocess.DEVNULL)
+sys.path.insert(0,M)
+from olvidado.generar import generate
+subprocess.run([sys.executable,M+'build.py'],check=True,stdout=subprocess.DEVNULL)
 s=open(M+'index.html').read(); f=open(M+'android/fonts.css').read()
 s=re.sub(r'<link rel="preconnect"[^>]*>\s*','',s)
 s=re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com[^>]*>','<style>'+f+'</style>',s)
@@ -21,23 +23,30 @@ def aplicacion(html, campana=False):
           'if(reg.active&&!reg.installing&&!(await caches.match("index.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();'
           '}).catch(function(){});}'
           '</script>\n')
+    # Los enlaces internos y la comprobación de caché deben seguir en la clásica.
+    html=html.replace('index.html','mina.html')
+    if campana:head=head.replace('<script>', '<script>window.MINA_HOME="index.html";',1)
     return html.replace('</title>','</title>\n'+head,1)
 
 
 inicio = aplicacion(valle.pagina(s,f))
 campana = aplicacion(s, campana=True)
-# Conserva enlaces guardados de 3.8, incluidos los de las muestras y el taller.
-enlace = """<!doctype html><html lang="es"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Mina Brillante</title>
-<script>location.replace('index.html'+location.search+location.hash)</script>
-<a href="index.html">Volver a los niveles de Mina Brillante</a></html>"""
-open(D+'mina.html','w',encoding='utf-8').write(enlace)
-open(D+'index.html','w',encoding='utf-8').write(campana)
+# Mismo origen y mismas claves de guardado para quienes ya jugaban en /prueba/.
+entrada, fondos = generate(web={
+    'head': open(M+'web/entrada.html').read().replace('__VERSION__',VN),
+    'access': "!goBack&&!lab&&clasica?clasica:",
+    'routes': """if(['ensayo','prueba','estilo','jefe','juego','tren'].some(key=>params.has(key)))
+ location.replace('mina.html'+location.search+location.hash);
+else """,
+})
+open(D+'mina.html','w',encoding='utf-8').write(campana)
+open(D+'index.html','w',encoding='utf-8').write(entrada)
 open(D+'valle.html','w',encoding='utf-8').write(inicio)
 open(D+'manifest.webmanifest','w').write('''{"name":"Mina Brillante","short_name":"Mina Brillante","lang":"es","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#0c1028","theme_color":"#0c1028","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}''')
 worker=open(M+'web/service-worker.js').read().replace('__VERSION__',VN)
+worker=worker.replace('/*FONDOS*/[]',json.dumps(fondos))
 open(D+'sw.js','w').write(worker)
 from PIL import Image
 im=Image.open(M+'android/icon512.png').convert('RGBA'); im.resize((512,512)).save(D+'icon-512.png'); im.resize((192,192),Image.LANCZOS).save(D+'icon-192.png')
 open(D+'.nojekyll','w').write('')
-print('web',VN,'valle',len(inicio),'campaña',len(campana))
+print('web',VN,'aventura',len(entrada),'fondos',len(fondos),'clásica',len(campana),'valle anterior',len(inicio))

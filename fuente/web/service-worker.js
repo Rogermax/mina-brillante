@@ -1,8 +1,9 @@
 // La entrada y la campaña funcionan también cuando no hay red.
 const CACHE='mina-__VERSION__';
-const CORE=['index.html','mina.html','valle.html','manifest.webmanifest','icon-192.png','icon-512.png',
+const landscapes=/*FONDOS*/[];
+const CORE=[...new Set([...landscapes,'index.html','mina.html','valle.html','manifest.webmanifest','icon-192.png','icon-512.png',
  'fuente/valle/arte/ruina.webp','fuente/valle/arte/valle.webp',
- 'fuente/tren/arte/cobre.webp','fuente/tren/arte/jardin.webp','fuente/tren/arte/aurora.webp'];
+ 'fuente/tren/arte/cobre.webp','fuente/tren/arte/jardin.webp','fuente/tren/arte/aurora.webp'])];
 const PREVIEW=['comparar.html','fuente/caverna.webp','fuente/mapa.webp','fuente/cielo.webp','fuente/panorama.webp',
  'fuente/web/tablero-cobre.png','fuente/web/tablero-mapa.png','fuente/web/tablero-cielo.png'];
 const scope=self.registration.scope;
@@ -37,8 +38,16 @@ self.addEventListener('fetch',event=>{
  if(request.method!=='GET'||!request.url.startsWith(scope))return;
  const key=request.url.slice(scope.length).split('?')[0]||'index.html';
  if(!known.has(key))return;
+ // Los paisajes se renuevan al instalar la versión y se reutilizan entre niveles.
+ if(key.endsWith('.webp')&&CORE.includes(key)){
+  event.respondWith(caches.match(key,{cacheName:CACHE}).then(hit=>hit||fetch(request)));
+  return;
+ }
  // La red sigue teniendo prioridad para que una actualización llegue al abrir.
- const fresh=fetch(request,{cache:'no-cache'});
+ const fresh=fetch(request,{cache:'no-cache'}).then(response=>{
+  if(!response.ok)throw Error('Sin conexión con el juego');
+  return response;
+ });
  event.waitUntil(fresh.then(async response=>{
   if(response.ok&&response.type==='basic'){
    const copy=response.clone();

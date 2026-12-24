@@ -1,11 +1,12 @@
 # Mina Brillante
 
-Puzle de gemas sin anuncios. Las vidas y ayudas se ganan con ejercicios mentales.
-Pensado para jugadores mayores, con texto grande, sin prisas y en español.
+[**Jugar a El valle olvidado**](https://rogermax.github.io/mina-brillante/) · [Abrir la mina clásica](https://rogermax.github.io/mina-brillante/mina.html)
 
-[Jugar a Mina Brillante](https://rogermax.github.io/mina-brillante/) · [Probar el inicio en otra partida](https://rogermax.github.io/mina-brillante/?ensayo=1) · [Practicar solo el primer nivel](https://rogermax.github.io/mina-brillante/?prueba=guia) · [Probar los poderes de Forja](https://rogermax.github.io/mina-brillante/?prueba=forja)
+Puzle de gemas en español, sin anuncios y sin prisas. En la web 4.3.0 la aventura empieza con un pico de madera y una mina abandonada. Los retos de lógica y memoria dan jugadas y poderes.
 
-**El valle olvidado** · [Jugar la aventura](https://rogermax.github.io/mina-brillante/prueba/). Repara el taller, aprende a forjar un hacha con Inés y consigue seis vigas en la arboleda. El puente abre la octava galería, con cohetes. En la novena puedes vencer al guardián con tu pico de piedra o aprender a trabajar el hierro y regresar más fuerte. El oro de la victoria permite encender el observatorio.
+Si ya jugabas en `/prueba/`, continúa en el mismo navegador y dispositivo. Ambas direcciones comparten la partida del valle. Si jugabas a la campaña anterior, el botón **Mina clásica** de la portada recupera tus niveles. Desde **Menú → El valle olvidado** puedes volver. Las dos aventuras conservan su propio progreso.
+
+**El valle olvidado** · Repara el taller, aprende a forjar un hacha con Inés y consigue seis vigas en la arboleda. El puente abre la octava galería, con cohetes. En la novena puedes vencer al guardián con tu pico de piedra o aprender a trabajar el hierro y regresar más fuerte. El oro de la victoria permite encender el observatorio.
 
 **A un golpe.** [Apuntar a dos rocas](https://rogermax.github.io/mina-brillante/prueba/?probar=punteria) · [Medir el alcance de una bomba](https://rogermax.github.io/mina-brillante/prueba/?probar=polvora) · [Encender una cadena](https://rogermax.github.io/mina-brillante/prueba/?probar=cadena). Son ensayos sin guardar.
 
@@ -61,17 +62,21 @@ En el séptimo viaje vuelve el faro. Cada tres viajes habrá una señal distinta
 
 Estos tres enlaces permiten ensayar con una roca pendiente en la cuarta galería, sin guardar.
 
-El avance se guarda en este navegador, separado de la campaña habitual. Se puede cerrar en mitad de una galería y volver por el mismo enlace.
+El avance del valle se guarda en este navegador, separado de la mina clásica. Se puede cerrar en mitad de una galería y volver por el mismo enlace.
 
 Puedes ensayar directamente [el taller](https://rogermax.github.io/mina-brillante/prueba/?probar=taller), [la clase](https://rogermax.github.io/mina-brillante/prueba/?probar=clase), [la arboleda](https://rogermax.github.io/mina-brillante/prueba/?probar=arboleda) o [el guardián](https://rogermax.github.io/mina-brillante/prueba/?probar=guardian). Estos enlaces abren una partida temporal sin leer ni cambiar tu avance.
 
 [Comparar los cuatro picos](https://rogermax.github.io/mina-brillante/prueba/?picos). La misma veta y la misma disposición de gemas para cada herramienta. Es una prueba independiente que no escribe en ninguna partida.
 
-**Pruebas rápidas de la 4.2.1** · [Guardián del nivel 20](https://rogermax.github.io/mina-brillante/?prueba=escudo) · [Renacer desde el 51](https://rogermax.github.io/mina-brillante/?prueba=renacer) · [Elegir dificultad y movimientos](https://rogermax.github.io/mina-brillante/?prueba=rescate)
+## Mina clásica
+
+[Probar el inicio en otra partida](https://rogermax.github.io/mina-brillante/mina.html?ensayo=1) · [Practicar solo el primer nivel](https://rogermax.github.io/mina-brillante/mina.html?prueba=guia) · [Poderes de Forja](https://rogermax.github.io/mina-brillante/mina.html?prueba=forja)
+
+**Pruebas de la campaña clásica** · [Guardián del nivel 20](https://rogermax.github.io/mina-brillante/?prueba=escudo) · [Renacer desde el 51](https://rogermax.github.io/mina-brillante/?prueba=renacer) · [Elegir dificultad y movimientos](https://rogermax.github.io/mina-brillante/?prueba=rescate)
 
 Las tres demostraciones usan datos de ejemplo en memoria. Puedes aceptar un renacimiento en la prueba sin cambiar tu partida habitual.
 
-En la **versión 4.2.1**, toca **Jugar el nivel** para entrar en la mina. Al ganar hay un único botón dorado. Normalmente abre el nivel siguiente. Algunas victorias ofrecen un ejercicio, una mejora o una obra. En ese caso, **Seguir al nivel** permite saltarla sin gastar nada. El saldo y el coste se ven antes de aceptar.
+En la **mina clásica**, toca **Jugar el nivel** para entrar en la mina. Al ganar hay un único botón dorado. Normalmente abre el nivel siguiente. Algunas victorias ofrecen un ejercicio, una mejora o una obra. En ese caso, **Seguir al nivel** permite saltarla sin gastar nada. El saldo y el coste se ven antes de aceptar.
 
 | Al superar | Se abre | Qué aporta a los niveles |
 | --- | --- | --- |
@@ -99,10 +104,11 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 | Ruta | Qué es |
 |---|---|
 | `index.html`, `valle.html`, `mina.html`, `sw.js`, `manifest.webmanifest`, `icon-*.png`, `.nojekyll` (raíz) | **Web publicada.** GitHub Pages sirve la raíz de `main`. Las genera el script. Edita las fuentes. |
+| `fuente/olvidado/` | Aventura de la portada. Las fuentes generan también `prueba/`, con su propio servicio de caché. |
 | `fuente/camino/` | Inicio, tutorial, desbloqueos, mapas semanales e ilustración de las minas. Las dos páginas comparten `avance.js`. |
 | `fuente/tren/` | Reglas de la línea, ilustraciones de las estaciones, tren en SVG, taller y puzles de vías. El valle y la campaña comparten las reglas y el dibujo. |
 | `fuente/valle/` | Obras opcionales. La campaña y el valle comparten `obras.css`, `arte/ruina.webp` y `arte/valle.webp`. Conserva las rutas de las imágenes al publicar. |
-| `fuente/src.html` | La campaña de `index.html` contiene la interfaz, el mapa, la tienda, los retos y renacer (HTML+CSS+JS). Tiene marcadores `/*ENGINE*/`, `/*LEVELS*/`, `/*MOVES*/`, `/*EXGAMES*/` que rellena el build. |
+| `fuente/src.html` | La campaña clásica de `mina.html` contiene la interfaz, el mapa, la tienda, los retos y renacer (HTML+CSS+JS). Tiene marcadores `/*ENGINE*/`, `/*LEVELS*/`, `/*MOVES*/`, `/*EXGAMES*/` que rellena el build. |
 | `fuente/engine.js` | Motor del tablero (gemas, poderes, hielo, cadenas, lava, jefe, daño por intensidad). Se usa en el juego y en Node para simular. |
 | `fuente/levels.js`, `moves.json`, `stars.json` | Niveles 1-30 hechos a mano, sus movimientos y umbrales de estrellas. |
 | `fuente/exgames.js`, `fuente/expedicion.js` y `fuente/camino/retos.js` | Ejercicios mentales, dificultades y recompensas. |
@@ -115,17 +121,22 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 ## Construir y publicar la web
 
 ```bash
-python3 fuente/web/build_web.py 4.2.1    # versión que verá el jugador
+python3 fuente/web/build_web.py 4.3.0    # usar una nueva versión en la siguiente publicación
 git status --short
 # Revisa los cambios y añade las fuentes modificadas junto con la web generada.
 git add index.html valle.html mina.html sw.js manifest.webmanifest icon-192.png icon-512.png .nojekyll
-git commit -m "Mina Brillante 4.2.1" && git push origin main
+git commit -m "Mina Brillante 4.3.0" && git push origin main
 ```
 
-`build_web.py` llama a `fuente/build.py` (que junta todo en `fuente/index.html`, ignorado por git), mete las fuentes tipográficas en línea, añade PWA (manifest + `sw.js` red-primero) y escribe el resultado en la raíz. Requiere Python 3 con Pillow (`pip install pillow`).
+`build_web.py` compila la aventura en `index.html` con las fuentes de `fuente/olvidado/`. También ejecuta `fuente/build.py` para la clásica (`mina.html`) y su valle original (`valle.html`). Genera `sw.js` con los paisajes de ambas aventuras. Requiere Python 3 con Pillow (`pip install pillow`).
+
+Para cambiar **solo** `/prueba/`, ejecuta `python3 fuente/olvidado/generar.py`. Una publicación de la portada incorpora el código actual de la aventura. Las dos rutas usan `mb-olvidado-v1`. Conserva la compatibilidad del guardado y utiliza ejemplos temporales para los ensayos. La clásica usa `mina-brillante-v1`.
+
 Tras el push, Pages tarda 1-2 minutos. Los jugadores reciben la versión nueva al abrir el juego con conexión. La actualización conserva los datos del navegador.
 
-Para probar en local, ejecuta `python3 -m http.server 8000 --bind 127.0.0.1` en la raíz. Abre http://127.0.0.1:8000/ para los niveles o http://127.0.0.1:8000/valle.html para el valle. En la consola de la campaña, `window.__ev(code)` sirve para las pruebas.
+Para probar en local, ejecuta `python3 -m http.server 8000 --bind 127.0.0.1` en la raíz. Abre http://127.0.0.1:8000/ para la aventura, http://127.0.0.1:8000/mina.html para la clásica o http://127.0.0.1:8000/valle.html para su valle. En la consola de la campaña, `window.__ev(code)` sirve para las pruebas.
+
+`node fuente/tests/publicacion.cjs` comprueba la actualización y el guardado clásico. Con `VERSION_ANTERIOR` apuntando a una copia anterior de la web también prueba el cambio de portada. `node fuente/tests/prueba-publicacion.cjs` comprueba las dos rutas del valle, el guardado compartido y el uso sin conexión. Ambas pruebas usan Chrome y Playwright en perfiles temporales.
 
 ## Niveles y calibrado
 
@@ -324,9 +335,9 @@ Desde la raíz, sirve la web en el puerto 8000. Los recorridos de navegador usan
 - Si una mejora devuelve el movimiento, la jugada cuenta igualmente. Ganar o agotar los movimientos mantiene la devolución habitual de los poderes sin activar.
 - Con el servidor local, `node fuente/tests/salida.cjs 8000` prueba las salidas y las recargas en Chrome. Para WebKit añade `WEBKIT=1`. La prueba `VERSION_ANTERIOR=/ruta/a/web-4.2 node fuente/tests/publicacion.cjs` comprueba también una selección ya cobrada en la versión anterior.
 
-## El valle olvidado · Versión de prueba
+## El valle olvidado · Desarrollo y pruebas
 
-La carpeta `fuente/olvidado/` contiene las fuentes de la prueba. Para actualizar solo esta dirección, ejecuta `python3 fuente/olvidado/generar.py` en la raíz y revisa `prueba/index.html` y `prueba/sw.js`. El comando con `--archivo` crea una copia independiente en la carpeta vecina `Entregas`, con las ilustraciones incorporadas.
+La carpeta `fuente/olvidado/` contiene las fuentes del valle. Para actualizar solo `/prueba/`, ejecuta `python3 fuente/olvidado/generar.py` en la raíz y revisa `prueba/index.html` y `prueba/sw.js`. El comando con `--archivo` crea una copia independiente en la carpeta vecina `Entregas`, con las ilustraciones incorporadas.
 
 Con el servidor de la raíz en el puerto 8842, ejecuta `node fuente/tests/veta.cjs 8842`. Admite `WEBKIT=1`, `ANIMACION=1` y `PRUEBA_URL`. Cada pico tiene el triple de potencia que el anterior. Un grupo válido transmite el golpe a las rocas por proximidad. La veta de prueba se abre en 18, 6, 2 o 1 jugadas.
 

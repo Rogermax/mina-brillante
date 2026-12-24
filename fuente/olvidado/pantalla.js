@@ -17,7 +17,7 @@ const soundIcon=()=>icon(enabled?'i-sound':'i-mute');
 function header(title,goBack=false){
  const showBook=!goBack&&!lab&&discovered(0);
  return `<header class="bar">${goBack?`<button aria-label="${typeof goBack==='string'?goBack:'Salir del nivel'}" class="round" id="back">${icon('i-back')}</button>`:showBook?bookButton():icon('i-compass','brand')}
- <span>${chapterPreview?(goBack?'Ensayo · '+title:'Ensayo sin guardar'):showBook?'':title}</span>
+ <span>${chapterPreview?(goBack?'Ensayo · '+title:'Ensayo sin guardar'):/*ACCESO_CLASICO*/showBook?'':title}</span>
  <button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
  <button class="round" aria-label="Sonido" aria-pressed="${enabled}" id="sound">${soundIcon()}</button></header>`;
 }
@@ -276,4 +276,4 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)re
  if(shooting)exitShot();else if(hiding)exitHide();else if(mosaic)exitPhoto();else if(Q('.collection,.framed'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
-if(lab)practice(0);else boot();
+/*ENLACES_ANTIGUOS*/if(lab)practice(0);else boot();

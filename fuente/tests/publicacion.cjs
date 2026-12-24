@@ -1,4 +1,4 @@
-// Prueba local con el mismo prefijo que Pages. VERSION_ANTERIOR puede apuntar a las webs 2.6, 3.7, 3.8, 3.9, 4.0, 4.1 o 4.2 exportadas.
+// Prueba local con el mismo prefijo que Pages. VERSION_ANTERIOR puede apuntar a las webs 2.6, 3.7, 3.8, 3.9, 4.0, 4.1, 4.2 o 4.2.1 exportadas.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
@@ -8,6 +8,7 @@ const content={'index.html':'text/html','mina.html':'text/html','valle.html':'te
  'fuente/valle/arte/ruina.webp':'image/webp','fuente/valle/arte/valle.webp':'image/webp',
  'fuente/tren/arte/cobre.webp':'image/webp','fuente/tren/arte/jardin.webp':'image/webp','fuente/tren/arte/aurora.webp':'image/webp',
  'icon-192.png':'image/png','icon-512.png':'image/png','manifest.webmanifest':'application/manifest+json'};
+for(const [,file] of fs.readFileSync(path.join(app,'index.html'),'utf8').matchAll(/url\('(fuente\/[a-z0-9_./-]+\.webp)'\)/g))content[file]='image/webp';
 const server=http.createServer((req,res)=>{
  const url=new URL(req.url,'http://localhost');
  const file=url.pathname.slice('/mina-brillante/'.length)||'index.html';
@@ -39,16 +40,16 @@ const server=http.createServer((req,res)=>{
    const state=await p.evaluate(async()=>{
     for(let i=0;i<80;i++){
      const keys=await caches.keys(),reg=await navigator.serviceWorker.getRegistration();
-     if(keys.includes('mina-4.2.1')&&!keys.some(k=>['mina-2.6','mina-3.7','mina-3.8','mina-3.9','mina-4.0','mina-4.1','mina-4.2'].includes(k))&&
+     if(keys.includes('mina-4.3.0')&&!keys.some(k=>['mina-2.6','mina-3.7','mina-3.8','mina-3.9','mina-4.0','mina-4.1','mina-4.2','mina-4.2.1'].includes(k))&&
        reg.active?.state==='activated'&&reg.active===navigator.serviceWorker.controller){
-      const cache=await caches.open('mina-4.2.1'),html=await cache.match('index.html');
-      if(await cache.match('fuente/tren/arte/cobre.webp')&&await cache.match('valle.html')&&(await html?.text())?.includes('window.MINA_WEB="4.2.1"'))return 'ready';
+      const cache=await caches.open('mina-4.3.0'),html=await cache.match('index.html');
+      if(await cache.match('mina.html')&&await cache.match('fuente/olvidado/arte/abandono.webp')&&await cache.match('fuente/tren/arte/cobre.webp')&&await cache.match('valle.html')&&(await html?.text())?.includes('window.MINA_WEB="4.3.0"'))return 'ready';
      }
      await new Promise(resolve=>setTimeout(resolve,65));
     }
     return (await caches.keys()).join(',');
    });
-   assert.equal(state,'ready','La caché de 4.2.1 debe contener la campaña y sus paisajes');
+   assert.equal(state,'ready','La caché de 4.3.0 debe contener la campaña y sus paisajes');
   };
   const verify=(state,oldAllowed=false)=>{
    for(const [key,v] of Object.entries(fixture)){
@@ -60,7 +61,7 @@ const server=http.createServer((req,res)=>{
    }
   };
   const checkApp=async()=>{
-   await p.waitForFunction(()=>window.MINA_WEB==='4.2.1');
+   await p.waitForFunction(()=>window.MINA_WEB==='4.3.0');
    assert.match(await p.locator('#playCurrent').innerText(),/Jugar el nivel 41/);
    assert.equal(await p.locator('.node.cur').getAttribute('data-l'),'41');
    const current=await p.evaluate(()=>window.__ev('S'));
@@ -72,6 +73,11 @@ const server=http.createServer((req,res)=>{
    tree:['guante1','vida1','oro1'],inv:{guante:2,pico:4,iman:3},bo:{dyn:7,bomb:2,star:5},
    name:'Partida local de prueba',sound:false,pets:{topo:true},pet:'topo',lives:6};
   const version=await p.evaluate(()=>window.MINA_WEB);
+  if(serving===app){
+   await p.waitForSelector('#start');
+   assert.equal(await p.locator('#classic').count(),0);
+   await p.goto(root+'mina.html');
+  }
   if(serving!==app&&['3.7','3.8'].includes(version)){
    if(version==='3.8')fixture.tren={built:6,wins:4,brain:3,trips:0,path:[],colors:[0,1],paint:1};
    // Las obras del valle y el ferrocarril de una partida anterior conservan sus ventajas.
@@ -83,7 +89,7 @@ const server=http.createServer((req,res)=>{
    },fixture);
    assert.equal(await p.locator('#railNav').count(),version==='3.8'?1:0);
    // Llega la portada, pero el teléfono pierde cobertura antes de completar el paquete.
-   previousWorker=true;serving=app;await p.reload();
+   previousWorker=true;serving=app;await p.reload();await click('#classic');
    await checkApp();
    await c.setOffline(true);await click('#homeMenu');await click('#goValley');
    await p.getByText('Falta descargar el valle').waitFor();
@@ -106,7 +112,7 @@ const server=http.createServer((req,res)=>{
    await click('[data-rail=close]');await click('#homeMenu');await click('#goValley');await p.waitForSelector('#railNav');
    assert.equal(await p.evaluate(()=>localStorage.getItem(KEY)),before.valley);
    assert.deepEqual(errors,[]);
-   console.log('OK · Actualización de '+version+' a 4.2.1 con cortes de conexión, cielo, tren y nivel 41.');
+   console.log('OK · Actualización de '+version+' a 4.3.0 con cortes de conexión, cielo, tren y nivel 41.');
    return;
   }
   let interrupted,deep,unplayed;
@@ -121,7 +127,7 @@ const server=http.createServer((req,res)=>{
    assert.equal(unplayed.stats[31].a,6);
    await p.evaluate(()=>window.__ev('backToMap()'));
   }
-  if(serving!==app&&['4.0','4.1','4.2'].includes(version)){
+  if(serving!==app&&['4.0','4.1','4.2','4.2.1'].includes(version)){
    // Nivel 200 superado, primer renacimiento, las seis compras al máximo
    // y un tablero en marcha con el rescate ya aplicado.
    deep=await p.evaluate(()=>window.__ev(`(()=>{
@@ -153,12 +159,28 @@ const server=http.createServer((req,res)=>{
    assert.equal(interrupted.pending.game.board.L.bossHp,31);
   }
   if(serving!==app){
-   assert(['2.6','3.9','4.0','4.1','4.2'].includes(version));
+   assert(['2.6','3.9','4.0','4.1','4.2','4.2.1'].includes(version));
    await p.evaluate(state=>window.__ev('load('+JSON.stringify(state)+');save()'),fixture);
    serving=app;
    console.log('La versión '+version+' ha creado la partida y su caché.');
   }else await p.evaluate(state=>window.__ev('load('+JSON.stringify(state)+');save()'),fixture);
   await p.reload();
+  if(version!=='4.3.0'){
+   await p.waitForSelector('#classic');
+   assert.equal(p.url(),root);
+   const legacy=await old();
+   verify(JSON.parse(legacy),true);
+   assert.equal(await p.locator('h1').innerText(),'El valle olvidado');
+   await shot('entrada');await click('#start');await click('[data-tile="0"]');
+   await p.waitForFunction(()=>!busy&&game.used===1);
+   await checkCache();await c.setOffline(true);await p.reload();
+   assert.equal(await p.evaluate(()=>game.used),1);
+   await click('[data-tile="3"]');await click('#valley');
+   assert.equal(await old(),legacy);await click('#classic');await checkApp();
+   await click('#homeMenu');await click('#openAdventure');await p.waitForSelector('#classic');
+   assert.equal(await p.evaluate(()=>S.done),1);
+   await click('#classic');await c.setOffline(false);
+  }
   await checkApp();
   const saved=JSON.parse(await old());
   verify(saved,true);
@@ -182,7 +204,7 @@ const server=http.createServer((req,res)=>{
   assert.equal(await old(),beforeExcavation);
   await c.setOffline(true);
   await click('.campaignLink');
-  await p.waitForURL(root+'index.html');
+  await p.waitForURL(root+'mina.html');
   await p.waitForSelector('#homeMenu');
   const current=await p.evaluate(()=>window.__ev('S'));
   verify(current);
@@ -195,11 +217,11 @@ const server=http.createServer((req,res)=>{
   await p.reload();
   await click('#info');await click('[data-do=askReset]');await click('[data-do=reset]');
   verify(JSON.parse(await old()),true);
-  await p.goto(root);await checkApp();
+  await p.goto(root+'mina.html');await checkApp();
   if(unplayed){
    await p.goto(root+'valle.html');
    await p.evaluate(s=>localStorage.setItem('mina-brillante-v1',JSON.stringify(s)),unplayed);
-   await p.goto(root);await p.waitForSelector('#stopLevel');await p.reload();
+   await p.goto(root+'mina.html');await p.waitForSelector('#stopLevel');await p.reload();
    await click('#stopLevel');await click('#leave');await p.reload();await p.waitForSelector('#playCurrent');
    const clean=JSON.parse(await old());
    assert.equal(clean.pending,undefined);
@@ -209,7 +231,7 @@ const server=http.createServer((req,res)=>{
   if(deep){
    await p.goto(root+'valle.html');
    await p.evaluate(s=>localStorage.setItem('mina-brillante-v1',JSON.stringify(s)),deep);
-   await p.goto(root);await click('#resumeLevel');
+   await p.goto(root+'mina.html');await click('#resumeLevel');
    const view=()=>p.evaluate(()=>window.__ev(`({
     board:MINA.snapshot(G),k:cur.k,extra:cur.extra,old:S.dp[0],rt:S.rt,pe:S.pe,ids:S.talents,
     active:Descent.total(Descent.active(S)),paid:Descent.value(S),max:Challenges.status('parejas',S.ex.parejas).ceiling
@@ -228,7 +250,7 @@ const server=http.createServer((req,res)=>{
    // Salir antes de cargar el guardado. La campaña guarda al pasar a segundo plano.
    await p.goto(root+'valle.html');
    await p.evaluate(s=>localStorage.setItem('mina-brillante-v1',JSON.stringify(s)),interrupted);
-   await p.goto(root);await click('#resumeLevel');
+   await p.goto(root+'mina.html');await click('#resumeLevel');
    const game=()=>p.evaluate(()=>window.__ev('JSON.stringify(MINA.snapshot(G))'));
    const state=await game(),g=JSON.parse(state).board;
    assert.equal(g.powerTier,1);assert.equal(g.L.bossHp,14);

@@ -1,0 +1,18 @@
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+#classic{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+ color:var(--cream);text-decoration:none;text-align:center;padding:0 10px;box-sizing:border-box;
+ border:1px solid #acbaa86b;border-radius:22px;background:#101b2bcc;gap:7px}
+#classic:before{content:"";width:7px;height:7px;flex:none;border:solid var(--gold);border-width:0 0 2px 2px;transform:rotate(45deg)}
+#classic:active{background:#374862}
+@media(max-width:370px){.journal+span #classic{font-size:.92em;gap:3px;padding:0 6px}}
+</style>
+<script>
+window.MINA_WEB="__VERSION__";
+let clasica='';
+try{
+ if(localStorage.getItem('mina-brillante-v1'))
+  clasica='<a id="classic" href="mina.html">Mina clásica</a>';
+}catch{}
+</script>

@@ -27,7 +27,7 @@ function moreSheet(){
    return key==='valley'?`<a ${attr} href="${Journey.link('valle.html')}">${tile(link)}</a>`:
      `<button type="button" ${attr}>${tile(link)}</button>`;
   }).join('')}</nav>
-  ${Journey.preview?'<a id="trialExit" class="roadLink" href="index.html">Salir de la prueba</a>':`<small>Mina Brillante · ${APPV}</small>`}
+  ${Journey.preview?'<a id="trialExit" class="roadLink" href="index.html">Salir de la prueba</a>':window.MINA_HOME?`<a id="openAdventure" class="roadLink" href="${window.MINA_HOME}">El valle olvidado</a>`:`<small>Mina Brillante · ${APPV}</small>`}
  </section>`);
  $('#x').onclick=closeSheet;
  for(const [key,,,open] of links)$(`.menuGrid [data-n="${key}"]`).onclick=e=>{

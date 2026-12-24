@@ -15,7 +15,12 @@ FILES = (
 )
 GUIDE = """MINA BRILLANTE
 
-Descomprime la carpeta y abre index.html. Toca Jugar el nivel y después
+Descomprime la carpeta y abre index.html. En El valle olvidado, toca
+Entrar en la mina. Con tu pico de madera, reúne piedra y oro para
+reparar el taller. Tu avance se guarda en este navegador.
+
+La campaña clásica se abre en mina.html. Tiene su propio guardado.
+Toca Jugar el nivel y después
 uno de los dos rubíes iluminados.
 
 El botón dorado te lleva al siguiente paso. Cuando aparece una mejora
@@ -72,11 +77,13 @@ def package(output):
     name = "Mina-Brillante-" + match[1]
     output.mkdir(parents=True, exist_ok=True)
     path = output / (name + ".zip")
-    for item in FILES:
+    art = re.findall(r"url\('(fuente/[a-z0-9_./-]+\.webp)'\)", page)
+    files = list(dict.fromkeys((*FILES, *art)))
+    for item in files:
         if not (ROOT / item).is_file():
             raise SystemExit("Falta " + item)
     with ZipFile(path, "w", compression=ZIP_DEFLATED) as archive:
-        for item in FILES:
+        for item in files:
             archive.write(ROOT / item, name + "/" + item)
         archive.writestr(name + "/LEEME.txt", GUIDE)
     with ZipFile(path) as archive:

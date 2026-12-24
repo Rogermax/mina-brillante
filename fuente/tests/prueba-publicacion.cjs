@@ -23,7 +23,7 @@ const server=http.createServer((req,res)=>{
 (async()=>{
  if(!publicUrl)await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const url=publicUrl||'http://127.0.0.1:'+server.address().port+'/mina-brillante/prueba/';
- const root=new URL('../',url).href;
+ const home=new URL('../',url).href,root=new URL('mina.html',home).href;
  const b=wk?await webkit.launch():await chromium.launch({channel:'chrome'});
  try{
   const c=await b.newContext({viewport:{width:375,height:720},isMobile:true,hasTouch:true,locale:'es-ES',reducedMotion:'reduce'});
@@ -36,7 +36,7 @@ const server=http.createServer((req,res)=>{
    const installed=await p.evaluate(async version=>{
     for(let i=0;i<220;i++){
      const keys=await caches.keys(),matches=keys.filter(k=>k.startsWith('mb-olvidado-'));
-     if(matches.length===1&&(!version||matches[0]===version)&&keys.includes('mina-4.2.1')&&
+     if(matches.length===1&&(!version||matches[0]===version)&&keys.includes('mina-4.3.0')&&
       navigator.serviceWorker.controller?.scriptURL.endsWith('/prueba/sw.js')&&
       (await(await caches.open(matches[0])).keys()).length>1)return true;
      await new Promise(resolve=>setTimeout(resolve,100));
@@ -45,7 +45,7 @@ const server=http.createServer((req,res)=>{
    },version);
    assert(installed,'El worker de la prueba debe tener sus archivos antes de desconectar');
   };
-  await p.goto(root);await p.waitForFunction(()=>window.MINA_WEB==='4.2.1'&&navigator.serviceWorker.controller);
+  await p.goto(root);await p.waitForFunction(()=>window.MINA_WEB==='4.3.0'&&navigator.serviceWorker.controller);
   await ev(()=>window.__ev('load('+JSON.stringify({lvl:41,stars:{1:3,2:2,40:3},name:'Prueba',coins:617,seen:true,sound:false})+');save()'));
   await p.reload();await p.waitForFunction(()=>window.__ev('S.lvl')===41);
   await p.goto(url);await findCache(null);
@@ -53,6 +53,10 @@ const server=http.createServer((req,res)=>{
   assert.equal(await pilot(),null);
   await tap('#start');await tap('[data-tile="0"]');await p.waitForFunction(()=>!busy&&game.used===1);
   const save=await pilot();assert.ok(save);
+  // La web habitual reanuda incluso una galería iniciada en la prueba.
+  await p.goto(home);await p.waitForFunction(()=>game?.used===1);
+  assert.equal(await pilot(),save);assert.equal(await playSave(),old);
+  await p.goto(url);
   if(previous){
    previous=null;
    await p.reload();await p.waitForFunction(()=>typeof gate==='number');
@@ -91,7 +95,7 @@ const server=http.createServer((req,res)=>{
   await tap('#photoHint');await tap('.panel.suggested');await tap('.panel.suggested');
   await p.waitForFunction(()=>!mosaic.locked&&fixedPieces(mosaic.photo)>2);
   await p.goto(url+'?probar=album');await tap('[data-postal="2"]');await p.waitForSelector('.whole');
-  await p.goto(url+'?probar=punteria');await tap('[data-tile="12"]');
+  await p.goto(home+'?probar=punteria');await tap('[data-tile="12"]');
   await p.waitForFunction(()=>!busy&&S.fuse);await tap('#shotAction');await tap('[data-tile="0"]');
   await p.waitForFunction(()=>!busy&&game.cells[0].p==='bomb'&&!S.fuse);
   await p.goto(url+'?probar=escondite8');await tap('#cover');
@@ -104,10 +108,13 @@ const server=http.createServer((req,res)=>{
   assert.equal(await pilot(),save);await tap('[data-tile="3"]');await p.waitForSelector('#continue');
   await tap('#valley');await p.reload();assert.equal(await ev(()=>S.done),1);
   const changed=await pilot();
+  await p.goto(home);await p.waitForSelector('#classic');
+  assert.equal(await ev(()=>S.done),1);assert.equal(await pilot(),changed);
+  await tap('#classic');await p.waitForURL(root);
   assert.equal(await playSave(),old);
-  await p.goto(root);assert.equal(await ev(()=>window.MINA_WEB),'4.2.1');
+  assert.equal(await ev(()=>window.MINA_WEB),'4.3.0');
   assert.deepEqual(await ev(()=>window.__ev('[S.lvl,S.coins]')),[41,617]);assert.equal(await pilot(),changed);
   assert.deepEqual(err,[]);
-  console.log('OK ·',wk?'WebKit':'Chrome','·',publicUrl?'Pages':'servidor local','· 4.2.1, picos, oficios, tren, cráter, refugio, faro, goleta, postales, álbum, escondite y tiro con dos cachés. Sin red, nivel 41 y galería 1 intactos.',count,'archivos del valle.');
+  console.log('OK ·',wk?'WebKit':'Chrome','·',publicUrl?'Pages':'servidor local','· 4.3.0, picos, oficios, tren, cráter, refugio, faro, goleta, postales, álbum, escondite y tiro con dos cachés. Sin red, nivel 41 y galería 1 intactos.',count,'archivos del valle.');
  }finally{await b.close();server.close()}
 })().catch(err=>{server.close();console.error(err);process.exitCode=1});

@@ -120,8 +120,8 @@ const engine=wk?'WebKit':'Chrome';
     localStorage.setItem('valle-de-las-estrellas-prueba-v1',JSON.stringify({version:1,dug:[2],built:[0],won:[0]}));
    }
   },previous);
-  await p.goto(root+(preview?'?ensayo=1':''));await checkActive(1);
-  assert.equal(await p.evaluate(()=>window.MINA_WEB),'4.2.1');
+  await p.goto(root+(preview?'?ensayo=1':'mina.html'));await checkActive(1);
+  assert.equal(await p.evaluate(()=>window.MINA_WEB),'4.3.0');
   assert.equal(await ev('S.style'),'cielo');
   assert.equal(await p.locator('#nav,.roadChoices').count(),0);
   assert.equal(await locate('#ov').isVisible(),false);
