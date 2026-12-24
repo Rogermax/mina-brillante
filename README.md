@@ -136,6 +136,8 @@ Tras el push, Pages tarda 1-2 minutos. Los jugadores reciben la versión nueva a
 
 Para probar en local, ejecuta `python3 -m http.server 8000 --bind 127.0.0.1` en la raíz. Abre http://127.0.0.1:8000/ para la aventura, http://127.0.0.1:8000/mina.html para la clásica o http://127.0.0.1:8000/valle.html para su valle. En la consola de la campaña, `window.__ev(code)` sirve para las pruebas.
 
+**Ensayo del encargo de Tomás.** Prototipo de memoria secuencial que todavía no forma parte de la aventura. `python3 fuente/ensayos/encargo.py` crea `fuente/ensayos/encargo.html`, un archivo suelto que se abre con doble clic. `node fuente/tests/encargo.cjs` comprueba las respuestas, los tres ejemplos y la pantalla en seis tamaños. Las reglas están en `fuente/olvidado/encargo.js` y la portadilla en `fuente/ensayos/encargo.js`.
+
 `node fuente/tests/publicacion.cjs` comprueba la actualización y el guardado clásico. Con `VERSION_ANTERIOR` apuntando a una copia anterior de la web también prueba el cambio de portada. `node fuente/tests/prueba-publicacion.cjs` comprueba las dos rutas del valle, el guardado compartido y el uso sin conexión. Ambas pruebas usan Chrome y Playwright en perfiles temporales.
 
 ## Niveles y calibrado

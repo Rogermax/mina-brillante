@@ -1,0 +1,123 @@
+// El encargo de Tomás. Enseña un pedido de herramientas, el jugador lo oculta
+// cuando quiere y lo repite en orden. Sin reloj. Volver a mirar es gratis y
+// conserva los aciertos. Prototipo: generar.py no incluye este archivo.
+const ORDER=(()=>{
+ const tools=[
+  {name:'Pico',the:'El pico',note:330},
+  {name:'Hacha',the:'El hacha',note:440},
+  {name:'Sierra',the:'La sierra',note:587}
+ ];
+ const examples=[
+  {seq:[1,0],turns:2},
+  {seq:[2,1,0],turns:4},
+  {seq:[0,2,1,2],turns:6}
+ ];
+ const create=seq=>({seq:seq.slice(),step:0,hidden:false,miss:null,won:false,looks:0,errors:0});
+ function hide(r){
+  if(r.hidden||r.won)return false;
+  return r.hidden=true;
+ }
+ function look(r){
+  if(!r.hidden||r.won)return false;
+  r.hidden=false;r.miss=null;r.looks++;
+  return true;
+ }
+ // Un error ocupa el hueco hasta el siguiente toque. No borra los aciertos.
+ function place(r,k){
+  if(!r.hidden||r.won||!tools[k])return null;
+  if(k!==r.seq[r.step]){r.miss=k;r.errors++;return 'miss'}
+  r.miss=null;r.step++;
+  if(r.step<r.seq.length)return 'ok';
+  r.won=true;return 'win';
+ }
+ // Nunca pide la misma herramienta dos veces seguidas. Así un doble toque
+ // sin querer se puede ignorar sin perder un toque válido.
+ function random(n,previous=[]){
+  let seq;
+  do{
+   seq=[];
+   while(seq.length<n){
+    const k=Math.floor(Math.random()*tools.length);
+    if(k!==seq[seq.length-1])seq.push(k);
+   }
+  }while(seq.join()===previous.join());
+  return seq;
+ }
+ return {tools,examples,create,hide,look,place,random};
+})();
+const orderArt=k=>k===2?icon('tooth','sawTool'):tool(1,k===1);
+let ordering=null;
+function startOrder(level,seq,back,reward){
+ const row=ordering={level,r:ORDER.create(seq),back,reward,done:false,last:null};
+ resize.disconnect();
+ show('order',`${header('Encargo de Tomás','Volver a los pedidos')}
+ <div class="errand">
+  <section class="client"><span class="portrait" aria-hidden="true"></span><h1></h1></section>
+  <div class="slots" role="group" aria-label="Pedido" style="--n:${seq.length}">${seq.map(()=>'<span class="slot" role="img"></span>').join('')}</div>
+  <div id="hint"></div>
+  <div class="kit" role="group" aria-label="Herramientas">${ORDER.tools.map((t,k)=>`<button data-tool="${k}">${orderArt(k)}<span>${t.name}</span></button>`).join('')}</div>
+  ${mainButton('orderAction','')}
+ </div>`);
+ on('#back',exitOrder);
+ on('#orderAction',()=>{
+  if(ordering!==row)return;
+  const r=row.r;
+  if(r.won){if(row.done){ordering=null;row.next()}return}
+  if(r.hidden)ORDER.look(r);else ORDER.hide(r);
+  row.last=null;tone(r.hidden?392:523,.2);paintOrder();
+ });
+ for(const el of root.querySelectorAll('[data-tool]'))el.onclick=()=>giveTool(+el.dataset.tool);
+ paintOrder();
+}
+function exitOrder(){
+ if(!ordering)return;
+ const {back}=ordering;ordering=null;back();
+}
+function paintOrder(){
+ const {r,done}=ordering;
+ Q('h1').textContent=done?'¡Pedido completo!':r.hidden?'¿Qué necesito ahora?':'Esto es lo que necesito';
+ root.querySelectorAll('.slot').forEach((el,i)=>{
+  const placed=i<r.step,wrong=r.hidden&&i===r.step&&r.miss!=null;
+  const k=wrong?r.miss:placed||!r.hidden?r.seq[i]:null;
+  el.className='slot'+(placed?' ok':wrong?' wrong':k==null?' closed':'')+(r.hidden&&!r.won&&i===r.step?' now':'');
+  const art=k==null?'?':String(k);
+  // Cambiar solo el hueco que toca evita que parpadeen los aciertos.
+  if(el.dataset.art!==art){
+   el.dataset.art=art;
+   el.innerHTML=`<b>${i+1}</b>`+(k==null?'<span class="unknown">?</span>':orderArt(k))+'<i>✓</i>';
+  }
+  el.setAttribute('aria-label',(i+1)+', '+(k==null?'oculta':ORDER.tools[k].name+(placed?', correcta':wrong?', no va aquí':'')));
+ });
+ for(const el of root.querySelectorAll('[data-tool]'))el.setAttribute('aria-disabled',String(!r.hidden||r.won));
+ const button=Q('#orderAction');
+ button.textContent=done?ordering.label:r.hidden?'Volver a mirar':'Ocultar el pedido';
+ button.className=r.hidden&&!done?'secondary':'primary';
+ button.disabled=r.won&&!done;
+ hint(done?ordering.message:
+  r.won?ORDER.tools[r.seq[r.step-1]].the+'. ¡Eso es todo!':
+  !r.hidden?(r.step?'Llevas '+r.step+' de '+r.seq.length+'. Ocúltalo cuando quieras.':'Mira el orden y ocúltalo cuando quieras.'):
+  r.miss!=null?ORDER.tools[r.miss].the+' no va ahora. Prueba otra o vuelve a mirar.':
+  r.step?'¡Bien! ¿Cuál va después?':'Toca las herramientas en el mismo orden.');
+}
+async function giveTool(k){
+ const row=ordering;
+ if(!row||row.r.won)return;
+ const r=row.r;
+ if(!r.hidden){hint('Primero oculta el pedido.');return}
+ const now=performance.now();
+ if(row.last?.k===k&&now-row.last.at<450)return;
+ const result=ORDER.place(r,k);
+ row.last={k,at:now};
+ paintOrder();
+ if(result==='miss'){tone(206,.3,.055,0,'triangle',152);return}
+ const slot=root.querySelectorAll('.slot')[r.step-1];
+ tone(ORDER.tools[k].note,.45,.09,0,'triangle');
+ sparks(slot,['#ffdb85','#fff4af','#a7f3c5'],12,.7);
+ if(result!=='win')return;
+ // El último acierto se queda a la vista antes del mensaje de victoria.
+ await sleep(1300);
+ if(ordering!==row)return;
+ Object.assign(row,row.reward(row));row.done=true;
+ paintOrder();chord();sparks(slot,['#ffdb85','#fff9ec'],24,1.2);
+ Q('#orderAction').focus({preventScroll:true});
+}

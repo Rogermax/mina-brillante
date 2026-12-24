@@ -10,3 +10,5 @@ fuente/android/feedback.properties
 *.log
 __pycache__/
 node_modules/
+# Generado por fuente/ensayos/encargo.py
+fuente/ensayos/encargo.html
