@@ -7,7 +7,7 @@ const shipments=[
   layout:['22112','01122','21010','11022','20211']},
  {title:'Las dos vías',seed:2501,moves:7,colors:3,
   map:['.o...','...o.','..2..','.....','.....']},
- {title:'El cargadero',seed:6854,moves:9,colors:4,
+ {title:'El cargadero',seed:6869,moves:9,colors:4,
   map:['....o.','.o....','..22..','..22..','......','......']},
  {title:'El último envío',seed:1870,moves:10,colors:4,
   map:['.o....','...o..','..1..o','.1..1.','......','......']}

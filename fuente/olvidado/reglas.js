@@ -54,7 +54,7 @@ const ORE=(()=>{
   // La pista marca un grupo entero. Usar la misma casilla de origen en
   // todo el grupo evita cambiar el lugar de la bomba o el orden de caída
   // por haber tocado un extremo en vez del otro.
-  if((G.L.rail||G.L.haul||G.L.forge||G.L.crystal||G.L.eclipse)&&G.cells[i]?.k==='g'){
+  if((G.L.guard||G.L.rail||G.L.haul||G.L.forge||G.L.crystal||G.L.eclipse)&&G.cells[i]?.k==='g'){
    const part=MINA.group(G,i);
    i=!G.used&&part.includes(G.L.teach)?G.L.teach:Math.min(...part);
   }
