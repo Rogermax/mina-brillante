@@ -148,7 +148,7 @@ function missed(){
  if(game.L.guard&&S.tier<2)return suggestIron();
  if(!game.helped)return askHelp();
  const back=()=>{clearTurn();home()};
- sheet('Queda poco',`<p>${game.L.tip}</p>${mainButton('retry','Volver a intentar')}
+ sheet('¡Sin jugadas!',`<p>${stillLeft(game)} ${game.L.tip}</p>${mainButton('retry','Volver a intentar')}
  ${mainButton('leave',game.L.expedition?'Salir del encargo':'Volver al valle','quiet')}`,back);
  on('#retry',retryMine);on('#leave',back);
 }

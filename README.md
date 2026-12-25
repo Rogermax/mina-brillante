@@ -2,7 +2,7 @@
 
 [**Jugar a El valle olvidado**](https://rogermax.github.io/mina-brillante/) · [Abrir la mina clásica](https://rogermax.github.io/mina-brillante/mina.html)
 
-Puzle de gemas en español, sin anuncios y sin prisas. En la web 4.4.0 la aventura empieza con un pico de madera y una mina abandonada. Los retos de lógica y memoria dan jugadas y poderes.
+Puzle de gemas en español, sin anuncios y sin prisas. En la web 4.6.0 la aventura empieza con un pico de madera y una mina abandonada. Los retos de lógica y memoria dan jugadas y poderes.
 
 Si ya jugabas en `/prueba/`, continúa en el mismo navegador y dispositivo. Ambas direcciones comparten la partida del valle. Si jugabas a la campaña anterior, el botón **Mina clásica** de la portada recupera tus niveles. Desde **Menú → El valle olvidado** puedes volver. Las dos aventuras conservan su propio progreso.
 
@@ -125,11 +125,11 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 ## Construir y publicar la web
 
 ```bash
-python3 fuente/web/build_web.py 4.4.0    # usar una nueva versión en la siguiente publicación
+python3 fuente/web/build_web.py 4.6.0    # usar una nueva versión en la siguiente publicación
 git status --short
 # Revisa los cambios y añade las fuentes modificadas junto con la web generada.
 git add index.html valle.html mina.html sw.js manifest.webmanifest icon-192.png icon-512.png .nojekyll
-git commit -m "Mina Brillante 4.4.0" && git push origin main
+git commit -m "Mina Brillante 4.6.0" && git push origin main
 ```
 
 `build_web.py` compila la aventura en `index.html` con las fuentes de `fuente/olvidado/`. También ejecuta `fuente/build.py` para la clásica (`mina.html`) y su valle original (`valle.html`). Genera `sw.js` con los paisajes de ambas aventuras. Requiere Python 3 con Pillow (`pip install pillow`).

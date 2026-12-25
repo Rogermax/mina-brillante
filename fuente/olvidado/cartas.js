@@ -150,5 +150,7 @@ async function addStar(play,i){
  Q('#tipStar').disabled=Q('#undoStar').disabled=true;
  Q('.starField').classList.add('finished');
  hint('¡Constelación completa!');chord([330,392,494,587,660,784,988],.12);
- await sleep(1780);chartGame=null;busy=false;home();
+ await sleep(1250);busy=false;
+ outcome({won:true,title:'¡Constelación completa!',art:icon('skyPoint'),text:'Has unido todas las estrellas de «'+a.name+'».',
+  action:'Seguir el viaje',go:()=>{chartGame=null;home()}});
 }

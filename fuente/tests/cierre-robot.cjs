@@ -57,8 +57,9 @@ function step(){
  if(dialog.open)return press('#inviteShot')||press('#found')||press('#inviteHide')||press('#practice')||press('#continue')||press('#goSmith')||press('#retry');
  if(lesson)return lesson.phase==='repeat'?press('[data-note="'+lesson.seq[lesson.index]+'"]'):null;
  if(typeof ordering!=='undefined'&&ordering){
-  const {r,done}=ordering;
-  return done||!r.hidden?press('#orderAction'):r.won||r.miss!=null?null:press('[data-tool="'+r.seq[r.step]+'"]');
+  const {r}=ordering;
+  if(r.won)return null;
+  return !r.hidden?press('#orderAction'):r.miss!=null?null:press('[data-tool="'+r.seq[r.step]+'"]');
  }
  if(mosaic){
   if(mosaic.locked)return null;
@@ -68,9 +69,10 @@ function step(){
  if(hiding){
   if(hiding.locked)return null;
   const {r,won}=hiding;
-  return won||r.peek?press('#cover'):press('[data-den="'+r.cards.indexOf(r.targets[r.step])+'"]');
+  if(won)return null;
+  return r.peek?press('#cover'):press('[data-den="'+r.cards.indexOf(r.targets[r.step])+'"]');
  }
- if(shooting)return shooting.finished?press('#shotAction'):press('.launcherBox[data-tile="'+shooting.g.aim+'"]');
+ if(shooting)return shooting.finished?null:press('.launcherBox[data-tile="'+shooting.g.aim+'"]');
  if(pairs){
   if(pairs.locked)return null;
   const [a]=pairs.turn,free=S.deck.map((_,i)=>i).filter(i=>!S.matched.includes(i)&&i!==a);

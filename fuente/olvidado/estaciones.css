@@ -10,3 +10,10 @@
  .boards.many .answers{grid-template-columns:repeat(6,1fr)}
  .long .pattern{max-width:min(78%,100dvh)}
 }
+@media(max-height:640px) and (max-aspect-ratio:6/5){
+ .study:has(.many){gap:5px;padding-block:0}
+ .study:has(.many) .rhythm{height:24px;padding-block:0}
+ .bench.many{gap:9px;padding:7px}
+ .many .measure{padding-block:0;font-size:1.25em}
+ .many .numberBoard{padding-block:.42em;font-size:1.4em}
+}

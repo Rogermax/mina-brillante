@@ -41,7 +41,7 @@ const solve=async(id,finish='#ok')=>{
    }
   },id);
  }
- if(finish==='auto'){await page.waitForFunction(()=>__ev('run===null'));return}
+ if(finish==='auto'){await click('.exerciseResult #ok');await page.waitForFunction(()=>__ev('run===null'));return}
  await page.waitForSelector(finish);await click(finish);
 };
 await click('#prepare');await solve('parejas','auto');assert.equal(await ev('S.lives'),1);
@@ -62,8 +62,8 @@ await click('[data-at="0"]');await click('#moUndo');assert.equal(await ev('S.mos
 await click('[data-at="0"]');await click('[data-at="3"]');await click('[data-at="6"]');
 await page.reload();await click('#homeMenu');await click('[data-n=mind]');await click('#moreGames');await click('#evMo');assert.equal(await ev('S.mosaic.score'),90);
 await ev("S.mosaic.board=Array.from({length:36},(_,i)=>(i+Math.floor(i/6))%2);S.mosaic.tray=[1,3,9];mosaic()");
-await click('#moHelp');await click('#changeGame');await click('[data-game=cambio]');await click('#go');await click('.exq');
-assert(await ev('!S.mosaic.rescued'));await click('#moHelp');await click('#changeGame');await click('[data-game=ruta]');await click('#x');await click('#moHelp');await solve('cambio');
+await click('#stuckHelp');await click('#changeGame');await click('[data-game=cambio]');await click('#go');await click('.exq');
+assert(await ev('!S.mosaic.rescued'));await click('#stuckHelp');await click('#changeGame');await click('[data-game=ruta]');await click('#x');await click('#stuckHelp');await solve('cambio');
 assert(await ev('S.mosaic.rescued&&S.mosaic.tray.every(k=>k===0)'));
 await click('#moReset');await click('#yes');assert.equal(await ev('S.mosaic.score'),0);
 await ev('S.mosaicLines=4;S.mosaic.board.fill(1,0,3);mosaic()');

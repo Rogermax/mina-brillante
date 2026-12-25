@@ -34,7 +34,7 @@ const wk=!!process.env.WEBKIT;
   const old=await save();
   await move(5);await snap('fallo');
   assert.equal(await save(),old);
-  await tap('#shotAction');await p.reload();
+  await tap('.verdict~#continue');await p.reload();
   assert.equal(await ev(()=>shooting.number),0);
   await tap('#shotAction');await snap('pista');
   assert.equal(await p.locator('.pathShot').count(),5);
@@ -57,7 +57,7 @@ const wk=!!process.env.WEBKIT;
   for(const name of ['punteria','polvora','cadena','mecha','enfrente','relevos']){
    await open(name);await snap(name);await shot();await snap(name+'Premio');
    assert(await ev(()=>S.fuse&&shooting.g.win));
-   await tap('#shotAction');assert(await ev(()=>game.index===S.done&&armed(game)));
+   await tap('.verdict~#continue');assert(await ev(()=>game.index===S.done&&armed(game)));
    assert.equal(await save(),current);
   }
   // Un reto a medias de la 4.3.0 conserva su tablero. Desde la oferta de la
@@ -77,7 +77,7 @@ const wk=!!process.env.WEBKIT;
   await p.evaluate(x=>localStorage.setItem('mb-olvidado-v1',x),current);
   await open('refugio');await tap('#start');
   for(let k=0;k<30&&await ev(()=>game&&!game.over);k++)await move(await ev(()=>ORE.suggest(game)[0]));
-  await tap('#inviteShot');await shot();await tap('#shotAction');
+  await tap('#inviteShot');await shot();await tap('.verdict~#continue');
   assert(await ev(()=>game.L.serial===1&&armed(game)));
   assert.equal(await save(),current);
   assert.equal(await ev(()=>localStorage.getItem('mina-brillante-v1')),'partida normal');

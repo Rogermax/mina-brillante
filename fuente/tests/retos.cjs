@@ -26,7 +26,7 @@ const wk=!!process.env.WEBKIT;
   };
   const go=async q=>{
    await p.goto(root+'?'+q,{timeout:60000});
-   await p.waitForFunction(()=>window.MINA_WEB==='4.4.0'&&typeof window.__ev==='function');
+   await p.waitForFunction(()=>window.MINA_WEB==='4.6.0'&&typeof window.__ev==='function');
    await p.evaluate(()=>document.fonts.ready);
   };
   const start=(lvl,props='')=>ev(`if(G)backToMap();if(!$('#ov').hidden)closeSheet();
@@ -50,6 +50,7 @@ const wk=!!process.env.WEBKIT;
     await tap('.memoryFooter .btn');
     for(const i of order)await p.locator('.memorySet button').nth(i).tap();
    }
+   await tap('.exerciseResult #ok');
    await p.waitForFunction(()=>window.__ev('run===null'));
   };
   const stored=()=>p.evaluate(()=>localStorage.getItem('mina-brillante-v1'));
@@ -64,7 +65,7 @@ const wk=!!process.env.WEBKIT;
   await tap('#manualShield');await el('#atPe').waitFor();await tap('#x');await gone('#go');
   await tap('#x');await ev('startLevel(20,[],false);void 0');
   assert.deepEqual(await ev('[S.lives,S.bo.dyn,S.stats[20],G]'),[5,2,undefined,null]);
-  await tap('#prepareShield');await el('.mission #go').waitFor();
+  await tap('#prepareShield');await tap('#roadNext');await el('.mission #go').waitFor();
   assert.deepEqual(await ev('[S.pe,Talents.invested(S.talents)]'),[21,6]);
   await gone('#beforeBoss');await tap('#x');await tap('#playCurrent');await tap('#beforeBoss');await el('#learnPlan').waitFor();
   await tap('#learnPlan');assert(await ev('S.pe<21&&talents().taller'));
@@ -73,7 +74,7 @@ const wk=!!process.env.WEBKIT;
   await start(20,'pe:4,peTotal:4');
   await tap('#playCurrent');assert.match(await text('#prepareShield'),/Ganar PE/);
   await tap('#prepareShield');assert.equal(await ev('run.id'),'parejas');await solve(3);
-  assert.equal(await ev('S.pe'),6);await tap('#prepareShield');await el('.mission #go').waitFor();
+  assert.equal(await ev('S.pe'),6);await tap('#prepareShield');await tap('#roadNext');await el('.mission #go').waitFor();
   assert.equal(await ev('S.pe'),0);await el('#go').waitFor();
   console.log('OK · Escudo, compra voluntaria, ruta manual, ganar PE en Mente y volver.');
   await start(51,`pe:77,peTotal:101,aim:'titan',talents:['forja','tiempo','mina-vida1'],lives:6,stars:{50:3},
@@ -153,7 +154,7 @@ const wk=!!process.env.WEBKIT;
   for(const [sample,selector] of [['escudo','#prepareShield'],['renacer','#reb'],['rescate','#changeGame']]){
    await go('prueba='+sample);
    await tap(selector);
-   if(sample==='escudo')await el('.mission #go').waitFor();
+   if(sample==='escudo'){await tap('#roadNext');await el('.mission #go').waitFor()}
    if(sample==='renacer')await tap('#yes');
    if(sample==='rescate'){await tap('[data-game=parejas]');await tap('#harder');await tap('#go')}
   }

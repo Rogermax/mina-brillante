@@ -88,7 +88,7 @@ for(const n of [2,3,4])for(let i=0;i<500;i++){
    await tap('#orderAction');assert.equal(await slots(),seq[0]+'?'.repeat(n-1));
    // Un error se ve, vuelve a enseñar el pedido y empieza por la primera.
    await give((seq[1]+1)%3===seq[0]?(seq[1]+2)%3:(seq[1]+1)%3);
-   assert(await ev(()=>ordering.r.miss!=null));await shot('error'+n);
+   assert(await ev(()=>ordering.r.miss!=null));await shot('error'+n);await tap('.verdict~#continue');
    await p.waitForFunction(()=>!ordering.r.hidden);
    await ev(()=>Q('#orderAction').click());                // toque que llega tarde
    assert.equal(await slots(),seq.join(''));assert.equal(await ev(()=>ordering.r.step),0);
@@ -104,17 +104,17 @@ for(const n of [2,3,4])for(let i=0;i<500;i++){
    const seen=await ev(async k=>{
     Q('[data-tool="'+k+'"]').click();
     const log=[],t=performance.now(),paid=JSON.parse(localStorage.getItem('mb-olvidado-v1')).active.board.moves;
-    while(!ordering.done){
+    while(!dialog.open){
      log.push([...document.querySelectorAll('.slot')].at(-1).dataset.art+Q('h1').textContent);
      await new Promise(r=>setTimeout(r,50));
     }
     return {paid,wait:performance.now()-t,log:[...new Set(log)]};
    },seq.at(-1));
-   assert.deepEqual(seen.log,[seq.at(-1)+'¿Qué necesito ahora?']);assert(seen.wait>=1200);
+   assert.deepEqual(seen.log,[seq.at(-1)+'¡Pedido completo!']);assert(seen.wait>=900);
    assert.equal(seen.paid,2+2*d);
    assert.equal(await title(),'¡Pedido completo!');assert.equal(await slots(),seq.join(''));
    await shot('premio'+n);
-   if(d===1)await again();else if(d)await p.keyboard.press('Escape');else await tap('#orderAction');
+   if(d===1)await again();else if(d){await p.waitForSelector('.verdict~#continue:enabled');await p.keyboard.press('Escape')}else await tap('.verdict~#continue');
    const state=()=>ev(()=>[game.moves,game.over,game.helped,S.practice,S.helpMode,!!game.rescue,dialog.open]);
    const won=[2+2*d,false,true,Math.min(2,d+1),'photo',false,false];
    assert.deepEqual(await state(),won);assert.equal(await board(),before);
@@ -131,11 +131,11 @@ for(const n of [2,3,4])for(let i=0;i<500;i++){
    let notes=0;const play=tone;tone=(...a)=>{notes++;return play(...a)};
    press(bad);const heard=notes;press((bad+1)%3);press((bad+2)%3);
    const quiet=notes===heard;tone=play;
-   await wait(1200);Q('#orderAction').click();Q('#orderAction').click();press(bad);
-   await wait(1300);const kept=row.r.miss===bad;
-   await wait(1000);return [quiet,kept,row.r.hidden,row.r.step];
+   await wait(600);Q('#orderAction').click();Q('#orderAction').click();press(bad);
+   await wait(700);const kept=row.r.miss===bad&&!dialog.open;
+   await wait(700);return [quiet,kept,dialog.open,row.r.step];
   });
-  assert.deepEqual(twice,[true,true,false,0]);
+  assert.deepEqual(twice,[true,true,true,0]);
   // Cerrar o salir durante la espera de la victoria conserva el premio.
   for(const how of ['recargar','salir']){
    await lost("S.helpMode='order'");await tap('#practice');await tap('#orderAction');
@@ -149,7 +149,7 @@ for(const n of [2,3,4])for(let i=0;i<500;i++){
   for(const [d,name] of ['encargo','encargo3','encargo4'].entries()){
    await go(name);await tap('#practice');assert.equal((await slots()).length,d+2);await tap('#orderAction');
    for(const k of await ev(()=>ordering.r.seq))await give(k);
-   await p.waitForFunction(()=>ordering?.done);await tap('#orderAction');
+   await tap('.verdict~#continue');
    assert.equal(await ev(()=>game.moves),2+2*d);assert.equal(await save(),mine);
   }
   // Nada se corta ni se solapa y los botones miden al menos 44 px.
@@ -172,6 +172,7 @@ for(const n of [2,3,4])for(let i=0;i<500;i++){
    await fits('pedido');await tap('#orderAction');
    await give(await ev(()=>(ordering.r.seq[0]+1)%3));await fits('error');
    if(big)await shot('grande'+width+'x'+height);
+   await tap('.verdict~#continue');
    await p.waitForFunction(()=>!ordering.r.hidden);await p.waitForTimeout(750);
   }
   assert.equal(await ev(()=>localStorage.getItem('mina-brillante-v1')),'partida normal');

@@ -33,7 +33,7 @@ const wk=!!process.env.WEBKIT;
    await p.evaluate(()=>document.fonts.ready);
   };
   await go('?ensayo=1');
-  assert.equal(await p.evaluate(()=>window.MINA_WEB),'4.4.0');
+  assert.equal(await p.evaluate(()=>window.MINA_WEB),'4.6.0');
   // La lección no pierde estabilidad al revelar objetivos ni al cambiar el número de cifras.
   await start(1);await tap('#playCurrent');await still();
   const first=await box('#frame');
@@ -70,7 +70,7 @@ const wk=!!process.env.WEBKIT;
   await tap('#homeMenu');assert.equal(await p.locator('.menuGrid .canLearn').count(),1);await tap('#x');
   await tap('#playCurrent');assert(await el('#levelNext').isDisabled());
   await tap('#levelPrev');assert.equal(await el('.mission h2').innerText(),'Nivel 9');
-  await tap('#levelNext');await tap('[data-b=dyn]');await tap('#beforeBoss');await tap('#starterBuy');
+  await tap('#levelNext');await tap('[data-b=dyn]');await tap('#beforeBoss');await tap('#starterBuy');await tap('#roadNext');
   await el('.mission #go').waitFor();assert.equal(await el('[data-b=dyn]').getAttribute('aria-pressed'),'true');
   await tap('#x');await ev('preLevel(1)');
   assert(await el('#levelPrev').isDisabled());await tap('#levelNext');assert.equal(await el('.mission h2').innerText(),'Nivel 2');
@@ -150,7 +150,7 @@ const wk=!!process.env.WEBKIT;
     same(pos,await box(grid),'Parejas encontradas');
     if(round===2){
      assert.equal(await p.locator('#ok').count(),0);
-     assert.match(await el('#fb').innerText(),/superado/);
+     assert.match(await el('#fb').innerText(),/Último acierto/);
      assert.equal(await ev('Journey.read(KEY).inv.pico'),1);
      if(width===320){await p.reload();assert.equal(await ev('S.inv.pico'),1)}
      else{await p.waitForTimeout(510);await shot('parejas-ganadas');await p.waitForSelector('#ok');assert.equal(await ev('S.inv.pico'),1)}

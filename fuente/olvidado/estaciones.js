@@ -34,8 +34,8 @@ function stationClass(){
  const {task,tools}=stationTasks[i],n=stopsDone();
  if(stopKinds[n]==='order')startOrder(ORDER.random(tools),home,()=>{
   const last=finishStop();
-  return {message:last?'¡Diamante conseguido!':stopText(),action:last?'Ver mi diamante':'Siguiente reto',next:last?home:stationClass};
- });
+  return {message:last?'La estación te entrega su diamante.':stopText(),art:last?icon('prism'):stopMeter(),action:last?'Ver mi diamante':'Siguiente reto',next:last?home:stationClass};
+ },'Volver al valle');
  else if(stopKinds[n]==='shot')startShot(stationShots+i);
  else drawExercise(task,!!task.pattern,'Reto de la estación',n,stopKinds.length,true);
 }

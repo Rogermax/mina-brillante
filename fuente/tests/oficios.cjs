@@ -60,7 +60,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    assert.equal(await ev(()=>S.coins),12);
    await tap('#start');assert.equal(await ev(()=>S.coins),0);
    await option(0);if(!forge)await option(1);
-   await p.waitForFunction(()=>!course.locked);
+   await tap('.verdict~#continue');
    assert.equal(await ev(()=>S.north.round),0);
    for(const [i,answer] of solutions.entries()){
     if(i===1){
@@ -69,7 +69,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
      await tap('#start');
     }
     for(const k of answer)await option(k);
-    await p.waitForFunction(()=>!course||!course.locked);
+    if(i<2)await p.waitForFunction(()=>!course.locked);else await tap('.verdict~#continue');
    }
    assert.deepEqual(await ev(()=>[S.coins,S.north.tools[S.north.job]]),[0,true]);
    await again();await tap('#start');

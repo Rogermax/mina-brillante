@@ -124,11 +124,13 @@ async function tryShot(i){
  if(g.cells[i]?.k!=='p')return;
  busy=true;shooting.finished=true;
  const frames=MINA.tap(g,i);
+ const station=number>=stationShots;
+ let last=false;
  if(g.win){
-  delete S.range;S.fuse=true;writeSave();
+  if(station)last=finishStop();
+  else{delete S.range;S.fuse=true;writeSave()}
  }
- const btn=Q('#shotAction');
- btn.disabled=true;
+ Q('#shotAction').style.visibility='hidden';
  for(const e of root.querySelectorAll('.shooting .square')){
   e.classList.remove('pathShot','cue');if(e.tagName==='BUTTON')e.disabled=true;
  }
@@ -144,23 +146,18 @@ async function tryShot(i){
   hint('¡De un solo golpe!');chord([392,523,659,784,1047]);
   sparks(Q('#board'),['#ffee9d','#67e3e3','#fffef2'],42,1.35);
   await sleep(970);
-  Q('.tray').insertAdjacentHTML('beforeend',`<div class="bombTrophy">${icon('seaBomb')}</div>`);
-  goal.innerHTML='¡Bomba de Inés!';
-  hint('Tu primer grupo te dará una bomba.');
-  btn.textContent='Seguir jugando';
-  btn.onclick=()=>{
-   if(busy)return;
-   shooting=null;
-   if(S.lake)goLake();else mine(S.done);
-  };
-  await sleep(390);
+  if(station){busy=false;shooting=null;stopOutcome(last);return}
+  goal.innerHTML='¡Bomba de Inés!';busy=false;
+  outcome({won:true,title:'¡De un solo golpe!',art:icon('seaBomb'),
+   text:'Has ganado una bomba. La tendrás con tu primer grupo de gemas.',
+   action:'Seguir jugando',go:()=>{shooting=null;if(S.lake)goLake();else mine(S.done)}});
  }else{
-  goal.innerHTML=icon('ore')+(g.goal.r===1?'Queda una roca':'Quedan '+g.goal.r+' rocas');
-  hint('Prueba otro tiro. Conservas tus jugadas.');
-  btn.textContent='Volver a probar';
-  btn.onclick=()=>{if(!busy){shooting=null;startShot(number)}};
+  const left=g.goal.r===1?'Queda una roca':'Quedan '+g.goal.r+' rocas';
+  goal.innerHTML=icon('ore')+left;hint('Este tiro no llega a todas.');
+  await sleep(900);busy=false;
+  outcome({title:'¡Casi!',text:left+'. Prueba otro tiro. No pierdes nada.',
+   action:'Volver a probar',go:()=>{shooting=null;startShot(number)},other:'Volver al valle',alt:exitShot});
  }
- btn.className='primary';btn.disabled=false;busy=false;btn.focus({preventScroll:true});
 }
 function armed(g){
  if(lab||!S.fuse||g.L.aimLesson||g.L.teach!=null||g.touchedGroup||g.starWake)return false;

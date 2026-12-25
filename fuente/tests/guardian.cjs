@@ -50,7 +50,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
      }
     }
    }
-   await p.waitForFunction(()=>!pairs);
+   await tap('.verdict~#continue');assert(await ev(()=>!pairs));
    assert.equal(await ev(()=>S.tier),2);
    assert.equal(await ev(()=>S.coins),0);
   };

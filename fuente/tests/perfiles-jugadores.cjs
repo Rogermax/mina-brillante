@@ -124,11 +124,11 @@ async function campaign(profile,{route='directa',rescue=false,limit=6,seed=0,set
    if(!rescue||n>=limit){log.stop={i,repeat:log.current.repeat,remaining:v.ORE.remaining(g),used:g.used,tries:n,taps:log.current.taps};return log}
    await j.press('retry');continue;
   }
-  if(v.pairs){
+  if(v.pairs&&!modal){
    const deck=v.S.deck,a=deck.findIndex((_,k)=>!v.S.matched.includes(k)),b=deck.lastIndexOf(deck[a]);
    await act('Clase de hierro',async()=>{await v.flip(v.pairs,a);await v.flip(v.pairs,b);await settle(v)});continue;
   }
-  if(v.course){
+  if(v.course&&!modal){
    const {task,forge}=v.course,ex=v.course;
    const press=k=>v.checkAnswer(ex,{dataset:{answer:String(k)},classList:{add(){},remove(){}},setAttribute(){}});
    await act('Ejercicio superado',async()=>{
@@ -145,8 +145,8 @@ async function campaign(profile,{route='directa',rescue=false,limit=6,seed=0,set
     await settle(v);
    });continue;
   }
-  if(v.forest){await act('Tala',async()=>{await v.chop(v.forest,v.nextCut(v.forest));await settle(v)});continue}
-  if(v.chartGame){
+  if(v.forest&&!modal){await act('Tala',async()=>{await v.chop(v.forest,v.nextCut(v.forest));await settle(v)});continue}
+  if(v.chartGame&&!modal){
    const c=v.chartGame;
    await act('Dibujo de '+c.a.name,async()=>{await v.addStar(c,v.skyTip(c.a,c.line));await settle(v)});continue;
   }

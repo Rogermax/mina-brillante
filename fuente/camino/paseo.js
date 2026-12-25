@@ -105,9 +105,8 @@ function roadOffer(k){
 }
 function roadSuccess(icon,text,next,art=""){
  winS();
- sheet(`<section class="roadSuccess" role="status">${art||U(icon)}<h2>${text}</h2><p>Nivel ${S.lvl} &nbsp;›</p></section>`);
- const mark=$('.roadSuccess');
- setTimeout(()=>{if(mark.isConnected&&!$('#ov').hidden)next()},art?2300:1450);
+ sheet(`<section class="roadSuccess" role="status">${art||U(icon)}<h2>${text}</h2><button class="roadPlay" id="roadNext">Seguir al nivel ${S.lvl}</button></section>`);
+ $('#roadNext').onclick=next;
 }
 
 // Una sola ronda de bienvenida. No sube el nivel de los retos de rescate,
@@ -127,8 +126,8 @@ function roadPairs(d,play,success){
    const show=success();
    setTimeout(()=>{if(stage.isConnected)show()},950);
   }else{
-   $('#fb').innerHTML='<button class="btn green" id="againPairs">Probar otra vez</button>';
-   $('#againPairs').onclick=()=>roadPairs(d,play,success);
+   setTimeout(()=>{if(stage.isConnected)verdict({title:'Esta vez no',text:'Esas dos eran distintas. Puedes intentarlo las veces que quieras.',
+    buttons:[['againPairs','Probar otra vez',()=>roadPairs(d,play,success)],['skipPairs','Saltar',play]]})},900);
   }
  });
 }

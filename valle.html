@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.MINA_WEB="4.4.0";if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){if(reg.active&&!reg.installing&&!(await caches.match("index.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();}).catch(function(){});}</script>
+<script>window.MINA_WEB="4.6.0";if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){if(reg.active&&!reg.installing&&!(await caches.match("index.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();}).catch(function(){});}</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -2578,6 +2578,7 @@ function launch(id){
  selected=id;page='reto';
  if(!rounds.has(id))rounds.set(id,makeRound(id));
  save();draw();window.scrollTo(0,0);
+ outOfTurns();
 }
 const colors=['rubí','zafiro','esmeralda','topacio','amatista'];
 const powers={bomb:'bomba',dynH:'cohete horizontal',dynV:'cohete vertical',star:'estrella'};
@@ -2661,6 +2662,7 @@ function move(i){
   }
  }
  save();draw();
+ if(selected===0&&r.board.over)setTimeout(outOfTurns,650);
 }
 function claim(id){
  if(!V.win(s,id))return;
@@ -2681,6 +2683,15 @@ function showPrize(id){
   <h2 id="modalName">${q.object}</h2><p>${q.ready}</p><div class="checkRow">${amount(q.earn,true)}<span>${s.coins} en total</span></div>
   ${action('close','Ver la obra','primary')}${id===0?'':action('mine','Seguir excavando','textButton')}`);
  spark('reward');
+}
+// Sin jugadas. La ventana dice qué ha faltado y ofrece seguir o repetir.
+function outOfTurns(){
+ const r=rounds.get(0),g=r?.board;
+ if(page!=='reto'||selected!==0||!g?.over||g.win)return;
+ const n=Math.max(g.goal.g[0],0);
+ modal(`<div class="medal">${ic('s-g0')}</div><p class="eyebrow">Fin del intento</p>
+  <h2 id="modalName">¡Sin jugadas!</h2><p>${n===1?'Falta un rubí':'Faltan '+n+' rubíes'}. Haz una suma y sigue donde estabas.</p>
+  ${action('help','Ganar 5 jugadas','primary')}${action('again','Repetir prueba','quiet')}${action('valley','Volver al valle','textButton')}`);
 }
 // Las ayudas se obtienen jugando. La suma no tiene reloj ni penalización.
 let sum=null;
@@ -3188,6 +3199,7 @@ document.addEventListener('click',e=>{
  if($('#dialog').open&&!b.closest('dialog'))return;
  if(b.closest('dialog')&&!['digit','askReset','sound','info','opinion','sendThought','copyThought'].includes(a))hideModal();
  switch(a){
+  case 'close':outOfTurns();break;
   case 'info':info();break;
   case 'opinion':opinion();break;
   case 'sendThought':shareThought(false);break;

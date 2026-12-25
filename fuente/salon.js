@@ -139,6 +139,11 @@ function room(id){
     b.guide?'Toca las dos fichas marcadas.':'Toca dos fichas iluminadas iguales.';
   $('#roomMessage').textContent=msg||rule;
   if(final)return complete(board);
+  if(!water&&!pairs)setTimeout(()=>{
+   if(!board.isConnected||r.board!==b||Rooms.pairs(b).length)return;
+   verdict({title:'No quedan parejas libres',text:'Deshaz una jugada o pide ayuda para seguir.',
+    buttons:[...b.history.length?[['skyUndo','Deshacer una jugada',()=>$('#roomUndo').click()]]:[],['skyHelp','Pedir ayuda',()=>$('#roomHint').click()]]});
+  },700);
   if(focus>=0)board.querySelector(`[data-pos="${focus}"]:enabled`)?.focus({preventScroll:true});
   save();
  }

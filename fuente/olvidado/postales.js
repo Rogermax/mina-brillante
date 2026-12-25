@@ -153,8 +153,10 @@ async function choosePanel(row,i){
  Q('.mosaic').classList.add('photoDone');
  Q('#photoHint').disabled=Q('#model').disabled=true;
  Q('#photoCount').textContent='¡Postal completa!';
- hint(result.message);chord([392,494,587,784,988]);
+ hint('¡Muy bien!');chord([392,494,587,784,988]);
  await sleep(440);sparks(Q('.model'),['#ffeeac','#caf4ff','#ffbf63'],36,1.35);
- await sleep(1490);
- if(mosaic===row){mosaic=null;result.next()}
+ await sleep(900);
+ if(mosaic===row)outcome({won:true,title:'¡Postal completa!',art:picture(photo.id),text:result.message,
+  action:result.action,go:()=>{mosaic=null;result.next()},
+  other:result.other,alt:()=>{mosaic=null;result.alt()}});
 }

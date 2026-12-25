@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.MINA_HOME="index.html";window.MINA_WEB="4.4.0";try{var K="mina-brillante-v1";if(new URLSearchParams(location.search).get("ensayo")!=="1"&&!localStorage.getItem(K)&&window.Android&&Android.legacySave){var v=Android.legacySave();if(v)localStorage.setItem(K,v)}}catch(e){}if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){if(reg.active&&!reg.installing&&!(await caches.match("index.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();}).catch(function(){});}</script>
+<script>window.MINA_HOME="index.html";window.MINA_WEB="4.6.0";try{var K="mina-brillante-v1";if(new URLSearchParams(location.search).get("ensayo")!=="1"&&!localStorage.getItem(K)&&window.Android&&Android.legacySave){var v=Android.legacySave();if(v)localStorage.setItem(K,v)}}catch(e){}if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){if(reg.active&&!reg.installing&&!(await caches.match("index.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();}).catch(function(){});}</script>
 
 <meta name="claude:search" content="Juego de puzles de gemas en una mina: se tocan grupos de gemas del mismo color para hacerlas estallar, crear cohetes, bombas y estrellas, romper rocas y bajar pepitas de oro en un número limitado de movimientos. Sin anuncios: las vidas, los movimientos extra y los potenciadores se ganan con ejercicios mentales cortos de memoria, velocidad, cálculo, lenguaje y atención. Estilo oscuro de mina con gemas brillantes, mapa de niveles, expediciones mentales y un taller para crear niveles calibrados. Parecido a los juegos de combinar tres o de explotar bloques.">
 <style>@font-face {
@@ -2973,6 +2973,25 @@ body:has(#play:not([hidden])) .sampleBar{margin:0 auto}
  .moWelcome .roadPlay{font-size:19px;min-height:44px}
  .roomResult .roomWin{padding:22px 4px}
 }
+.verdictBox{width:min(400px,calc(100% - 28px));max-height:96dvh;overflow:auto;padding:20px 18px;border:2px solid #e8c994;border-radius:22px;text-align:center;
+ color:#fff4d8;background:radial-gradient(ellipse at 50% -10%,#35535f,#14253a 62%,#0f1a2c);box-shadow:0 0 0 4px #0b1526,0 18px 60px #000c}
+.verdictBox::backdrop{background:#040a16b8}
+.verdictBox h2{margin:10px 0 6px;font-size:1.6rem;line-height:1.15;color:#ffe2a0;text-shadow:none}
+.verdictBox p{margin:0 0 14px;font-size:1.15rem;line-height:1.3;color:#fff4d8;text-wrap:balance}
+.verdictBox .roadLink{color:#fff4d8}
+.verdictBox button:disabled{opacity:.6}
+.verdictMark{display:grid;place-items:center;width:76px;height:76px;margin:auto;border-radius:50%;font:700 46px/1 Arial,sans-serif;
+ background:#105a48;border:3px solid #b3fad5;color:#fff}
+.lost .verdictMark{background:#8a4320;border-color:#ffd0a3}
+.verdictMark svg{width:52px;height:52px}
+@media(max-height:430px){
+ .verdictBox{padding:10px 14px}.verdictMark{width:48px;height:48px;font-size:28px}.verdictMark svg{width:34px;height:34px}
+ .verdictBox h2{font-size:1.3rem;margin:5px 0 3px}.verdictBox p{font-size:1.02rem;margin-bottom:8px}.verdictBox button{min-height:44px;padding:5px;margin-top:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .verdictBox[open]{animation:verdictIn .28s ease-out}
+ @keyframes verdictIn{from{transform:translateY(14px) scale(.94);opacity:0}}
+}
 
 </style>
 </head>
@@ -4455,7 +4474,10 @@ function ruta(st,d,done){
   });
   if(pos===exit&&found===gems.length){
    undo.disabled=help.disabled=true;done(true);
-  }else if(!left)q.textContent='Sin pasos. Prueba a deshacer.';
+  }else if(!left){
+   q.textContent='Sin pasos';
+   verdict({title:'Te has quedado sin pasos',text:'Vuelve atrás y prueba otro camino.',buttons:[['routeBack','Deshacer un paso',()=>undo.click()]]});
+  }
   else if(pos===exit)q.textContent=`Faltan gemas · Pasos ${left}`;
  };
  cells.forEach((b,i)=>b.onclick=()=>{walk.push(i);draw()});
@@ -4645,9 +4667,18 @@ function mosaic(){
    sheet(`<h2>¿Empezar de nuevo?</h2><p class="center big">Conservas el récord y las líneas ganadas.</p><button class="btn green" id="x">Seguir aquí</button><button class="btn ghost" id="yes">Vaciar tablero</button>`);
    $('#x').onclick=mosaic;$('#yes').onclick=()=>{S.mosaic=Mosaic.fresh();S.mosaicUndo=null;save();mosaic()};
   };
-  if($('#moHelp'))$('#moHelp').onclick=()=>exercise('tres gemas sueltas',()=>{
+  const help=()=>exercise('tres gemas sueltas',()=>{
    m.tray=[0,0,0];m.rescued=true;S.mosaicUndo=null;
   },mosaic);
+  if($('#moHelp'))$('#moHelp').onclick=help;
+  if(stuck){
+   const restart=()=>{S.mosaic=Mosaic.fresh();S.mosaicUndo=null;save();mosaic()};
+   const undo=()=>$('#moUndo').click(),look=()=>{};
+   verdict({title:'No caben más piezas',text:`Has hecho ${fmt(m.score)} puntos y ${m.cleared} ${m.cleared===1?'línea':'líneas'}.`,
+    buttons:[m.rescued?['stuckNew','Empezar otra partida',restart]:['stuckHelp','Ganar 3 gemas con Mente',help],
+     ...S.mosaicUndo?[['stuckUndo','Deshacer la última pieza',undo]]:[],
+     m.rescued?['stuckLook','Ver el tablero',look]:['stuckNew','Empezar otra partida',restart]]});
+  }
   document.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{selected=+b.dataset.slot;draw()});
   const squares=[...document.querySelectorAll('[data-at]')];
   const resetPreview=()=>squares.forEach(el=>el.classList.remove('moPreview'));
@@ -5804,6 +5835,11 @@ function room(id){
     b.guide?'Toca las dos fichas marcadas.':'Toca dos fichas iluminadas iguales.';
   $('#roomMessage').textContent=msg||rule;
   if(final)return complete(board);
+  if(!water&&!pairs)setTimeout(()=>{
+   if(!board.isConnected||r.board!==b||Rooms.pairs(b).length)return;
+   verdict({title:'No quedan parejas libres',text:'Deshaz una jugada o pide ayuda para seguir.',
+    buttons:[...b.history.length?[['skyUndo','Deshacer una jugada',()=>$('#roomUndo').click()]]:[],['skyHelp','Pedir ayuda',()=>$('#roomHint').click()]]});
+  },700);
   if(focus>=0)board.querySelector(`[data-pos="${focus}"]:enabled`)?.focus({preventScroll:true});
   save();
  }
@@ -6447,6 +6483,10 @@ function paintSwitchboard(message){
  $('#trackComplete').innerHTML=done?railAction('build',q.delivery?'Entregar el pedido':'Terminar por '+q.price+' monedas','primary',`data-i="${id}"`):'';
  $('[data-rail=undo]').disabled=p.length===1;
  $('[data-rail=hint]').disabled=done;
+ if(done){
+  const build=$('#trackComplete button');
+  verdict({won:true,title:'¡Vía lista!',text:'Has unido las dos estaciones.',buttons:[['trackBuild',build.textContent,()=>build.click()]]});
+ }
 }
 function switchboardAction(a,n){
  const r=S.tren;
@@ -7440,6 +7480,35 @@ const Lessons=(()=>{
 })();
 if(typeof module!=='undefined')module.exports=Lessons;
 
+// Ventana de resultado sobre el juego en curso. Dice qué ha pasado y contiene
+// el paso siguiente. Los botones tardan un instante en activarse para que
+// un toque rápido en el juego no la cierre antes de leerla.
+let verdictBox=null;
+function closeVerdict(){
+ const box=verdictBox;verdictBox=null;
+ if(box){box.close();box.remove()}
+}
+function verdict({won,title,text='',icon='',buttons}){
+ closeVerdict();
+ const box=verdictBox=document.createElement('dialog');
+ box.className='verdictBox '+(won?'won':'lost');
+ box.setAttribute('aria-labelledby','verdictTitle');
+ box.innerHTML=`<div class="verdictMark" aria-hidden="true">${icon?U(icon):won?'✓':'↻'}</div>
+  <h2 id="verdictTitle">${title}</h2>${text?'<p>'+text+'</p>':''}
+  ${buttons.map(([id,label],i)=>`<button type="button" class="${i?'roadLink':'roadPlay'}" id="${id}" disabled>${label}</button>`).join('')}`;
+ document.body.appendChild(box);
+ const els=[...box.querySelectorAll('button')];
+ els.forEach((el,i)=>el.onclick=()=>{if(verdictBox===box){closeVerdict();buttons[i][2]()}});
+ // Sin salida con Escape. Hay que elegir uno de los botones.
+ box.oncancel=e=>e.preventDefault();
+ box.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation()}};
+ box.showModal();
+ setTimeout(()=>{
+  if(verdictBox!==box)return;
+  els.forEach(el=>el.disabled=false);els[0].focus({preventScroll:true});
+ },420);
+}
+
 // Un único criterio para el motor, la mochila, la tienda y los premios.
 function availablePowers(){
  return sample==='libre'||sample==='arbol'?Object.keys(BOO):Journey.powers(S);
@@ -8078,9 +8147,8 @@ function roadOffer(k){
 }
 function roadSuccess(icon,text,next,art=""){
  winS();
- sheet(`<section class="roadSuccess" role="status">${art||U(icon)}<h2>${text}</h2><p>Nivel ${S.lvl} &nbsp;›</p></section>`);
- const mark=$('.roadSuccess');
- setTimeout(()=>{if(mark.isConnected&&!$('#ov').hidden)next()},art?2300:1450);
+ sheet(`<section class="roadSuccess" role="status">${art||U(icon)}<h2>${text}</h2><button class="roadPlay" id="roadNext">Seguir al nivel ${S.lvl}</button></section>`);
+ $('#roadNext').onclick=next;
 }
 
 // Una sola ronda de bienvenida. No sube el nivel de los retos de rescate,
@@ -8100,8 +8168,8 @@ function roadPairs(d,play,success){
    const show=success();
    setTimeout(()=>{if(stage.isConnected)show()},950);
   }else{
-   $('#fb').innerHTML='<button class="btn green" id="againPairs">Probar otra vez</button>';
-   $('#againPairs').onclick=()=>roadPairs(d,play,success);
+   setTimeout(()=>{if(stage.isConnected)verdict({title:'Esta vez no',text:'Esas dos eran distintas. Puedes intentarlo las veces que quieras.',
+    buttons:[['againPairs','Probar otra vez',()=>roadPairs(d,play,success)],['skipPairs','Saltar',play]]})},900);
   }
  });
 }
@@ -8380,6 +8448,7 @@ function drawDaily(){
 /* ---------- overlay ---------- */
 let sheetClose=null;
 function sheet(html,onClose){
+ closeVerdict();
  const panel=$('#sheet'),layer=$('#ov');
  panel.innerHTML=html;layer.hidden=false;layer.scrollTop=0;sheetClose=onClose||null;
  for(const el of document.querySelectorAll('header.hud,main.wrap'))el.inert=true;
@@ -8394,6 +8463,7 @@ function sheet(html,onClose){
 }
 let needScroll=false;
 function closeSheet(){
+ closeVerdict();
  $('#ov').hidden=true;
  for(const el of document.querySelectorAll('header.hud,main.wrap'))el.inert=false;
  const c=sheetClose;sheetClose=null;c&&c();
@@ -9081,8 +9151,6 @@ function nextRound(){if(!run)return;if(run.i>=run.n)return finishEx();const tok=
  $('#sheet').innerHTML=`<button class="x exq" id="x">Salir</button><div class="prog" style="padding-right:70px;min-height:46px">${GAMES[run.id].n} · ronda ${run.i+1} de ${run.n}</div><div class="stage" id="stage" data-game-id="${run.id}"></div><div class="fb" id="fb" aria-live="polite"></div>`;
  $('#ov').scrollTop=0;$('.exq').onclick=()=>leaveExercise(run);
  let st=$('#stage'),tries=0;do{GAMES[run.id].round(st,Math.floor(run.d),(ok,msg)=>{if(run===tok&&st===$('#stage')&&!st.dataset.answered){st.dataset.answered=1;resEx(ok,msg)}});tries++}while(tries<6&&['serie','balanza','logica','reloj','calc'].includes(run.id)&&st.textContent===run.last&&(st.innerHTML=''||true));run.last=st.textContent}
-const quickPrize=R=>R.moves||['shield','life','road'].includes(R.fromHub);
-const prizeMessage=R=>R.moves?'+'+R.reason:R.fromHub==='shield'?'+'+R.result.pe+' PE':'Ganas '+R.reason+'.';
 function resEx(ok,msg){
  run.i++;if(ok)run.ok++;
  const f=$('#fb'),tok=run,last=run.i===run.n;
@@ -9092,22 +9160,16 @@ function resEx(ok,msg){
   tok.result=scoreExercise(tok);
  }
  f.className='fb '+(ok?'ok':'no');
- f.textContent=ok?(last?'¡Reto superado!':pick(['¡Muy bien!','¡Correcto!','¡Eso es!'])):(msg||'Esta vez no.');
+ f.textContent=ok?(last?'¡Último acierto!':pick(['¡Muy bien!','¡Correcto!','¡Eso es!'])):(msg||'Esta vez no.');
  if(ok){
-  if(last&&!run.result.pass)f.textContent='¡Último acierto!';
-  const waitTime=last?1650:1180;
-  if(last&&run.result.pass&&quickPrize(run))f.textContent='¡Muy bien! '+prizeMessage(run);
   if(!RM)f.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{delay:200,duration:280,fill:'backwards',easing:'ease-out'});
   tone(659,.18,'sine',.055,.16);tone(880,.24,'sine',.055,.27);
-  setTimeout(()=>{if(run===tok)nextRound()},waitTime);
+  setTimeout(()=>{if(run===tok)nextRound()},1180);
  }else{
-  f.insertAdjacentHTML('beforeend','<button class="btn blue" id="nx" style="margin-top:10px">'+(last?'Ver resultado':'Siguiente')+'</button>');
-  $('#nx').onclick=()=>{
-   if(run!==tok)return;
-   if(!last||!tok.result.pass||!quickPrize(tok))return nextRound();
-   f.className='fb ok';f.textContent='¡Reto superado! '+prizeMessage(tok);
-   setTimeout(()=>{if(run===tok)nextRound()},1650);
-  };
+  $('#sheet .exq').disabled=true;
+  // La solución se ve un momento en el tablero antes de abrir la ventana.
+  setTimeout(()=>{if(run===tok)verdict({title:'Esta vez no',text:(msg?msg+' ':'')+'Llevas '+tok.ok+(tok.ok===1?' acierto.':' aciertos.'),
+   buttons:[['nx',last?'Ver resultado':'Siguiente ronda',()=>{if(run===tok)nextRound()}]]})},900);
  }
 }
 function scoreExercise(R){
@@ -9135,17 +9197,14 @@ function scoreExercise(R){
 }
 function finishEx(){
  const R=run,{pass,pe,trip,opened}=R.result;run=null;
- if(pass&&quickPrize(R)){
-  closeSheet();if(R.after)R.after();return;
- }
  const next=opened?`<p class="tierUnlock">Nuevo nivel ${R.tier+1} · +${Challenges.reward(R.tier+1,R.bonus)} mov.</p>`:'';
  if(pass){
   const hub=R.fromHub==='starter',power=hub&&powerOpen(R.reward);
-  const title=R.fromHub==='rail'?'Volver al tren':hub?(power?'Usar '+article(R.reward):actionText(S.lvl)):'Seguir';
+  const title=R.moves?'Volver al nivel':R.fromHub==='shield'?'Volver al guardián':R.fromHub==='rail'?'Volver al tren':hub?(power?'Usar '+article(R.reward):actionText(S.lvl)):'Seguir';
   sheet(`<section class="exerciseResult">
    <h2>¡Lo has conseguido!</h2>
    ${R.reward?U(prizeIcon(R.reward)):''}
-   <p>Ganas ${R.reason} y ${pe} PE.</p>
+   <p>${R.moves?'Ganas '+R.reason+'. Sigue donde estabas.':R.fromHub==='road'?'Ganas '+R.reason+'.':'Ganas '+R.reason+' y '+pe+' PE.'}</p>
    ${R.fromHub==='rail'?'<p>+1 señal para el tren</p>':''}${trip.includes('completa!')?'<p>¡También ganas un imán!</p>':''}${next}
    <button class="roadPlay" id="ok">${title}</button>
    ${hub?'<button class="roadLink" id="toMap">Volver al inicio</button>':''}
