@@ -20,7 +20,7 @@ function header(title,goBack=false){
  const showBook=!goBack&&!lab&&discovered(0);
  return `<header class="bar">${goBack?`<button aria-label="${typeof goBack==='string'?goBack:'Salir del nivel'}" class="round" id="back">${icon('i-back')}</button>`:showBook?bookButton():icon('i-compass','brand')}
  <span>${chapterPreview?(goBack?'Ensayo · '+title:'Ensayo sin guardar'):/*ACCESO_CLASICO*/showBook?'':title}</span>
- ${goBack?'':nightButton()}<button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
+ ${goBack?undoButton():nightButton()}<button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
  <button class="round" aria-label="Sonido" aria-pressed="${enabled}" id="sound">${soundIcon()}</button></header>`;
 }
 // Precargar únicamente el paisaje del paso siguiente mientras se juega.
@@ -39,6 +39,7 @@ function show(scene,html){
  clearTimeout(hintTimer);close();document.body.dataset.scene=scene;
  Q('#sky').className='';
  root.innerHTML=html;
+ on('#undo',undoMove);
  on('#nightOpen',nightHome);
  on('#journal',()=>{if(!busy)albumHome()});
  on('#sound',()=>{
@@ -182,9 +183,11 @@ async function hit(i,keyboard,aimed=false){
  if(g.L.aimLesson&&i!==12){hint('Toca el cohete del centro.');cue(true);return}
  if(!aimed&&canAim(g,i))return selectRocket(i,keyboard);
  const gift=c?.k==='g'&&armed(g);
+ const kept=lastBoard;rememberBoard(g);
  const frames=gift?groupWithGift(g,i):ORE.tap(g,i);
  if(gift&&frames&&!g.win)delete S.fuse;
  if(!frames){
+  lastBoard=kept;
   hint(c?.k==='n'?'Toca las gemas de debajo.':c?.k==='g'?'Está sola. Toca un grupo de iguales.':g.L.crystal?'Toca un grupo junto a la luna.':g.L.sum?'Esta roca pide '+c.hp+'.'+(g.boost?' Tu pico pone '+g.boost+'.':''):'Golpea la roca tocando un grupo de gemas.');
   tone(175,.1,.047);
   if(motion())tile(i)?.firstElementChild?.animate([{translate:'-3px'},{translate:'3px'},{translate:'0px'}],{duration:175});
@@ -194,6 +197,7 @@ async function hit(i,keyboard,aimed=false){
  Q('#board').classList.remove('guided');
  document.querySelectorAll('.cue').forEach(el=>el.classList.remove('cue'));
  const rescued=spendLight(g);
+ if(rescued)lastBoard=null;
  if(!lab&&!g.L.aimLesson)saveTurn();
  await explode(g,frames);
  if(g.L.haul)await landCargo(prev,frames);
@@ -228,7 +232,7 @@ async function hit(i,keyboard,aimed=false){
   // El último golpe se ve antes de la ventana y un toque rápido no la cierra.
   if(g.over&&!lab&&!g.L.aimLesson){hint('¡Te has quedado sin jugadas!');tone(206,.3,.055,0,'triangle',152);await sleep(750)}
  }
- busy=false;
+ busy=false;readyUndo(g);
  if(g.over)return lab?labFinish():finishTurn();
  cue((g.L.rocket!=null||g.L.teach!=null)&&g.used===1);
 }

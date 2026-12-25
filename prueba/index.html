@@ -1217,6 +1217,7 @@ body[data-scene=plan] #sky{background:linear-gradient(180deg,#0c1a2ce0,#0b1724ee
  .large .todayChip{top:auto;bottom:5px;right:5px;width:44px;padding:0;justify-content:center;font-size:0}
  .large .todayChip~.planStrip{right:54px}
 }
+#undo svg{width:23px;height:23px}
 </style>
 </head>
 <body>
@@ -2580,6 +2581,35 @@ function todayChip(){
  if(!canToday())return '';
  const r=todayRun();
  return `<button type="button" class="todayChip ${r?'done':''}" id="today" aria-label="El reto de hoy${r?', '+one(r.used,'golpe'):''}"><i aria-hidden="true"></i>${r?'Hoy: '+one(r.used,'golpe'):'Reto de hoy'}</button>`;
+}
+
+// Una vez por intento se puede volver a la jugada anterior. El azar también
+// vuelve atrás, así que repetir el mismo toque da lo mismo: sirve para pensar
+// otra jugada, no para probar suerte.
+night('deshacer','Volver una jugada atrás','Un botón con flecha arriba. Una vez por galería deshaces tu última jugada y pruebas otra.',()=>{
+ S.done=3;S.stone=8;S.coins=8;
+ const g=ORE.create(chapters[3],0);g.index=3;S.active=MINA.snapshot(g);
+});
+let lastBoard=null;
+const mayUndo=g=>mejora('deshacer')&&!lab&&!!g&&!g.L.daily&&!g.L.aimLesson&&!g.L.first&&!g.undone;
+const undoButton=()=>game&&!game.over&&mayUndo(game)?`<button type="button" class="round" id="undo" aria-label="Volver una jugada atrás" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4.5 10H14a5.5 5.5 0 0 1 0 11h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:'';
+function rememberBoard(g){
+ lastBoard=mayUndo(g)?{g,state:JSON.stringify(MINA.snapshot(g)),fuse:S.fuse}:null;
+}
+// Una luciérnaga ya gastada no se devuelve, así que esa jugada se queda.
+function readyUndo(g){
+ const b=Q('#undo');if(b)b.disabled=!(lastBoard?.g===g&&mayUndo(g)&&!g.over);
+}
+function undoMove(){
+ if(busy||sight||dialog.open||!game||game.over||lastBoard?.g!==game||!mayUndo(game))return;
+ const back=MINA.resume(JSON.parse(lastBoard.state));
+ if(!back)return;
+ back.index=game.index;back.undone=true;
+ if(lastBoard.fuse)S.fuse=lastBoard.fuse;
+ lastBoard=null;game=back;saveTurn();loadBoard();
+ hint('Vuelves a la jugada anterior. Prueba otra cosa.');
+ tone(620,.3,.07,0,'triangle',310);
+ if(motion())Q('.tray').animate([{rotate:'-1.6deg',opacity:.5},{rotate:'0deg',opacity:1}],{duration:260,easing:'ease-out'});
 }
 
 // Cada galería deja sus materiales una sola vez. Las visitas posteriores
@@ -5990,7 +6020,7 @@ function header(title,goBack=false){
  const showBook=!goBack&&!lab&&discovered(0);
  return `<header class="bar">${goBack?`<button aria-label="${typeof goBack==='string'?goBack:'Salir del nivel'}" class="round" id="back">${icon('i-back')}</button>`:showBook?bookButton():icon('i-compass','brand')}
  <span>${chapterPreview?(goBack?'Ensayo · '+title:'Ensayo sin guardar'):showBook?'':title}</span>
- ${goBack?'':nightButton()}<button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
+ ${goBack?undoButton():nightButton()}<button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
  <button class="round" aria-label="Sonido" aria-pressed="${enabled}" id="sound">${soundIcon()}</button></header>`;
 }
 // Precargar únicamente el paisaje del paso siguiente mientras se juega.
@@ -6009,6 +6039,7 @@ function show(scene,html){
  clearTimeout(hintTimer);close();document.body.dataset.scene=scene;
  Q('#sky').className='';
  root.innerHTML=html;
+ on('#undo',undoMove);
  on('#nightOpen',nightHome);
  on('#journal',()=>{if(!busy)albumHome()});
  on('#sound',()=>{
@@ -6152,9 +6183,11 @@ async function hit(i,keyboard,aimed=false){
  if(g.L.aimLesson&&i!==12){hint('Toca el cohete del centro.');cue(true);return}
  if(!aimed&&canAim(g,i))return selectRocket(i,keyboard);
  const gift=c?.k==='g'&&armed(g);
+ const kept=lastBoard;rememberBoard(g);
  const frames=gift?groupWithGift(g,i):ORE.tap(g,i);
  if(gift&&frames&&!g.win)delete S.fuse;
  if(!frames){
+  lastBoard=kept;
   hint(c?.k==='n'?'Toca las gemas de debajo.':c?.k==='g'?'Está sola. Toca un grupo de iguales.':g.L.crystal?'Toca un grupo junto a la luna.':g.L.sum?'Esta roca pide '+c.hp+'.'+(g.boost?' Tu pico pone '+g.boost+'.':''):'Golpea la roca tocando un grupo de gemas.');
   tone(175,.1,.047);
   if(motion())tile(i)?.firstElementChild?.animate([{translate:'-3px'},{translate:'3px'},{translate:'0px'}],{duration:175});
@@ -6164,6 +6197,7 @@ async function hit(i,keyboard,aimed=false){
  Q('#board').classList.remove('guided');
  document.querySelectorAll('.cue').forEach(el=>el.classList.remove('cue'));
  const rescued=spendLight(g);
+ if(rescued)lastBoard=null;
  if(!lab&&!g.L.aimLesson)saveTurn();
  await explode(g,frames);
  if(g.L.haul)await landCargo(prev,frames);
@@ -6198,7 +6232,7 @@ async function hit(i,keyboard,aimed=false){
   // El último golpe se ve antes de la ventana y un toque rápido no la cierra.
   if(g.over&&!lab&&!g.L.aimLesson){hint('¡Te has quedado sin jugadas!');tone(206,.3,.055,0,'triangle',152);await sleep(750)}
  }
- busy=false;
+ busy=false;readyUndo(g);
  if(g.over)return lab?labFinish():finishTurn();
  cue((g.L.rocket!=null||g.L.teach!=null)&&g.used===1);
 }
