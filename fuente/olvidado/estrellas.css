@@ -1,0 +1,24 @@
+.starText small{font-size:.94em}
+.starRow{display:flex;justify-content:center;gap:6px}
+.starRow svg{width:clamp(34px,6dvh,48px);height:auto;fill:#232f44;stroke:#7e8ba0;stroke-width:2;stroke-linejoin:round}
+.starRow .won{fill:#ffcf58;stroke:#fff1b8;filter:drop-shadow(0 0 7px #ffb63b80)}
+.starRow .crown{fill:#7fe6ff;stroke:#effcff;margin-left:4px;filter:drop-shadow(0 0 7px #54d3ff90)}
+.starText .icon{width:1.5em;height:1.5em}
+@media(max-height:600px){
+ .starRow svg{width:28px}
+ .starText small{display:none}
+}
+@media(max-height:430px){
+ .starRow{gap:3px;margin-block:-4px}
+ .starRow svg{width:22px}
+ .starRow+.starText{font-size:.86em;line-height:1.1}
+ dialog[open]:has(.starRow){gap:5px;padding-block:9px}
+ dialog:has(.starRow) .repeatText{display:none}
+ dialog:has(.found) .starRow{margin-block:-9px}
+ dialog[open]:has(.starRow):has(.found){gap:4px;padding-block:5px}
+}
+@media(max-height:500px){
+ dialog:has(.found) .starText{display:none}
+ .starRow svg{width:21px}
+}
+.found{flex:none}

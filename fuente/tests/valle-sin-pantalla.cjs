@@ -16,6 +16,8 @@ const code=read('../engine.js').split('// ENGINE END')[0]+'\n'+modules.map(read)
  // Las lecciones de ritmo y las postales se dan por resueltas. Se mide la
  // mina, no la memoria de quien juega. El premio lo entrega el propio juego.
  skipLessons(){
+  // Las luciérnagas de las estrellas salvarían derrotas que aquí se quieren contar.
+  if(typeof nightOff!=='undefined')nightOff.push('estrellas');
   rhythm=(seq,back,reward)=>reward().next();
   mountPhoto=(photo,handlers)=>handlers.change(true).next();
   startOrder=(seq,back,reward)=>reward().next();

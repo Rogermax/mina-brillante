@@ -166,13 +166,14 @@ function finishTurn(){
  const {index:i,used,L}=game;
  if(i===workshop&&S.stars&&S.tier>=2&&!S.north)return findMine(used);
  if(i===workshop&&S.tier===3&&!S.north?.secret)return findVault(used);
+ const stars=earnStars(i,used);
  if(i<S.done){
-  clearTurn();return replay(i,S.records[i],used);
+  clearTurn();replay(i,S.records[i],used);return showStars(stars);
  }
  const [stone,coins]=L.loot;
  S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
  galleryPrize(i,L,stone,coins,used);
- offerPhoto(mailStops.indexOf(S.done));inviteShot();
+ offerPhoto(mailStops.indexOf(S.done));inviteShot();showStars(stars);
 }
 function galleryPrize(i,L,stone,coins,used){
  if(L.eclipse)return eclipseWon();
@@ -220,12 +221,14 @@ function gallery(){
   sheet('Volver a jugar',`${S.grove?`<div class="selection">
    ${mainButton('toMine','Mina',!wood&&!island?'primary':'secondary')}${mainButton('toGrove','Arboleda',wood?'primary':'secondary')}
    ${seals?mainButton('lakeGallery','Lago',island?'primary':'secondary'):''}</div>`:''}
-  <p class="repeatText">${island?'Acero lunar de grado '+seals:(wood?axeName():pickName())+' · Premio recogido'}</p>
+  <p class="repeatText">${!island&&!wood&&mejora('estrellas')?pickName():island?'Acero lunar de grado '+seals:(wood?axeName():pickName())+' · Premio recogido'}</p>
+  ${island||wood?'':starShelf(i)}
   <div class="pager">
    <button id="prev" class="round" aria-label="Anterior" ${i===0?'disabled':''}>${icon('i-back')}</button>
    <b>${i+1} · ${island?lakes[i%lakes.length]:wood?groveAt(i).name:chapters[i].title}</b>
    <button id="next" class="round" aria-label="Siguiente" ${i===last?'disabled':''}>${icon('i-back')}</button>
-  </div>${mainButton('again','Jugar de nuevo')}${mainButton('cancel','Volver','quiet')}`,close);
+  </div>${mainButton('again','Jugar de nuevo')}${!island&&!wood&&mejora('estrellas')&&starMissing(i)>=0?`<div class="pair">${mainButton('lacking','Sin completar','quiet')}${mainButton('cancel','Volver','quiet')}</div>`:mainButton('cancel','Volver','quiet')}`,close);
+  on('#lacking',()=>{i=starMissing(i);choose()});
   on('#lakeGallery',()=>{wood=false;island=true;i=seals-1;choose()});
   on('#again',()=>island?goLake(sealIndex(i+1)):wood?enterWood(i):mine(i));on('#cancel',close);
   on('#toMine',()=>{island=false;wood=false;i=S.done-1;choose()});on('#toGrove',()=>{island=false;wood=true;i=S.grove-1;choose()});

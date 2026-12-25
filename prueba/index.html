@@ -1147,6 +1147,30 @@ body[data-scene=plan] #sky{background:linear-gradient(180deg,#0c1a2ce0,#0b1724ee
 .nightSwitch[aria-checked=true] i{background:#d99d3f;border-color:#ffe2a3}
 .nightSwitch[aria-checked=true] i:after{left:27px;background:#fff8e6}
 .nightOpen{color:#ffe2a3;font-size:21px}
+.starText small{font-size:.94em}
+.starRow{display:flex;justify-content:center;gap:6px}
+.starRow svg{width:clamp(34px,6dvh,48px);height:auto;fill:#232f44;stroke:#7e8ba0;stroke-width:2;stroke-linejoin:round}
+.starRow .won{fill:#ffcf58;stroke:#fff1b8;filter:drop-shadow(0 0 7px #ffb63b80)}
+.starRow .crown{fill:#7fe6ff;stroke:#effcff;margin-left:4px;filter:drop-shadow(0 0 7px #54d3ff90)}
+.starText .icon{width:1.5em;height:1.5em}
+@media(max-height:600px){
+ .starRow svg{width:28px}
+ .starText small{display:none}
+}
+@media(max-height:430px){
+ .starRow{gap:3px;margin-block:-4px}
+ .starRow svg{width:22px}
+ .starRow+.starText{font-size:.86em;line-height:1.1}
+ dialog[open]:has(.starRow){gap:5px;padding-block:9px}
+ dialog:has(.starRow) .repeatText{display:none}
+ dialog:has(.found) .starRow{margin-block:-9px}
+ dialog[open]:has(.starRow):has(.found){gap:4px;padding-block:5px}
+}
+@media(max-height:500px){
+ dialog:has(.found) .starText{display:none}
+ .starRow svg{width:21px}
+}
+.found{flex:none}
 </style>
 </head>
 <body>
@@ -2255,6 +2279,62 @@ function burstGem(gem,k){
  gem.animate([{transform:'scale(1)',filter:'brightness(2)'},{transform:'scale(1.3)',filter:'brightness(2.4)',offset:.3},{transform:'scale(.1)',opacity:0}],{duration:230,fill:'forwards'});
 }
 
+// Estrellas por galería. La marca es de Inés: juega el mismo tablero con las
+// mismas herramientas siguiendo las pistas del juego. Igualarla da tres
+// estrellas y mejorarla, una corona. Al depender de las pistas y no de una
+// tabla, sigue siendo justa si cambian las jugadas o la regla de un tablero.
+night('estrellas','Estrellas y la marca de Inés','Cada galería da hasta tres estrellas. Si juegas mejor que Inés, una corona. Diez estrellas dan una luciérnaga.',()=>{
+ previewNorth();
+ Object.assign(S,{medals:{1:{n:3,u:3},2:{n:2,u:6},3:{n:3,u:4,best:true},4:{n:1,u:9}}});
+ return ()=>{home();gallery()};
+});
+const starStep=10;
+const medalOf=i=>S.medals?.[i]||null;
+const starTotal=()=>Object.values(S.medals||{}).reduce((n,m)=>n+m.n,0);
+const canStar=L=>mejora('estrellas')&&!!L&&!L.first&&!L.eclipse&&!L.expedition;
+function parOf(i){
+ const g=ORE.create(chapters[i],S.tier,S.north?.tools);
+ while(!g.over&&ORE.tap(g,ORE.suggest(g)[0])){}
+ return g.win?g.used:chapters[i].moves;
+}
+const starRow=(n,best=false)=>`<div class="starRow ${best?'crowned':''}" role="img" aria-label="${one(n,'estrella')} de 3${best?' y corona':''}">
+ ${[0,1,2].map(k=>`<svg viewBox="0 0 48 48" class="${k<n?'won':''}" aria-hidden="true"><path d="m24 3 6.4 13.4 14.7 2-10.7 10.2 2.7 14.6L24 36.1l-13.1 7.1 2.7-14.6L2.9 18.4l14.7-2Z"/></svg>`).join('')}
+ ${best?'<svg viewBox="0 0 48 48" class="crown" aria-hidden="true"><path d="M5 13l10 9 9-15 9 15 10-9-4 24H9Z"/><path d="M9 40h30v4H9Z"/></svg>':''}</div>`;
+// Apunta el resultado al ganar. Solo guarda si mejora lo que ya había.
+function earnStars(i,used){
+ if(!canStar(chapters[i]))return null;
+ const par=parOf(i),n=used<=par?3:used<=par+2?2:1,best=used<par,old=medalOf(i),before=starTotal();
+ const m=old||{n:0,u:used};
+ S.medals??={};
+ S.medals[i]={n:Math.max(m.n,n),u:Math.min(m.u,used),...(best||m.best?{best:true}:{})};
+ const total=starTotal(),gift=Math.floor(total/starStep)>Math.floor(before/starStep);
+ if(gift)keepBook().spent-=1;
+ return {par,n,best,used,gift,total};
+}
+// Las filas entran en la ventana de victoria que ya abre cada capítulo.
+function showStars(r){
+ if(!r||!dialog.open)return;
+ const text=r.best?'¡Has ganado a Inés! Ella necesita '+one(r.par,'golpe')+'.':
+  r.n===3?'¡Tan bien como Inés! '+one(r.used,'golpe')+'.':
+  'Tú, '+one(r.used,'golpe')+'. Inés lo hace en '+r.par+'.';
+ Q('#modalName').insertAdjacentHTML('afterend',starRow(r.n,r.best)+`<p class="starText">${text}${r.gift?`<br>${icon('glowBug')} ${r.total} estrellas: ganas una luciérnaga.`:''}</p>`);
+ if(!motion())return;
+ [...dialog.querySelectorAll('.starRow .won,.starRow .crown')].forEach((el,k)=>{
+  el.animate([{scale:0,rotate:'-70deg',opacity:0},{scale:1.35,rotate:'8deg',opacity:1,offset:.7},{scale:1,rotate:'0deg'}],{duration:340,delay:180+k*210,fill:'backwards',easing:'ease-out'});
+  tone(523*2**(k*4/12),.4,.08,.3+k*.21);
+ });
+}
+// En «Volver a jugar»: estrellas de la galería, marca y salto a la que falta.
+function starShelf(i){
+ if(!canStar(chapters[i]))return '';
+ const m=medalOf(i),left=starStep-starTotal()%starStep;
+ return `${starRow(m?.n||0,m?.best)}<p class="starText">${m?'Tu mejor marca: '+m.u+'. ':''}Inés: ${one(parOf(i),'golpe')}.<small><br>${starTotal()} estrellas. ${left===1?'Falta 1':'Faltan '+left} para otra luciérnaga.</small></p>`;
+}
+const starMissing=i=>{
+ for(let k=1;k<=S.done;k++){const j=(i+k)%S.done;if(j!==i&&canStar(chapters[j])&&(medalOf(j)?.n||0)<3)return j}
+ return -1;
+};
+
 // Cada galería deja sus materiales una sola vez. Las visitas posteriores
 // conservan la herramienta actual y permiten comparar el número de golpes.
 const chapters=[
@@ -2423,13 +2503,14 @@ function finishTurn(){
  const {index:i,used,L}=game;
  if(i===workshop&&S.stars&&S.tier>=2&&!S.north)return findMine(used);
  if(i===workshop&&S.tier===3&&!S.north?.secret)return findVault(used);
+ const stars=earnStars(i,used);
  if(i<S.done){
-  clearTurn();return replay(i,S.records[i],used);
+  clearTurn();replay(i,S.records[i],used);return showStars(stars);
  }
  const [stone,coins]=L.loot;
  S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
  galleryPrize(i,L,stone,coins,used);
- offerPhoto(mailStops.indexOf(S.done));inviteShot();
+ offerPhoto(mailStops.indexOf(S.done));inviteShot();showStars(stars);
 }
 function galleryPrize(i,L,stone,coins,used){
  if(L.eclipse)return eclipseWon();
@@ -2477,12 +2558,14 @@ function gallery(){
   sheet('Volver a jugar',`${S.grove?`<div class="selection">
    ${mainButton('toMine','Mina',!wood&&!island?'primary':'secondary')}${mainButton('toGrove','Arboleda',wood?'primary':'secondary')}
    ${seals?mainButton('lakeGallery','Lago',island?'primary':'secondary'):''}</div>`:''}
-  <p class="repeatText">${island?'Acero lunar de grado '+seals:(wood?axeName():pickName())+' · Premio recogido'}</p>
+  <p class="repeatText">${!island&&!wood&&mejora('estrellas')?pickName():island?'Acero lunar de grado '+seals:(wood?axeName():pickName())+' · Premio recogido'}</p>
+  ${island||wood?'':starShelf(i)}
   <div class="pager">
    <button id="prev" class="round" aria-label="Anterior" ${i===0?'disabled':''}>${icon('i-back')}</button>
    <b>${i+1} · ${island?lakes[i%lakes.length]:wood?groveAt(i).name:chapters[i].title}</b>
    <button id="next" class="round" aria-label="Siguiente" ${i===last?'disabled':''}>${icon('i-back')}</button>
-  </div>${mainButton('again','Jugar de nuevo')}${mainButton('cancel','Volver','quiet')}`,close);
+  </div>${mainButton('again','Jugar de nuevo')}${!island&&!wood&&mejora('estrellas')&&starMissing(i)>=0?`<div class="pair">${mainButton('lacking','Sin completar','quiet')}${mainButton('cancel','Volver','quiet')}</div>`:mainButton('cancel','Volver','quiet')}`,close);
+  on('#lacking',()=>{i=starMissing(i);choose()});
   on('#lakeGallery',()=>{wood=false;island=true;i=seals-1;choose()});
   on('#again',()=>island?goLake(sealIndex(i+1)):wood?enterWood(i):mine(i));on('#cancel',close);
   on('#toMine',()=>{island=false;wood=false;i=S.done-1;choose()});on('#toGrove',()=>{island=false;wood=true;i=S.grove-1;choose()});
