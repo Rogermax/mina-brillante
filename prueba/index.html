@@ -525,11 +525,17 @@ body #sky.journey{background:linear-gradient(180deg,#071222bd,#0a142886 43%,#061
 }
 @media(prefers-reduced-motion:reduce){.carriage.travel{animation:none}}
 /* Series largas y seis tablas en los retos de las últimas estaciones. */
-.long .pattern{gap:2px}
 .long .pattern>span{border-radius:16%;font-size:1.25em}
+/* En vertical, la serie larga ocupa dos filas para no encoger las gemas. */
+@media(min-height:641px) and (max-aspect-ratio:6/5){
+ .long .pattern{flex-wrap:wrap}
+ .long .pattern>span{flex:0 0 calc(20% - 3px);font-size:1.65em}
+}
 .boards.many .answers{grid-template-columns:repeat(3,1fr)}
 .many .measure{gap:7px;font-size:1.42em}
 .many .numberBoard{padding-inline:.25em}
+/* Falta el reto en curso. Solo el verde cuenta como hecho. */
+.stops .seen{background:#152034;box-shadow:0 0 12px #eebe72}
 .tale .stops{gap:18px;padding:10px 0}
 .verdict .stops,.stops{min-height:34px}
 @media(max-height:520px) and (min-aspect-ratio:6/5){
@@ -3480,7 +3486,7 @@ const stationTasks=[
   plan:['2..b.','.2...','b..2H','.2...','2b...']},
  {task:{target:21,pick:3,choices:[9,3,8,5,7,11]},tools:5,
   plan:['2....','V....','2..v.','.2...','b22h.']},
- {task:{pattern:[2,0,3,3,1,2,0,null,3],choices:[1,2,3],answer:3},tools:5,
+ {task:{pattern:[2,0,3,3,2,0,null,3,2,0],choices:[2,0,3],answer:3},tools:5,
   plan:['..2v.','.2v.H','2....','b..h2','..b22']}
 ];
 const stopKinds=['task','order','shot'];

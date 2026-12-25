@@ -14,7 +14,7 @@ const stationTasks=[
   plan:['2..b.','.2...','b..2H','.2...','2b...']},
  {task:{target:21,pick:3,choices:[9,3,8,5,7,11]},tools:5,
   plan:['2....','V....','2..v.','.2...','b22h.']},
- {task:{pattern:[2,0,3,3,1,2,0,null,3],choices:[1,2,3],answer:3},tools:5,
+ {task:{pattern:[2,0,3,3,2,0,null,3,2,0],choices:[2,0,3],answer:3},tools:5,
   plan:['..2v.','.2v.H','2....','b..h2','..b22']}
 ];
 const stopKinds=['task','order','shot'];

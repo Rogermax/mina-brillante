@@ -525,16 +525,29 @@ body #sky.journey{background:linear-gradient(180deg,#071222bd,#0a142886 43%,#061
 }
 @media(prefers-reduced-motion:reduce){.carriage.travel{animation:none}}
 /* Series largas y seis tablas en los retos de las últimas estaciones. */
-.long .pattern{gap:2px}
 .long .pattern>span{border-radius:16%;font-size:1.25em}
+/* En vertical, la serie larga ocupa dos filas para no encoger las gemas. */
+@media(min-height:641px) and (max-aspect-ratio:6/5){
+ .long .pattern{flex-wrap:wrap}
+ .long .pattern>span{flex:0 0 calc(20% - 3px);font-size:1.65em}
+}
 .boards.many .answers{grid-template-columns:repeat(3,1fr)}
 .many .measure{gap:7px;font-size:1.42em}
 .many .numberBoard{padding-inline:.25em}
+/* Falta el reto en curso. Solo el verde cuenta como hecho. */
+.stops .seen{background:#152034;box-shadow:0 0 12px #eebe72}
 .tale .stops{gap:18px;padding:10px 0}
 .verdict .stops,.stops{min-height:34px}
 @media(max-height:520px) and (min-aspect-ratio:6/5){
  .boards.many .answers{grid-template-columns:repeat(6,1fr)}
  .long .pattern{max-width:min(78%,100dvh)}
+}
+@media(max-height:640px) and (max-aspect-ratio:6/5){
+ .study:has(.many){gap:5px;padding-block:0}
+ .study:has(.many) .rhythm{height:24px;padding-block:0}
+ .bench.many{gap:9px;padding:7px}
+ .many .measure{padding-block:0;font-size:1.25em}
+ .many .numberBoard{padding-block:.42em;font-size:1.4em}
 }
 body[data-scene=crater] #sky,body[data-scene=portal] #sky,body[data-scene=astronomer] #sky{
  background:radial-gradient(ellipse at 60% 25%,#3b4058,#151d37 55%,#090f20)}
@@ -3235,8 +3248,7 @@ async function checkAnswer(row,el){
    text:forge?'Mira el principio de la serie y prueba otra gema.':'Busca '+(pick===2?'dos':'tres')+' tablas que sumen '+task.target+'.',
    action:'Probar otra vez',go:()=>{
     selected.forEach(b=>{b.classList.remove('chosen','wrong');b.setAttribute('aria-pressed','false')});
-    if(!forge)Q('#one').textContent=Q('#two').textContent='?';
-    selected.length=0;row.locked=false;
+    selected.length=0;paint();row.locked=false;
     hint(forge?'Busca el dibujo que se repite.':'Toca '+few+' que sumen '+task.target+'.');
    }});
   return;
@@ -3492,7 +3504,7 @@ const stationTasks=[
   plan:['2..b.','.2...','b..2H','.2...','2b...']},
  {task:{target:21,pick:3,choices:[9,3,8,5,7,11]},tools:5,
   plan:['2....','V....','2..v.','.2...','b22h.']},
- {task:{pattern:[2,0,3,3,1,2,0,null,3],choices:[1,2,3],answer:3},tools:5,
+ {task:{pattern:[2,0,3,3,2,0,null,3,2,0],choices:[2,0,3],answer:3},tools:5,
   plan:['..2v.','.2v.H','2....','b..h2','..b22']}
 ];
 const stopKinds=['task','order','shot'];

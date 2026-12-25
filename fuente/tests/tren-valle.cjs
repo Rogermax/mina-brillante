@@ -55,17 +55,17 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    if(i===1)await again();
    await tap('#start');
    // Un error no cambia el guardado ni quita los retos ya resueltos.
-   const wrong=[[0,1],[1],[0,1,2],[0],[0,1,2],[0]][i],pre=await save();
+   const wrong=[[0,1],[0],[0,1,3],[0],[0,1,2],[0]][i],pre=await save();
    for(const k of wrong)await option(k);
    await verdict();assert.equal(await save(),pre);
-   const solution=[[1,2],[2],[0,1,3],[2],[0,3,4],[2]][i];
+   const solution=[[1,2],[1],[0,1,2],[2],[0,3,4],[2]][i];
    for(const k of solution)await option(k);
    await verdict();assert.equal(await ev(()=>S.north.stop),1);
    // Salir y volver a abrir sigue en el segundo reto, el pedido de Tomás.
    await p.waitForFunction(()=>!!ordering);await tap('#back');await again();
    assert.equal(await ev(()=>S.north.stop),1);await tap('#start');await photo('p'+i+'t');
    const tools=await ev(()=>ordering.r.seq);assert.equal(tools.length,[3,3,4,4,5,5][i]);
-   await tap('[data-tool="'+tools[0]+'"]');assert.equal(await ev(()=>ordering.r.step),0);
+   await p.locator('[data-tool="'+tools[0]+'"]').tap({force:true});assert.equal(await ev(()=>ordering.r.step),0);
    await tap('#orderAction');
    for(const k of tools)await tap('[data-tool="'+k+'"]');
    await verdict();assert.equal(await ev(()=>S.north.stop),2);
