@@ -95,6 +95,16 @@
  <path d="M81 0 84 9 95 5 88 15 98 18 87 20 90 31 81 24 74 31 76 21 65 17 75 13 71 4 78 9Z" fill="#ffb434"/>
  <circle cx="81" cy="17" r="6" fill="#ffffbf"/>
 </symbol>
+<symbol id="lantern" viewBox="0 0 100 100">
+ <path d="M31 27C31 2 69 2 69 27" fill="none" stroke="#3a1a1c" stroke-width="9" stroke-linecap="round"/>
+ <path d="M31 27C31 2 69 2 69 27" fill="none" stroke="#e7b45c" stroke-width="4" stroke-linecap="round"/>
+ <path d="M37 20H63L73 34H27Z" fill="#d8322f" stroke="#3a1a1c" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M30 34H70L76 76H24Z" fill="#ffc93f" stroke="#3a1a1c" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M50 41C60 53 63 59 58 67Q50 75 42 67C37 59 45 54 50 41Z" fill="#fff6c9" stroke="#f0801f" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M37 35L33 75M63 35L67 75" stroke="#a81f25" stroke-width="5"/>
+ <path d="M20 76H80L84 93H16Z" fill="#d8322f" stroke="#3a1a1c" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M25 81H75M41 25H58" stroke="#ff8a78" stroke-width="3" stroke-linecap="round"/>
+</symbol>
 <symbol id="tooth" viewBox="0 0 100 100">
  <path d="M7 78 Q23 28 91 9 L80 48 59 80Z" fill="url(#chisel)" stroke="#382227" stroke-width="5" stroke-linejoin="round"/>
  <path d="M13 72Q34 30 88 12L72 32Q39 42 13 72Z" fill="url(#iceBlade)"/>

@@ -5,7 +5,7 @@
 const orderPreviews=['encargo','encargo3','encargo4'];
 const ORDER=(()=>{
  const tools=[
-  {name:'Pico',the:'El pico',note:330},
+  {name:'Farol',the:'El farol',note:330},
   {name:'Hacha',the:'El hacha',note:440},
   {name:'Sierra',the:'La sierra',note:587}
  ];
@@ -40,7 +40,8 @@ const ORDER=(()=>{
  }
  return {tools,create,hide,look,place,random};
 })();
-const orderArt=k=>k===2?icon('tooth','sawTool'):tool(1,k===1);
+// Tres siluetas y colores distintos. El pico y el hacha juntos se confundían.
+const orderArt=k=>k===1?tool(1,true):icon(k?'tooth':'lantern','sawTool');
 // Tomás se presenta en el aserradero. Hasta su clase no reparte encargos.
 const knowsTomas=()=>orderPreviews.includes(chapterPreview)||!!S.north?.tools.wood;
 let ordering=null;
