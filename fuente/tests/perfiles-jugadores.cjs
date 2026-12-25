@@ -134,8 +134,13 @@ async function campaign(profile,{route='directa',rescue=false,limit=6,seed=0,set
    await act('Ejercicio superado',async()=>{
     if(forge)await press(task.choices.indexOf(task.answer));
     else{
-     const k=task.choices.findIndex((n,x)=>task.choices.some((m,y)=>x!==y&&n+m===task.target));
-     await press(k);await press(task.choices.findIndex((m,y)=>y!==k&&task.choices[k]+m===task.target));
+     const c=task.choices,n=c.length;
+     let set=[];
+     for(let m=1;m<1<<n;m++){
+      const s=[...c.keys()].filter(k=>m>>k&1);
+      if(s.length===(task.pick||2)&&s.reduce((t,k)=>t+c[k],0)===task.target)set=s;
+     }
+     for(const k of set)await press(k);
     }
     await settle(v);
    });continue;

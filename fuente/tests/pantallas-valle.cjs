@@ -116,7 +116,10 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
     for(const j of [route.first,route.end-1]){
      S.done=j;mine(j);test('trip'+j);game.over=game.win=true;finishTurn();test('ride'+j);close();
     }
-    home();test('arrived'+i);stationClass();test('class'+i);course=null;
+    for(let n=0;n<3;n++){
+     S.north.stop=n;home();test('arrived'+i+n);stationClass();test('class'+i+n);course=ordering=shooting=null;
+    }
+    delete S.north.stop;
     S.north.diamonds++;S.north.receipt=true;home();test('ticket'+i);
    }
    S.tier=3;home();test('diamond');mine(workshop);test('last');

@@ -70,47 +70,49 @@ function nextExercise(){
  drawExercise(task,forge,'Clase de '+l.name,n.round,l.puzzles.length);
 }
 function drawExercise(task,forge,heading,round,total,delivery=false){
+ const pick=task.pick||2,few=pick===2?'dos números':'tres números';
  const row=course={task,forge,selected:[],locked:false,delivery};
  const options=task.choices.map((k,i)=>`<button class="answer" data-answer="${i}" aria-label="${forge?ORE.gems[k]:'Tabla de '+k}">
   ${forge?icon('cielo-g'+k):beamNumber(k)}</button>`).join('');
  const puzzle=forge?`<div class="pattern" role="group" aria-label="Serie de gemas">${task.pattern.map(k=>k===null?'<span class="unknown" aria-label="Hueco">?</span>':`<span aria-label="${ORE.gems[k]}">${icon('cielo-g'+k)}</span>`).join('')}</div>`:
-  `<div class="measure" aria-label="Suma"><span id="one">?</span> + <span id="two">?</span> = <strong>${task.target}</strong></div>`;
+  `<div class="measure" aria-label="Suma">${Array.from({length:pick},()=>'<span class="addend">?</span>').join(' + ')} = <strong>${task.target}</strong></div>`;
  resize.disconnect();
  show(forge?'forge':'forest',`${header(heading,true)}
  <div class="study">
  <div class="rhythm" aria-label="Aciertos">${Array.from({length:total},(_,i)=>`<i class="${i<round?'ok':''}"></i>`).join('')}</div>
- <h1>${forge?'¿Qué gema falta?':'Elige dos tablas'}</h1>
- <div class="bench ${forge?'runes':'boards'}">${puzzle}<div class="answers">${options}</div></div>
+ <h1>${forge?'¿Qué gema falta?':pick===2?'Elige dos tablas':'Elige tres tablas'}</h1>
+ <div class="bench ${forge?'runes'+(task.pattern.length>6?' long':''):'boards'+(task.choices.length>4?' many':'')}">${puzzle}<div class="answers">${options}</div></div>
  <div id="hint"></div></div>`);
- on('#back',exitCourse);hint(forge?'Busca el dibujo que se repite.':'Toca dos números que sumen '+task.target+'.');
+ on('#back',exitCourse);hint(forge?'Busca el dibujo que se repite.':'Toca '+few+' que sumen '+task.target+'.');
  for(const el of root.querySelectorAll('.answer'))el.onclick=()=>{if(course===row&&!row.locked)checkAnswer(row,el)};
 }
 async function checkAnswer(row,el){
  const {task,forge,selected}=row;
  const n=S.north,l=lessons[n.job];
  const value=task.choices[+el.dataset.answer];
+ const pick=task.pick||2,few=pick===2?'dos números':'tres números',numbers=()=>selected.map(b=>task.choices[+b.dataset.answer]);
+ const paint=()=>{const n=numbers();root.querySelectorAll('.addend').forEach((s,i)=>s.textContent=n[i]??'?')};
  if(selected.includes(el)){
-  selected.pop();el.classList.remove('chosen');Q('#one').textContent='?';el.setAttribute('aria-pressed','false');
-  hint('Toca dos números que sumen '+task.target+'.');return;
+  selected.splice(selected.indexOf(el),1);el.classList.remove('chosen');paint();el.setAttribute('aria-pressed','false');
+  hint('Toca '+few+' que sumen '+task.target+'.');return;
  }
  selected.push(el);el.classList.add('chosen');el.setAttribute('aria-pressed','true');
  if(!forge){
-  Q(selected.length===1?'#one':'#two').textContent=value;
-  if(selected.length===1){tone(440);hint('Elige la segunda tabla.');return}
+  paint();
+  if(selected.length<pick){tone(440);hint(selected.length===1?'Elige la segunda tabla.':'Elige la tercera tabla.');return}
  }
  row.locked=true;
- const sum=forge?0:task.choices[+selected[0].dataset.answer]+value;
+ const sum=forge?0:numbers().reduce((a,b)=>a+b,0);
  if(forge?value!==task.answer:sum!==task.target){
   tone(155,.27,.055,0,'triangle',115);
   selected.forEach(b=>b.classList.add('wrong'));
   hint(forge?'Mira el principio y prueba otra gema.':'Suman '+sum+'. Busca la suma '+task.target+'.');
   await sleep(1450);
   selected.forEach(b=>{b.classList.remove('chosen','wrong');b.setAttribute('aria-pressed','false')});
-  if(!forge)Q('#one').textContent=Q('#two').textContent='?';
-  selected.length=0;row.locked=false;return;
+  selected.length=0;paint();row.locked=false;return;
  }
  if(forge)Q('.unknown').innerHTML=icon('cielo-g'+value);
- if(row.delivery)return stampTicket();
+ if(row.delivery)return taskStop(selected);
  Q('.rhythm').children[n.round].classList.add('ok');
  const done=++n.round===l.puzzles.length;
  if(done)n.tools[n.job]=true;

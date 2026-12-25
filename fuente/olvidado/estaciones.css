@@ -1,0 +1,12 @@
+/* Series largas y seis tablas en los retos de las últimas estaciones. */
+.long .pattern{gap:2px}
+.long .pattern>span{border-radius:16%;font-size:1.25em}
+.boards.many .answers{grid-template-columns:repeat(3,1fr)}
+.many .measure{gap:7px;font-size:1.42em}
+.many .numberBoard{padding-inline:.25em}
+.tale .stops{gap:18px;padding:10px 0}
+.verdict .stops,.stops{min-height:34px}
+@media(max-height:520px) and (min-aspect-ratio:6/5){
+ .boards.many .answers{grid-template-columns:repeat(6,1fr)}
+ .long .pattern{max-width:min(78%,100dvh)}
+}

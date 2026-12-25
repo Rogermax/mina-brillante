@@ -31,7 +31,7 @@ function shootingPlan(){
  return late>=0&&late<latePlans.length?lateShots+late:turn;
 }
 function rangeBoard(number){
- const late=latePlans[number-lateShots];
+ const late=stationTasks[number-stationShots]?.plan||latePlans[number-lateShots];
  const id=number<shotPlans.length?number:2+(number-2)%(shotPlans.length-2);
  const spin=late?0:Math.floor(Math.max(0,number-2)/(shotPlans.length-2))%8;
  const layout=(late||shotPlans[id]).join('').split('');
@@ -73,8 +73,10 @@ function inviteShot(){
 }
 let shooting=null;
 function startShot(number){
- if(busy||game||shooting||number<0||S.fuse)return;
- S.range=number;writeSave();
+ // El tiro de una estación da su diamante, no la bomba, y no deja otro a medias.
+ const station=number>=stationShots;
+ if(busy||game||shooting||number<0||S.fuse&&!station)return;
+ if(!station){S.range=number;writeSave()}
  const g=rangeBoard(number);
  shooting={g,number};
  resize.disconnect();
@@ -95,6 +97,10 @@ function startShot(number){
    <section class="under"><div id="hint"></div>${mainButton('shotAction','Pista','secondary')}</section>
   </div>`);
  on('#back',exitShot);
+ for(const rock of root.querySelectorAll('.targetRock'))rock.onclick=()=>{
+  if(busy||shooting?.g!==g||shooting.finished)return;
+  tone(262,.14);hint('Las rocas no se encienden. Toca un cohete o una bomba.');
+ };
  for(const btn of root.querySelectorAll('.launcherBox'))btn.onclick=()=>tryShot(+btn.dataset.tile);
  on('#shotAction',showShotHint);
  fit();resize.observe(Q('.grid-space'));

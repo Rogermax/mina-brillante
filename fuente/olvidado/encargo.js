@@ -103,7 +103,11 @@ async function giveTool(k){
  const row=ordering;
  if(!row||row.r.won)return;
  const r=row.r;
- if(!r.hidden){hint('Primero oculta el pedido.');return}
+ if(!r.hidden){
+  tone(262,.14);hint('Primero oculta el pedido.');
+  Q('#orderAction').animate?.([{scale:1},{scale:1.06},{scale:1}],{duration:motion()?360:1});
+  return;
+ }
  const now=performance.now();
  if(row.last?.k===k&&now-row.last.at<450)return;
  const result=ORDER.place(r,k);

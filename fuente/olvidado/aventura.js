@@ -28,6 +28,7 @@ let S=null,lastSave=null,volatile=false;
 // Enlaces para revisar un momento concreto sin leer ni modificar el
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
+ if(stationPreviews.includes(chapterPreview)){previewNorth();return previewStation()}
  if(shotPreviews.includes(chapterPreview))return previewShot();
  if([...photoPreviews,...orderPreviews].includes(chapterPreview))return previewHelp();
  if(albumPreviews.includes(chapterPreview))return previewPage();

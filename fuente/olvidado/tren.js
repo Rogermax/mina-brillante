@@ -1,19 +1,13 @@
 // El aserradero carga madera por cada victoria. Una estación se cobra una
-// sola vez, después de resolver el encargo de su andén.
+// sola vez, después de resolver los retos de su andén (estaciones.js).
 const firstRail=chapters.length;
 const routes=[
- {name:'Estación de Cobre',art:'cobre',jobs:'rhg',
-  task:{target:9,choices:[6,5,4,8]}},
- {name:'El viaducto',art:'cobre',jobs:'hrgh',
-  task:{pattern:[2,3,2,2,null,2],choices:[1,3,0],answer:3}},
- {name:'La gruta de cristal',art:'jardin',jobs:'rghrg',
-  task:{target:15,choices:[6,10,7,9]}},
- {name:'El invernadero',art:'jardin',jobs:'hgrhg',
-  task:{pattern:[1,0,2,1,0,null],choices:[2,0,3],answer:2}},
- {name:'El faro del sur',art:'aurora',jobs:'rghgrh',
-  task:{target:21,choices:[12,13,9,7]}},
- {name:'La cúpula polar',art:'aurora',jobs:'grhrghr',
-  task:{pattern:[3,2,0,null,2,0],choices:[1,2,3],answer:3}}
+ {name:'Estación de Cobre',art:'cobre',jobs:'rhg'},
+ {name:'El viaducto',art:'cobre',jobs:'hrgh'},
+ {name:'La gruta de cristal',art:'jardin',jobs:'rghrg'},
+ {name:'El invernadero',art:'jardin',jobs:'hgrhg'},
+ {name:'El faro del sur',art:'aurora',jobs:'rghgrh'},
+ {name:'La cúpula polar',art:'aurora',jobs:'grhrghr'}
 ];
 const topography={
  r:[
@@ -49,7 +43,9 @@ const topography={
  ]
 };
 const pluralGem=['rubíes','zafiros','esmeraldas','topacios','amatistas'];
-function expressStage(station,type,k,seed,moves,target,colors){
+// Con un color de golpe triple, el grupo más grande deja de ser siempre el mejor.
+const redHot=rune=>({rune,title:'Roca de '+ORE.gems[rune].toLowerCase(),tip:'Con '+pluralGem[rune]+' golpeas el triple.'});
+function expressStage(station,type,k,seed,moves,target,colors,rune){
  const pool=topography[type],map=pool[k%pool.length];
  const base={rail:true,station,seed,moves,colors,map,loot:[0,0]};
  if(type==='g'){
@@ -60,19 +56,20 @@ function expressStage(station,type,k,seed,moves,target,colors){
  if(type==='h')return {...base,haul:map.join('').split('o').length-1,
   title:'Baja el hierro',tip:'Toca grupos al lado o debajo del hierro.'};
  return {...base,forge:true,title:'Rompe las rocas',hp:target,
-  tip:'Junta seis gemas y usa la bomba.'};
+  tip:'Junta seis gemas y usa la bomba.',...(rune!=null?redHot(rune):{})};
 }
 function railKit(n){
  return {forge:true,wood:true,tip:n>=2,carriage:n>=4};
 }
-// Semilla, jugadas, objetivo y colores en el orden del viaje.
+// Semilla, jugadas, objetivo, colores y, en seis rocas, el color del golpe
+// triple, en el orden del viaje.
 const settings=[
  [30133,10,11,3],[37390,8,0,4],[44006,9,18,3],
- [51036,8,0,4],[59770,10,10,3],[65009,9,21,3],[72073,9,0,4],
- [83812,10,13,4],[86028,9,22,3],[93010,10,0,4],[100072,10,13,3],[107199,9,15,4],
+ [51036,8,0,4],[59874,10,14,3,2],[65009,9,21,3],[72073,9,0,4],
+ [83812,10,13,4],[86028,9,22,3],[93010,10,0,4],[100102,10,22,3,0],[107199,9,15,4],
  [114010,10,0,4],[121021,9,17,4],[129029,10,13,4],[135000,11,0,4],[142026,9,16,4],
- [149182,11,15,3],[156003,10,17,4],[163018,12,0,4],[170002,10,16,4],[177195,11,13,3],[184000,13,0,4],
- [191020,10,14,5],[199586,11,15,3],[205004,13,0,4],[212964,11,12,3],[219055,10,13,5],[226012,14,0,4],[233784,11,12,3],
+ [149183,11,21,3,1],[156003,10,17,4],[163018,12,0,4],[170002,10,16,4],[177335,11,22,3,2],[184000,13,0,4],
+ [191020,10,14,5],[199712,11,21,3,0],[205004,13,0,4],[212964,11,12,3],[219055,10,13,5],[226012,14,0,4],[233798,11,17,3,2],
 ];
 const progressByType={r:0,h:0,g:0};
 for(const [station,route] of routes.entries()){
@@ -122,8 +119,8 @@ function railHome(more){
  }
  const route=routes[i],stop=S.done===route.end;
  if(stop)return story({...more,kind:stationArt(i),kicker:'El tren ha llegado',title:route.name,
-  words:'Queda un reto para cobrar el diamante de esta estación.',
-  extra:diamondCount(),action:'Resolver el reto',start:stationClass});
+  words:stopsDone()?stopText():'Tres retos guardan el diamante de esta estación.',
+  extra:stopMeter(),action:stopsDone()?'Siguiente reto':'Empezar los retos',start:stationClass});
  story({...more,kind:stationArt(i),kicker:'Estación '+(i+1)+' de '+routes.length,
   title:i===0&&S.done===firstRail?'El tren del valle':'En marcha',
   words:S.done===firstRail?'Gana tres galerías. En la estación te espera un diamante.':
@@ -138,22 +135,6 @@ function sendFreight(i){
  ${final?'':mainButton('valley','Volver al valle','quiet')}`,home);
  tone(655,.38,.061,0,'sine',712);tone(494,.31,.043,.15,'sine',523);
  on('#continue',()=>final?home():mine(S.done));on('#valley',home);
-}
-function stationClass(){
- const route=routes[S.north.diamonds||0];
- if(!route||S.done!==route.end)return;
- drawExercise(route.task,!!route.task.pattern,'Reto de la estación',0,1,true);
-}
-async function stampTicket(){
- const n=S.north,i=n.diamonds||0;
- if(!routes[i]||routes[i].end!==S.done)return;
- n.diamonds=i+1;n.receipt=true;
- Object.assign(n.tools,railKit(n.diamonds));writeSave();
- const jewel=Q('.rhythm');
- jewel.innerHTML=icon('prism');hint('¡Diamante conseguido!');
- sparks(jewel,['#93f5ff','#bde3fd','#fff4ba'],20,1.14);
- chord([392,494,587,784,988]);await sleep(1590);
- course=null;home();
 }
 async function makeDiamond(){
  if(S.tier===3||S.north.diamonds!==routes.length)return;

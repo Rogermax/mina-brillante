@@ -5,9 +5,10 @@ const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
 const fs=require('node:fs'),path=require('node:path');
 const {MINA,ORE,lakeStage,routeGame,chapters,railKit}=require('./motor-lago.cjs');
-const source=fs.readFileSync(path.resolve(__dirname,'../olvidado/tiro.js'),'utf8');
-const {rangeBoard,shotDays,lateShots,latePlans,shootingPlan,state,giftHint,groupWithGift}=new Function('ORE','MINA',source+
- '\nlet S={};return {state:s=>{S=s},rangeBoard,shotDays,lateShots,latePlans,shootingPlan,giftHint,groupWithGift}')(ORE,MINA);
+const read=name=>fs.readFileSync(path.resolve(__dirname,'../olvidado/'+name),'utf8');
+const source=read('estaciones.js')+'\n'+read('tiro.js');
+const {rangeBoard,shotDays,lateShots,latePlans,stationShots,stationTasks,shootingPlan,state,giftHint,groupWithGift}=new Function('ORE','MINA',source+
+ '\nlet S={};return {state:s=>{S=s},rangeBoard,shotDays,lateShots,latePlans,stationShots,stationTasks,shootingPlan,giftHint,groupWithGift}')(ORE,MINA);
 
 const drawing=n=>rangeBoard(n).cells.map(c=>!c?'.':c.k==='r'?'2':c.p).join();
 // Un reto a medias guarda solo su número. Estos tableros son los de la 4.3.0
@@ -19,9 +20,11 @@ assert.deepEqual(offered,[0,1,2,3,4,5,6,7,lateShots,lateShots+1,lateShots+2,11])
 state({done:67,lake:{step:1,built:4}});
 assert.equal(shootingPlan(),14);
 const picked=require('./candidatos-ines.cjs');
+assert.equal(new Set(stationTasks.map(t=>t.plan.join())).size,6);
+for(const {plan} of stationTasks)assert(picked.some(c=>c.plan.join()===plan.join()&&!picked.picks.includes(c.id)),'Plano de estación sin validar');
 assert.deepEqual(latePlans,picked.picks.map(id=>picked.find(c=>c.id===id).plan));
 
-for(const n of [...Array(50).keys(),...latePlans.map((_,i)=>lateShots+i)]){
+for(const n of [...Array(50).keys(),...latePlans.map((_,i)=>lateShots+i),...stationTasks.map((_,i)=>stationShots+i)]){
  const g=rangeBoard(n),wins=[];
  for(const [i,c] of g.cells.entries()){
   if(c?.k!=='p')continue;
@@ -55,4 +58,4 @@ for(let built=0;built<4000;built+=2){
  const serial=built*4+1;
  play(routeGame(lakeStage(serial),Math.max(0,built-4)),'Encargo '+(serial+1));
 }
-console.log('OK · 53 planos con solución única, '+shotDays.length+' galerías y 2.000 encargos con la bomba de Inés.');
+console.log('OK · 59 planos con solución única, '+shotDays.length+' galerías y 2.000 encargos con la bomba de Inés.');
