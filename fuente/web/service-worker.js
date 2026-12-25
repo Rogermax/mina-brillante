@@ -55,8 +55,8 @@ self.addEventListener('fetch',event=>{
    await cache.put(key,copy);
   }
  }).catch(()=>{}));
- event.respondWith(fresh.catch(async()=>{
-  const cache=await caches.open(CACHE);
-  return await cache.match(key)||Response.error();
- }));
+ // Con cobertura pero sin respuesta se abre la copia guardada a los 4 segundos.
+ const saved=async()=>(await caches.open(CACHE)).match(key);
+ const late=new Promise(resolve=>setTimeout(resolve,4000)).then(saved);
+ event.respondWith(Promise.race([fresh,late]).catch(saved).then(page=>page||fresh).catch(()=>Response.error()));
 });
