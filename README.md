@@ -2,7 +2,7 @@
 
 [**Jugar a El valle olvidado**](https://rogermax.github.io/mina-brillante/) · [Abrir la mina clásica](https://rogermax.github.io/mina-brillante/mina.html)
 
-Puzle de gemas en español, sin anuncios y sin prisas. En la web 4.3.1 la aventura empieza con un pico de madera y una mina abandonada. Los retos de lógica y memoria dan jugadas y poderes.
+Puzle de gemas en español, sin anuncios y sin prisas. En la web 4.4.0 la aventura empieza con un pico de madera y una mina abandonada. Los retos de lógica y memoria dan jugadas y poderes.
 
 Si ya jugabas en `/prueba/`, continúa en el mismo navegador y dispositivo. Ambas direcciones comparten la partida del valle. Si jugabas a la campaña anterior, el botón **Mina clásica** de la portada recupera tus niveles. Desde **Menú → El valle olvidado** puedes volver. Las dos aventuras conservan su propio progreso.
 
@@ -54,15 +54,17 @@ En el séptimo viaje vuelve el faro. Cada tres viajes habrá una señal distinta
 
 [Reparar el casco](https://rogermax.github.io/mina-brillante/prueba/?probar=astillero) · [Girar los espejos](https://rogermax.github.io/mina-brillante/prueba/?probar=senales) · [Probar la bomba](https://rogermax.github.io/mina-brillante/prueba/?probar=bomba) · [Encender la estrella de la Aurora](https://rogermax.github.io/mina-brillante/prueba/?probar=goleta) · [Abrir el sello](https://rogermax.github.io/mina-brillante/prueba/?probar=estela). Ensayos sin guardar.
 
-**Gana jugadas.** Si te quedas sin jugadas, puedes recordar una secuencia o reconstruir una postal con dos toques por intercambio. Los retos se alternan y puedes cambiar de uno a otro. Sin reloj y con pistas gratuitas. Cada dificultad desbloquea la siguiente. Puedes volver a una más fácil. Se conserva cada intercambio al cerrar o cambiar de reto. Hay un premio por intento de galería.
+**Gana jugadas.** Si te quedas sin jugadas, puedes recordar una secuencia o reconstruir una postal con dos toques por intercambio. Tras la clase de Tomás en el aserradero también puedes prepararle un pedido. Los retos se alternan y puedes cambiar de uno a otro. Sin reloj y con pistas gratuitas. Cada dificultad desbloquea la siguiente. Puedes volver a una más fácil. Se conserva cada intercambio al cerrar o cambiar de reto. Hay un premio por intento de galería.
 
-| Dificultad | Fragua | Postal | Jugadas |
-|---|---:|---|---:|
-| Fácil | 2 golpes | [Martín pescador · 4 piezas](https://rogermax.github.io/mina-brillante/prueba/?probar=postal) | +2 |
-| Media | 3 golpes | [El zorro · 9 piezas](https://rogermax.github.io/mina-brillante/prueba/?probar=postal9) | +4 |
-| Difícil | 5 golpes | [La garza · 16 piezas](https://rogermax.github.io/mina-brillante/prueba/?probar=postal16) | +6 |
+| Dificultad | Fragua | Postal | Tomás | Jugadas |
+|---|---:|---|---|---:|
+| Fácil | 2 golpes | [Martín pescador · 4 piezas](https://rogermax.github.io/mina-brillante/prueba/?probar=postal) | [2 herramientas](https://rogermax.github.io/mina-brillante/prueba/?probar=encargo) | +2 |
+| Media | 3 golpes | [El zorro · 9 piezas](https://rogermax.github.io/mina-brillante/prueba/?probar=postal9) | [3 herramientas](https://rogermax.github.io/mina-brillante/prueba/?probar=encargo3) | +4 |
+| Difícil | 5 golpes | [La garza · 16 piezas](https://rogermax.github.io/mina-brillante/prueba/?probar=postal16) | [4 herramientas](https://rogermax.github.io/mina-brillante/prueba/?probar=encargo4) | +6 |
 
-Estos tres enlaces permiten ensayar con una roca pendiente en la cuarta galería, sin guardar.
+Estos seis enlaces permiten ensayar con una roca pendiente en la cuarta galería, sin guardar.
+
+**El encargo de Tomás.** Tomás enseña las herramientas que necesita. Ocúltalas cuando quieras y dáselas en el mismo orden. «Volver a mirar» es gratis y conserva los aciertos. Si te equivocas, el pedido vuelve a verse y empiezas por la primera. Al cerrar se conserva el mismo pedido. `node fuente/tests/encargo.cjs` comprueba el reto completo.
 
 El avance del valle se guarda en este navegador, separado de la mina clásica. Se puede cerrar en mitad de una galería y volver por el mismo enlace.
 
@@ -123,11 +125,11 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 ## Construir y publicar la web
 
 ```bash
-python3 fuente/web/build_web.py 4.3.1    # usar una nueva versión en la siguiente publicación
+python3 fuente/web/build_web.py 4.4.0    # usar una nueva versión en la siguiente publicación
 git status --short
 # Revisa los cambios y añade las fuentes modificadas junto con la web generada.
 git add index.html valle.html mina.html sw.js manifest.webmanifest icon-192.png icon-512.png .nojekyll
-git commit -m "Mina Brillante 4.3.1" && git push origin main
+git commit -m "Mina Brillante 4.4.0" && git push origin main
 ```
 
 `build_web.py` compila la aventura en `index.html` con las fuentes de `fuente/olvidado/`. También ejecuta `fuente/build.py` para la clásica (`mina.html`) y su valle original (`valle.html`). Genera `sw.js` con los paisajes de ambas aventuras. Requiere Python 3 con Pillow (`pip install pillow`).

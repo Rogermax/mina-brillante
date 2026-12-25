@@ -1,4 +1,4 @@
-// Prueba local con el mismo prefijo que Pages. VERSION_ANTERIOR puede apuntar a las webs 2.6, 3.7, 3.8, 3.9, 4.0, 4.1, 4.2, 4.2.1 o 4.3.0 exportadas.
+// Prueba local con el mismo prefijo que Pages. VERSION_ANTERIOR puede apuntar a las webs 2.6, 3.7, 3.8, 3.9, 4.0, 4.1, 4.2, 4.2.1, 4.3.0 o 4.3.1 exportadas.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
@@ -40,16 +40,16 @@ const server=http.createServer((req,res)=>{
    const state=await p.evaluate(async()=>{
     for(let i=0;i<80;i++){
      const keys=await caches.keys(),reg=await navigator.serviceWorker.getRegistration();
-     if(keys.includes('mina-4.3.1')&&!keys.some(k=>['mina-2.6','mina-3.7','mina-3.8','mina-3.9','mina-4.0','mina-4.1','mina-4.2','mina-4.2.1','mina-4.3.0'].includes(k))&&
+     if(keys.includes('mina-4.4.0')&&!keys.some(k=>['mina-2.6','mina-3.7','mina-3.8','mina-3.9','mina-4.0','mina-4.1','mina-4.2','mina-4.2.1','mina-4.3.0','mina-4.3.1'].includes(k))&&
        reg.active?.state==='activated'&&reg.active===navigator.serviceWorker.controller){
-      const cache=await caches.open('mina-4.3.1'),html=await cache.match('index.html');
-      if(await cache.match('mina.html')&&await cache.match('fuente/olvidado/arte/abandono.webp')&&await cache.match('fuente/tren/arte/cobre.webp')&&await cache.match('valle.html')&&(await html?.text())?.includes('window.MINA_WEB="4.3.1"'))return 'ready';
+      const cache=await caches.open('mina-4.4.0'),html=await cache.match('index.html');
+      if(await cache.match('mina.html')&&await cache.match('fuente/olvidado/arte/abandono.webp')&&await cache.match('fuente/tren/arte/cobre.webp')&&await cache.match('valle.html')&&(await html?.text())?.includes('window.MINA_WEB="4.4.0"'))return 'ready';
      }
      await new Promise(resolve=>setTimeout(resolve,65));
     }
     return (await caches.keys()).join(',');
    });
-   assert.equal(state,'ready','La caché de 4.3.1 debe contener la campaña y sus paisajes');
+   assert.equal(state,'ready','La caché de 4.4.0 debe contener la campaña y sus paisajes');
   };
   const verify=(state,oldAllowed=false)=>{
    for(const [key,v] of Object.entries(fixture)){
@@ -61,7 +61,7 @@ const server=http.createServer((req,res)=>{
    }
   };
   const checkApp=async()=>{
-   await p.waitForFunction(()=>window.MINA_WEB==='4.3.1');
+   await p.waitForFunction(()=>window.MINA_WEB==='4.4.0');
    assert.match(await p.locator('#playCurrent').innerText(),/Jugar el nivel 41/);
    assert.equal(await p.locator('.node.cur').getAttribute('data-l'),'41');
    const current=await p.evaluate(()=>window.__ev('S'));
@@ -73,7 +73,7 @@ const server=http.createServer((req,res)=>{
    tree:['guante1','vida1','oro1'],inv:{guante:2,pico:4,iman:3},bo:{dyn:7,bomb:2,star:5},
    name:'Partida local de prueba',sound:false,pets:{topo:true},pet:'topo',lives:6};
   const version=await p.evaluate(()=>window.MINA_WEB);
-  if(serving===app||version==='4.3.0'){
+  if(serving===app||version.startsWith('4.3')){
    await p.waitForSelector('#start');
    assert.equal(await p.locator('#classic').count(),0);
    await p.goto(root+'mina.html');
@@ -112,7 +112,7 @@ const server=http.createServer((req,res)=>{
    await click('[data-rail=close]');await click('#homeMenu');await click('#goValley');await p.waitForSelector('#railNav');
    assert.equal(await p.evaluate(()=>localStorage.getItem(KEY)),before.valley);
    assert.deepEqual(errors,[]);
-   console.log('OK · Actualización de '+version+' a 4.3.1 con cortes de conexión, cielo, tren y nivel 41.');
+   console.log('OK · Actualización de '+version+' a 4.4.0 con cortes de conexión, cielo, tren y nivel 41.');
    return;
   }
   let interrupted,deep,unplayed;
@@ -159,14 +159,14 @@ const server=http.createServer((req,res)=>{
    assert.equal(interrupted.pending.game.board.L.bossHp,31);
   }
   if(serving!==app){
-   assert(['2.6','3.9','4.0','4.1','4.2','4.2.1','4.3.0'].includes(version));
+   assert(['2.6','3.9','4.0','4.1','4.2','4.2.1','4.3.0','4.3.1'].includes(version));
    await p.evaluate(state=>window.__ev('load('+JSON.stringify(state)+');save()'),fixture);
    serving=app;
    console.log('La versión '+version+' ha creado la partida y su caché.');
   }else await p.evaluate(state=>window.__ev('load('+JSON.stringify(state)+');save()'),fixture);
   // Desde la 4.3 la clásica vive en mina.html y la portada es el valle.
-  if(version==='4.3.0')await p.goto(root);else await p.reload();
-  if(version!=='4.3.1'){
+  if(version.startsWith('4.3'))await p.goto(root);else await p.reload();
+  if(version!=='4.4.0'){
    await p.waitForSelector('#classic');
    assert.equal(p.url(),root);
    const legacy=await old();
