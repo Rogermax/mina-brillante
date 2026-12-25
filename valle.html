@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.MINA_WEB="4.3.0";if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){if(reg.active&&!reg.installing&&!(await caches.match("index.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();}).catch(function(){});}</script>
+<script>window.MINA_WEB="4.3.1";if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){if(reg.active&&!reg.installing&&!(await caches.match("index.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();}).catch(function(){});}</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -2833,9 +2833,10 @@ const ic=(id,clazz='')=>`<svg class="icon ${clazz}" aria-hidden="true" viewBox="
 const action=(act,label,cls='primary',v='',attr='')=>`<button class="${cls}" data-do="${act}" data-v="${v}" ${attr}>${label}</button>`;
 const amount=(n,plus=false)=>`<span class="amount">${ic('s-r3')}${plus?'+':''}${n}<span class="sr"> materiales</span></span>`;
 const frame=(scene,details)=>`<div class="visual">${scene}</div><section class="story">${details}</section>`;
-let s=V.create(),storeOK=true,playing;
+let s=V.create(),storeOK=true,lastSave=null,playing;
 try{
- const kept=JSON.parse(Journey.storage().getItem(KEY));
+ lastSave=Journey.storage().getItem(KEY);
+ const kept=JSON.parse(lastSave);
  s=V.restore(kept);
  loadRounds(s,kept?.rounds);
  if(rounds.has(kept?.playing))playing=kept.playing;
@@ -2843,7 +2844,15 @@ try{
 let page='valle',skyView=false,selected=playing??V.next(s),compare=false,lastBuild=-1,bare=false;
 const done=i=>s.built.includes(i),won=i=>s.won.includes(i),dug=i=>s.dug.includes(i);
 const countRelics=()=>V.finds.filter(f=>dug(f.spot)).length;
-const save=()=>{try{Journey.storage().setItem(KEY,JSON.stringify({...s,rounds:packRounds(),playing:rounds.has(selected)?selected:null}));storeOK=true}catch(e){storeOK=false}};
+// Una pestaña antigua vuelve a leer la partida antes de poder escribir.
+const outdated=()=>Journey.storage().getItem(KEY)!==lastSave;
+const save=()=>{
+ try{
+  if(outdated()){location.reload();return}
+  const value=JSON.stringify({...s,rounds:packRounds(),playing:rounds.has(selected)?selected:null});
+  Journey.storage().setItem(KEY,value);lastSave=value;storeOK=true;
+ }catch(e){storeOK=false}
+};
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let noteTimer,ctx;
 function note(msg){
@@ -3231,6 +3240,9 @@ document.addEventListener('click',async e=>{
 function refreshTrain(){
  if(page==='valle'&&!$('#dialog').open)draw();
 }
+document.addEventListener('visibilitychange',()=>{
+ try{if(!document.hidden&&outdated())location.reload()}catch(e){}
+});
 window.addEventListener('pageshow',e=>{if(e.persisted)refreshTrain()});
 window.addEventListener('storage',e=>{if(e.key===campaignKey)refreshTrain()});
 $('#dialog').addEventListener('close',()=>{if(!$('#dialog').open)sum=null});

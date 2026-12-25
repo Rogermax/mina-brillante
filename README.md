@@ -2,7 +2,7 @@
 
 [**Jugar a El valle olvidado**](https://rogermax.github.io/mina-brillante/) · [Abrir la mina clásica](https://rogermax.github.io/mina-brillante/mina.html)
 
-Puzle de gemas en español, sin anuncios y sin prisas. En la web 4.3.0 la aventura empieza con un pico de madera y una mina abandonada. Los retos de lógica y memoria dan jugadas y poderes.
+Puzle de gemas en español, sin anuncios y sin prisas. En la web 4.3.1 la aventura empieza con un pico de madera y una mina abandonada. Los retos de lógica y memoria dan jugadas y poderes.
 
 Si ya jugabas en `/prueba/`, continúa en el mismo navegador y dispositivo. Ambas direcciones comparten la partida del valle. Si jugabas a la campaña anterior, el botón **Mina clásica** de la portada recupera tus niveles. Desde **Menú → El valle olvidado** puedes volver. Las dos aventuras conservan su propio progreso.
 
@@ -123,11 +123,11 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 ## Construir y publicar la web
 
 ```bash
-python3 fuente/web/build_web.py 4.3.0    # usar una nueva versión en la siguiente publicación
+python3 fuente/web/build_web.py 4.3.1    # usar una nueva versión en la siguiente publicación
 git status --short
 # Revisa los cambios y añade las fuentes modificadas junto con la web generada.
 git add index.html valle.html mina.html sw.js manifest.webmanifest icon-192.png icon-512.png .nojekyll
-git commit -m "Mina Brillante 4.3.0" && git push origin main
+git commit -m "Mina Brillante 4.3.1" && git push origin main
 ```
 
 `build_web.py` compila la aventura en `index.html` con las fuentes de `fuente/olvidado/`. También ejecuta `fuente/build.py` para la clásica (`mina.html`) y su valle original (`valle.html`). Genera `sw.js` con los paisajes de ambas aventuras. Requiere Python 3 con Pillow (`pip install pillow`).
@@ -139,6 +139,8 @@ Tras el push, Pages tarda 1-2 minutos. Los jugadores reciben la versión nueva a
 Para probar en local, ejecuta `python3 -m http.server 8000 --bind 127.0.0.1` en la raíz. Abre http://127.0.0.1:8000/ para la aventura, http://127.0.0.1:8000/mina.html para la clásica o http://127.0.0.1:8000/valle.html para su valle. En la consola de la campaña, `window.__ev(code)` sirve para las pruebas.
 
 `node fuente/tests/publicacion.cjs` comprueba la actualización y el guardado clásico. Con `VERSION_ANTERIOR` apuntando a una copia anterior de la web también prueba el cambio de portada. `node fuente/tests/prueba-publicacion.cjs` comprueba las dos rutas del valle, el guardado compartido y el uso sin conexión. Ambas pruebas usan Chrome y Playwright en perfiles temporales.
+
+`VERSION_ANTERIOR=/ruta/a/web-4.3.0 node fuente/tests/actualizacion-valle.cjs` juega la campaña del valle con la web anterior, publica la nueva en la misma dirección y continúa las partidas guardadas.
 
 `node fuente/tests/cierre-movil.cjs` prueba cierres, dos pestañas y cortes de red. `node fuente/tests/cierre-campana.cjs` cierra el valle en cada guardado de la campaña. Los resultados están en [cierre-movil.md](fuente/tests/cierre-movil.md). Una pestaña con una partida antigua vuelve a leer el guardado antes de escribir. Si la red no contesta en 4 segundos se abre la copia descargada.
 
