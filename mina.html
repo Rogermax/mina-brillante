@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.MINA_HOME="index.html";window.MINA_WEB="4.3.0";try{var K="mina-brillante-v1";if(new URLSearchParams(location.search).get("ensayo")!=="1"&&!localStorage.getItem(K)&&window.Android&&Android.legacySave){var v=Android.legacySave();if(v)localStorage.setItem(K,v)}}catch(e){}if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){if(reg.active&&!reg.installing&&!(await caches.match("index.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();}).catch(function(){});}</script>
+<script>window.MINA_HOME="index.html";window.MINA_WEB="4.3.1";try{var K="mina-brillante-v1";if(new URLSearchParams(location.search).get("ensayo")!=="1"&&!localStorage.getItem(K)&&window.Android&&Android.legacySave){var v=Android.legacySave();if(v)localStorage.setItem(K,v)}}catch(e){}if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){if(reg.active&&!reg.installing&&!(await caches.match("index.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();}).catch(function(){});}</script>
 
 <meta name="claude:search" content="Juego de puzles de gemas en una mina: se tocan grupos de gemas del mismo color para hacerlas estallar, crear cohetes, bombas y estrellas, romper rocas y bajar pepitas de oro en un número limitado de movimientos. Sin anuncios: las vidas, los movimientos extra y los potenciadores se ganan con ejercicios mentales cortos de memoria, velocidad, cálculo, lenguaje y atención. Estilo oscuro de mina con gemas brillantes, mapa de niveles, expediciones mentales y un taller para crear niveles calibrados. Parecido a los juegos de combinar tres o de explotar bloques.">
 <style>@font-face {
@@ -8269,10 +8269,10 @@ let MAXL=5;const REGEN=30*60e3,KEY=Journey.gameKey;
 
 
 /* ---------- state ---------- */
-let S;
+let S,lastSave=null;
 const fresh=()=>({lvl:1,stars:{},coins:150,lives:5,lifeT:0,bo:{dyn:0,bomb:0,star:0},streak:0,stats:{},ex:{},exDay:'',exDone:0,chest:'',sound:true,size:1,seen:false,custom:null,pe:0,peTotal:0,talents:[],inv:{guante:0,pico:0,iman:0},name:'',bestStreak:0,records:{},lamps:[],trips:0});
 const talents=()=>Talents.levels(S.talents);
-function load(data){let d=data&&data.stars?data:null;if(!d)try{const raw=Journey.storage().getItem(KEY);if(raw)d=JSON.parse(raw)}catch(e){}
+function load(data){let d=data&&data.stars?data:null;try{lastSave=Journey.storage().getItem(KEY);if(!d&&lastSave)d=JSON.parse(lastSave)}catch(e){}
  S=Object.assign(fresh(),d||{});S.bo=Object.assign({dyn:0,bomb:0,star:0},S.bo);
  for(const k of GKEYS)S.ex[k]=Object.assign({d:1,plays:0,ok:0,hist:[]},S.ex[k]);
  if(!d||d.pe===undefined){S.peTotal=Object.values(S.stars).reduce((a,b)=>a+b,0)+2*GKEYS.reduce((a,k)=>a+S.ex[k].ok,0);S.pe=S.peTotal}
@@ -8492,9 +8492,20 @@ function stateForDisk(){
  const {L,...level}=cur;
  return {...S,pending:{v:1,depth:DEP(),level,game:MINA.snapshot(G)}};
 }
+// Dos pestañas comparten la partida. Solo escribe la que conoce el último
+// guardado. La otra vuelve a leerlo y nunca borra niveles ya ganados.
+function outdated(){return Journey.storage().getItem(KEY)!==lastSave}
 function save(){
  if(sample||cur?.settling)return;
- try{Journey.storage().setItem(KEY,JSON.stringify(stateForDisk()))}catch(e){}
+ try{
+  if(outdated()){if(!document.hidden)location.reload();return}
+  const value=JSON.stringify(stateForDisk());
+  Journey.storage().setItem(KEY,value);lastSave=value;
+ }catch(e){}
+}
+function returnToTab(){
+ if(document.hidden)return save();
+ try{if(!sample&&outdated())location.reload()}catch(e){}
 }
 function recoverCampaign(){
  const pending=S.pending;
@@ -9509,7 +9520,7 @@ function start(data){load(sample?sampleState():Journey.preview?null:data);applyM
    if(location.protocol!=='file:')history.replaceState(null,'',Journey.link('mina.html'));
   }
  }
- setInterval(hud,1000);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+ setInterval(hud,1000);document.addEventListener('visibilitychange',returnToTab);
  if(!sample&&!Journey.preview)window.claude?.hot?.snapshot?.(stateForDisk)}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 window.__ev=s=>eval(s);

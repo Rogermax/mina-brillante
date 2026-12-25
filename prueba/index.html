@@ -1698,7 +1698,7 @@ const ORE=(()=>{
   // La pista marca un grupo entero. Usar la misma casilla de origen en
   // todo el grupo evita cambiar el lugar de la bomba o el orden de caída
   // por haber tocado un extremo en vez del otro.
-  if((G.L.rail||G.L.haul||G.L.forge||G.L.crystal||G.L.eclipse)&&G.cells[i]?.k==='g'){
+  if((G.L.guard||G.L.rail||G.L.haul||G.L.forge||G.L.crystal||G.L.eclipse)&&G.cells[i]?.k==='g'){
    const part=MINA.group(G,i);
    i=!G.used&&part.includes(G.L.teach)?G.L.teach:Math.min(...part);
   }
@@ -2037,6 +2037,12 @@ function writeSave(){
   if(lastSave!==localStorage.getItem(storeName)){location.reload();return}
   const value=JSON.stringify(S);localStorage.setItem(storeName,value);lastSave=value;
  }catch{volatile=true;live('No se puede guardar en este navegador.')}
+}
+// Al volver a una pestaña antigua se muestra la partida más reciente antes
+// de empezar un reto que no se podría guardar.
+function refreshSave(){
+ if(lab||chapterPreview||volatile||document.hidden)return;
+ try{if(lastSave!==localStorage.getItem(storeName))location.reload()}catch{}
 }
 function preferences(){S.sound=enabled;S.large=large;writeSave()}
 function saveTurn(){S.active=MINA.snapshot(game);writeSave()}
@@ -2724,7 +2730,7 @@ const shipments=[
   layout:['22112','01122','21010','11022','20211']},
  {title:'Las dos vías',seed:2501,moves:7,colors:3,
   map:['.o...','...o.','..2..','.....','.....']},
- {title:'El cargadero',seed:6854,moves:9,colors:4,
+ {title:'El cargadero',seed:6869,moves:9,colors:4,
   map:['....o.','.o....','..22..','..22..','......','......']},
  {title:'El último envío',seed:1870,moves:10,colors:4,
   map:['.o....','...o..','..1..o','.1..1.','......','......']}
@@ -4548,20 +4554,31 @@ const shotPlans=[
  ['.....','b..B2','2..22','v.2h.','.....'],
  ['.....','..b22','...b.','....2','.2v2H']
 ];
+// Planos nuevos con numeración propia. Añadirlos a shotPlans cambiaría el
+// reparto de giros y el tablero de quien tenga un reto a medias.
+const latePlans=[
+ ['.....','...2.','2H..b','...2.','...v.'],
+ ['22...','b..H2','22...','.....','v...h'],
+ ['.H2.v','....2','...2.','.h.v2','..2.b']
+];
+const lateShots=100000;
 const shotDays=[14,17,20,26,32,38,44,50,54,58,62,65];
-const shotPreviews=['punteria','polvora','cadena'];
+const shotPreviews=['punteria','polvora','cadena','mecha','enfrente','relevos'];
 const ammo={v:'dynV',h:'dynH',b:'bomb'};
 function shootingPlan(){
  if(S.lake){
   const n=S.lake;
   return n.step===1&&n.built%2===0?shotDays.length+n.built/2:-1;
  }
- return shotDays.indexOf(S.done);
+ // Tras los ocho diseños base llegan los nuevos en vez de tres repetidos.
+ const turn=shotDays.indexOf(S.done),late=turn-shotPlans.length;
+ return late>=0&&late<latePlans.length?lateShots+late:turn;
 }
 function rangeBoard(number){
+ const late=latePlans[number-lateShots];
  const id=number<shotPlans.length?number:2+(number-2)%(shotPlans.length-2);
- const spin=Math.floor(Math.max(0,number-2)/(shotPlans.length-2))%8;
- const layout=shotPlans[id].join('').split('');
+ const spin=late?0:Math.floor(Math.max(0,number-2)/(shotPlans.length-2))%8;
+ const layout=(late||shotPlans[id]).join('').split('');
  const board=Array(25);
  for(let i=0;i<25;i++){
   let x=i%5,y=Math.floor(i/5),s=layout[i];
@@ -4586,10 +4603,10 @@ function rangeBoard(number){
 function previewShot(){
  previewNorth();
  const i=shotPreviews.indexOf(chapterPreview);
- S.done=[20,26,32][i];S.grove=groves.length+northWoods.length;
+ S.done=[20,26,32][i]??32;S.grove=groves.length+northWoods.length;
  const diamonds=routes.findIndex(r=>S.done>=r.first&&S.done<r.end);
  Object.assign(S.north,{wheel:true,saw:true,sluice:true,running:true,departed:true,diamonds,tools:railKit(diamonds)});
- S.range=[0,1,7][i];
+ S.range=[0,1,7][i]??lateShots+i-3;
 }
 function inviteShot(){
  if(S.fuse||shootingPlan()<0||!Q('#continue')||Q('#found,#inviteHide'))return;
@@ -5136,6 +5153,8 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)re
  // Evitar que el navegador cierre también el diálogo que se abre al volver.
  e.preventDefault();
  if(shooting)exitShot();else if(hiding)exitHide();else if(mosaic)exitPhoto();else if(Q('.collection,.framed'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+document.addEventListener('visibilitychange',refreshSave);
+window.addEventListener('pageshow',e=>{if(e.persisted)refreshSave()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 if(lab)practice(0);else boot();

@@ -86,6 +86,12 @@ function writeSave(){
   const value=JSON.stringify(S);localStorage.setItem(storeName,value);lastSave=value;
  }catch{volatile=true;live('No se puede guardar en este navegador.')}
 }
+// Al volver a una pestaña antigua se muestra la partida más reciente antes
+// de empezar un reto que no se podría guardar.
+function refreshSave(){
+ if(lab||chapterPreview||volatile||document.hidden)return;
+ try{if(lastSave!==localStorage.getItem(storeName))location.reload()}catch{}
+}
 function preferences(){S.sound=enabled;S.large=large;writeSave()}
 function saveTurn(){S.active=MINA.snapshot(game);writeSave()}
 function clearTurn(){game=null;S.active=null;writeSave()}
