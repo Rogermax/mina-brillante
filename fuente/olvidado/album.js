@@ -94,28 +94,30 @@ function startPage(id,next){
    delete b.open;delete b.advance;
    const fresh=collectPhoto(id);
    writeSave();
-   return {message:fresh?'¡Has ganado una luciérnaga!':'¡Muy bien!',next:()=>displayPhoto(id,fresh,next)};
+   if(!fresh)return {message:'Has vuelto a montarla.',action:'Volver al álbum',next:albumHome,
+    other:'Montar otra vez',alt:()=>startPage(id)};
+   return {message:'Ganas una luciérnaga. Si te quedas sin jugadas en un nivel nuevo, te dará dos más.',
+    action:next?'Seguir jugando':'Ver el álbum',next:next||albumHome};
   }
  });
 }
-function displayPhoto(id,fresh=false,next){
- const back=next?home:albumHome;
- const info=fresh?'Si te quedas sin jugadas en un nivel nuevo, te dará dos más.':'Puedes volver a montarla sin gastar tu reserva.';
+function displayPhoto(id){
+ const info='Puedes volver a montarla sin gastar tu reserva.';
  resize.disconnect();
- show('postcard',`${header('Mi álbum',next?'Volver al valle':'Volver al álbum')}
+ show('postcard',`${header('Mi álbum','Volver al álbum')}
  <div class="play level jigsaw framed">
   <section class="info"><h1>${views[id]}</h1>
-   <div class="held">${fresh?'¡Una luciérnaga!':habitats[id]}</div></section>
+   <div class="held">${habitats[id]}</div></section>
   <div class="grid-space"><div class="tray">
-   ${picture(id,'whole')}${fresh?icon('glowBug','litBug'):''}
+   ${picture(id,'whole')}
   </div></div>
   <section class="under">
    <p>${info}</p>
-   ${mainButton('continue',next?'Seguir jugando':fresh?'Ver el álbum':'Montar otra vez')}
+   ${mainButton('continue','Montar otra vez')}
   </section>
  </div>`);
- on('#back',back);
- on('#continue',next||(fresh?albumHome:()=>startPage(id)));
+ on('#back',albumHome);
+ on('#continue',()=>startPage(id));
  fit();resize.observe(Q('.grid-space'));live(info);
 }
 function previewPage(){

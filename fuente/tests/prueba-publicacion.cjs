@@ -36,7 +36,7 @@ const server=http.createServer((req,res)=>{
    const installed=await p.evaluate(async version=>{
     for(let i=0;i<220;i++){
      const keys=await caches.keys(),matches=keys.filter(k=>k.startsWith('mb-olvidado-'));
-     if(matches.length===1&&(!version||matches[0]===version)&&keys.includes('mina-4.4.0')&&
+     if(matches.length===1&&(!version||matches[0]===version)&&keys.includes('mina-4.5.0')&&
       navigator.serviceWorker.controller?.scriptURL.endsWith('/prueba/sw.js')&&
       (await(await caches.open(matches[0])).keys()).length>1)return true;
      await new Promise(resolve=>setTimeout(resolve,100));
@@ -45,7 +45,7 @@ const server=http.createServer((req,res)=>{
    },version);
    assert(installed,'El worker de la prueba debe tener sus archivos antes de desconectar');
   };
-  await p.goto(root);await p.waitForFunction(()=>window.MINA_WEB==='4.4.0'&&navigator.serviceWorker.controller);
+  await p.goto(root);await p.waitForFunction(()=>window.MINA_WEB==='4.5.0'&&navigator.serviceWorker.controller);
   await ev(()=>window.__ev('load('+JSON.stringify({lvl:41,stars:{1:3,2:2,40:3},name:'Prueba',coins:617,seen:true,sound:false})+');save()'));
   await p.reload();await p.waitForFunction(()=>window.__ev('S.lvl')===41);
   await p.goto(url);await findCache(null);
@@ -96,7 +96,7 @@ const server=http.createServer((req,res)=>{
   await p.waitForFunction(()=>!mosaic.locked&&fixedPieces(mosaic.photo)>2);
   await p.goto(url+'?probar=album');await tap('[data-postal="2"]');await p.waitForSelector('.whole');
   await p.goto(home+'?probar=punteria');await tap('[data-tile="12"]');
-  await p.waitForFunction(()=>!busy&&S.fuse);await tap('#shotAction');await tap('[data-tile="0"]');
+  await tap('.verdict~#continue');await tap('[data-tile="0"]');
   await p.waitForFunction(()=>!busy&&game.cells[0].p==='bomb'&&!S.fuse);
   await p.goto(url+'?probar=escondite8');await tap('#cover');
   assert.equal(await ev(()=>document.querySelectorAll('.den.covered').length),8);
@@ -112,9 +112,9 @@ const server=http.createServer((req,res)=>{
   assert.equal(await ev(()=>S.done),1);assert.equal(await pilot(),changed);
   await tap('#classic');await p.waitForURL(root);
   assert.equal(await playSave(),old);
-  assert.equal(await ev(()=>window.MINA_WEB),'4.4.0');
+  assert.equal(await ev(()=>window.MINA_WEB),'4.5.0');
   assert.deepEqual(await ev(()=>window.__ev('[S.lvl,S.coins]')),[41,617]);assert.equal(await pilot(),changed);
   assert.deepEqual(err,[]);
-  console.log('OK ·',wk?'WebKit':'Chrome','·',publicUrl?'Pages':'servidor local','· 4.4.0, picos, oficios, tren, cráter, refugio, faro, goleta, postales, álbum, escondite y tiro con dos cachés. Sin red, nivel 41 y galería 1 intactos.',count,'archivos del valle.');
+  console.log('OK ·',wk?'WebKit':'Chrome','·',publicUrl?'Pages':'servidor local','· 4.5.0, picos, oficios, tren, cráter, refugio, faro, goleta, postales, álbum, escondite y tiro con dos cachés. Sin red, nivel 41 y galería 1 intactos.',count,'archivos del valle.');
  }finally{await b.close();server.close()}
 })().catch(err=>{server.close();console.error(err);process.exitCode=1});

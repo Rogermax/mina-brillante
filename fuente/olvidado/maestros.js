@@ -104,10 +104,16 @@ async function checkAnswer(row,el){
   tone(155,.27,.055,0,'triangle',115);
   selected.forEach(b=>b.classList.add('wrong'));
   hint(forge?'Mira el principio y prueba otra gema.':'Suman '+sum+'. Busca la suma '+task.target+'.');
-  await sleep(1450);
-  selected.forEach(b=>{b.classList.remove('chosen','wrong');b.setAttribute('aria-pressed','false')});
-  if(!forge)Q('#one').textContent=Q('#two').textContent='?';
-  selected.length=0;row.locked=false;return;
+  await sleep(900);
+  outcome({title:forge?'Esa no encaja':'Suman '+sum,
+   text:forge?'Mira el principio de la serie y prueba otra gema.':'Busca dos tablas que sumen '+task.target+'.',
+   action:'Probar otra vez',go:()=>{
+    selected.forEach(b=>{b.classList.remove('chosen','wrong');b.setAttribute('aria-pressed','false')});
+    if(!forge)Q('#one').textContent=Q('#two').textContent='?';
+    selected.length=0;row.locked=false;
+    hint(forge?'Busca el dibujo que se repite.':'Toca dos números que sumen '+task.target+'.');
+   }});
+  return;
  }
  if(forge)Q('.unknown').innerHTML=icon('cielo-g'+value);
  if(row.delivery)return stampTicket();
@@ -118,9 +124,11 @@ async function checkAnswer(row,el){
  for(const button of selected)sparks(button,['#ffdb79','#fff8c4','#9cd8ae'],15,.9);
  hint(done?'¡'+l.title+' conseguido!':forge?'¡Encaja en la serie!':'¡Exacto! Suman '+sum+'.');
  chord(done?[349,440,523,659,880]:[440,554,659]);
- await sleep(done?1700:1100);
- course=null;
- if(done)home();else nextExercise();
+ await sleep(done?900:1100);
+ if(!done){course=null;return nextExercise()}
+ outcome({won:true,title:'¡'+l.title+' conseguido!',art:forge?tool(2):tool(2,true),
+  text:forge?'Con seis gemas o más crearás una bomba.':'Con un solo golpe sacarás varios troncos.',
+  action:'Volver al aserradero',go:()=>{course=null;home()}});
 }
 function installPart(name,selector,cls,message){
  const n=S.north;

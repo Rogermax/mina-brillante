@@ -47,7 +47,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
   await photo('06-clase');await tap('#start');
   await p.waitForFunction(()=>lesson.phase==='repeat');await photo('07-memoria');
   for(const k of await ev(()=>lesson.seq))await tap('[data-note="'+k+'"]');
-  await p.waitForFunction(()=>!lesson);
+  await tap('.verdict~#continue');
   await photo('08-hacha');await tap('#start');
   for(let i=0;i<6;i++){
    assert.equal(await ev(()=>forest.index),i);
@@ -65,10 +65,10 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
   for(let k=0;k<4;k++){
    await tap('[data-card="'+deck.indexOf(k)+'"]');
    await tap('[data-card="'+deck.lastIndexOf(k)+'"]');
-   await p.waitForFunction(()=>!pairs?.locked);
+   if(k<3)await p.waitForFunction(()=>!pairs?.locked);
    if(k===1)await photo('15-parejas');
   }
-  await tap('#start');await photo('16-coraza');await complete(true);
+  await tap('.verdict~#continue');await tap('#start');await photo('16-coraza');await complete(true);
   await photo('17-cupula');await tap('#start');await ready();await photo('18-fin');
   await tap('#start');assert(await ev(()=>Q('#hint').textContent.includes('hierro')));await complete(true);
   assert.deepEqual(await ev(()=>[S.done,S.grove,S.tier,S.bridge,S.stars,S.coins,S.stone,S.wood]),[9,6,2,true,true,0,0,0]);

@@ -129,7 +129,7 @@ const wk=!!process.env.WEBKIT;
     assert(aligned,'La vía no puede quedar partida entre dos filas');
     await snap('via-'+id);
    }
-   await act('build');
+   if(await ev('!!$("#trackBuild")'))await tap('#trackBuild');else await act('build');
    assert.equal(await ev('S.tren.built'),id+1);
    if(id%4===3)await snap('llegada-'+id);
    await act('work','.rwRight');

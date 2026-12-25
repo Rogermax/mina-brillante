@@ -58,7 +58,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
     }else if(type==='a'){
      await photo('carta'+serial);
      const next=async()=>{
-      await tap('#tipStar');await tap('.skyDot.litTip');await ready();
+      await tap('#tipStar');await tap('.skyDot.litTip');await ready();if(await ev(()=>!!Q('.verdict')))await tap('.verdict~#continue');
      };
      await next();await next();await tap('#undoStar');await tap('#back');await again();await tap('#start');
      assert.equal(await ev(()=>chartGame.line.length),2);
@@ -114,7 +114,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
     };
     await spend();await tap('#practice');await p.waitForFunction(()=>lesson?.phase==='repeat');
     for(const k of await ev(()=>lesson.seq))await tap('[data-note="'+k+'"]');
-    await p.waitForFunction(()=>!lesson&&game.moves===2&&game.helped);
+    await tap('.verdict~#continue');await p.waitForFunction(()=>!lesson&&game.moves===2&&game.helped);
     await spend();await tap('#retry');
     assert.equal(await ev(()=>JSON.stringify(game.L)),level);
     assert.deepEqual(await ev(()=>[S.lake.step,game.used]),[0,0]);

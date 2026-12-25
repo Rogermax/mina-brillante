@@ -19,7 +19,7 @@ function beyond(more){
 function suggestIron(){
  if(!S.defeat){S.defeat=true;writeSave()}
  const leave=()=>{clearTurn();home()};
- sheet('La coraza resiste',`<p>Tu pico de piedra se queda corto. Inés puede enseñarte a forjar hierro.</p>
+ sheet('¡Sin jugadas!',`<p>La coraza resiste. Tu pico de piedra se queda corto. Inés puede enseñarte a forjar hierro.</p>
   ${mainButton('goSmith','Visitar a Inés')}
   ${mainButton('againNow',game.helped?'Reintentar':'Ganar jugadas','secondary')}
   ${mainButton('leave','Volver al valle','quiet')}`,leave);
@@ -101,7 +101,10 @@ async function flip(row,i){
   if(won){
    const el=Q('.mould .tool');
    if(motion())el.animate([{scale:1},{scale:1.55},{scale:1.16}],{duration:900,fill:'forwards'});
-   await sleep(1670);pairs=null;home();return;
+   await sleep(1000);
+   outcome({won:true,title:'¡Pico de hierro!',art:tool(2),text:'Golpea tres veces más fuerte que el de piedra.',
+    action:'Volver al valle',go:()=>{pairs=null;home()}});
+   return;
   }
   await sleep(380);
  }

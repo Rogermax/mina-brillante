@@ -82,7 +82,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    }
    await tap('#practice');assert.deepEqual(await order(),played);
    await solve();await photo('resuelta'+d);
-   if(!d)await p.waitForFunction(()=>!mosaic); // La animación final precede a la vuelta.
+   if(!d)await tap('.verdict~#continue'); // La animación final precede a la ventana.
    else await again(); // Recarga durante el premio.
    assert.deepEqual(await ev(()=>[game.moves,game.over,game.helped,S.prints]),[2+d*2,false,true,d+1]);
    assert.equal(await board(),before);

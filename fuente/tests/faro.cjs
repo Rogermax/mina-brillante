@@ -39,7 +39,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
      assert(await ev(()=>busy&&Q('.litTower')&&!dialog.open));
      if(i===2)await photo('05-luz');
     }
-    await ready();
+    await ready();if(j===i)await tap('.verdict~#continue');
     if(i===1&&!j){
      const partial=await current();
      await tap('#back');await again();await tap('#start');assert.deepEqual(await current(),partial);
@@ -52,7 +52,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
   await tap('#start');await photo('07-practica');
   await tileAt(12);await photo('08-eje');await tap('#back');
   assert(await ev(()=>game.used===0&&!sight));await tap('#back');assert.equal(await save(),before);
-  await tap('#start');await tileAt(12);await tap('#rowShot');await ready();
+  await tap('#start');await tileAt(12);await tap('#rowShot');await tap('.verdict~#continue');
   assert.deepEqual(await ev(()=>[game.used,game.goal.r,game.cells[12].p]),[0,4,'dynH']);
   assert.equal(await save(),before);
   await tileAt(12);await tileAt(2);await ready();await photo('09-victoria');

@@ -169,7 +169,8 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    S.lake.step=4;home();test('mooring');
    S.lake={...newLake(),built:11,step:4};lakePrize();test('finalCard');close();
    albumHome();test('album8');displayPhoto(0);test('card');
-   displayPhoto(2,true);test('bug');delete S.album;
+   outcome({won:true,title:'¡Postal completa!',art:picture(2),text:'Ganas una luciérnaga. Si te quedas sin jugadas en un nivel nuevo, te dará dos más.',action:'Seguir jugando',go(){}});test('bug');
+   outcome({title:'Esa no era',text:'El hacha no iba ahora. Mira el pedido y empieza otra vez.',action:'Mirar el pedido',go(){},other:'Volver a los retos'});test('miss');close();delete S.album;
    S.lake=S.moon=S.north=null;
    for(const count of [4,6,8]){
     S.done=count===8?67:count===6?52:18;S.lake=count===8?{...newLake(),built:12}:null;
@@ -187,7 +188,6 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    S.lake=null;delete S.album;
    for(const n of [0,1,7,lateShots,lateShots+1,lateShots+2]){
     startShot(n);test('shot'+n);showShotHint();test('shotHint'+n);
-    Q('#shotAction').className='primary';Q('#shotAction').textContent='Volver a probar';
     Q('#rangeGoal').textContent='¡Bomba de Inés!';test('shotWin'+n);
     shooting=null;delete S.range;
    }

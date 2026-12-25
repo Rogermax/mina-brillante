@@ -214,6 +214,8 @@ async function hit(i,keyboard,aimed=false){
   else if(loss>(g.strength??ORE.power(g.tier))&&(g.L.bonus||g.L.largeGroup))hint('¡Golpe doble! '+(g.L.largeGroup?'Busca otro grupo de 4.':'Busca otra roca cercana.'));
   else hint(guide());
   await sleep(motion()?215:90);
+  // El último golpe se ve antes de la ventana y un toque rápido no la cierra.
+  if(g.over&&!lab&&!g.L.aimLesson){hint('¡Te has quedado sin jugadas!');tone(206,.3,.055,0,'triangle',152);await sleep(750)}
  }
  busy=false;
  if(g.over)return lab?labFinish():finishTurn();

@@ -1,0 +1,15 @@
+.verdict{display:grid;place-items:center;width:100%;background:radial-gradient(ellipse at center,#ffbd544d,transparent 71%)}
+.verdict.lost{background:radial-gradient(ellipse at center,#ff8b5c33,transparent 71%)}
+.verdict .tool,.verdict>.icon,.verdict .print{width:min(130px,17dvh);height:auto;aspect-ratio:1}
+.verdict .print{display:block;border-radius:14px;border:2px solid #ebc582}
+.verdictMark{display:grid;place-items:center;width:min(84px,13dvh);aspect-ratio:1;border-radius:50%;font-size:min(50px,8dvh);line-height:1;
+ background:#105a48;border:3px solid #b3fad5;color:#fff}
+.lost .verdictMark{background:#8a4320;border-color:#ffd0a3}
+.verdictMark .icon{width:58%;height:58%}
+dialog:has(.verdict) button:disabled{opacity:.6}
+@media(prefers-reduced-motion:no-preference){
+ .verdict>*{animation:verdictIn .45s cubic-bezier(.2,.9,.4,1.35)}
+ @keyframes verdictIn{from{transform:scale(.4);opacity:0}}
+}
+/* En un móvil tumbado no cabe la explicación. El título ya dice qué ha pasado. */
+@media(max-height:420px){.shortfall{display:none}}

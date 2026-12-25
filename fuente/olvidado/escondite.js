@@ -58,7 +58,7 @@ function startHide(next){
  on('#back',exitHide);
  on('#cover',()=>{
   if(!hiding||hiding.locked)return;
-  if(hiding.won){const go=hiding.next;hiding=null;go();return}
+  if(hiding.won)return;
   r.peek=!r.peek;r.review=r.peek;delete r.miss;
   writeSave();paintHide();tone(r.peek?523:392,.2);
  });
@@ -89,10 +89,11 @@ function paintHide(){
   el.disabled=open;
  }
  const btn=Q('#cover');
- btn.textContent=won?(r.advance?'Seguir jugando':'Volver al álbum'):r.peek?'Tapar las cartas':'Volver a mirar';
- btn.className=won||r.peek?'primary':'secondary';
- if(won)btn.removeAttribute('aria-expanded');else btn.setAttribute('aria-expanded',String(r.peek));
- const message=won?'Dos jugadas más cuando te hagan falta.':
+ btn.textContent=r.peek?'Tapar las cartas':'Volver a mirar';
+ btn.className=r.peek?'primary':'secondary';
+ btn.style.visibility=won?'hidden':'';
+ btn.setAttribute('aria-expanded',String(r.peek));
+ const message=won?'¡Los has encontrado todos!':
   study?'Recuerda dónde está cada animal.':
   r.peek?'Fíjate en su sitio y tapa las cartas.':
   r.miss!=null?views[r.cards[r.miss]]+'. Sigue buscando.':'Toca la carta de este animal.';
@@ -126,6 +127,8 @@ async function findAnimal(i){
  paintHide();h.locked=false;
  if(h.won){
   chord([392,523,659,784,1047]);sparks(Q('#wanted'),['#ffed97','#a7fff5'],22);
-  Q('#cover').focus({preventScroll:true});
+  outcome({won:true,title:'¡Muy bien!',art:icon('glowBug'),
+   text:'Ganas una luciérnaga. Te dará dos jugadas más cuando te hagan falta.',
+   action:r.advance?'Seguir jugando':'Volver al álbum',go:()=>{hiding=null;h.next()}});
  }
 }

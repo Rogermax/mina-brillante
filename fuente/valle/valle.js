@@ -366,6 +366,7 @@ document.addEventListener('click',e=>{
  if($('#dialog').open&&!b.closest('dialog'))return;
  if(b.closest('dialog')&&!['digit','askReset','sound','info','opinion','sendThought','copyThought'].includes(a))hideModal();
  switch(a){
+  case 'close':outOfTurns();break;
   case 'info':info();break;
   case 'opinion':opinion();break;
   case 'sendThought':shareThought(false);break;

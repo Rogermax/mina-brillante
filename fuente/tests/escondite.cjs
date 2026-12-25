@@ -55,7 +55,7 @@ const wk=!!process.env.WEBKIT;
   assert.equal(await next(),first);await choose(first);await ready();
   await screen('premio');assert.deepEqual(await status(),[1,0,true,false]);
   assert.deepEqual(await top(),baseline);
-  await tap('#cover');await p.waitForSelector('#start');await tap('#start');assert.equal(await ev(()=>game.index),19);
+  await tap('.verdict~#continue');await p.waitForSelector('#start');await tap('#start');assert.equal(await ev(()=>game.index),19);
   assert(await ev(()=>!!Q('.waitingBug')));await screen('viaje');
   await tap('#back');await again();
   assert.deepEqual(await status(),[1,0,true,false]);
@@ -93,7 +93,7 @@ const wk=!!process.env.WEBKIT;
    assert.equal(await p.locator('.den').count(),n);
    await cover();
    for(let j=0;j<=index;j++){await choose(await next());await ready()}
-   assert(await ev(()=>hiding.won));await tap('#cover');
+   assert(await ev(()=>hiding.won));await tap('.verdict~#continue');
    assert.equal(await save(),original);
   }
   assert.equal(await ev(()=>localStorage.getItem('mina-brillante-v1')),'partida normal');

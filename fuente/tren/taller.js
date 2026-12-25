@@ -212,6 +212,10 @@ function paintSwitchboard(message){
  $('#trackComplete').innerHTML=done?railAction('build',q.delivery?'Entregar el pedido':'Terminar por '+q.price+' monedas','primary',`data-i="${id}"`):'';
  $('[data-rail=undo]').disabled=p.length===1;
  $('[data-rail=hint]').disabled=done;
+ if(done){
+  const build=$('#trackComplete button');
+  verdict({won:true,title:'¡Vía lista!',text:'Has unido las dos estaciones.',buttons:[['trackBuild',build.textContent,()=>build.click()]]});
+ }
 }
 function switchboardAction(a,n){
  const r=S.tren;
