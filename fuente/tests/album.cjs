@@ -35,10 +35,14 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
   };
   const page=id=>tap('[data-postal="'+id+'"]');
   const before=()=>ev(()=>JSON.stringify([S.done,S.coins,S.stone,S.north,S.moon,S.wood,S.lake,S.grove,S.records]));
-  // El tutorial puede completarse incluso jugando grupos pequeños. Cada
-  // toque válido da como mínimo un golpe. En la tercera galería todas
-  // las aperturas deben dar el doble, para llegar al álbum sin rescates.
+  // La primera galería se completa con cualquier grupo. En la segunda y la
+  // tercera, seguir las pistas llega al álbum sin rescates.
   assert(await ev(()=>chapters.slice(0,3).every(L=>{
+   if(L.sum){
+    const g=ORE.create(L,0);
+    while(!g.over)ORE.tap(g,ORE.suggest(g)[0]);
+    return g.win;
+   }
    const g=ORE.create(L,0);
    const openings=MINA.candidates(g).flatMap(c=>c.grp||[c.i]);
    return openings.length>0&&openings.every(i=>{
@@ -75,9 +79,9 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
   assert(await ev(()=>!!Q('.waitingBug')));
   await tap('#back');assert.equal(await save(),charged);
   await tap('#start');
-  for(const i of [0,4,3,10,4,1,1])await move(i);
+  for(const i of [15,6,0,10,28,27,14,34,1,5,28])await move(i);
   assert.equal(await lights(),1);
-  await tile(0);assert(await ev(()=>busy&&game.moves===2&&game.savedByLight));
+  await tile(29);assert(await ev(()=>busy&&game.moves===2&&game.savedByLight));
   await photo('brillo');await ready();await photo('rescate');
   await again();
   assert.deepEqual(await ev(()=>[S.done,lightsLeft(),game.goal.r,game.moves,game.over,!!game.helped]),[3,0,1,2,false,false]);
@@ -112,15 +116,17 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    localStorage.setItem('mb-olvidado-v1',JSON.stringify(s));
   },old);
   await again();await tap('#start');
-  for(const i of [2,3,8,2,4,4,7,1])await move(i);
-  await tile(1);await again();
+  // Grupos que se funden sin romper nada, hasta gastar todas las jugadas.
+  const waste=()=>ev(()=>MINA.candidates(game).find(c=>!ORE.breaks(game,c.grp).length).grp[0]);
+  while(await ev(()=>game.moves>1))await move(await waste());
+  await tile(await waste());await again();
   assert.deepEqual(await ev(()=>[game.moves,game.savedByLight,lightsLeft()]),[2,true,1]);
   const saved=await save();
   for(const name of ['hallazgo','album','luz']){
    await p.goto(url+'?probar='+name,{timeout:35000});
-   if(name==='hallazgo'){await move(3);await tap('#found');await solve();await tap('#continue');assert.equal(await ev(()=>game.index),3)}
+   if(name==='hallazgo'){await move(await next());await tap('#found');await solve();await tap('#continue');assert.equal(await ev(()=>game.index),3)}
    if(name==='album'){await page(5);await useHint();await tap('#back')}
-   if(name==='luz'){await move(1);assert.equal(await ev(()=>game.moves),2)}
+   if(name==='luz'){await move(await next());assert.equal(await ev(()=>game.moves),2)}
    assert.equal(await save(),saved);
   }
   assert.equal(await ev(()=>localStorage.getItem('mina-brillante-v1')),'partida normal');

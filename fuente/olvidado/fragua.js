@@ -28,12 +28,18 @@ function payClass(){
 }
 // Un único rescate por partida. Los retos comparten la dificultad
 // desbloqueada y los premios. Se guarda cada tablero por separado.
+// Juega con las pistas hasta que la siguiente gana.
+function playUntilLast(g){
+ for(let i=ORE.suggest(g)[0];ORE.breaks(g,MINA.group(g,i)).length<g.goal.r;i=ORE.suggest(g)[0])ORE.tap(g,i);
+}
 function previewHelp(){
  const photo=photoPreviews.includes(chapterPreview),d=(photo?photoPreviews:orderPreviews).indexOf(chapterPreview);
  Object.assign(S,{done:3,stone:6,coins:8,practice:2,helpLevel:d,helpMode:photo?'photo':'order',prints:0});
  const trial=ORE.create(chapters[3],0);
  trial.index=3;
- for(const i of [0,4,3,10,4,1,1,0])ORE.tap(trial,i);
+ // El siguiente toque rompería lo que queda, pero no hay jugadas.
+ playUntilLast(trial);
+ trial.moves=0;trial.over=true;
  S.active=MINA.snapshot(trial);
 }
 function helpPicture(){

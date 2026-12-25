@@ -130,7 +130,11 @@ function previewPage(){
  if(bug)collectPhoto(0);
  const trial=ORE.create(chapters[index],0);
  trial.index=index;
- for(const i of bug?[2,3,8,2,4,4,7,1]:[4,2,2,1])ORE.tap(trial,i);
+ if(bug){
+  // Con dos rocas por romper, la última jugada enciende la luciérnaga.
+  while(trial.goal.r>2)ORE.tap(trial,ORE.suggest(trial)[0]);
+  trial.moves=1;
+ }else playUntilLast(trial);
  S.active=MINA.snapshot(trial);
 }
 // La reserva se activa como máximo una vez antes de la ayuda habitual.

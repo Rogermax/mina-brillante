@@ -179,7 +179,7 @@ function groupWithGift(g,i){
 // Una bomba cambia la caída de las gemas. Validar la primera pista
 // en una copia evita dirigir al jugador hacia una ruta sin salida.
 function giftHint(g,first){
- if(g.cells[first[0]]?.k!=='g')return first;
+ if(g.L.sum||g.cells[first[0]]?.k!=='g')return first;
  const state=JSON.stringify(MINA.snapshot(g));
  const groups=[first,...MINA.candidates(g).filter(c=>c.grp&&!c.grp.includes(first[0])).map(c=>c.grp)];
  for(const group of groups){

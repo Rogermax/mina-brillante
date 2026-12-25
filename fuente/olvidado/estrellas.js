@@ -11,10 +11,30 @@ const starStep=10;
 const medalOf=i=>S.medals?.[i]||null;
 const starTotal=()=>Object.values(S.medals||{}).reduce((n,m)=>n+m.n,0);
 const canStar=L=>mejora('estrellas')&&!!L&&!L.first&&!L.eclipse&&!L.expedition;
+// Pensar como Inés cuesta en los tableros de juntar fuerza. Se calcula un
+// golpe cada vez mientras se juega, para no parar el móvil al ganar.
+const parGames=new Map();
+function parGame(i){
+ const key=[i,S.tier,JSON.stringify(S.north?.tools||{})].join();
+ if(!parGames.has(key))parGames.set(key,ORE.create(chapters[i],S.tier,S.north?.tools));
+ return parGames.get(key);
+}
+const parStep=g=>{if(!g.over&&!ORE.tap(g,ORE.suggest(g)[0]))g.over=true};
 function parOf(i){
- const g=ORE.create(chapters[i],S.tier,S.north?.tools);
- while(!g.over&&ORE.tap(g,ORE.suggest(g)[0])){}
+ const g=parGame(i);
+ while(!g.over)parStep(g);
  return g.win?g.used:chapters[i].moves;
+}
+function parSoon(i,ready,wanted){
+ if(!canStar(chapters[i]))return;
+ const g=parGame(i);
+ const step=()=>{
+  if(!wanted())return;
+  if(g.over)return ready();
+  if(!busy)parStep(g);
+  setTimeout(step,120);
+ };
+ setTimeout(step,g.over?0:120);
 }
 const starRow=(n,best=false)=>`<div class="starRow ${best?'crowned':''}" role="img" aria-label="${one(n,'estrella')} de 3${best?' y corona':''}">
  ${[0,1,2].map(k=>`<svg viewBox="0 0 48 48" class="${k<n?'won':''}" aria-hidden="true"><path d="m24 3 6.4 13.4 14.7 2-10.7 10.2 2.7 14.6L24 36.1l-13.1 7.1 2.7-14.6L2.9 18.4l14.7-2Z"/></svg>`).join('')}
@@ -47,7 +67,10 @@ function showStars(r){
 function starShelf(i){
  if(!canStar(chapters[i]))return '';
  const m=medalOf(i),left=starStep-starTotal()%starStep;
- return `${starRow(m?.n||0,m?.best)}<p class="starText">${m?'Tu mejor marca: '+m.u+'. ':''}Inés: ${one(parOf(i),'golpe')}.<small><br>${starTotal()} estrellas. ${left===1?'Falta 1':'Faltan '+left} para otra luciérnaga.</small></p>`;
+ return `${starRow(m?.n||0,m?.best)}<p class="starText">${m?'Tu mejor marca: '+m.u+'. ':''}Inés: <span id="parText" data-i="${i}">…</span><small><br>${starTotal()} estrellas. ${left===1?'Falta 1':'Faltan '+left} para otra luciérnaga.</small></p>`;
+}
+function fillShelf(i){
+ parSoon(i,()=>{const el=Q('#parText');if(el)el.textContent=one(parOf(i),'golpe')+'.'},()=>dialog.open&&Q('#parText')?.dataset.i===String(i));
 }
 const starMissing=i=>{
  for(let k=1;k<=S.done;k++){const j=(i+k)%S.done;if(j!==i&&canStar(chapters[j])&&(medalOf(j)?.n||0)<3)return j}

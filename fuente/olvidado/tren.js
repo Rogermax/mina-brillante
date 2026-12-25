@@ -22,6 +22,19 @@ const topography={
   ['2....2','.....2','.2222.','.2222.','2.....','2....2'],
   ['......','..22..','.2222.','22..22','2....2','.2..2.']
  ],
+ // Para juntar fuerza, pocas rocas. Sus números están en 'strength'.
+ s:[
+  ['......','.1..1.','......','......','..11..','......'],
+  ['......','..1...','.1..1.','......','...1..','......'],
+  ['......','..11..','......','......','..11..','......'],
+  ['...1..','.1....','......','....1.','.1....','......'],
+  ['......','1....1','......','......','1....1','......'],
+  ['..1...','......','.1..1.','......','...1..','......'],
+  ['......','.1..1.','......','.1..1.','......','......'],
+  ['......','1.11.1','......','......','......','......'],
+  ['......','..11..','......','.1..1.','......','......'],
+  ['......','.1..1.','......','..11..','......','......']
+ ],
  h:[
   ['o.....','....o.','..2...','..2.2.','......','......'],
   ['....o.','.o....','..2..o','...2..','......','......'],
@@ -43,9 +56,12 @@ const topography={
  ]
 };
 const pluralGem=['rubíes','zafiros','esmeraldas','topacios','amatistas'];
-// Con un color de golpe triple, el grupo más grande deja de ser siempre el mejor.
-const redHot=rune=>({rune,title:'Roca de '+ORE.gems[rune].toLowerCase(),tip:'Con '+pluralGem[rune]+' golpeas el triple.'});
-function expressStage(station,type,k,seed,moves,target,colors,rune){
+// Lo que pide cada roca, de arriba abajo. Incluye lo que añade el pico.
+const strength=[
+ [9,9,10,10],[10,10,11,12],[12,12,13,13],[11,12,13,14],[11,11,12,12],
+ [11,12,12,14],[12,12,14,14],[12,14,14,12],[14,14,12,12],[13,13,16,16]
+];
+function expressStage(station,type,k,seed,moves,target,colors){
  const pool=topography[type],map=pool[k%pool.length];
  const base={rail:true,station,seed,moves,colors,map,loot:[0,0]};
  if(type==='g'){
@@ -55,21 +71,21 @@ function expressStage(station,type,k,seed,moves,target,colors,rune){
  }
  if(type==='h')return {...base,haul:map.join('').split('o').length-1,
   title:'Baja el hierro',tip:'Toca grupos al lado o debajo del hierro.'};
- return {...base,forge:true,title:'Rompe las rocas',hp:target,
-  tip:'Junta seis gemas y usa la bomba.',...(rune!=null?redHot(rune):{})};
+ return {...base,forge:true,title:'Rompe las rocas',hp:target};
 }
+// Las rocas del tren piden un número. Las del lago siguen con la fuerza del pico.
+const sumStage=(l,k)=>({...l,hp:0,map:topography.s[k],sum:strength[k],tip:'Junta el mismo color varias veces.'});
 function railKit(n){
  return {forge:true,wood:true,tip:n>=2,carriage:n>=4};
 }
-// Semilla, jugadas, objetivo, colores y, en seis rocas, el color del golpe
-// triple, en el orden del viaje.
+// Semilla, jugadas, gemas que recoger y colores, en el orden del viaje.
 const settings=[
- [30133,10,11,3],[37390,8,0,4],[44006,9,18,3],
- [51036,8,0,4],[59874,10,14,3,2],[65009,9,21,3],[72073,9,0,4],
- [83812,10,13,4],[86028,9,22,3],[93010,10,0,4],[100102,10,22,3,0],[107199,9,15,4],
- [114010,10,0,4],[121021,9,17,4],[129029,10,13,4],[135000,11,0,4],[142026,9,16,4],
- [149183,11,21,3,1],[156003,10,17,4],[163018,12,0,4],[170002,10,16,4],[177335,11,22,3,2],[184000,13,0,4],
- [191020,10,14,5],[199712,11,21,3,0],[205004,13,0,4],[212964,11,12,3],[219055,10,13,5],[226012,14,0,4],[233798,11,17,3,2],
+ [4125,10,0,3],[37390,8,0,4],[44006,9,18,3],
+ [51036,8,0,4],[5056,12,0,3],[65009,9,21,3],[72073,9,0,4],
+ [6065,15,0,4],[86028,9,22,3],[93010,10,0,4],[7107,15,0,4],[107199,9,15,4],
+ [114010,10,0,4],[121021,9,17,4],[14405,16,0,4],[135000,11,0,4],[142026,9,16,4],
+ [11106,15,0,4],[156003,10,17,4],[163018,12,0,4],[170002,10,16,4],[12071,16,0,4],[184000,13,0,4],
+ [191020,10,14,5],[13253,18,0,4],[205004,13,0,4],[14518,17,0,4],[219055,10,13,5],[226012,14,0,4],[15372,18,0,4],
 ];
 const progressByType={r:0,h:0,g:0};
 for(const [station,route] of routes.entries()){
@@ -77,7 +93,8 @@ for(const [station,route] of routes.entries()){
  for(const type of route.jobs){
   const index=chapters.length-firstRail;
   const params=settings[index];
-  chapters.push(expressStage(station,type,progressByType[type]++,...params));
+  const k=progressByType[type]++,l=expressStage(station,type,k,...params);
+  chapters.push(type==='r'?sumStage(l,k):l);
  }
  route.end=chapters.length;
 }

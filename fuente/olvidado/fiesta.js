@@ -15,7 +15,7 @@ async function party(g){
  let skip=false;
  const stop=()=>{skip=true};
  document.addEventListener('pointerdown',stop,{once:true});
- const alive=()=>[...document.querySelectorAll('#board .gem')].filter(el=>el.style.visibility!=='hidden'&&!el.dataset.gone);
+ const alive=()=>[...document.querySelectorAll('#board .gem,#board .loaded')].filter(el=>el.style.visibility!=='hidden'&&!el.dataset.gone);
  const landings=[];
  for(let k=0;k<shots&&!skip;k++){
   const targets=alive(),target=targets[Math.floor(Math.random()*targets.length)];

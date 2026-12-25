@@ -3,7 +3,7 @@ const lab=params.has('picos');
 // 'principio' es la aventura desde cero sin guardar.
 const nightPreviews=['principio',...nightList.map(m=>m.id)];
 const previewParam=params.get('probar');
-let chapterPreview=nightTrial?'noche':!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...orderPreviews,...albumPreviews,...shotPreviews,...stationPreviews,...planPreviews,...nightPreviews].includes(previewParam)?previewParam:null;
+let chapterPreview=nightTrial?'noche':!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...orderPreviews,...albumPreviews,...shotPreviews,...stationPreviews,...planPreviews,...forcePreviews,...nightPreviews].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -52,7 +52,7 @@ function show(scene,html){
 }
 function fit(){
  const area=Q('.grid-space'),tray=Q('.tray');if(!area||!tray)return;
- const s=Math.floor(Math.min(area.clientWidth,area.clientHeight,592));
+ const s=Math.floor(Math.min(area.clientWidth,area.clientHeight-(area.classList.contains('sums')?Q('.coming').offsetHeight:0),592));
  if(s>6)tray.style.height=tray.style.width=(s-6)+'px';
 }
 const resize=new ResizeObserver(()=>fit());
@@ -84,17 +84,19 @@ function refreshMeter(){
 function badge(c){
  if(c.k==='n')return icon('ingot','piece ingot');
  if(c.k==='r'&&game.L.crystal)return icon(c.hp>=3?'icyGem':c.hp>1?'sealedGem':'lunarGem','piece moonGem');
+ if(c.k==='r'&&game.L.sum)return `<span class="piece asks"><svg class="ore" aria-hidden="true"><use href="#ore"/></svg><b>${c.hp}</b></span>`;
  if(c.k==='r')return `<svg class="ore piece" aria-hidden="true"><use href="#ore"/>${c.hp<c.max?'<use href="#crack"/>':''}</svg>`;
  if(c.k==='p')return icon(c.p==='star'?'starPower':c.p==='bomb'?'seaBomb':'beamRocket','piece '+c.p);
+ if(c.v>1)return `<span class="piece loaded">${icon('cielo-g'+c.c)}<b>${c.v}</b></span>`;
  return icon('cielo-g'+c.c,'piece gem');
 }
 function pieceName(c,i,groups){
  if(c.k==='n')return 'Lingote de hierro. Toca un grupo al lado o debajo.';
  if(c.k==='r'&&game.L.crystal&&game.tier>=4)return (c.hp>=3?'Luna de hielo, dos golpes.':'Cristal lunar, un golpe.')+' Toca un grupo a dos casillas o menos.';
  if(c.k==='r'&&game.L.crystal)return 'Cristal lunar, '+one(c.hp,'golpe')+'. Toca un grupo a su lado.';
- if(c.k==='r')return 'Roca, resistencia '+c.hp;
+ if(c.k==='r')return (game.L.sum?'Roca, pide ':'Roca, resistencia ')+c.hp;
  if(c.k==='p')return c.p==='star'?'Estrella':c.p==='bomb'?'Bomba':c.p==='dynH'?'Cohete horizontal':'Cohete vertical';
- return ORE.gems[c.c]+(groups.get(i)?', grupo de '+groups.get(i):', sin grupo');
+ return ORE.gems[c.c]+(c.v>1?' de '+c.v:'')+(groups.get(i)?', grupo de '+groups.get(i):', sin grupo');
 }
 function grid(previous,focus=-1){
  const g=game,board=Q('#board'),positions=new Map(),groups=new Map();
@@ -106,6 +108,8 @@ function grid(previous,focus=-1){
   if(!c)return '<div></div>';
   return `<button type="button" class="square ${(Math.floor(i/g.W)+i)%2?'light':''}" data-tile="${i}" aria-label="${pieceName(c,i,groups)}">${badge(c)}</button>`;
  }).join('');
+ const row=Q('.coming');
+ if(row)row.innerHTML=(g.next||[]).map(c=>icon('cielo-g'+c.c)).join('');
  if(focus>=0)tile(focus)?.focus({preventScroll:true});
  if(previous&&motion()){
   g.cells.forEach((v,i)=>{
@@ -143,6 +147,7 @@ function guide(){
  if(g.starWake&&!g.used)return 'Tu primer grupo creará una estrella.';
  if(g.L.frost&&ORE.rocks(g).some(i=>g.cells[i].hp===3))return 'Golpea dos veces las lunas con hielo.';
  if(g.L.crystal&&g.tier===4&&(g.used||g.L.teach==null))return 'El acero golpea hasta dos casillas más allá.';
+ if(g.L.sum&&g.L.teach!=null&&g.used<2)return g.used?'Ahora júntala con más rubíes al lado de la roca.':'Toca los tres rubíes. Se juntan donde tocas.';
  if(g.L.crystal&&g.L.teach!=null&&!g.used)return g.L.part===0?'Toca los rubíes que hay junto a la luna.':'Toca los ocho rubíes para crear una estrella.';
  if(g.L.forge&&g.L.teach!=null&&!g.used)return 'Toca los seis rubíes para crear una bomba.';
  const power=g.cells.some(c=>c?.k==='p')?g.cells[ORE.suggest(g)[0]]?.p:null;
@@ -180,7 +185,7 @@ async function hit(i,keyboard,aimed=false){
  const frames=gift?groupWithGift(g,i):ORE.tap(g,i);
  if(gift&&frames&&!g.win)delete S.fuse;
  if(!frames){
-  hint(c?.k==='n'?'Toca las gemas de debajo.':c?.k==='g'?'Está sola. Toca un grupo de iguales.':g.L.crystal?'Toca un grupo junto a la luna.':'Golpea la roca tocando un grupo de gemas.');
+  hint(c?.k==='n'?'Toca las gemas de debajo.':c?.k==='g'?'Está sola. Toca un grupo de iguales.':g.L.crystal?'Toca un grupo junto a la luna.':g.L.sum?'Esta roca pide '+c.hp+'.'+(g.boost?' Tu pico pone '+g.boost+'.':''):'Golpea la roca tocando un grupo de gemas.');
   tone(175,.1,.047);
   if(motion())tile(i)?.firstElementChild?.animate([{translate:'-3px'},{translate:'3px'},{translate:'0px'}],{duration:175});
   cue(true);return;
@@ -201,7 +206,7 @@ async function hit(i,keyboard,aimed=false){
    const el=tile(e.i)?.firstElementChild;if(el)el.style.visibility='hidden';
   }
   const n=prev.filter(r=>r?.k==='r').length;
-  hint(g.L.crystal?'¡La veta vuelve a brillar!':g.L.parcel!=null?'¡Ya están todas las gemas!':g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
+  hint(g.L.crystal?'¡La veta vuelve a brillar!':g.L.parcel!=null?'¡Ya están todas las gemas!':g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':g.L.sum?'¡Has abierto la veta!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
   chord();await sleep(motion()?850:650);
   await party(g);
  }else if(rescued){
@@ -210,6 +215,8 @@ async function hit(i,keyboard,aimed=false){
   const loss=old-ORE.remaining(g);
   if(gift)hint(frames.some(f=>f.fx?.made==='star')?'¡Una estrella! Tócala para usarla.':'¡Bomba de Inés! Tócala para lanzarla.');
   else if(g.starWake&&g.used===1)hint('¡Una estrella! Tócala para quitar un color.');
+  else if(g.L.sum&&frames[0].fx.fused&&g.used>1)hint('Ya tienes '+frames[0].fx.fused+(g.boost?'. Con el pico, '+(frames[0].fx.fused+g.boost):'')+'.');
+  else if(g.L.sum&&loss)hint(prev.filter(r=>r?.k==='r').length-ORE.rocks(g).length>1?'¡Dos rocas de un golpe!':'¡Roca rota!');
   else if(g.L.crystal&&!loss&&!g.cells.some(c=>c?.k==='p'))hint('Acércate a una luna para romperla.');
   else if(g.L.haul&&frames.some(f=>f.fx?.type==='gold'))hint('¡Lingote recogido!');
   else if(g.L.rune!=null&&c.c===g.L.rune)hint('¡Golpe triple! Busca otro grupo igual.');
@@ -225,6 +232,20 @@ async function hit(i,keyboard,aimed=false){
  if(g.over)return lab?labFinish():finishTurn();
  cue((g.L.rocket!=null||g.L.teach!=null)&&g.used===1);
 }
+// Al apretar se ve cuánto suma el grupo y qué rompe. Si el dedo se va a
+// otro sitio antes de soltar, no se gasta la jugada.
+function foresee(board){
+ const clear=()=>board.querySelectorAll('.held,.falls').forEach(el=>el.classList.remove('held','falls'));
+ board.onpointerdown=e=>{
+  const i=+e.target.closest('button')?.dataset.tile,g=game;
+  clear();if(busy||g.over||g.cells[i]?.k!=='g')return;
+  const group=MINA.group(g,i);if(group.length<2)return;
+  const n=MINA.weight(g,group),broken=ORE.breaks(g,group);
+  group.forEach(j=>tile(j).classList.add('held'));broken.forEach(j=>tile(j).classList.add('falls'));
+  hint((g.boost?n+' y '+g.boost+' del pico: '+(n+g.boost):'Suman '+n)+(broken.length?'. ¡Rompe!':'.'));
+ };
+ board.onpointerup=board.onpointercancel=board.onpointerleave=clear;
+}
 function loadBoard(){
  const g=game;
  resize.disconnect();
@@ -235,7 +256,7 @@ function loadBoard(){
   ${lab?toolList():levelIntro()}
   ${points()}
  </section>
- <div class="grid-space"><div class="tray"><div id="board" role="group" aria-label="Tablero de gemas"></div></div></div>
+ <div class="grid-space ${g.L.sum?'sums':''}"><div class="tray">${g.L.sum?'<div class="coming" aria-hidden="true"></div>':''}<div id="board" role="group" aria-label="Tablero de gemas"></div></div></div>
  <div class="under">
   <div id="hint"></div>
   ${lab?mainButton('retry',icon('i-again')+' Repetir la veta','quiet'):''}
@@ -255,6 +276,8 @@ function loadBoard(){
   const btn=e.target.closest('button');
   if(btn)hit(+btn.dataset.tile,!e.detail);
  };
+ if(g.L.sum)foresee(board);
+ if(g.index>=0&&!lab)parSoon(g.index,()=>{},()=>game===g&&!g.over);
  board.onkeydown=e=>{
   const i=+e.target.dataset.tile,x=i%g.W;
   const delta={ArrowDown:g.W,ArrowUp:-g.W,ArrowRight:x<g.W-1?1:0,ArrowLeft:x?-1:0}[e.key];
