@@ -40,7 +40,7 @@ const server=http.createServer((req,res)=>{
    const state=await p.evaluate(async()=>{
     for(let i=0;i<80;i++){
      const keys=await caches.keys(),reg=await navigator.serviceWorker.getRegistration();
-     if(keys.includes('mina-4.4.0')&&!keys.some(k=>['mina-2.6','mina-3.7','mina-3.8','mina-3.9','mina-4.0','mina-4.1','mina-4.2','mina-4.2.1','mina-4.3.0'].includes(k))&&
+     if(keys.includes('mina-4.4.0')&&!keys.some(k=>['mina-2.6','mina-3.7','mina-3.8','mina-3.9','mina-4.0','mina-4.1','mina-4.2','mina-4.2.1','mina-4.3.0','mina-4.3.1'].includes(k))&&
        reg.active?.state==='activated'&&reg.active===navigator.serviceWorker.controller){
       const cache=await caches.open('mina-4.4.0'),html=await cache.match('index.html');
       if(await cache.match('mina.html')&&await cache.match('fuente/olvidado/arte/abandono.webp')&&await cache.match('fuente/tren/arte/cobre.webp')&&await cache.match('valle.html')&&(await html?.text())?.includes('window.MINA_WEB="4.4.0"'))return 'ready';

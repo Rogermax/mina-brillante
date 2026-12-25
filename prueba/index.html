@@ -995,7 +995,7 @@ body[data-scene=order] #sky{background:linear-gradient(#04181eb8,#0a1c2399 45%,#
 .kit [aria-disabled=true]{filter:brightness(.6) saturate(.6);border-color:#7d8a8d}
 .errand #hint{min-height:2.5em}
 #orderAction{max-width:420px;min-height:58px;padding-block:8px;font-size:1.16em}
-@media(min-aspect-ratio:6/5) and (max-height:560px){
+@media(min-aspect-ratio:6/5) and (max-height:660px){
  .errand{max-width:900px;grid-template:"client slots" auto "client hint" auto "kit kit" auto "action action" auto/minmax(0,34%) minmax(0,1fr);gap:6px 3%}
  .client{grid-area:client}.slots{grid-area:slots;padding:8px;grid-template-columns:repeat(var(--n),minmax(0,17dvh))}
  .errand #hint{grid-area:hint;font-size:.88em;min-height:2.45em}.kit{grid-area:kit}#orderAction{grid-area:action;min-height:44px;padding-block:5px}
@@ -1010,7 +1010,7 @@ body[data-scene=order] #sky{background:linear-gradient(#04181eb8,#0a1c2399 45%,#
  @keyframes handed{from{transform:translateY(38%) scale(.6);opacity:.2}}
 }
 @media(max-aspect-ratio:6/5) and (max-height:610px){
- .client{display:flex;justify-content:center;gap:12px}
+ .client{display:flex;align-items:center;justify-content:center;gap:12px}
  .client .portrait{width:clamp(50px,11dvh,68px);flex:none}
  .client h1{font-size:1.2em}
  .errand{gap:clamp(5px,1.6dvh,12px)}
@@ -2515,7 +2515,7 @@ const orderArt=k=>k===2?icon('tooth','sawTool'):tool(1,k===1);
 const knowsTomas=()=>orderPreviews.includes(chapterPreview)||!!S.north?.tools.wood;
 let ordering=null;
 function startOrder(seq,back,reward){
- const row=ordering={r:ORDER.create(seq),back,reward,done:false,last:null,shown:-Infinity};
+ const row=ordering={r:ORDER.create(seq),back,reward,done:false,last:null,shown:-Infinity,errors:0};
  resize.disconnect();
  show('order',`${header('Encargo de Tomás','Volver a los retos')}
  <div class="errand">
@@ -2577,12 +2577,15 @@ async function giveTool(k){
  const now=performance.now();
  if(row.last?.k===k&&now-row.last.at<450)return;
  const result=ORDER.place(r,k);
+ if(!result)return;
  row.last={k,at:now};
  paintOrder();
  if(result==='miss'){
   tone(206,.3,.055,0,'triangle',152);
+  // Si ya ha vuelto a mirar, esta espera no debe borrar un error posterior.
+  const error=++row.errors;
   await sleep(1900);
-  if(ordering===row&&r.miss!=null){ORDER.look(r);row.last=null;row.shown=performance.now();paintOrder()}
+  if(ordering===row&&r.miss!=null&&row.errors===error){ORDER.look(r);row.last=null;row.shown=performance.now();paintOrder()}
   return;
  }
  const slot=root.querySelectorAll('.slot')[r.step-1];

@@ -2533,7 +2533,7 @@ const orderArt=k=>k===2?icon('tooth','sawTool'):tool(1,k===1);
 const knowsTomas=()=>orderPreviews.includes(chapterPreview)||!!S.north?.tools.wood;
 let ordering=null;
 function startOrder(seq,back,reward){
- const row=ordering={r:ORDER.create(seq),back,reward,done:false,last:null,shown:-Infinity};
+ const row=ordering={r:ORDER.create(seq),back,reward,done:false,last:null,shown:-Infinity,errors:0};
  resize.disconnect();
  show('order',`${header('Encargo de Tomás','Volver a los retos')}
  <div class="errand">
@@ -2595,12 +2595,15 @@ async function giveTool(k){
  const now=performance.now();
  if(row.last?.k===k&&now-row.last.at<450)return;
  const result=ORDER.place(r,k);
+ if(!result)return;
  row.last={k,at:now};
  paintOrder();
  if(result==='miss'){
   tone(206,.3,.055,0,'triangle',152);
+  // Si ya ha vuelto a mirar, esta espera no debe borrar un error posterior.
+  const error=++row.errors;
   await sleep(1900);
-  if(ordering===row&&r.miss!=null){ORDER.look(r);row.last=null;row.shown=performance.now();paintOrder()}
+  if(ordering===row&&r.miss!=null&&row.errors===error){ORDER.look(r);row.last=null;row.shown=performance.now();paintOrder()}
   return;
  }
  const slot=root.querySelectorAll('.slot')[r.step-1];

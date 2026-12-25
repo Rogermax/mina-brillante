@@ -122,6 +122,20 @@ for(const n of [2,3,4])for(let i=0;i<500;i++){
    await tap('[data-tile="'+await ev(()=>ORE.suggest(game)[0])+'"]');
    await p.waitForSelector('#continue');assert.equal(await ev(()=>S.done),4);
   }
+  // Durante un error no suenan ni brillan otros toques. Si el jugador vuelve a
+  // mirar y falla otra vez, el segundo error se ve el mismo tiempo que el primero.
+  await lost("S.helpMode='order'");await tap('#practice');await tap('#orderAction');
+  const twice=await ev(async()=>{
+   const row=ordering,wait=ms=>new Promise(r=>setTimeout(r,ms));
+   const press=k=>Q('[data-tool="'+k+'"]').click(),bad=(row.r.seq[0]+1)%3;
+   let notes=0;const play=tone;tone=(...a)=>{notes++;return play(...a)};
+   press(bad);const heard=notes;press((bad+1)%3);press((bad+2)%3);
+   const quiet=notes===heard;tone=play;
+   await wait(1200);Q('#orderAction').click();Q('#orderAction').click();press(bad);
+   await wait(1300);const kept=row.r.miss===bad;
+   await wait(1000);return [quiet,kept,row.r.hidden,row.r.step];
+  });
+  assert.deepEqual(twice,[true,true,false,0]);
   // Cerrar o salir durante la espera de la victoria conserva el premio.
   for(const how of ['recargar','salir']){
    await lost("S.helpMode='order'");await tap('#practice');await tap('#orderAction');
