@@ -146,7 +146,7 @@ function lakeStage(serial){
  if(best)return best;
  // Respaldo acotado y reproducible para móviles lentos o semillas extremas.
  const ref={h:chapters[firstRail+1],g:chapters[firstRail+2],c:chapters[endMoon-1],r:chapters[firstRail]}[type];
- return {...ref,expedition:true,serial,moves:16,...(type==='r'?{hp:82,rune:0,tip:'Con rubíes golpeas el triple.'}:{})};
+ return {...ref,expedition:true,serial,moves:16,...(type==='r'?{map:topography.r[0],sum:null,hp:82,rune:0,tip:'Con rubíes golpeas el triple.'}:{})};
 }
 
 // Cada regalo de Marina ocupa una gema y trae su propia jugada. Se ensayan

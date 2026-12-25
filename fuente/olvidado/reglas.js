@@ -16,18 +16,31 @@ const ORE=(()=>{
   const trained=skills.forge&&!stage.first;
   const star=trained&&skills.starlight;
   const G=MINA.newGame(level,{seed:stage.seed,layout:stage.layout,
-   extraMoves:skills.carriage?1:0,powerTier:star?3:trained?2:stage.powers||0,pow:trained?[5,6,star?8:9]:undefined,
+   extraMoves:skills.carriage?1:0,powerTier:star?3:trained?2:stage.powers||0,
+   // Al juntar fuerza los grupos se funden en vez de dar cohetes o bombas.
+   pow:stage.sum?[99,99,99]:trained?[5,6,star?8:9]:undefined,
    // En las vetas de hierro las bombas quintuplican el impacto y los cohetes lo triplican.
    talents:stage.forge&&trained?{honda:50,mechas:25}:{}});
   G.tier=tier;G.strength=power(tier)+(tier===2&&skills.tip?3:0);
   for(const i of rocks(G)){
    const r=G.cells[i];r.hp=r.max=stage.hp||r.hp;
   }
+  if(stage.sum){
+   G.boost=[0,2,4,8,16][tier]+(tier===2&&skills.tip?2:0);
+   rocks(G).forEach((i,k)=>{G.cells[i].hp=G.cells[i].max=stage.sum[k]});
+  }
   if(level.sample!=null)G.goal.r=1;
   G.total=remaining(G);
   return G;
  }
+ // Lo que golpea un grupo al juntar fuerza: lo que suma y lo que añade el pico.
+ const force=(G,group)=>MINA.weight(G,group)+G.boost;
+ const breaks=(G,group)=>rocks(G).filter(i=>G.cells[i].hp<=force(G,group)&&group.some(j=>distance(G,i,j)===1));
  function strike(G,group,adjacent,hit){
+  if(G.L.sum){
+   for(const i of adjacent)if(G.cells[i].hp<=G.weight+G.boost)hit(i,G.cells[i].hp);
+   return;
+  }
   let energy=G.strength??power(G.tier);
   if(G.L.crystal){
    if(G.tier>=4){
@@ -54,7 +67,7 @@ const ORE=(()=>{
   // La pista marca un grupo entero. Usar la misma casilla de origen en
   // todo el grupo evita cambiar el lugar de la bomba o el orden de caída
   // por haber tocado un extremo en vez del otro.
-  if((G.L.guard||G.L.rail||G.L.haul||G.L.forge||G.L.crystal||G.L.eclipse)&&G.cells[i]?.k==='g'){
+  if(!G.L.sum&&(G.L.guard||G.L.rail||G.L.haul||G.L.forge||G.L.crystal||G.L.eclipse)&&G.cells[i]?.k==='g'){
    const part=MINA.group(G,i);
    i=!G.used&&part.includes(G.L.teach)?G.L.teach:Math.min(...part);
   }
@@ -97,9 +110,47 @@ const ORE=(()=>{
   const made=c.p?null:MINA.powerFor(G,c.grp);
   return points+(made==='star'?23:made==='bomb'?15:made?9:0)+Math.min(11,area.length);
  }
+ // Para juntar fuerza hay que mirar más allá de un toque. Se prueban varias
+ // continuaciones de cada uno sin usar las gemas que todavía no se ven.
+ function copy(G,random){
+  const {frames,rnd,...board}=G;
+  return MINA.resume({random,board:{...board,cells:G.cells.map(c=>c&&{...c}),next:G.next?.map(c=>({...c})),ice:G.ice.slice(),goal:{...G.goal,g:{...G.goal.g}}}});
+ }
+ let thought=null;
+ function plan(G){
+  const key=[G.used,G.moves,...G.cells.map(c=>c?.id)].join();
+  if(thought?.key===key)return thought.i;
+  let s=G.cells.reduce((n,c)=>(Math.imul(n,31)+(c?.k==='g'?c.c*50+(c.v||1):c?.hp||7))|0,G.used+1)>>>0;
+  const dice=()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296;
+  const groups=g=>MINA.candidates(g).map(c=>c.grp||[c.i]);
+  const quick=g=>{
+   let max=-1,best=null;
+   for(const part of groups(g)){
+    const shot=g.cells[part[0]].k==='p',v=(shot?500:1000*breaks(g,part).length+MINA.weight(g,part))+dice();
+    if(v>max){max=v;best=part}
+   }
+   return best[Math.floor(dice()*best.length)];
+  };
+  const taps=groups(G).flatMap(part=>G.cells[part[0]].k==='p'||breaks(G,part).length?part.slice(0,1):part);
+  let max=-Infinity,best=taps[0];
+  for(const i of taps){
+   let v=0;
+   for(let k=0;k<8;k++){
+    const g=copy(G,Math.floor(dice()*2**31));tap(g,i);
+    for(let d=0;d<7&&!g.over;d++){
+     const all=dice()<.75?null:groups(g),part=all?.[Math.floor(dice()*all.length)];
+     tap(g,part?part[Math.floor(dice()*part.length)]:quick(g));
+    }
+    v+=g.win?100+2*g.moves:-12*g.goal.r;
+   }
+   if(v>max){max=v;best=i}
+  }
+  thought={key,i:best};return best;
+ }
  function suggest(G){
   if(G.starter!=null&&!G.used)return [G.starter];
   if(G.L.teach!=null&&!G.used)return MINA.group(G,G.L.teach);
+  if(G.L.sum)return [plan(G)];
   let max=-1,best=null;
   for(const c of MINA.candidates(G)){
    const g=c.grp||[c.i];
@@ -109,5 +160,5 @@ const ORE=(()=>{
   }
   return best||[];
  }
- return {tools,gems,power,trial,create,remaining,tap,suggest,distance,rocks,cargo};
+ return {tools,gems,power,force,breaks,trial,create,remaining,tap,suggest,distance,rocks,cargo};
 })();
