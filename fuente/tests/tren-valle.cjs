@@ -56,12 +56,12 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    if(i===0||i===1){
     const pre=await save();
     await option(0);if(i===0)await option(1);
-    await p.waitForFunction(()=>!course.locked);assert.equal(await save(),pre);
+    await tap('.verdict~#continue');assert.equal(await save(),pre);
     await tap('#back');await again();await tap('#start');
    }
    const solution=[[1,2],[1],[0,3],[0],[0,2],[2]][i];
    for(const k of solution)await option(k);
-   await p.waitForFunction(()=>!course);
+   await tap('.verdict~#continue');
    assert.equal(await ev(()=>S.north.diamonds),i+1);
    await again();await photo('p'+i+'e');
    console.log('OK ·',name,next,'galerías');

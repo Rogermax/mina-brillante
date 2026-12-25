@@ -37,10 +37,12 @@ const engine=wk?'WebKit':'Chrome';
      load({...fresh(),style:'cielo',sound:false,seen:true,hints:false,${props}});applySize();save();drawMap();void 0`);
   };
   const active=async k=>{try{
+   await p.waitForFunction(()=>window.__ev('!!$("#roadNext,.exerciseResult #ok")||!!G&&!busy&&!cur.closed&&$("#ov").hidden||!!$(".mission")&&!$("#ov").hidden'));
+   if(await shown('#roadNext,.exerciseResult #ok'))await tap('#roadNext,.exerciseResult #ok');
    await p.waitForFunction(()=>window.__ev('!!G&&!busy&&!cur.closed&&$("#ov").hidden||!!$(".mission")&&!$("#ov").hidden'));
    if(await shown('#prepareShield')){
     const before=await ev('Talents.invested(S.talents)');
-    await tap('#prepareShield');await p.waitForSelector('.mission #go');
+    await tap('#prepareShield');await tap('#roadNext');await p.waitForSelector('.mission #go');
     assert(await ev('Talents.invested(S.talents)')>before,'El plan debe romper el escudo sin visitar el árbol');
    }
    if(await shown('.mission #go'))await tap('.mission #go');
@@ -93,7 +95,7 @@ const engine=wk?'WebKit':'Chrome';
    const [track,from,coins,price]=await ev('[Rail.board(S.tren).route,S.tren.path.length,S.coins,Rail.status(S).q.price]');
    for(const i of track.slice(from))await tap('[data-rail=square][data-i="'+i+'"]');
    assert.equal(await ev('S.coins'),coins);
-   await tap('[data-rail=build]');
+   await tap('#trackBuild');
    assert.equal(await ev('S.coins'),coins-price);
   };
   const real=()=>p.evaluate(()=>[localStorage.getItem('mina-brillante-v1'),localStorage.getItem('valle-de-las-estrellas-prueba-v1')]);
@@ -135,7 +137,7 @@ const engine=wk?'WebKit':'Chrome';
     else{
      await tap('#changeGame');await tap('[data-game=parejas]');await tap('#go');await solve(3);
     }
-    await p.waitForSelector('#finishPart');await check('nueva-senal');
+    await tap('#ok');await p.waitForSelector('#finishPart');await check('nueva-senal');
     assert.equal(await ev('preferredGame()'),pref);
     await tap('#finishPart');
    }

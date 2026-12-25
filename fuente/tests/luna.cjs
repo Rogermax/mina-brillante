@@ -86,7 +86,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    if(i===3)await photo('12-dragon');
    for(let n=0;n<25&&await ev(()=>!!chartGame);n++){
     await tap('#tipStar');const pos=await ev(()=>Q('.skyDot.litTip')?.dataset.star);
-    assert(pos!=null);await star(pos);await ready();
+    assert(pos!=null);await star(pos);await ready();if(await ev(()=>!!Q('.verdict')))await tap('.verdict~#continue');
    }
    assert.deepEqual(await ev(()=>[S.moon.count,S.moon.line.length,!!S.north.tools.starlight]),[i+1,0,i>=1]);
    await again();

@@ -78,7 +78,7 @@ function drawRay(p){
  return ray.lit;
 }
 function glassBoard(plan,task,step,total,win){
- const p=optics={plan,task,win,solutions:lightSolutions(plan)};
+ const p=optics={plan,task,win,step,total,solutions:lightSolutions(plan)};
  const {from,to,size,glass}=plan;
  const cells=Array.from({length:size*size},(_,i)=>{
   const j=glass.indexOf(i);
@@ -127,7 +127,11 @@ async function turnGlass(p,i){
  await sleep(220);
  const el=Q('.receiver');sparks(el,['#ffe0a6','#f5ffff','#ffd474'],36,1.2);
  chord([392,493,587,784,987],.13);hint('¡Faro encendido!');
- await sleep(1510);optics=null;busy=false;next();
+ await sleep(1000);busy=false;
+ const more=p.step+1<p.total;
+ outcome({won:true,title:'¡Faro encendido!',art:icon('lampTower'),
+  text:more?'Llevas '+(p.step+1)+' de '+p.total+' rayos.':'La luz ha llegado hasta el faro.',
+  action:more?'Siguiente rayo':'Seguir el viaje',go:()=>{optics=null;next()}});
 }
 
 // Señales de la goleta. Primero se traza una ruta desde un borde libre.

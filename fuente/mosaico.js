@@ -81,9 +81,18 @@ function mosaic(){
    sheet(`<h2>¿Empezar de nuevo?</h2><p class="center big">Conservas el récord y las líneas ganadas.</p><button class="btn green" id="x">Seguir aquí</button><button class="btn ghost" id="yes">Vaciar tablero</button>`);
    $('#x').onclick=mosaic;$('#yes').onclick=()=>{S.mosaic=Mosaic.fresh();S.mosaicUndo=null;save();mosaic()};
   };
-  if($('#moHelp'))$('#moHelp').onclick=()=>exercise('tres gemas sueltas',()=>{
+  const help=()=>exercise('tres gemas sueltas',()=>{
    m.tray=[0,0,0];m.rescued=true;S.mosaicUndo=null;
   },mosaic);
+  if($('#moHelp'))$('#moHelp').onclick=help;
+  if(stuck){
+   const restart=()=>{S.mosaic=Mosaic.fresh();S.mosaicUndo=null;save();mosaic()};
+   const undo=()=>$('#moUndo').click(),look=()=>{};
+   verdict({title:'No caben más piezas',text:`Has hecho ${fmt(m.score)} puntos y ${m.cleared} ${m.cleared===1?'línea':'líneas'}.`,
+    buttons:[m.rescued?['stuckNew','Empezar otra partida',restart]:['stuckHelp','Ganar 3 gemas con Mente',help],
+     ...S.mosaicUndo?[['stuckUndo','Deshacer la última pieza',undo]]:[],
+     m.rescued?['stuckLook','Ver el tablero',look]:['stuckNew','Empezar otra partida',restart]]});
+  }
   document.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{selected=+b.dataset.slot;draw()});
   const squares=[...document.querySelectorAll('[data-at]')];
   const resetPreview=()=>squares.forEach(el=>el.classList.remove('moPreview'));

@@ -152,8 +152,9 @@ async function stampTicket(){
  const jewel=Q('.rhythm');
  jewel.innerHTML=icon('prism');hint('¡Diamante conseguido!');
  sparks(jewel,['#93f5ff','#bde3fd','#fff4ba'],20,1.14);
- chord([392,494,587,784,988]);await sleep(1590);
- course=null;home();
+ chord([392,494,587,784,988]);await sleep(900);
+ outcome({won:true,title:'¡Diamante conseguido!',art:icon('prism'),text:'Llevas '+n.diamonds+' de '+routes.length+' para el pico de diamante.',
+  action:'Seguir el viaje',go:()=>{course=null;home()}});
 }
 async function makeDiamond(){
  if(S.tier===3||S.north.diamonds!==routes.length)return;

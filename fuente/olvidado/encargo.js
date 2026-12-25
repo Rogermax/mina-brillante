@@ -45,7 +45,7 @@ const orderArt=k=>k===2?icon('tooth','sawTool'):tool(1,k===1);
 const knowsTomas=()=>orderPreviews.includes(chapterPreview)||!!S.north?.tools.wood;
 let ordering=null;
 function startOrder(seq,back,reward){
- const row=ordering={r:ORDER.create(seq),back,reward,done:false,last:null,shown:-Infinity,errors:0};
+ const row=ordering={r:ORDER.create(seq),back,reward,last:null,shown:-Infinity,errors:0};
  resize.disconnect();
  show('order',`${header('Encargo de Tomás','Volver a los retos')}
  <div class="errand">
@@ -59,7 +59,7 @@ function startOrder(seq,back,reward){
  on('#orderAction',()=>{
   if(ordering!==row)return;
   const r=row.r;
-  if(r.won){if(row.done)exitOrder();return}
+  if(r.won)return;
   // Quien iba a volver a mirar justo ahora no debe ocultarlo sin querer.
   if(performance.now()-row.shown<700)return;
   if(r.hidden)ORDER.look(r);else ORDER.hide(r);
@@ -74,8 +74,8 @@ function exitOrder(){
  const {r,back,next}=ordering;ordering=null;(r.won?next:back)();
 }
 function paintOrder(){
- const {r,done}=ordering;
- Q('h1').textContent=done?'¡Pedido completo!':r.hidden?'¿Qué necesito ahora?':'Esto es lo que necesito';
+ const {r}=ordering;
+ Q('h1').textContent=r.won?'¡Pedido completo!':r.hidden?'¿Qué necesito ahora?':'Esto es lo que necesito';
  root.querySelectorAll('.slot').forEach((el,i)=>{
   const placed=i<r.step,wrong=r.hidden&&i===r.step&&r.miss!=null;
   const k=wrong?r.miss:placed||!r.hidden?r.seq[i]:null;
@@ -90,13 +90,12 @@ function paintOrder(){
  });
  for(const el of root.querySelectorAll('[data-tool]'))el.setAttribute('aria-disabled',String(!r.hidden||r.won||r.miss!=null));
  const button=Q('#orderAction');
- button.textContent=done?'Volver a la mina':r.hidden?'Volver a mirar':'Ocultar el pedido';
- button.className=r.hidden&&!done?'secondary':'primary';
- button.disabled=r.won&&!done;
- hint(done?ordering.message:
-  r.won?ORDER.tools[r.seq[r.step-1]].the+'. ¡Eso es todo!':
+ button.textContent=r.hidden?'Volver a mirar':'Ocultar el pedido';
+ button.className=r.hidden?'secondary':'primary';
+ button.style.visibility=r.won?'hidden':'';
+ hint(r.won?ORDER.tools[r.seq[r.step-1]].the+'. ¡Eso es todo!':
   !r.hidden?(r.step?'Llevas '+r.step+' de '+r.seq.length+'. Ocúltalo cuando quieras.':'Mira el orden y ocúltalo cuando quieras.'):
-  r.miss!=null?ORDER.tools[r.miss].the+' no iba ahora. Mira el pedido otra vez.':
+  r.miss!=null?ORDER.tools[r.miss].the+' no iba ahora.':
   r.step?'¡Bien! ¿Cuál va después?':'Toca las herramientas en el mismo orden.');
 }
 async function giveTool(k){
@@ -112,10 +111,12 @@ async function giveTool(k){
  paintOrder();
  if(result==='miss'){
   tone(206,.3,.055,0,'triangle',152);
-  // Si ya ha vuelto a mirar, esta espera no debe borrar un error posterior.
+  // Si ya ha vuelto a mirar, esta espera no debe avisar de un error antiguo.
   const error=++row.errors;
-  await sleep(1900);
-  if(ordering===row&&r.miss!=null&&row.errors===error){ORDER.look(r);row.last=null;row.shown=performance.now();paintOrder()}
+  await sleep(1000);
+  if(ordering===row&&r.miss!=null&&row.errors===error)outcome({title:'Esa no era',
+   text:ORDER.tools[k].the+' no iba ahora. Mira el pedido y empieza otra vez.',action:'Mirar el pedido',
+   go:()=>{ORDER.look(r);row.last=null;row.shown=performance.now();paintOrder()},other:'Volver a los retos',alt:exitOrder});
   return;
  }
  const slot=root.querySelectorAll('.slot')[r.step-1];
@@ -123,10 +124,9 @@ async function giveTool(k){
  sparks(slot,['#ffdb85','#fff4af','#a7f3c5'],12,.7);
  if(result!=='win')return;
  Object.assign(row,row.reward());
- // El último acierto se queda a la vista antes del mensaje de victoria.
- await sleep(1300);
+ // El último acierto se queda a la vista antes de la ventana de victoria.
+ await sleep(1000);
  if(ordering!==row)return;
- row.done=true;
- paintOrder();chord();sparks(slot,['#ffdb85','#fff9ec'],24,1.2);
- Q('#orderAction').focus({preventScroll:true});
+ chord();sparks(slot,['#ffdb85','#fff9ec'],24,1.2);
+ outcome({won:true,title:'¡Pedido completo!',text:row.message,action:'Volver a la mina',go:exitOrder});
 }

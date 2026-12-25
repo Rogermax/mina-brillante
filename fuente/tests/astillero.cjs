@@ -48,7 +48,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
     if(kind==='m'){
      const turn=async()=>{
       await tap('#lightHint');assert.equal(await p.locator('.pointHere').count(),1);
-      await tap('.pointHere');await ready();
+      await tap('.pointHere');await ready();if(await ev(()=>!!Q('.verdict')))await tap('.verdict~#continue');
      };
      await photo('rumbo');await turn();
      const saved=await ev(()=>S.lake.signal);
@@ -59,7 +59,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
      await photo('llegada');await tap('#start');
     }else if(kind==='a'){
      for(let k=0;k<24&&await ev(()=>!!chartGame);k++){
-      await tap('#tipStar');await tap('.skyDot.litTip');await ready();
+      await tap('#tipStar');await tap('.skyDot.litTip');await ready();if(await ev(()=>!!Q('.verdict')))await tap('.verdict~#continue');
      }
      assert(await ev(()=>!chartGame));await tap('#start');
     }else if(kind==='w'){

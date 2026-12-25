@@ -54,6 +54,7 @@ function launch(id){
  selected=id;page='reto';
  if(!rounds.has(id))rounds.set(id,makeRound(id));
  save();draw();window.scrollTo(0,0);
+ outOfTurns();
 }
 const colors=['rubí','zafiro','esmeralda','topacio','amatista'];
 const powers={bomb:'bomba',dynH:'cohete horizontal',dynV:'cohete vertical',star:'estrella'};
@@ -137,6 +138,7 @@ function move(i){
   }
  }
  save();draw();
+ if(selected===0&&r.board.over)setTimeout(outOfTurns,650);
 }
 function claim(id){
  if(!V.win(s,id))return;
@@ -157,6 +159,15 @@ function showPrize(id){
   <h2 id="modalName">${q.object}</h2><p>${q.ready}</p><div class="checkRow">${amount(q.earn,true)}<span>${s.coins} en total</span></div>
   ${action('close','Ver la obra','primary')}${id===0?'':action('mine','Seguir excavando','textButton')}`);
  spark('reward');
+}
+// Sin jugadas. La ventana dice qué ha faltado y ofrece seguir o repetir.
+function outOfTurns(){
+ const r=rounds.get(0),g=r?.board;
+ if(page!=='reto'||selected!==0||!g?.over||g.win)return;
+ const n=Math.max(g.goal.g[0],0);
+ modal(`<div class="medal">${ic('s-g0')}</div><p class="eyebrow">Fin del intento</p>
+  <h2 id="modalName">¡Sin jugadas!</h2><p>${n===1?'Falta un rubí':'Faltan '+n+' rubíes'}. Haz una suma y sigue donde estabas.</p>
+  ${action('help','Ganar 5 jugadas','primary')}${action('again','Repetir prueba','quiet')}${action('valley','Volver al valle','textButton')}`);
 }
 // Las ayudas se obtienen jugando. La suma no tiene reloj ni penalización.
 let sum=null;

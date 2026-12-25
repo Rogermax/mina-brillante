@@ -23,7 +23,7 @@ function payClass(){
  anticipate('arboleda');
  rhythm(S.song,home,()=>{
   S.axe=true;S.song=null;writeSave();
-  return {message:'¡Has forjado tu hacha!',next:home};
+  return {message:'¡Has forjado tu hacha!',art:tool(1,true),text:'Ya puedes cortar troncos en la arboleda.',action:'Volver al valle',next:home};
  });
 }
 // Un único rescate por partida. Los retos comparten la dificultad
@@ -58,7 +58,8 @@ function askHelp(d=S.helpLevel??S.practice,mode=S.helpMode||'echo'){
     <button id="next" class="round" aria-label="Más difícil" ${d<S.practice?'':'disabled'}>${icon('i-back')}</button></div>`:'';
  const other=nextHelp(mode),order=mode==='order';
  const task=order?'Dale '+rule.tools+' herramientas a Tomás':photo?'Ordena '+(d+2)**2+' piezas':'Recuerda '+rule.notes+' golpes';
- sheet('Gana más jugadas',`<div class="challenge">
+ sheet('¡Sin jugadas!',`<p class="shortfall">${stillLeft(game)} Gana más y sigue donde estabas.</p>
+ <div class="challenge">
   ${order?'<span class="echoIcon tomas"></span>':photo?picture(helpPicture()):'<span class="echoIcon">'+icon('cielo-g0')+icon('cielo-g1')+'</span>'}
   <div><b>${task}</b><button id="changeTask">Cambiar a ${helpNames[other]}</button></div>
  </div>
@@ -97,7 +98,7 @@ function beginHelp(level,mode){
   const fresh=photo&&collectPhoto(task.id);
   if(photo)S.prints=(S.prints||0)+1;
   saveTurn();
-  return {message:'¡Bien! +'+rule.turns+' jugadas.',next:()=>{
+  return {message:'Ganas '+rule.turns+' jugadas. Sigue donde estabas.',action:'Volver a la mina',next:()=>{
    loadBoard();
    hint(fresh?'¡Postal en tu álbum! Ganas una luciérnaga.':S.practice>before?'¡Has desbloqueado un reto más difícil!':'¡Tienes '+rule.turns+' jugadas más!');
   }};
@@ -162,9 +163,10 @@ function rhythm(seq,back,reward){
   if(k!==expected){
    ready(false);row.phase='miss';
    pad.classList.add('miss');buttons[expected].classList.add('lit');
-   hint('Tocaba el '+(expected+1)+'. Vamos otra vez.');tone(206,.34,.06,0,'triangle',152);
-   await sleep(1650);
-   if(lesson===row)watch(true);
+   hint('Tocaba el '+(expected+1)+'.');tone(206,.34,.06,0,'triangle',152);
+   await sleep(1250);
+   if(lesson===row)outcome({title:'Ese no era',text:'Tocaba el '+(expected+1)+'. Mira los golpes y prueba otra vez.',
+    action:'Ver otra vez',go:()=>watch(true),other:game?'Volver a los retos':'Volver al valle',alt:stopRhythm});
    return;
   }
   note(k);marks[row.index++].className='ok';sparks(pad,[shine[k],'#fff4af'],9,.6);
@@ -174,11 +176,12 @@ function rhythm(seq,back,reward){
    return;
   }
   row.phase='win';row.won=true;ready(false);
-  const {message,next}=reward();
-  hint(message);sparks(pad,['#ffdb85','#fff9ec'],24,1.3);
+  const {message,next,text,art,action}=reward();
+  hint('¡Muy bien!');sparks(pad,['#ffdb85','#fff9ec'],24,1.3);
   await sleep(290);buttons.forEach(el=>el.classList.add('lit'));chord();
-  await sleep(1380);
-  if(lesson===row){lesson=null;next()}
+  await sleep(800);
+  if(lesson===row)outcome({won:true,title:text?message:'¡Lo has conseguido!',text:text||message,art,action,
+   go:()=>{lesson=null;next()}});
  });
  watch(false);
 }

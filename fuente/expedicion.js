@@ -121,7 +121,10 @@ function ruta(st,d,done){
   });
   if(pos===exit&&found===gems.length){
    undo.disabled=help.disabled=true;done(true);
-  }else if(!left)q.textContent='Sin pasos. Prueba a deshacer.';
+  }else if(!left){
+   q.textContent='Sin pasos';
+   verdict({title:'Te has quedado sin pasos',text:'Vuelve atrás y prueba otro camino.',buttons:[['routeBack','Deshacer un paso',()=>undo.click()]]});
+  }
   else if(pos===exit)q.textContent=`Faltan gemas · Pasos ${left}`;
  };
  cells.forEach((b,i)=>b.onclick=()=>{walk.push(i);draw()});

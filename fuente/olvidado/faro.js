@@ -44,7 +44,8 @@ function rocketLesson(){
 async function lessonShot(){
  if(!game.win){
   busy=true;hint('Las rocas están en la columna.');
-  await sleep(1560);busy=false;rocketLesson();hint('Prueba otra vez. Elige «Columna».');return;
+  await sleep(900);busy=false;
+  outcome({title:'¡Casi!',text:'Las rocas están en la columna. Elige «Columna».',action:'Probar otra vez',go:rocketLesson});return;
  }
  S.lake.light.gift=false;clearTurn();
  sheet('¡Buen tiro!',`<div class="prize rocketPrize">${icon('beamRocket')}</div>
