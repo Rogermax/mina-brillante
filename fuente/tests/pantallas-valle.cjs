@@ -8,6 +8,8 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
 (async()=>{
  const b=wk?await webkit.launch():await chromium.launch({channel:'chrome'});
  const errors=[];
+ // PARTE=1/4 mira solo una cuarta parte de los tamaños, para repartir la prueba.
+ const [part,parts]=(process.env.PARTE||'1/1').split('/').map(Number);
  try{
  const p=await b.newPage({viewport:{width:390,height:844},serviceWorkers:'block',isMobile:true,hasTouch:true,locale:'es-ES',reducedMotion:'reduce'});
  const ev=fn=>p.evaluate(fn);
@@ -17,14 +19,15 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
  await p.goto(url);await ev(()=>document.fonts.ready);
  for(const largeType of [false,true]){
  if(largeType)await p.locator('#fontSize').tap();
- for(const [w,h] of [[320,568],[360,640],[390,844],[768,1024],[568,320],[667,375],[844,390],[900,561],[1100,740],[1440,900],[360,740],[412,915],[393,675],[375,552],[344,600],[360,532],[320,490],[720,480],[600,450],[980,800]]){
+ for(const [k,[w,h]] of [[320,568],[360,640],[390,844],[768,1024],[568,320],[667,375],[844,390],[900,561],[1100,740],[1440,900],[360,740],[412,915],[393,675],[375,552],[344,600],[360,532],[320,490],[720,480],[600,450],[980,800]].entries()){
+  if(k%parts!==part-1)continue;
   await p.setViewportSize({width:w,height:h});
   const all=await ev(()=>{
    const errors=[];
    const test=(label)=>{
     fit();const rect=s=>Q(s)?.getBoundingClientRect();
     const errs=[];
-    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.lamps','.optic','.collection','.pages','.found','.summary','#hideGame','#wanted','#cover','#rangeGoal','#shotAction','.client','.slots','.kit','#orderAction','#inviteShot','#inviteHide','#journal','#classic','.mosaic','.challenge','#photoCount','#direction','#colShot','#rowShot','.chart .pair','#chartCount']){
+    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.lamps','.optic','.collection','.pages','.found','.summary','#hideGame','#wanted','#cover','#rangeGoal','#shotAction','.client','.slots','.kit','#orderAction','.planStrip','.plans','.faces','.dream','#inviteShot','#inviteHide','#journal','#classic','.mosaic','.challenge','#photoCount','#direction','#colShot','#rowShot','.chart .pair','#chartCount']){
      const el=Q(s);if(!el)continue;
      const r=rect(s);if(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1||el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2)errs.push([s,Math.round(r.top),Math.round(r.bottom),el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]);
     }
@@ -46,7 +49,16 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
      }
     }
     if(rect('.page')&&rect('.page').top<b.bottom-1)errs.push(['page']);
+    // El plan se abre siempre desde el paisaje y deja sitio para leer un encargo.
+    if(rect('.planStrip')&&(rect('.planStrip').top<b.bottom-1||rect('.planStrip').bottom>rect('.page').top+1&&rect('.planStrip').right>rect('.page').left+1))errs.push(['strip']);
+    if(rect('.trailBox')&&rect('.trailBox').height<130)errs.push(['trail',rect('.trailBox').height]);
     if(errs.length)errors.push([label,errs]);
+    // Una pantalla de cada capítulo enseña también el plan de los cuatro maestros.
+    if(['goal','smith','grove','beyond','north','orderwood','station3','diamond','moon2','portal','house2-3','marina','boat3'].includes(label)){
+     Q('#plan').click();test('plan '+label);
+     for(const m of ['ines','tomas','elia','marina']){Q('[data-master='+m+']').click();test('plan '+label+m)}
+     Q('#back').click();
+    }
    };
    Object.assign(S,{north:null,restored:false,done:0,grove:0,bridge:false,axe:false,paid:false,stars:false,tier:0});
    const end={done:7,restored:true,tier:1,coins:12,stone:0};
@@ -116,7 +128,10 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
     for(const j of [route.first,route.end-1]){
      S.done=j;mine(j);test('trip'+j);game.over=game.win=true;finishTurn();test('ride'+j);close();
     }
-    home();test('arrived'+i);stationClass();test('class'+i);course=null;
+    for(let n=0;n<3;n++){
+     S.north.stop=n;home();test('arrived'+i+n);stationClass();test('class'+i+n);course=ordering=shooting=null;
+    }
+    delete S.north.stop;
     S.north.diamonds++;S.north.receipt=true;home();test('ticket'+i);
    }
    S.tier=3;home();test('diamond');mine(workshop);test('last');
@@ -197,6 +212,6 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
  }
  }
  assert.deepEqual(errors,[]);
- console.log('OK ·',wk?'WebKit':'Chrome','· pantallas, botones y pistas estables en 20 tamaños y dos tamaños de letra.');
+ console.log('OK ·',wk?'WebKit':'Chrome','· pantallas, botones y pistas estables en '+(parts>1?'la parte '+part+' de ':'')+'20 tamaños y dos tamaños de letra.');
  }finally{await b.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

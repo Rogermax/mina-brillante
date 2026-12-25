@@ -1,0 +1,25 @@
+/* Series largas y seis tablas en los retos de las últimas estaciones. */
+.long .pattern>span{border-radius:16%;font-size:1.25em}
+/* En vertical, la serie larga ocupa dos filas para no encoger las gemas. */
+@media(min-height:641px) and (max-aspect-ratio:6/5){
+ .long .pattern{flex-wrap:wrap}
+ .long .pattern>span{flex:0 0 calc(20% - 3px);font-size:1.65em}
+}
+.boards.many .answers{grid-template-columns:repeat(3,1fr)}
+.many .measure{gap:7px;font-size:1.42em}
+.many .numberBoard{padding-inline:.25em}
+/* Falta el reto en curso. Solo el verde cuenta como hecho. */
+.stops .seen{background:#152034;box-shadow:0 0 12px #eebe72}
+.tale .stops{gap:18px;padding:10px 0}
+.verdict .stops,.stops{min-height:34px}
+@media(max-height:520px) and (min-aspect-ratio:6/5){
+ .boards.many .answers{grid-template-columns:repeat(6,1fr)}
+ .long .pattern{max-width:min(78%,100dvh)}
+}
+@media(max-height:640px) and (max-aspect-ratio:6/5){
+ .study:has(.many){gap:5px;padding-block:0}
+ .study:has(.many) .rhythm{height:24px;padding-block:0}
+ .bench.many{gap:9px;padding:7px}
+ .many .measure{padding-block:0;font-size:1.25em}
+ .many .numberBoard{padding-block:.42em;font-size:1.4em}
+}

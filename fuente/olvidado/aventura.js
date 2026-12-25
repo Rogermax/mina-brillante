@@ -28,6 +28,8 @@ let S=null,lastSave=null,volatile=false;
 // Enlaces para revisar un momento concreto sin leer ni modificar el
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
+ if(stationPreviews.includes(chapterPreview)){previewNorth();return previewStation()}
+ if(planPreviews.includes(chapterPreview))return previewPlan();
  if(shotPreviews.includes(chapterPreview))return previewShot();
  if([...photoPreviews,...orderPreviews].includes(chapterPreview))return previewHelp();
  if(albumPreviews.includes(chapterPreview))return previewPage();
@@ -188,10 +190,11 @@ function view(kind){
   <div class="tower"></div><div class="mill"></div><div class="span"></div><i class="glow"></i>${kind==='sawmill'?millView():kind==='refuge'?lakeView():kind==='lighthouse'?beamsView():kind==='shipyard'?schooner():''}
  </div></div>`;
 }
-function story({kind='valley',kicker,title,words='',extra='',action,start,other='',alt}){
+function story(scene){
+ const {kind='valley',kicker,title,words='',extra='',action,start,other='',alt}=scene;
  resize.disconnect();
  show(kind,`${header('Mina Brillante')}<div class="tale">
-  ${view(kind)}<section class="page">
+  <div class="vista">${view(kind)}${planStrip()}</div><section class="page">
   <div class="eyebrow">${kicker}</div>
   <h1>${title}</h1>${words?'<p>'+words+'</p>':''}${extra}
   <div class="actions">${mainButton('start',action)}${other?mainButton('more',other,'quiet'):''}</div>
@@ -201,7 +204,8 @@ function story({kind='valley',kicker,title,words='',extra='',action,start,other=
  else if(S.done===workshop&&!S.restored)anticipate('ines');
  else if(kind==='smith'&&S.tier)anticipate('camara');
  else if(S.bridge&&S.done===workshop+1)anticipate('guardianes');
- on('#start',()=>{if(!busy)start()});on('#more',()=>{if(!busy)alt()});live(title);
+ on('#plan',()=>planHome(scene));
+ on('#start',()=>{if(!busy){seePlan();start()}});on('#more',()=>{if(!busy)alt()});live(title);
 }
 function gallery(){
  let wood=false,island=false,i=S.done-1;
