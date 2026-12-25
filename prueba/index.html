@@ -1133,6 +1133,20 @@ body[data-scene=plan] #sky{background:linear-gradient(180deg,#0c1a2ce0,#0b1724ee
  .planStrip .face4{width:36px}
  .planLine b{font-size:.88em}
 }
+.nightList{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;width:100%;max-width:560px;margin:8px auto 0}
+.nightList>p{text-align:center;color:var(--mist);text-wrap:balance}
+.nightList ol{flex:1;min-height:0;overflow:auto;margin:0;padding:0 2px;list-style:none;display:grid;gap:8px;align-content:start}
+.nightList li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:12px;border-radius:16px;background:#101b2be6;border:1px solid #6f879c80}
+.nightList li b,.nightList li span{display:block}
+.nightList li b{color:var(--cream);font-size:1.03em}
+.nightList li span{color:var(--mist);font-size:.9em;margin-top:3px}
+.nightList .secondary{grid-column:1/-1;min-height:44px;padding:6px}
+.nightSwitch{width:58px;height:44px;display:grid;place-items:center}
+.nightSwitch i{position:relative;width:54px;height:30px;border-radius:15px;background:#3a4353;border:1px solid #8b98a8;display:block}
+.nightSwitch i:after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#d9dfe6;transition:left .15s}
+.nightSwitch[aria-checked=true] i{background:#d99d3f;border-color:#ffe2a3}
+.nightSwitch[aria-checked=true] i:after{left:27px;background:#fff8e6}
+.nightOpen{color:#ffe2a3;font-size:21px}
 </style>
 </head>
 <body>
@@ -2152,6 +2166,95 @@ function stillLeft(g){
  return (n===1?'Falta ':'Faltan ')+one(n,w,m)+'.';
 }
 
+// Mejoras en prueba. Cada una vive en su archivo y se consulta con
+// mejora(id), así que se puede apagar o borrar sin arrastrar a las demás.
+// La lista de interruptores solo aparece en el ensayo (?probar=noche o la
+// copia de ensayo). En el juego publicado todas las que queden van encendidas.
+const nightKey='mb-noche-v1';
+const nightTrial=!!window.ENSAYO_NOCHE||new URLSearchParams(location.search).get('probar')==='noche';
+const nightList=[];
+let nightOff=[];
+if(nightTrial)try{nightOff=JSON.parse(localStorage.getItem(nightKey))||[]}catch{}
+// start prepara S en un momento donde se ve la mejora (?probar=<id>). Si
+// devuelve una función, se abre esa pantalla en vez del valle.
+let nightAfter=null;
+function night(id,name,text,start){nightList.push({id,name,text,start})}
+const mejora=id=>!nightOff.includes(id);
+function switchNight(id){
+ nightOff=mejora(id)?[...nightOff,id]:nightOff.filter(k=>k!==id);
+ try{localStorage.setItem(nightKey,JSON.stringify(nightOff))}catch{}
+}
+const nightButton=()=>nightTrial?'<button type="button" class="round nightOpen" id="nightOpen" aria-label="Lista de mejoras">☾</button>':'';
+let nightScroll=0;
+function nightHome(){
+ if(busy)return;
+ game=null;resize.disconnect();
+ show('plan',`<section class="nightList">
+  <h1>Mejoras de la noche</h1>
+  <p>Apaga las que no te gusten. «Ver» te lleva a un momento donde se nota.</p>
+  <ol>${nightList.map((m,k)=>`<li><div><b>${k+1}. ${m.name}</b><span>${m.text}</span></div>
+   <button type="button" class="nightSwitch" role="switch" data-switch="${m.id}" aria-checked="${mejora(m.id)}" aria-label="${m.name}"><i></i></button>
+   ${m.start?`<button type="button" class="secondary" data-see="${m.id}" aria-label="Ver ${m.name}">Ver</button>`:''}</li>`).join('')}</ol>
+  ${mainButton('nightPlay','Jugar desde el principio')}</section>`);
+ const list=Q('.nightList ol');list.scrollTop=nightScroll;
+ for(const el of root.querySelectorAll('[data-switch]'))el.onclick=()=>{
+  switchNight(el.dataset.switch);el.setAttribute('aria-checked',String(mejora(el.dataset.switch)));tone(mejora(el.dataset.switch)?587:330,.14);
+ };
+ for(const el of root.querySelectorAll('[data-see]'))el.onclick=()=>{
+  nightScroll=list.scrollTop;chapterPreview=el.dataset.see;boot();
+ };
+ on('#nightPlay',()=>{chapterPreview='principio';boot()});
+}
+
+// Cada jugada que sobra sale del marcador como un cohete y revienta gemas.
+// Es solo dibujo: la galería ya está ganada y guardada. Un toque la salta.
+night('fiesta','Fin de fiesta','Al ganar, cada jugada que te sobra sale disparada como un cohete.',()=>previewParty());
+function previewParty(){
+ const g=ORE.create(chapters[3],1);
+ Object.assign(S,{done:3,stone:6,coins:8,tier:1});g.index=3;
+ S.active=MINA.snapshot(g);
+}
+async function party(g){
+ const from=Q('#turns');
+ if(!mejora('fiesta')||!from||g.moves<1||g.L.lab)return;
+ const spare=g.moves,shots=Math.min(8,spare);
+ hint(spare===1?'¡Te ha sobrado una jugada!':'¡Te han sobrado '+spare+' jugadas!');
+ if(!motion()){await sleep(900);return}
+ let skip=false;
+ const stop=()=>{skip=true};
+ document.addEventListener('pointerdown',stop,{once:true});
+ const alive=()=>[...document.querySelectorAll('#board .gem')].filter(el=>el.style.visibility!=='hidden'&&!el.dataset.gone);
+ const landings=[];
+ for(let k=0;k<shots&&!skip;k++){
+  const targets=alive(),target=targets[Math.floor(Math.random()*targets.length)];
+  if(!target)break;
+  target.dataset.gone=1;
+  from.textContent=Math.max(0,spare-Math.ceil((k+1)*spare/shots));
+  tone(420+k*70,.24,.075,0,'triangle',900+k*110);
+  landings.push(flyRocket(from,target.parentElement).then(()=>burstGem(target,k)));
+  await sleep(shots>5?120:170);
+ }
+ await Promise.all(landings);
+ document.removeEventListener('pointerdown',stop);
+ if(!skip)await sleep(320);
+}
+async function flyRocket(from,to){
+ const a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),size=b.width*.8;
+ const x=a.left+a.width/2-size/2,y=a.top+a.height/2-size/2,dx=b.left+b.width*.1-x,dy=b.top+b.height*.1-y;
+ const el=document.createElement('span');el.className='flight';el.innerHTML=icon('beamRocket');
+ Object.assign(el.style,{left:x+'px',top:y+'px',width:size+'px',height:size+'px',rotate:(Math.atan2(dy,dx)*180/Math.PI+90)+'deg'});
+ Object.assign(el.firstElementChild.style,{width:'100%',height:'100%'});
+ document.body.append(el);
+ await el.animate([{translate:'0px 0px',scale:.5},{translate:dx+'px '+dy+'px',scale:1}],{duration:330,easing:'cubic-bezier(.5,0,.9,.6)'}).finished.catch(()=>{});
+ el.remove();
+}
+function burstGem(gem,k){
+ const cell=gem.parentElement,color=shine[k%shine.length];
+ flare(cell,color,1.7);sparks(cell,[color,'#fff6db','#ffd479'],20,1.35);
+ tone(660+k*82,.3,.07);tone(150,.16,.07,0,'triangle',60);
+ gem.animate([{transform:'scale(1)',filter:'brightness(2)'},{transform:'scale(1.3)',filter:'brightness(2.4)',offset:.3},{transform:'scale(.1)',opacity:0}],{duration:230,fill:'forwards'});
+}
+
 // Cada galería deja sus materiales una sola vez. Las visitas posteriores
 // conservan la herramienta actual y permiten comparar el número de golpes.
 const chapters=[
@@ -2182,6 +2285,9 @@ let S=null,lastSave=null,volatile=false;
 // Enlaces para revisar un momento concreto sin leer ni modificar el
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
+ if(chapterPreview==='principio')return;
+ const trial=nightList.find(m=>m.id===chapterPreview);
+ if(trial){nightAfter=trial.start();return}
  if(stationPreviews.includes(chapterPreview)){previewNorth();return previewStation()}
  if(planPreviews.includes(chapterPreview))return previewPlan();
  if(shotPreviews.includes(chapterPreview))return previewShot();
@@ -2203,6 +2309,7 @@ function previewStart(){
  if(chapterPreview==='guardian'){S.bridge=true;S.grove=groves.length}
 }
 function boot(){
+ if(chapterPreview==='noche')return nightHome();
  let source;
  if(!chapterPreview)try{lastSave=localStorage.getItem(storeName);source=JSON.parse(lastSave)}catch{volatile=true}
  S={version:1,north:null,done:0,coins:0,stone:0,wood:0,bridge:false,restored:false,tier:0,records:{},active:null,
@@ -2227,6 +2334,7 @@ function boot(){
  if(chapterPreview==='album')return albumHome();
  if(hidePreviews.includes(chapterPreview)||S.album?.hide?.open&&canHide())return startHide();
  if(S.album?.open!=null&&discovered(S.album.open))return startPage(S.album.open);
+ if(nightAfter){const go=nightAfter;nightAfter=null;return go()}
  home();
 }
 function incompatible(){
@@ -5488,8 +5596,10 @@ function previewPlan(){
 
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
+// 'principio' es la aventura desde cero sin guardar.
+const nightPreviews=['principio',...nightList.map(m=>m.id)];
 const previewParam=params.get('probar');
-const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...orderPreviews,...albumPreviews,...shotPreviews,...stationPreviews,...planPreviews].includes(previewParam)?previewParam:null;
+let chapterPreview=nightTrial?'noche':!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...orderPreviews,...albumPreviews,...shotPreviews,...stationPreviews,...planPreviews,...nightPreviews].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -5506,7 +5616,7 @@ function header(title,goBack=false){
  const showBook=!goBack&&!lab&&discovered(0);
  return `<header class="bar">${goBack?`<button aria-label="${typeof goBack==='string'?goBack:'Salir del nivel'}" class="round" id="back">${icon('i-back')}</button>`:showBook?bookButton():icon('i-compass','brand')}
  <span>${chapterPreview?(goBack?'Ensayo · '+title:'Ensayo sin guardar'):showBook?'':title}</span>
- <button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
+ ${goBack?'':nightButton()}<button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
  <button class="round" aria-label="Sonido" aria-pressed="${enabled}" id="sound">${soundIcon()}</button></header>`;
 }
 // Precargar únicamente el paisaje del paso siguiente mientras se juega.
@@ -5525,6 +5635,7 @@ function show(scene,html){
  clearTimeout(hintTimer);close();document.body.dataset.scene=scene;
  Q('#sky').className='';
  root.innerHTML=html;
+ on('#nightOpen',nightHome);
  on('#journal',()=>{if(!busy)albumHome()});
  on('#sound',()=>{
   enabled=!enabled;unlock();Q('#sound').innerHTML=soundIcon();Q('#sound').setAttribute('aria-pressed',String(enabled));
@@ -5688,6 +5799,7 @@ async function hit(i,keyboard,aimed=false){
   const n=prev.filter(r=>r?.k==='r').length;
   hint(g.L.crystal?'¡La veta vuelve a brillar!':g.L.parcel!=null?'¡Ya están todas las gemas!':g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
   chord();await sleep(motion()?850:650);
+  await party(g);
  }else if(rescued){
   await flyLight();
  }else{

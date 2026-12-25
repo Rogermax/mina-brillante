@@ -28,6 +28,9 @@ let S=null,lastSave=null,volatile=false;
 // Enlaces para revisar un momento concreto sin leer ni modificar el
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
+ if(chapterPreview==='principio')return;
+ const trial=nightList.find(m=>m.id===chapterPreview);
+ if(trial){nightAfter=trial.start();return}
  if(stationPreviews.includes(chapterPreview)){previewNorth();return previewStation()}
  if(planPreviews.includes(chapterPreview))return previewPlan();
  if(shotPreviews.includes(chapterPreview))return previewShot();
@@ -49,6 +52,7 @@ function previewStart(){
  if(chapterPreview==='guardian'){S.bridge=true;S.grove=groves.length}
 }
 function boot(){
+ if(chapterPreview==='noche')return nightHome();
  let source;
  if(!chapterPreview)try{lastSave=localStorage.getItem(storeName);source=JSON.parse(lastSave)}catch{volatile=true}
  S={version:1,north:null,done:0,coins:0,stone:0,wood:0,bridge:false,restored:false,tier:0,records:{},active:null,
@@ -73,6 +77,7 @@ function boot(){
  if(chapterPreview==='album')return albumHome();
  if(hidePreviews.includes(chapterPreview)||S.album?.hide?.open&&canHide())return startHide();
  if(S.album?.open!=null&&discovered(S.album.open))return startPage(S.album.open);
+ if(nightAfter){const go=nightAfter;nightAfter=null;return go()}
  home();
 }
 function incompatible(){

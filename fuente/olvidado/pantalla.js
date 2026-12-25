@@ -1,7 +1,9 @@
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
+// 'principio' es la aventura desde cero sin guardar.
+const nightPreviews=['principio',...nightList.map(m=>m.id)];
 const previewParam=params.get('probar');
-const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...orderPreviews,...albumPreviews,...shotPreviews,...stationPreviews,...planPreviews].includes(previewParam)?previewParam:null;
+let chapterPreview=nightTrial?'noche':!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...orderPreviews,...albumPreviews,...shotPreviews,...stationPreviews,...planPreviews,...nightPreviews].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -18,7 +20,7 @@ function header(title,goBack=false){
  const showBook=!goBack&&!lab&&discovered(0);
  return `<header class="bar">${goBack?`<button aria-label="${typeof goBack==='string'?goBack:'Salir del nivel'}" class="round" id="back">${icon('i-back')}</button>`:showBook?bookButton():icon('i-compass','brand')}
  <span>${chapterPreview?(goBack?'Ensayo · '+title:'Ensayo sin guardar'):/*ACCESO_CLASICO*/showBook?'':title}</span>
- <button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
+ ${goBack?'':nightButton()}<button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
  <button class="round" aria-label="Sonido" aria-pressed="${enabled}" id="sound">${soundIcon()}</button></header>`;
 }
 // Precargar únicamente el paisaje del paso siguiente mientras se juega.
@@ -37,6 +39,7 @@ function show(scene,html){
  clearTimeout(hintTimer);close();document.body.dataset.scene=scene;
  Q('#sky').className='';
  root.innerHTML=html;
+ on('#nightOpen',nightHome);
  on('#journal',()=>{if(!busy)albumHome()});
  on('#sound',()=>{
   enabled=!enabled;unlock();Q('#sound').innerHTML=soundIcon();Q('#sound').setAttribute('aria-pressed',String(enabled));
@@ -200,6 +203,7 @@ async function hit(i,keyboard,aimed=false){
   const n=prev.filter(r=>r?.k==='r').length;
   hint(g.L.crystal?'¡La veta vuelve a brillar!':g.L.parcel!=null?'¡Ya están todas las gemas!':g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
   chord();await sleep(motion()?850:650);
+  await party(g);
  }else if(rescued){
   await flyLight();
  }else{
