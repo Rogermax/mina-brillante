@@ -2,7 +2,7 @@
 
 [**Jugar a El valle olvidado**](https://rogermax.github.io/mina-brillante/) · [Abrir la mina clásica](https://rogermax.github.io/mina-brillante/mina.html)
 
-Puzle de gemas en español, sin anuncios y sin prisas. En la web 4.6.0 la aventura empieza con un pico de madera y una mina abandonada. Los retos de lógica y memoria dan jugadas y poderes.
+Puzle de gemas en español, sin anuncios y sin prisas. En la web 4.7.0 la aventura empieza con un pico de madera y una mina abandonada. Los retos de lógica y memoria dan jugadas y poderes.
 
 Si ya jugabas en `/prueba/`, continúa en el mismo navegador y dispositivo. Ambas direcciones comparten la partida del valle. Si jugabas a la campaña anterior, el botón **Mina clásica** de la portada recupera tus niveles. Desde **Menú → El valle olvidado** puedes volver. Las dos aventuras conservan su propio progreso.
 
@@ -21,6 +21,10 @@ El primer grupo válido de la siguiente galería nueva crea una bomba y recupera
 En la aventura aparece en el álbum tras la galería 18. La primera invitación durante el viaje llega al ganar la 19. Puedes seguir directamente a la siguiente galería. Al descubrir cuatro, seis u ocho animales tendrás que encontrar uno, dos o tres, respectivamente. Cuentan las postales descubiertas aunque sigan sin montar.
 
 Ganas una luciérnaga adicional de dos jugadas. Se usa antes que las del álbum. Para ganar otra en el escondite hay que haber usado la anterior y sumar cuatro victorias nuevas desde el último premio. Cuentan las galerías y los encargos del lago. Repetir una pantalla conserva la reserva y el contador.
+
+**El plan de los maestros.** Sobre el paisaje del valle se ve quién te pide algo y cuánto falta. Al tocarlo se abre el plan de Inés, Tomás, Elia y Marina: lo que ya has hecho por cada uno, lo que te pide ahora y para qué, lo que conseguirás y el encargo siguiente. Los maestros que aún no conoces salen en sombra. Al cumplir un encargo, la tira lo anuncia hasta que abres el plan o sigues jugando. Todo se deduce del avance guardado, y `S.plan` solo recuerda los encargos ya vistos. Un encargo nuevo se añade en `masters`, en `fuente/olvidado/plan.js`. `node fuente/tests/plan.cjs` lo comprueba en toda la aventura.
+
+[Al principio](https://rogermax.github.io/mina-brillante/prueba/?probar=plan) · [A un reto del pico de diamante](https://rogermax.github.io/mina-brillante/prueba/?probar=plandiamante) · [En el astillero](https://rogermax.github.io/mina-brillante/prueba/?probar=planbarco). Ensayos sin guardar.
 
 **Postales del valle.** [Encontrar la primera postal](https://rogermax.github.io/mina-brillante/prueba/?probar=hallazgo) · [Ver la luciérnaga en la mina](https://rogermax.github.io/mina-brillante/prueba/?probar=luz) · [Abrir un álbum avanzado](https://rogermax.github.io/mina-brillante/prueba/?probar=album). Estos enlaces de ensayo dejan tu partida intacta.
 
@@ -129,11 +133,11 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 ## Construir y publicar la web
 
 ```bash
-python3 fuente/web/build_web.py 4.6.0    # usar una nueva versión en la siguiente publicación
+python3 fuente/web/build_web.py 4.7.0    # usar una nueva versión en la siguiente publicación
 git status --short
 # Revisa los cambios y añade las fuentes modificadas junto con la web generada.
 git add index.html valle.html mina.html sw.js manifest.webmanifest icon-192.png icon-512.png .nojekyll
-git commit -m "Mina Brillante 4.6.0" && git push origin main
+git commit -m "Mina Brillante 4.7.0" && git push origin main
 ```
 
 `build_web.py` compila la aventura en `index.html` con las fuentes de `fuente/olvidado/`. También ejecuta `fuente/build.py` para la clásica (`mina.html`) y su valle original (`valle.html`). Genera `sw.js` con los paisajes de ambas aventuras. Requiere Python 3 con Pillow (`pip install pillow`).
