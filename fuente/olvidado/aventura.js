@@ -78,7 +78,7 @@ function boot(){
  document.body.classList.toggle('large',large);
  if(S.active){
   const g=MINA.resume(S.active);
-  if(canResumeLake(g)){game=g;loadBoard();if(g.over)finishTurn();return}
+  if(canResumeLake(g)||canResumeToday(g)){game=g;loadBoard();if(g.over)finishTurn();return}
   // Una galería a medias de antes de «Junta fuerza» vuelve a empezar.
   if(g&&chapters[g.index]&&g.index<=S.done&&g.tier===S.tier&&!!g.next===!!chapters[g.index].sum){
    game=g;game.L={...game.L,...chapters[g.index]};
@@ -118,6 +118,7 @@ function clearTurn(){game=null;S.active=null;writeSave()}
 const pickName=()=>S.tier===4?'Pico de acero lunar':S.tier===3?'Pico de diamante':S.north?.tools.forge?'Pico de trueno':'Pico de '+ORE.tools[S.tier].toLowerCase();
 const axeName=()=>S.north?.tools.wood?'Hacha gemela':'Hacha de Inés';
 function levelIntro(){
+ if(game.L.daily)return `<div class="held">En los menos golpes posibles</div>`;
  if(game.L.aimLesson)return '<div class="held">Derriba las cuatro rocas</div>';
  if(game.L.rune!=null)return `<div class="held rune">${icon('cielo-g'+game.L.rune)} ${ORE.gems[game.L.rune]} · Golpe triple</div>`;
  return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>${pickName()}${game.L.sum&&game.boost?' · suma '+game.boost:''}</span></div>`;
@@ -174,6 +175,7 @@ function missed(){
 function finishTurn(){
  if(!game?.over)return;
  if(game.L.aimLesson)return lessonShot();
+ if(game.L.daily)return game.win?todayWon():startToday();
  if(!game.win)return missed();
  if(game.L.expedition)return lakeWon();
  const {index:i,used,L}=game;
@@ -213,7 +215,7 @@ function story(scene){
  const {kind='valley',kicker,title,words='',extra='',action,start,other='',alt}=scene;
  resize.disconnect();
  show(kind,`${header('Mina Brillante')}<div class="tale">
-  <div class="vista">${view(kind)}${planStrip()}</div><section class="page">
+  <div class="vista">${view(kind)}${todayChip()}${planStrip()}</div><section class="page">
   <div class="eyebrow">${kicker}</div>
   <h1>${title}</h1>${words?'<p>'+words+'</p>':''}${extra}
   <div class="actions">${mainButton('start',action)}${other?mainButton('more',other,'quiet'):''}</div>
@@ -224,6 +226,7 @@ function story(scene){
  else if(kind==='smith'&&S.tier)anticipate('camara');
  else if(S.bridge&&S.done===workshop+1)anticipate('guardianes');
  on('#plan',()=>planHome(scene));
+ on('#today',()=>{if(!busy)showToday()});
  on('#start',()=>{if(!busy){seePlan();start()}});on('#more',()=>{if(!busy)alt()});live(title);
 }
 function gallery(){

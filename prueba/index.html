@@ -1184,6 +1184,39 @@ body[data-scene=plan] #sky{background:linear-gradient(180deg,#0c1a2ce0,#0b1724ee
  .starRow svg{width:21px}
 }
 .found{flex:none}
+.todayChip{position:absolute;top:8px;right:8px;z-index:3;display:flex;align-items:center;gap:7px;padding:6px 14px 6px 8px;border-radius:22px;
+ font-weight:700;color:#3a2413;background:linear-gradient(#ffefbd,#f4c065);border:1px solid #fff3ce;box-shadow:0 3px 10px #0008}
+.todayChip i{width:26px;height:26px;border-radius:50%;background:radial-gradient(#fff7d2 25%,#ff9d2e 62%,#e2701c);box-shadow:0 0 9px #ff9a2f}
+.todayChip.done{color:#fff2d6;background:#132338e8;border-color:#e6bf78}
+.todayStars{display:flex;gap:6px;font-size:2.7em;line-height:1;color:#3b475c}
+.todayStars i{font-style:normal}.todayStars .won{color:#ffcf58;text-shadow:0 0 12px #ffb63b90}
+.week{display:flex;justify-content:center;gap:clamp(5px,2vw,11px);font-size:.85em;font-weight:700;color:var(--mist)}
+.week span{display:grid;justify-items:center;gap:3px}
+.week i{width:25px;height:25px;border-radius:50%;border:2px solid #56647a}
+.week .now i{border-color:#ffe2a3}
+.week .done i{background:radial-gradient(#fff7d2 25%,#ff9d2e 62%,#e2701c);border-color:#ffd88a}
+.waButton{text-decoration:none;background:linear-gradient(#b8f7cc,#4fd07d 75%,#36b566);border-color:#d8ffe4;color:#0b2a17;box-shadow:inset 0 -3px #1d7a4066,0 4px 12px #08071866}
+@media(max-height:430px){
+ .todayChip{top:4px;right:4px;min-height:44px;padding-block:2px;font-size:.88em}
+ .todayStars{font-size:1.5em}
+ .week i{width:17px;height:17px}
+ dialog[open]:has(.week){gap:5px;padding-block:9px}
+}
+/* Con poco paisaje el botón queda al lado del plan, solo con el sol. */
+.vista{container-type:size}
+@container (max-height:132px){
+ .todayChip{top:auto;bottom:5px;right:5px;width:44px;padding:0;justify-content:center;font-size:0}
+ .todayChip~.planStrip{right:54px}
+}
+@media(max-height:430px){
+ dialog:has(.week) .week i{width:12px;height:12px}
+ .week{font-size:.7em}
+ dialog[open]:has(.week) .primary{min-height:44px;padding-block:7px}
+}
+@container (max-height:185px){
+ .large .todayChip{top:auto;bottom:5px;right:5px;width:44px;padding:0;justify-content:center;font-size:0}
+ .large .todayChip~.planStrip{right:54px}
+}
 </style>
 </head>
 <body>
@@ -2321,7 +2354,7 @@ function previewParty(){
 }
 async function party(g){
  const from=Q('#turns');
- if(!mejora('fiesta')||!from||g.moves<1||g.L.lab)return;
+ if(!mejora('fiesta')||!from||g.moves<1||g.L.lab||g.L.daily)return;
  const spare=g.moves,shots=Math.min(8,spare);
  hint(spare===1?'¡Te ha sobrado una jugada!':'¡Te han sobrado '+spare+' jugadas!');
  if(!motion()){await sleep(900);return}
@@ -2439,6 +2472,116 @@ const starMissing=i=>{
  return -1;
 };
 
+// El reto de hoy. Un tablero distinto cada día, igual para toda la familia y
+// con las mismas herramientas para todos, da igual por dónde vaya cada uno.
+// No se puede perder: se cuentan los golpes. El mensaje para compartir solo
+// lleva el resultado y el enlace al juego.
+const gameLink='https://rogermax.github.io/mina-brillante/';
+night('hoy','El reto de hoy','Un tablero nuevo cada día, igual para toda la familia. Mandas tus golpes por WhatsApp y a ver quién lo hace en menos.',()=>{
+ previewPlanStage();
+});
+function previewPlanStage(){
+ S.done=workshop-1;
+ for(const c of chapters.slice(0,S.done)){S.stone+=c.loot[0];S.coins+=c.loot[1]}
+}
+const dayId=(d=new Date())=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+const dayDate=id=>new Date(Math.floor(id/10000),Math.floor(id/100)%100-1,id%100,12);
+const dayName=id=>dayDate(id).toLocaleDateString('es-ES',{day:'numeric',month:'long'});
+const canToday=()=>mejora('hoy')&&!lab&&S.done>=3;
+const todayRun=()=>S.today?.day===dayId()?S.today:null;
+// Tableros comprobados con fuente/tests/hoy.cjs: Inés los abre en 5 a 12
+// golpes. Cada lista tiene un largo primo con siete para que un día de la
+// semana los recorra todos antes de repetir.
+/*TABLA*/const todaySeeds={s:[2,3,5,7,10,12,13,14,18,19,20,22,28,30,31,38,41,43,48,49,51,54,56,57,60,63,65,70,74,75,79,80,87,88,89,90,91,95,96,99,102,103,105,109,112,113,114,115,116,117,118,119,122,124,126,128,131,132,133,136,138,140,141,142,144,148,149,150,151,155,156,159,160,161,162,163,165,166,168,170,171,172,174,175,177,179,180,182,183],d:[2,4,5,6,10,13,14,15,17,18,19,20,24],h:[1,2,3,4,5,7,8,9,10,13,14,16,17],g:[1,3,4,15,17,19,20,25,27,29,32,34,36]};/*FIN*/
+const dayKind=id=>({0:'d',2:'h',4:'g'})[dayDate(id).getDay()]||'s';
+function todayStage(id){
+ const kind=dayKind(id),list=todaySeeds[kind];
+ return {...todayBoard(kind,list[Math.round(Date.UTC(Math.floor(id/10000),Math.floor(id/100)%100-1,id%100)/864e5)%list.length]),daily:id};
+}
+function todayBoard(kind,salt){
+ let s=salt*7919+17>>>0;
+ const dice=()=>{s=(Math.imul(s^s>>>15,0x2c1b3c6d)+0x9e3779b9)>>>0;return (s^s>>>13)>>>0;};
+ const roll=n=>dice()%n;
+ for(let k=0;k<5;k++)dice();
+ const base={title:'El reto de hoy',seed:dice()&0x7fffffff,colors:4,moves:40,tip:''};
+ if(kind==='h'){
+  const map=topography.h[roll(topography.h.length)];
+  return {...base,map,haul:map.join('').split('o').length-1,tip:'Baja todo el hierro en pocos golpes.'};
+ }
+ if(kind==='g'){
+  const parcel=roll(4);
+  return {...base,map:topography.g[roll(topography.g.length)],parcel,gems:{[parcel]:16},tip:'Recoge '+pluralGem[parcel]+' en pocos golpes.'};
+ }
+ // Las rocas no se tocan entre sí y dejan libres el techo y el suelo.
+ const count=kind==='d'?5:4,spots=[];
+ for(let k=0;spots.length<count&&k<200;k++){
+  const i=6*(1+roll(4))+roll(6);
+  if(spots.every(j=>Math.abs(i%6-j%6)+Math.abs(Math.floor(i/6)-Math.floor(j/6))>1))spots.push(i);
+ }
+ const cells=Array(36).fill('.');spots.forEach(i=>cells[i]='1');
+ return {...base,map:cells.join('').match(/.{6}/g),sum:spots.map(()=>5+roll(4)).sort((a,b)=>a-b),tip:'Junta fuerza y rompe las rocas en pocos golpes.'};
+}
+let todayPar=null;
+function startToday(){
+ if(busy||!canToday())return;
+ const id=dayId(),stage=todayStage(id);
+ game=ORE.create(stage,0);game.index=-2;loadBoard();
+}
+const canResumeToday=g=>!!g?.L?.daily&&canToday()&&g.L.daily===dayId();
+// Inés piensa su partida mientras juegas, igual que en las galerías.
+function thinkToday(g){
+ if(!g.L.daily)return;
+ if(todayPar?.day!==g.L.daily){
+  todayPar={day:g.L.daily,g:ORE.create(todayStage(g.L.daily),0)};
+ }
+ const p=todayPar;
+ const step=()=>{if(game!==g||p.g.over)return;if(!busy)stepInes(p.g);setTimeout(step,120)};
+ setTimeout(step,200);
+}
+const stepInes=g=>{if(!g.over&&!ORE.tap(g,ORE.suggest(g)[0]))g.over=true};
+function todayTarget(){
+ while(!todayPar.g.over)stepInes(todayPar.g);
+ return todayPar.g.used;
+}
+const todayStars=(used,par)=>used<=par?3:used<=par+2?2:1;
+function todayText(r){
+ const n=todayStars(r.used,r.par);
+ return 'Mina Brillante · Reto del '+dayName(r.day)+'\n'+'⭐'.repeat(n)+(r.used<r.par?'👑':'')+' '+one(r.used,'golpe')+'\nInés necesita '+r.par+'. ¿Y tú?\n'+gameLink;
+}
+function todayWon(){
+ const used=game.used,L=game.L,old=S.today?.day===L.daily?S.today:null,first=!old;
+ thinkToday(game);
+ const par=todayTarget(),better=!first&&used<old.used;
+ S.today={day:L.daily,used:first?used:Math.min(used,old.used),par,days:[...new Set([...(S.today?.days||[]),L.daily])].slice(-14)};
+ // El primer intento de cada día deja una luciérnaga.
+ if(first)keepBook().spent-=1;
+ clearTurn();showToday(first?'¡Reto de hoy superado!':better?'¡Mejor marca!':'¡Superado otra vez!',used,first);
+}
+function weekSuns(){
+ const now=dayDate(dayId()),monday=new Date(now);monday.setDate(now.getDate()-(now.getDay()+6)%7);
+ const done=S.today?.days||[],n=done.filter(d=>d>=dayId(monday)).length;
+ return `<div class="week" role="img" aria-label="${one(n,'día')} de esta semana">${[...'LMXJVSD'].map((l,k)=>{
+  const d=new Date(monday);d.setDate(monday.getDate()+k);const id=dayId(d);
+  return `<span class="${done.includes(id)?'done':''} ${id===dayId()?'now':''}"><i></i>${l}</span>`}).join('')}</div>`;
+}
+function showToday(title='El reto de hoy',used=null,gift=false){
+ // Si pasa la medianoche jugando, el resultado es del día en que empezó.
+ const r=used?S.today:todayRun();
+ if(!r)return startToday();
+ const n=todayStars(r.used,r.par);
+ sheet(title,`<div class="todayStars" role="img" aria-label="${one(n,'estrella')} de 3">${[0,1,2].map(k=>`<i class="${k<n?'won':''}">★</i>`).join('')}</div>
+  <p>${used&&used>r.used?'Esta vez, '+one(used,'golpe')+'. ':''}Tu marca de hoy: <strong>${one(r.used,'golpe')}</strong>. Inés: ${r.par}.${gift?'<br>'+icon('glowBug')+' Ganas una luciérnaga.':''}</p>
+  ${weekSuns()}
+  <a class="primary waButton" id="sendToday" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(todayText(r))}">Enviar por WhatsApp</a>
+  <div class="pair">${mainButton('againToday','Mejorar mi marca','quiet')}${mainButton('continue','Volver','quiet')}</div>`,home);
+ on('#againToday',startToday);on('#continue',home);
+}
+function todayChip(){
+ if(!canToday())return '';
+ const r=todayRun();
+ return `<button type="button" class="todayChip ${r?'done':''}" id="today" aria-label="El reto de hoy${r?', '+one(r.used,'golpe'):''}"><i aria-hidden="true"></i>${r?'Hoy: '+one(r.used,'golpe'):'Reto de hoy'}</button>`;
+}
+
 // Cada galería deja sus materiales una sola vez. Las visitas posteriores
 // conservan la herramienta actual y permiten comparar el número de golpes.
 const chapters=[
@@ -2519,7 +2662,7 @@ function boot(){
  document.body.classList.toggle('large',large);
  if(S.active){
   const g=MINA.resume(S.active);
-  if(canResumeLake(g)){game=g;loadBoard();if(g.over)finishTurn();return}
+  if(canResumeLake(g)||canResumeToday(g)){game=g;loadBoard();if(g.over)finishTurn();return}
   // Una galería a medias de antes de «Junta fuerza» vuelve a empezar.
   if(g&&chapters[g.index]&&g.index<=S.done&&g.tier===S.tier&&!!g.next===!!chapters[g.index].sum){
    game=g;game.L={...game.L,...chapters[g.index]};
@@ -2559,6 +2702,7 @@ function clearTurn(){game=null;S.active=null;writeSave()}
 const pickName=()=>S.tier===4?'Pico de acero lunar':S.tier===3?'Pico de diamante':S.north?.tools.forge?'Pico de trueno':'Pico de '+ORE.tools[S.tier].toLowerCase();
 const axeName=()=>S.north?.tools.wood?'Hacha gemela':'Hacha de Inés';
 function levelIntro(){
+ if(game.L.daily)return `<div class="held">En los menos golpes posibles</div>`;
  if(game.L.aimLesson)return '<div class="held">Derriba las cuatro rocas</div>';
  if(game.L.rune!=null)return `<div class="held rune">${icon('cielo-g'+game.L.rune)} ${ORE.gems[game.L.rune]} · Golpe triple</div>`;
  return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>${pickName()}${game.L.sum&&game.boost?' · suma '+game.boost:''}</span></div>`;
@@ -2615,6 +2759,7 @@ function missed(){
 function finishTurn(){
  if(!game?.over)return;
  if(game.L.aimLesson)return lessonShot();
+ if(game.L.daily)return game.win?todayWon():startToday();
  if(!game.win)return missed();
  if(game.L.expedition)return lakeWon();
  const {index:i,used,L}=game;
@@ -2654,7 +2799,7 @@ function story(scene){
  const {kind='valley',kicker,title,words='',extra='',action,start,other='',alt}=scene;
  resize.disconnect();
  show(kind,`${header('Mina Brillante')}<div class="tale">
-  <div class="vista">${view(kind)}${planStrip()}</div><section class="page">
+  <div class="vista">${view(kind)}${todayChip()}${planStrip()}</div><section class="page">
   <div class="eyebrow">${kicker}</div>
   <h1>${title}</h1>${words?'<p>'+words+'</p>':''}${extra}
   <div class="actions">${mainButton('start',action)}${other?mainButton('more',other,'quiet'):''}</div>
@@ -2665,6 +2810,7 @@ function story(scene){
  else if(kind==='smith'&&S.tier)anticipate('camara');
  else if(S.bridge&&S.done===workshop+1)anticipate('guardianes');
  on('#plan',()=>planHome(scene));
+ on('#today',()=>{if(!busy)showToday()});
  on('#start',()=>{if(!busy){seePlan();start()}});on('#more',()=>{if(!busy)alt()});live(title);
 }
 function gallery(){
@@ -5895,12 +6041,12 @@ function points(){
  const art=g.L.crystal?'lunarGem':g.L.parcel!=null?'cielo-g'+g.L.parcel:g.L.haul?'cart':'ore';
  return `<div class="status">
  <div class="metric">${icon(art)}<span>${g.L.haul?'Hierro':g.L.lab?'Rocas':'Faltan'}</span><b id="remain">${leftToWin(g)}</b></div>
- <div class="metric moves">${bugReady(g)?icon('glowBug','waitingBug')+'<span class="sr" id="reserve">Dos jugadas de reserva.</span>':''}<span>${g.L.lab?'Toques':'Jugadas'}</span><b id="turns">${g.L.lab?g.used:g.moves}</b></div>
+ <div class="metric moves">${bugReady(g)?icon('glowBug','waitingBug')+'<span class="sr" id="reserve">Dos jugadas de reserva.</span>':''}<span>${g.L.lab?'Toques':g.L.daily?'Golpes':'Jugadas'}</span><b id="turns">${g.L.lab||g.L.daily?g.used:g.moves}</b></div>
  </div>${meter()}`;
 }
 function refreshMeter(){
  if(game.L.first||game.L.aimLesson)return;
- Q('#turns').textContent=game.L.lab?game.used:game.moves;
+ Q('#turns').textContent=game.L.lab||game.L.daily?game.used:game.moves;
  Q('#remain').textContent=leftToWin(game);
  Q('.gauge i').style.width=(100*ORE.remaining(game)/Math.max(1,game.total))+'%';
  Q('.moves').classList.toggle('low',!game.L.lab&&game.moves<=3&&!game.win);
@@ -6073,7 +6219,7 @@ function foresee(board){
 function loadBoard(){
  const g=game;
  resize.disconnect();
- show(g.L.crystal||g.L.eclipse?'moonMine':g.L.haul?'haul':'mine',`${header(lab?'Prueba de picos':g.L.aimLesson?'Práctica':g.L.expedition?'Encargo '+(g.L.serial+1):'Galería '+(g.index+1),!lab)}
+ show(g.L.crystal||g.L.eclipse?'moonMine':g.L.haul?'haul':'mine',`${header(lab?'Prueba de picos':g.L.aimLesson?'Práctica':g.L.daily?'Reto del '+dayName(g.L.daily):g.L.expedition?'Encargo '+(g.L.serial+1):'Galería '+(g.index+1),!lab)}
  <div class="play ${g.L.forge?'deep ':''}${lab?'lab':'level'}">
  <section class="info">
   <h1>${g.L.title}</h1>
@@ -6101,6 +6247,7 @@ function loadBoard(){
   if(btn)hit(+btn.dataset.tile,!e.detail);
  };
  if(g.L.sum)foresee(board);
+ if(g.L.daily)thinkToday(g);
  if(g.index>=0&&!lab)parSoon(g.index,()=>{},()=>game===g&&!g.over);
  board.onkeydown=e=>{
   const i=+e.target.dataset.tile,x=i%g.W;

@@ -27,7 +27,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    const test=(label)=>{
     fit();const rect=s=>Q(s)?.getBoundingClientRect();
     const errs=[];
-    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.lamps','.optic','.collection','.pages','.found','.summary','#hideGame','#wanted','#cover','#rangeGoal','#shotAction','.client','.slots','.kit','#orderAction','.planStrip','.plans','.faces','.dream','#inviteShot','#inviteHide','#journal','#classic','.mosaic','.challenge','#photoCount','#direction','#colShot','#rowShot','.chart .pair','#chartCount']){
+    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.lamps','.optic','.collection','.pages','.found','.summary','#hideGame','#wanted','#cover','#rangeGoal','#shotAction','.client','.slots','.kit','#orderAction','.planStrip','.todayChip','.week','.plans','.faces','.dream','#inviteShot','#inviteHide','#journal','#classic','.mosaic','.challenge','#photoCount','#direction','#colShot','#rowShot','.chart .pair','#chartCount']){
      const el=Q(s);if(!el)continue;
      const r=rect(s);if(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1||el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2)errs.push([s,Math.round(r.top),Math.round(r.bottom),el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]);
     }
@@ -51,6 +51,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
     if(rect('.page')&&rect('.page').top<b.bottom-1)errs.push(['page']);
     // El plan se abre siempre desde el paisaje y deja sitio para leer un encargo.
     if(rect('.planStrip')&&(rect('.planStrip').top<b.bottom-1||rect('.planStrip').bottom>rect('.page').top+1&&rect('.planStrip').right>rect('.page').left+1))errs.push(['strip']);
+    if(rect('.todayChip')&&(rect('.todayChip').top<b.bottom-1||rect('.todayChip').bottom>rect('.planStrip').top+1&&rect('.todayChip').left<rect('.planStrip').right))errs.push(['today']);
     if(rect('.trailBox')&&rect('.trailBox').height<130)errs.push(['trail',rect('.trailBox').height]);
     if(errs.length)errors.push([label,errs]);
     // Una pantalla de cada capítulo enseña también el plan de los cuatro maestros.
@@ -66,6 +67,8 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
     Object.assign(S,state);home();test(name);
    }
    gallery();test('gallery');close();
+   S.today={day:dayId(),used:12,par:9,days:[dayId()]};showToday('¡Reto de hoy superado!',14,true);test('today');close();home();test('todayDone');delete S.today;
+   S.done=5;startToday();test('todayBoard');S.done=7;
    S.done=0;S.restored=false;S.tier=0;S.grove=0;
    for(let i=0;i<7;i++){
     S.done=i;S.tier=i===6?1:0;mine(i);test('g'+i);

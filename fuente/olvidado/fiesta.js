@@ -8,7 +8,7 @@ function previewParty(){
 }
 async function party(g){
  const from=Q('#turns');
- if(!mejora('fiesta')||!from||g.moves<1||g.L.lab)return;
+ if(!mejora('fiesta')||!from||g.moves<1||g.L.lab||g.L.daily)return;
  const spare=g.moves,shots=Math.min(8,spare);
  hint(spare===1?'¡Te ha sobrado una jugada!':'¡Te han sobrado '+spare+' jugadas!');
  if(!motion()){await sleep(900);return}

@@ -10,6 +10,7 @@ const modules=read('generar.py').match(/for path in \(([^)]+)\)/)[1].match(/[a-z
 const code=read('../engine.js').split('// ENGINE END')[0]+'\n'+modules.map(read).join('\n')+`
 ;globalThis.valle={
  MINA,ORE,chapters,groves,routes,atlas,lessons,stepsForHelp,shotDays,firstLoad,firstForge,firstRail,firstMoon,endMoon,workshop,gate,
+ get today(){return typeof todayBoard==='function'?{board:todayBoard,seeds:todaySeeds,stage:todayStage}:null},
  get S(){return S},get game(){return game},get busy(){return busy},
  get forest(){return forest},get course(){return course},get pairs(){return pairs},get chartGame(){return chartGame},
  home,mine,hit,chop,nextCut,flip,checkAnswer,addStar,skyTip,jobOffer,groupWithGift,giftHint,
