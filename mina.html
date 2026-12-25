@@ -7494,7 +7494,7 @@ function verdict({won,title,text='',icon='',buttons}){
  box.className='verdictBox '+(won?'won':'lost');
  box.setAttribute('aria-labelledby','verdictTitle');
  box.innerHTML=`<div class="verdictMark" aria-hidden="true">${icon?U(icon):won?'✓':'↻'}</div>
-  <h2 id="verdictTitle">${title}</h2>${text?'<p>'+text+'</p>':''}
+  <h2 id="verdictTitle">${title}</h2>${text?'<p>'+text.replaceAll(' €','\u00a0€')+'</p>':''}
   ${buttons.map(([id,label],i)=>`<button type="button" class="${i?'roadLink':'roadPlay'}" id="${id}" disabled>${label}</button>`).join('')}`;
  document.body.appendChild(box);
  const els=[...box.querySelectorAll('button')];

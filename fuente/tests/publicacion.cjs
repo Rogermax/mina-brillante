@@ -1,4 +1,4 @@
-// Prueba local con el mismo prefijo que Pages. VERSION_ANTERIOR puede apuntar a las webs 2.6, 3.7, 3.8, 3.9, 4.0, 4.1, 4.2, 4.2.1, 4.3.0 o 4.3.1 exportadas.
+// Prueba local con el mismo prefijo que Pages. VERSION_ANTERIOR puede apuntar a las webs 2.6, 3.7, 3.8, 3.9, 4.0, 4.1, 4.2, 4.2.1, 4.3.0, 4.3.1 o 4.4.0 exportadas.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
@@ -73,7 +73,7 @@ const server=http.createServer((req,res)=>{
    tree:['guante1','vida1','oro1'],inv:{guante:2,pico:4,iman:3},bo:{dyn:7,bomb:2,star:5},
    name:'Partida local de prueba',sound:false,pets:{topo:true},pet:'topo',lives:6};
   const version=await p.evaluate(()=>window.MINA_WEB);
-  if(serving===app||version.startsWith('4.3')){
+  if(serving===app||/^4\.[34]/.test(version)){
    await p.waitForSelector('#start');
    assert.equal(await p.locator('#classic').count(),0);
    await p.goto(root+'mina.html');
@@ -159,13 +159,13 @@ const server=http.createServer((req,res)=>{
    assert.equal(interrupted.pending.game.board.L.bossHp,31);
   }
   if(serving!==app){
-   assert(['2.6','3.9','4.0','4.1','4.2','4.2.1','4.3.0','4.3.1'].includes(version));
+   assert(['2.6','3.9','4.0','4.1','4.2','4.2.1','4.3.0','4.3.1','4.4.0'].includes(version));
    await p.evaluate(state=>window.__ev('load('+JSON.stringify(state)+');save()'),fixture);
    serving=app;
    console.log('La versión '+version+' ha creado la partida y su caché.');
   }else await p.evaluate(state=>window.__ev('load('+JSON.stringify(state)+');save()'),fixture);
   // Desde la 4.3 la clásica vive en mina.html y la portada es el valle.
-  if(version.startsWith('4.3'))await p.goto(root);else await p.reload();
+  if(/^4\.[34]/.test(version))await p.goto(root);else await p.reload();
   if(version!=='4.5.0'){
    await p.waitForSelector('#classic');
    assert.equal(p.url(),root);

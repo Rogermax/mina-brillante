@@ -64,7 +64,7 @@ En el séptimo viaje vuelve el faro. Cada tres viajes habrá una señal distinta
 
 Estos seis enlaces permiten ensayar con una roca pendiente en la cuarta galería, sin guardar.
 
-**El encargo de Tomás.** Tomás enseña las herramientas que necesita. Ocúltalas cuando quieras y dáselas en el mismo orden. «Volver a mirar» es gratis y conserva los aciertos. Si te equivocas, el pedido vuelve a verse y empiezas por la primera. Al cerrar se conserva el mismo pedido. `node fuente/tests/encargo.cjs` comprueba el reto completo.
+**El encargo de Tomás.** Tomás enseña las herramientas que necesita. Ocúltalas cuando quieras y dáselas en el mismo orden. «Volver a mirar» es gratis y conserva los aciertos. Si te equivocas, una ventana lo dice y su botón vuelve a enseñar el pedido. Empiezas por la primera. Al cerrar se conserva el mismo pedido. `node fuente/tests/encargo.cjs` comprueba el reto completo.
 
 El avance del valle se guarda en este navegador, separado de la mina clásica. Se puede cerrar en mitad de una galería y volver por el mismo enlace.
 
@@ -139,6 +139,8 @@ Para cambiar **solo** `/prueba/`, ejecuta `python3 fuente/olvidado/generar.py`. 
 Tras el push, Pages tarda 1-2 minutos. Los jugadores reciben la versión nueva al abrir el juego con conexión. La actualización conserva los datos del navegador.
 
 Para probar en local, ejecuta `python3 -m http.server 8000 --bind 127.0.0.1` en la raíz. Abre http://127.0.0.1:8000/ para la aventura, http://127.0.0.1:8000/mina.html para la clásica o http://127.0.0.1:8000/valle.html para su valle. En la consola de la campaña, `window.__ev(code)` sirve para las pruebas.
+
+**Ventanas de resultado.** Al ganar o fallar un juego sale una ventana con lo que ha pasado y el botón de seguir dentro. Lo de debajo no responde. La aventura usa `outcome()` (`fuente/olvidado/resultado.js`) y la clásica `verdict()` (`fuente/camino/veredicto.js`). Cualquier reto nuevo debe terminar en una de ellas. `node fuente/tests/resultado.cjs` lo comprueba con el servidor local en el puerto 8842.
 
 `node fuente/tests/publicacion.cjs` comprueba la actualización y el guardado clásico. Con `VERSION_ANTERIOR` apuntando a una copia anterior de la web también prueba el cambio de portada. `node fuente/tests/prueba-publicacion.cjs` comprueba las dos rutas del valle, el guardado compartido y el uso sin conexión. Ambas pruebas usan Chrome y Playwright en perfiles temporales.
 

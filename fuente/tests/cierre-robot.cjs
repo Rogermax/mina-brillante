@@ -52,13 +52,14 @@ function instrument({fast}){
 }
 // Una acción por llamada. Devuelve su nombre, o null si hay que esperar.
 function step(){
- const press=sel=>{const el=document.querySelector(sel);if(!el||el.disabled)return null;el.click();return sel};
+ const press=sel=>{const el=document.querySelector(sel);if(!el||el.disabled||getComputedStyle(el).visibility==='hidden')return null;el.click();return sel};
  if(busy)return null;
  if(dialog.open)return press('#inviteShot')||press('#found')||press('#inviteHide')||press('#practice')||press('#continue')||press('#goSmith')||press('#retry');
  if(lesson)return lesson.phase==='repeat'?press('[data-note="'+lesson.seq[lesson.index]+'"]'):null;
  if(typeof ordering!=='undefined'&&ordering){
   const {r}=ordering;
-  if(r.won)return null;
+  // Hasta la 4.4 se seguía desde el botón de debajo del reto.
+  if(r.won)return ordering.done?press('#orderAction'):null;
   return !r.hidden?press('#orderAction'):r.miss!=null?null:press('[data-tool="'+r.seq[r.step]+'"]');
  }
  if(mosaic){
@@ -69,10 +70,9 @@ function step(){
  if(hiding){
   if(hiding.locked)return null;
   const {r,won}=hiding;
-  if(won)return null;
-  return r.peek?press('#cover'):press('[data-den="'+r.cards.indexOf(r.targets[r.step])+'"]');
+  return won||r.peek?press('#cover'):press('[data-den="'+r.cards.indexOf(r.targets[r.step])+'"]');
  }
- if(shooting)return shooting.finished?null:press('.launcherBox[data-tile="'+shooting.g.aim+'"]');
+ if(shooting)return shooting.finished?press('#shotAction'):press('.launcherBox[data-tile="'+shooting.g.aim+'"]');
  if(pairs){
   if(pairs.locked)return null;
   const [a]=pairs.turn,free=S.deck.map((_,i)=>i).filter(i=>!S.matched.includes(i)&&i!==a);
