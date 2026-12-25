@@ -18,6 +18,9 @@ const code=read('../engine.js').split('// ENGINE END')[0]+'\n'+modules.map(read)
  skipLessons(){
   rhythm=(seq,back,reward)=>reward().next();
   mountPhoto=(photo,handlers)=>handlers.change(true).next();
+  startOrder=(seq,back,reward)=>reward().next();
+  const aim=startShot;
+  startShot=n=>{if(n<stationShots)return aim(n);finishStop();home()};
  }
 };`;
 const script=new vm.Script(code,{filename:'valle-olvidado.js'});
@@ -44,7 +47,7 @@ function container(){
   get innerHTML(){return html},
   set innerHTML(text){html=text;nodes=new Map()},
   showModal(){this.open=true},close(){this.open=false},
-  querySelectorAll:()=>[],
+  querySelectorAll(sel){return sel==='button'?this.buttons().map(b=>this.node(b.id)):[]},
   node(id){
    if(!html.includes('id="'+id+'"'))return null;
    if(!nodes.has(id)){

@@ -2,7 +2,7 @@
 
 [**Jugar a El valle olvidado**](https://rogermax.github.io/mina-brillante/) · [Abrir la mina clásica](https://rogermax.github.io/mina-brillante/mina.html)
 
-Puzle de gemas en español, sin anuncios y sin prisas. En la web 4.5.0 la aventura empieza con un pico de madera y una mina abandonada. Los retos de lógica y memoria dan jugadas y poderes.
+Puzle de gemas en español, sin anuncios y sin prisas. En la web 4.6.0 la aventura empieza con un pico de madera y una mina abandonada. Los retos de lógica y memoria dan jugadas y poderes.
 
 Si ya jugabas en `/prueba/`, continúa en el mismo navegador y dispositivo. Ambas direcciones comparten la partida del valle. Si jugabas a la campaña anterior, el botón **Mina clásica** de la portada recupera tus niveles. Desde **Menú → El valle olvidado** puedes volver. Las dos aventuras conservan su propio progreso.
 
@@ -66,6 +66,10 @@ Estos seis enlaces permiten ensayar con una roca pendiente en la cuarta galería
 
 **El encargo de Tomás.** Tomás enseña las herramientas que necesita. Ocúltalas cuando quieras y dáselas en el mismo orden. «Volver a mirar» es gratis y conserva los aciertos. Si te equivocas, una ventana lo dice y su botón vuelve a enseñar el pedido. Empiezas por la primera. Al cerrar se conserva el mismo pedido. `node fuente/tests/encargo.cjs` comprueba el reto completo.
 
+**Los retos de las estaciones.** Cada una de las seis estaciones del tren entrega su diamante tras tres retos: unas tablas o una serie, un pedido de Tomás y un tiro de Inés. Crecen por el camino, de dos tablas a tres, de seis gemas a diez y de tres herramientas a cinco. Fallar no cuesta nada y los retos resueltos se conservan al salir. En seis de las diez galerías de roca del viaje un color golpea el triple, así que el grupo más grande deja de ser siempre el mejor. El código está en `fuente/olvidado/estaciones.js` y `node fuente/tests/tren-valle.cjs` juega el viaje completo.
+
+[Primera estación](https://rogermax.github.io/mina-brillante/prueba/?probar=estacion) · [Tercera](https://rogermax.github.io/mina-brillante/prueba/?probar=estacion3) · [Sexta](https://rogermax.github.io/mina-brillante/prueba/?probar=estacion6). Ensayos sin guardar.
+
 El avance del valle se guarda en este navegador, separado de la mina clásica. Se puede cerrar en mitad de una galería y volver por el mismo enlace.
 
 Puedes ensayar directamente [el taller](https://rogermax.github.io/mina-brillante/prueba/?probar=taller), [la clase](https://rogermax.github.io/mina-brillante/prueba/?probar=clase), [la arboleda](https://rogermax.github.io/mina-brillante/prueba/?probar=arboleda) o [el guardián](https://rogermax.github.io/mina-brillante/prueba/?probar=guardian). Estos enlaces abren una partida temporal sin leer ni cambiar tu avance.
@@ -125,11 +129,11 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 ## Construir y publicar la web
 
 ```bash
-python3 fuente/web/build_web.py 4.5.0    # usar una nueva versión en la siguiente publicación
+python3 fuente/web/build_web.py 4.6.0    # usar una nueva versión en la siguiente publicación
 git status --short
 # Revisa los cambios y añade las fuentes modificadas junto con la web generada.
 git add index.html valle.html mina.html sw.js manifest.webmanifest icon-192.png icon-512.png .nojekyll
-git commit -m "Mina Brillante 4.5.0" && git push origin main
+git commit -m "Mina Brillante 4.6.0" && git push origin main
 ```
 
 `build_web.py` compila la aventura en `index.html` con las fuentes de `fuente/olvidado/`. También ejecuta `fuente/build.py` para la clásica (`mina.html`) y su valle original (`valle.html`). Genera `sw.js` con los paisajes de ambas aventuras. Requiere Python 3 con Pillow (`pip install pillow`).

@@ -40,16 +40,16 @@ const server=http.createServer((req,res)=>{
    const state=await p.evaluate(async()=>{
     for(let i=0;i<80;i++){
      const keys=await caches.keys(),reg=await navigator.serviceWorker.getRegistration();
-     if(keys.includes('mina-4.5.0')&&!keys.some(k=>['mina-2.6','mina-3.7','mina-3.8','mina-3.9','mina-4.0','mina-4.1','mina-4.2','mina-4.2.1','mina-4.3.0','mina-4.3.1','mina-4.4.0'].includes(k))&&
+     if(keys.includes('mina-4.6.0')&&!keys.some(k=>['mina-2.6','mina-3.7','mina-3.8','mina-3.9','mina-4.0','mina-4.1','mina-4.2','mina-4.2.1','mina-4.3.0','mina-4.3.1','mina-4.4.0','mina-4.5.0'].includes(k))&&
        reg.active?.state==='activated'&&reg.active===navigator.serviceWorker.controller){
-      const cache=await caches.open('mina-4.5.0'),html=await cache.match('index.html');
-      if(await cache.match('mina.html')&&await cache.match('fuente/olvidado/arte/abandono.webp')&&await cache.match('fuente/tren/arte/cobre.webp')&&await cache.match('valle.html')&&(await html?.text())?.includes('window.MINA_WEB="4.5.0"'))return 'ready';
+      const cache=await caches.open('mina-4.6.0'),html=await cache.match('index.html');
+      if(await cache.match('mina.html')&&await cache.match('fuente/olvidado/arte/abandono.webp')&&await cache.match('fuente/tren/arte/cobre.webp')&&await cache.match('valle.html')&&(await html?.text())?.includes('window.MINA_WEB="4.6.0"'))return 'ready';
      }
      await new Promise(resolve=>setTimeout(resolve,65));
     }
     return (await caches.keys()).join(',');
    });
-   assert.equal(state,'ready','La caché de 4.5.0 debe contener la campaña y sus paisajes');
+   assert.equal(state,'ready','La caché de 4.6.0 debe contener la campaña y sus paisajes');
   };
   const verify=(state,oldAllowed=false)=>{
    for(const [key,v] of Object.entries(fixture)){
@@ -61,7 +61,7 @@ const server=http.createServer((req,res)=>{
    }
   };
   const checkApp=async()=>{
-   await p.waitForFunction(()=>window.MINA_WEB==='4.5.0');
+   await p.waitForFunction(()=>window.MINA_WEB==='4.6.0');
    assert.match(await p.locator('#playCurrent').innerText(),/Jugar el nivel 41/);
    assert.equal(await p.locator('.node.cur').getAttribute('data-l'),'41');
    const current=await p.evaluate(()=>window.__ev('S'));
@@ -112,7 +112,7 @@ const server=http.createServer((req,res)=>{
    await click('[data-rail=close]');await click('#homeMenu');await click('#goValley');await p.waitForSelector('#railNav');
    assert.equal(await p.evaluate(()=>localStorage.getItem(KEY)),before.valley);
    assert.deepEqual(errors,[]);
-   console.log('OK · Actualización de '+version+' a 4.5.0 con cortes de conexión, cielo, tren y nivel 41.');
+   console.log('OK · Actualización de '+version+' a 4.6.0 con cortes de conexión, cielo, tren y nivel 41.');
    return;
   }
   let interrupted,deep,unplayed;
@@ -165,8 +165,8 @@ const server=http.createServer((req,res)=>{
    console.log('La versión '+version+' ha creado la partida y su caché.');
   }else await p.evaluate(state=>window.__ev('load('+JSON.stringify(state)+');save()'),fixture);
   // Desde la 4.3 la clásica vive en mina.html y la portada es el valle.
-  if(/^4\.[34]/.test(version))await p.goto(root);else await p.reload();
-  if(version!=='4.5.0'){
+  if(/^4\.[345]/.test(version))await p.goto(root);else await p.reload();
+  if(version!=='4.6.0'){
    await p.waitForSelector('#classic');
    assert.equal(p.url(),root);
    const legacy=await old();

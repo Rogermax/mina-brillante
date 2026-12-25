@@ -524,6 +524,31 @@ body #sky.journey{background:linear-gradient(180deg,#071222bd,#0a142886 43%,#061
  .roadText{font-size:.92em}
 }
 @media(prefers-reduced-motion:reduce){.carriage.travel{animation:none}}
+/* Series largas y seis tablas en los retos de las últimas estaciones. */
+.long .pattern>span{border-radius:16%;font-size:1.25em}
+/* En vertical, la serie larga ocupa dos filas para no encoger las gemas. */
+@media(min-height:641px) and (max-aspect-ratio:6/5){
+ .long .pattern{flex-wrap:wrap}
+ .long .pattern>span{flex:0 0 calc(20% - 3px);font-size:1.65em}
+}
+.boards.many .answers{grid-template-columns:repeat(3,1fr)}
+.many .measure{gap:7px;font-size:1.42em}
+.many .numberBoard{padding-inline:.25em}
+/* Falta el reto en curso. Solo el verde cuenta como hecho. */
+.stops .seen{background:#152034;box-shadow:0 0 12px #eebe72}
+.tale .stops{gap:18px;padding:10px 0}
+.verdict .stops,.stops{min-height:34px}
+@media(max-height:520px) and (min-aspect-ratio:6/5){
+ .boards.many .answers{grid-template-columns:repeat(6,1fr)}
+ .long .pattern{max-width:min(78%,100dvh)}
+}
+@media(max-height:640px) and (max-aspect-ratio:6/5){
+ .study:has(.many){gap:5px;padding-block:0}
+ .study:has(.many) .rhythm{height:24px;padding-block:0}
+ .bench.many{gap:9px;padding:7px}
+ .many .measure{padding-block:0;font-size:1.25em}
+ .many .numberBoard{padding-block:.42em;font-size:1.4em}
+}
 body[data-scene=crater] #sky,body[data-scene=portal] #sky,body[data-scene=astronomer] #sky{
  background:radial-gradient(ellipse at 60% 25%,#3b4058,#151d37 55%,#090f20)}
 .land.crater .landscape{background-image:var(--img-crater);background-position:49% 53%}
@@ -1040,7 +1065,7 @@ dialog:has(.verdict) button:disabled{opacity:.6}
 @media(max-width:370px){.journal+span #classic{font-size:.92em;gap:3px;padding:0 6px}}
 </style>
 <script>
-window.MINA_WEB="4.5.0";
+window.MINA_WEB="4.6.0";
 let clasica='';
 try{
  if(localStorage.getItem('mina-brillante-v1'))
@@ -1145,6 +1170,16 @@ try{
  <path d="M54 31 32 60 47 60 40 83 67 51 52 51Z" fill="url(#brass)" stroke="#682520" stroke-width="3" stroke-linejoin="round"/>
  <path d="M81 0 84 9 95 5 88 15 98 18 87 20 90 31 81 24 74 31 76 21 65 17 75 13 71 4 78 9Z" fill="#ffb434"/>
  <circle cx="81" cy="17" r="6" fill="#ffffbf"/>
+</symbol>
+<symbol id="lantern" viewBox="0 0 100 100">
+ <path d="M31 27C31 2 69 2 69 27" fill="none" stroke="#3a1a1c" stroke-width="9" stroke-linecap="round"/>
+ <path d="M31 27C31 2 69 2 69 27" fill="none" stroke="#e7b45c" stroke-width="4" stroke-linecap="round"/>
+ <path d="M37 20H63L73 34H27Z" fill="#d8322f" stroke="#3a1a1c" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M30 34H70L76 76H24Z" fill="#ffc93f" stroke="#3a1a1c" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M50 41C60 53 63 59 58 67Q50 75 42 67C37 59 45 54 50 41Z" fill="#fff6c9" stroke="#f0801f" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M37 35L33 75M63 35L67 75" stroke="#a81f25" stroke-width="5"/>
+ <path d="M20 76H80L84 93H16Z" fill="#d8322f" stroke="#3a1a1c" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M25 81H75M41 25H58" stroke="#ff8a78" stroke-width="3" stroke-linecap="round"/>
 </symbol>
 <symbol id="tooth" viewBox="0 0 100 100">
  <path d="M7 78 Q23 28 91 9 L80 48 59 80Z" fill="url(#chisel)" stroke="#382227" stroke-width="5" stroke-linejoin="round"/>
@@ -2085,6 +2120,7 @@ let S=null,lastSave=null,volatile=false;
 // Enlaces para revisar un momento concreto sin leer ni modificar el
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
+ if(stationPreviews.includes(chapterPreview)){previewNorth();return previewStation()}
  if(shotPreviews.includes(chapterPreview))return previewShot();
  if([...photoPreviews,...orderPreviews].includes(chapterPreview))return previewHelp();
  if(albumPreviews.includes(chapterPreview))return previewPage();
@@ -2532,7 +2568,7 @@ function rhythm(seq,back,reward){
 const orderPreviews=['encargo','encargo3','encargo4'];
 const ORDER=(()=>{
  const tools=[
-  {name:'Pico',the:'El pico',note:330},
+  {name:'Farol',the:'El farol',note:330},
   {name:'Hacha',the:'El hacha',note:440},
   {name:'Sierra',the:'La sierra',note:587}
  ];
@@ -2567,14 +2603,15 @@ const ORDER=(()=>{
  }
  return {tools,create,hide,look,place,random};
 })();
-const orderArt=k=>k===2?icon('tooth','sawTool'):tool(1,k===1);
+// Tres siluetas y colores distintos. El pico y el hacha juntos se confundían.
+const orderArt=k=>k===1?tool(1,true):icon(k?'tooth':'lantern','sawTool');
 // Tomás se presenta en el aserradero. Hasta su clase no reparte encargos.
 const knowsTomas=()=>orderPreviews.includes(chapterPreview)||!!S.north?.tools.wood;
 let ordering=null;
-function startOrder(seq,back,reward){
- const row=ordering={r:ORDER.create(seq),back,reward,last:null,shown:-Infinity,errors:0};
+function startOrder(seq,back,reward,exit='Volver a los retos'){
+ const row=ordering={r:ORDER.create(seq),back,reward,exit,last:null,shown:-Infinity,errors:0};
  resize.disconnect();
- show('order',`${header('Encargo de Tomás','Volver a los retos')}
+ show('order',`${header('Encargo de Tomás',exit)}
  <div class="errand">
   <section class="client"><span class="portrait" aria-hidden="true"></span><h1></h1></section>
   <div class="slots" role="group" aria-label="Pedido" style="--n:${seq.length}">${seq.map(()=>'<span class="slot" role="img"></span>').join('')}</div>
@@ -2629,7 +2666,11 @@ async function giveTool(k){
  const row=ordering;
  if(!row||row.r.won)return;
  const r=row.r;
- if(!r.hidden){hint('Primero oculta el pedido.');return}
+ if(!r.hidden){
+  tone(262,.14);hint('Primero oculta el pedido.');
+  Q('#orderAction').animate?.([{scale:1},{scale:1.06},{scale:1}],{duration:motion()?360:1});
+  return;
+ }
  const now=performance.now();
  if(row.last?.k===k&&now-row.last.at<450)return;
  const result=ORDER.place(r,k);
@@ -2643,7 +2684,7 @@ async function giveTool(k){
   await sleep(1000);
   if(ordering===row&&r.miss!=null&&row.errors===error)outcome({title:'Esa no era',
    text:ORDER.tools[k].the+' no iba ahora. Mira el pedido y empieza otra vez.',action:'Mirar el pedido',
-   go:()=>{ORDER.look(r);row.last=null;row.shown=performance.now();paintOrder()},other:'Volver a los retos',alt:exitOrder});
+   go:()=>{ORDER.look(r);row.last=null;row.shown=performance.now();paintOrder()},other:row.exit,alt:exitOrder});
   return;
  }
  const slot=root.querySelectorAll('.slot')[r.step-1];
@@ -2655,7 +2696,7 @@ async function giveTool(k){
  await sleep(1000);
  if(ordering!==row)return;
  chord();sparks(slot,['#ffdb85','#fff9ec'],24,1.2);
- outcome({won:true,title:'¡Pedido completo!',text:row.message,action:'Volver a la mina',go:exitOrder});
+ outcome({won:true,title:'¡Pedido completo!',text:row.message,art:row.art,action:row.action||'Volver a la mina',go:exitOrder});
 }
 
 // Cada pieza se retira hacia su flecha si tiene vía libre hasta la orilla.
@@ -3176,53 +3217,55 @@ function nextExercise(){
  drawExercise(task,forge,'Clase de '+l.name,n.round,l.puzzles.length);
 }
 function drawExercise(task,forge,heading,round,total,delivery=false){
+ const pick=task.pick||2,few=pick===2?'dos números':'tres números';
  const row=course={task,forge,selected:[],locked:false,delivery};
  const options=task.choices.map((k,i)=>`<button class="answer" data-answer="${i}" aria-label="${forge?ORE.gems[k]:'Tabla de '+k}">
   ${forge?icon('cielo-g'+k):beamNumber(k)}</button>`).join('');
  const puzzle=forge?`<div class="pattern" role="group" aria-label="Serie de gemas">${task.pattern.map(k=>k===null?'<span class="unknown" aria-label="Hueco">?</span>':`<span aria-label="${ORE.gems[k]}">${icon('cielo-g'+k)}</span>`).join('')}</div>`:
-  `<div class="measure" aria-label="Suma"><span id="one">?</span> + <span id="two">?</span> = <strong>${task.target}</strong></div>`;
+  `<div class="measure" aria-label="Suma">${Array.from({length:pick},()=>'<span class="addend">?</span>').join(' + ')} = <strong>${task.target}</strong></div>`;
  resize.disconnect();
  show(forge?'forge':'forest',`${header(heading,true)}
  <div class="study">
  <div class="rhythm" aria-label="Aciertos">${Array.from({length:total},(_,i)=>`<i class="${i<round?'ok':''}"></i>`).join('')}</div>
- <h1>${forge?'¿Qué gema falta?':'Elige dos tablas'}</h1>
- <div class="bench ${forge?'runes':'boards'}">${puzzle}<div class="answers">${options}</div></div>
+ <h1>${forge?'¿Qué gema falta?':pick===2?'Elige dos tablas':'Elige tres tablas'}</h1>
+ <div class="bench ${forge?'runes'+(task.pattern.length>6?' long':''):'boards'+(task.choices.length>4?' many':'')}">${puzzle}<div class="answers">${options}</div></div>
  <div id="hint"></div></div>`);
- on('#back',exitCourse);hint(forge?'Busca el dibujo que se repite.':'Toca dos números que sumen '+task.target+'.');
+ on('#back',exitCourse);hint(forge?'Busca el dibujo que se repite.':'Toca '+few+' que sumen '+task.target+'.');
  for(const el of root.querySelectorAll('.answer'))el.onclick=()=>{if(course===row&&!row.locked)checkAnswer(row,el)};
 }
 async function checkAnswer(row,el){
  const {task,forge,selected}=row;
  const n=S.north,l=lessons[n.job];
  const value=task.choices[+el.dataset.answer];
+ const pick=task.pick||2,few=pick===2?'dos números':'tres números',numbers=()=>selected.map(b=>task.choices[+b.dataset.answer]);
+ const paint=()=>{const n=numbers();root.querySelectorAll('.addend').forEach((s,i)=>s.textContent=n[i]??'?')};
  if(selected.includes(el)){
-  selected.pop();el.classList.remove('chosen');Q('#one').textContent='?';el.setAttribute('aria-pressed','false');
-  hint('Toca dos números que sumen '+task.target+'.');return;
+  selected.splice(selected.indexOf(el),1);el.classList.remove('chosen');paint();el.setAttribute('aria-pressed','false');
+  hint('Toca '+few+' que sumen '+task.target+'.');return;
  }
  selected.push(el);el.classList.add('chosen');el.setAttribute('aria-pressed','true');
  if(!forge){
-  Q(selected.length===1?'#one':'#two').textContent=value;
-  if(selected.length===1){tone(440);hint('Elige la segunda tabla.');return}
+  paint();
+  if(selected.length<pick){tone(440);hint(selected.length===1?'Elige la segunda tabla.':'Elige la tercera tabla.');return}
  }
  row.locked=true;
- const sum=forge?0:task.choices[+selected[0].dataset.answer]+value;
+ const sum=forge?0:numbers().reduce((a,b)=>a+b,0);
  if(forge?value!==task.answer:sum!==task.target){
   tone(155,.27,.055,0,'triangle',115);
   selected.forEach(b=>b.classList.add('wrong'));
   hint(forge?'Mira el principio y prueba otra gema.':'Suman '+sum+'. Busca la suma '+task.target+'.');
   await sleep(900);
   outcome({title:forge?'Esa no encaja':'Suman '+sum,
-   text:forge?'Mira el principio de la serie y prueba otra gema.':'Busca dos tablas que sumen '+task.target+'.',
+   text:forge?'Mira el principio de la serie y prueba otra gema.':'Busca '+(pick===2?'dos':'tres')+' tablas que sumen '+task.target+'.',
    action:'Probar otra vez',go:()=>{
     selected.forEach(b=>{b.classList.remove('chosen','wrong');b.setAttribute('aria-pressed','false')});
-    if(!forge)Q('#one').textContent=Q('#two').textContent='?';
-    selected.length=0;row.locked=false;
-    hint(forge?'Busca el dibujo que se repite.':'Toca dos números que sumen '+task.target+'.');
+    selected.length=0;paint();row.locked=false;
+    hint(forge?'Busca el dibujo que se repite.':'Toca '+few+' que sumen '+task.target+'.');
    }});
   return;
  }
  if(forge)Q('.unknown').innerHTML=icon('cielo-g'+value);
- if(row.delivery)return stampTicket();
+ if(row.delivery)return taskStop(selected);
  Q('.rhythm').children[n.round].classList.add('ok');
  const done=++n.round===l.puzzles.length;
  if(done)n.tools[n.job]=true;
@@ -3292,21 +3335,15 @@ function timberWon(){
 }
 
 // El aserradero carga madera por cada victoria. Una estación se cobra una
-// sola vez, después de resolver el encargo de su andén.
+// sola vez, después de resolver los retos de su andén (estaciones.js).
 const firstRail=chapters.length;
 const routes=[
- {name:'Estación de Cobre',art:'cobre',jobs:'rhg',
-  task:{target:9,choices:[6,5,4,8]}},
- {name:'El viaducto',art:'cobre',jobs:'hrgh',
-  task:{pattern:[2,3,2,2,null,2],choices:[1,3,0],answer:3}},
- {name:'La gruta de cristal',art:'jardin',jobs:'rghrg',
-  task:{target:15,choices:[6,10,7,9]}},
- {name:'El invernadero',art:'jardin',jobs:'hgrhg',
-  task:{pattern:[1,0,2,1,0,null],choices:[2,0,3],answer:2}},
- {name:'El faro del sur',art:'aurora',jobs:'rghgrh',
-  task:{target:21,choices:[12,13,9,7]}},
- {name:'La cúpula polar',art:'aurora',jobs:'grhrghr',
-  task:{pattern:[3,2,0,null,2,0],choices:[1,2,3],answer:3}}
+ {name:'Estación de Cobre',art:'cobre',jobs:'rhg'},
+ {name:'El viaducto',art:'cobre',jobs:'hrgh'},
+ {name:'La gruta de cristal',art:'jardin',jobs:'rghrg'},
+ {name:'El invernadero',art:'jardin',jobs:'hgrhg'},
+ {name:'El faro del sur',art:'aurora',jobs:'rghgrh'},
+ {name:'La cúpula polar',art:'aurora',jobs:'grhrghr'}
 ];
 const topography={
  r:[
@@ -3342,7 +3379,9 @@ const topography={
  ]
 };
 const pluralGem=['rubíes','zafiros','esmeraldas','topacios','amatistas'];
-function expressStage(station,type,k,seed,moves,target,colors){
+// Con un color de golpe triple, el grupo más grande deja de ser siempre el mejor.
+const redHot=rune=>({rune,title:'Roca de '+ORE.gems[rune].toLowerCase(),tip:'Con '+pluralGem[rune]+' golpeas el triple.'});
+function expressStage(station,type,k,seed,moves,target,colors,rune){
  const pool=topography[type],map=pool[k%pool.length];
  const base={rail:true,station,seed,moves,colors,map,loot:[0,0]};
  if(type==='g'){
@@ -3353,19 +3392,20 @@ function expressStage(station,type,k,seed,moves,target,colors){
  if(type==='h')return {...base,haul:map.join('').split('o').length-1,
   title:'Baja el hierro',tip:'Toca grupos al lado o debajo del hierro.'};
  return {...base,forge:true,title:'Rompe las rocas',hp:target,
-  tip:'Junta seis gemas y usa la bomba.'};
+  tip:'Junta seis gemas y usa la bomba.',...(rune!=null?redHot(rune):{})};
 }
 function railKit(n){
  return {forge:true,wood:true,tip:n>=2,carriage:n>=4};
 }
-// Semilla, jugadas, objetivo y colores en el orden del viaje.
+// Semilla, jugadas, objetivo, colores y, en seis rocas, el color del golpe
+// triple, en el orden del viaje.
 const settings=[
  [30133,10,11,3],[37390,8,0,4],[44006,9,18,3],
- [51036,8,0,4],[59770,10,10,3],[65009,9,21,3],[72073,9,0,4],
- [83812,10,13,4],[86028,9,22,3],[93010,10,0,4],[100072,10,13,3],[107199,9,15,4],
+ [51036,8,0,4],[59874,10,14,3,2],[65009,9,21,3],[72073,9,0,4],
+ [83812,10,13,4],[86028,9,22,3],[93010,10,0,4],[100102,10,22,3,0],[107199,9,15,4],
  [114010,10,0,4],[121021,9,17,4],[129029,10,13,4],[135000,11,0,4],[142026,9,16,4],
- [149182,11,15,3],[156003,10,17,4],[163018,12,0,4],[170002,10,16,4],[177195,11,13,3],[184000,13,0,4],
- [191020,10,14,5],[199586,11,15,3],[205004,13,0,4],[212964,11,12,3],[219055,10,13,5],[226012,14,0,4],[233784,11,12,3],
+ [149183,11,21,3,1],[156003,10,17,4],[163018,12,0,4],[170002,10,16,4],[177335,11,22,3,2],[184000,13,0,4],
+ [191020,10,14,5],[199712,11,21,3,0],[205004,13,0,4],[212964,11,12,3],[219055,10,13,5],[226012,14,0,4],[233798,11,17,3,2],
 ];
 const progressByType={r:0,h:0,g:0};
 for(const [station,route] of routes.entries()){
@@ -3415,8 +3455,8 @@ function railHome(more){
  }
  const route=routes[i],stop=S.done===route.end;
  if(stop)return story({...more,kind:stationArt(i),kicker:'El tren ha llegado',title:route.name,
-  words:'Queda un reto para cobrar el diamante de esta estación.',
-  extra:diamondCount(),action:'Resolver el reto',start:stationClass});
+  words:stopsDone()?stopText():'Tres retos guardan el diamante de esta estación.',
+  extra:stopMeter(),action:stopsDone()?'Siguiente reto':'Empezar los retos',start:stationClass});
  story({...more,kind:stationArt(i),kicker:'Estación '+(i+1)+' de '+routes.length,
   title:i===0&&S.done===firstRail?'El tren del valle':'En marcha',
   words:S.done===firstRail?'Gana tres galerías. En la estación te espera un diamante.':
@@ -3431,23 +3471,6 @@ function sendFreight(i){
  ${final?'':mainButton('valley','Volver al valle','quiet')}`,home);
  tone(655,.38,.061,0,'sine',712);tone(494,.31,.043,.15,'sine',523);
  on('#continue',()=>final?home():mine(S.done));on('#valley',home);
-}
-function stationClass(){
- const route=routes[S.north.diamonds||0];
- if(!route||S.done!==route.end)return;
- drawExercise(route.task,!!route.task.pattern,'Reto de la estación',0,1,true);
-}
-async function stampTicket(){
- const n=S.north,i=n.diamonds||0;
- if(!routes[i]||routes[i].end!==S.done)return;
- n.diamonds=i+1;n.receipt=true;
- Object.assign(n.tools,railKit(n.diamonds));writeSave();
- const jewel=Q('.rhythm');
- jewel.innerHTML=icon('prism');hint('¡Diamante conseguido!');
- sparks(jewel,['#93f5ff','#bde3fd','#fff4ba'],20,1.14);
- chord([392,494,587,784,988]);await sleep(900);
- outcome({won:true,title:'¡Diamante conseguido!',art:icon('prism'),text:'Llevas '+n.diamonds+' de '+routes.length+' para el pico de diamante.',
-  action:'Seguir el viaje',go:()=>{course=null;home()}});
 }
 async function makeDiamond(){
  if(S.tier===3||S.north.diamonds!==routes.length)return;
@@ -3474,6 +3497,83 @@ function findVault(used){
   <p>Con piedra necesitaste ${one(S.records[workshop]||6,'golpe')}. Con diamante, ${used}. Dentro hay una puerta.</p>
   ${mainButton('continue','Entrar en la cámara')}`,home);
  on('#continue',home);
+}
+
+// Cada estación guarda su diamante tras tres retos distintos: unas tablas o
+// una serie, un pedido de Tomás y un tiro de Inés. Crecen a lo largo del
+// viaje. S.north.stop cuenta los resueltos, así que salir no pierde ninguno.
+const stationPreviews=['estacion','estacion3','estacion6'];
+const stationShots=200000;
+const stationTasks=[
+ {task:{target:9,choices:[6,5,4,8]},tools:3,
+  plan:['.....','...b.','2H2.2','.....','v....']},
+ {task:{pattern:[2,3,2,2,null,2],choices:[1,3,0],answer:3},tools:3,
+  plan:['.2...','.B...','2.h.2','.....','....v']},
+ {task:{target:15,pick:3,choices:[6,2,7,4,9,8]},tools:4,
+  plan:['.2b2.','.....','..2b.','h.2..','..V..']},
+ {task:{pattern:[0,1,0,2,0,1,0,null],choices:[1,0,2],answer:2},tools:4,
+  plan:['2..b.','.2...','b..2H','.2...','2b...']},
+ {task:{target:21,pick:3,choices:[9,3,8,5,7,11]},tools:5,
+  plan:['2....','V....','2..v.','.2...','b22h.']},
+ {task:{pattern:[2,0,3,3,2,0,null,3,2,0],choices:[2,0,3],answer:3},tools:5,
+  plan:['..2v.','.2v.H','2....','b..h2','..b22']}
+];
+const stopKinds=['task','order','shot'];
+const stopsDone=()=>S.north.stop||0;
+const atStation=()=>{
+ const i=S.north?.diamonds||0;
+ return routes[i]&&S.done===routes[i].end?i:-1;
+};
+function stopMeter(){
+ const n=stopsDone();
+ return `<div class="rhythm stops" role="img" aria-label="${n} de ${stopKinds.length} retos">
+  ${stopKinds.map((_,i)=>`<i class="${i<n?'ok':i===n?'seen':''}"></i>`).join('')}</div>`;
+}
+function stationClass(){
+ const i=atStation();
+ if(i<0)return;
+ const {task,tools}=stationTasks[i],n=stopsDone();
+ if(stopKinds[n]==='order')startOrder(ORDER.random(tools),home,()=>{
+  const last=finishStop();
+  return {message:last?'La estación te entrega su diamante.':stopText(),art:last?icon('prism'):stopMeter(),action:last?'Ver mi diamante':'Siguiente reto',next:last?home:stationClass};
+ },'Volver al valle');
+ else if(stopKinds[n]==='shot')startShot(stationShots+i);
+ else drawExercise(task,!!task.pattern,'Reto de la estación',n,stopKinds.length,true);
+}
+const stopText=()=>{
+ const left=stopKinds.length-stopsDone();
+ return left===1?'Queda un reto para el diamante.':'Quedan '+left+' retos para el diamante.';
+};
+// Guardar antes de animar. Devuelve si este reto entrega el diamante.
+function finishStop(){
+ const n=S.north,i=atStation();
+ if(i<0)return false;
+ n.stop=stopsDone()+1;
+ const last=n.stop===stopKinds.length;
+ if(last){
+  delete n.stop;
+  n.diamonds=i+1;n.receipt=true;Object.assign(n.tools,railKit(n.diamonds));
+ }
+ writeSave();
+ return last;
+}
+function stopOutcome(last){
+ outcome({won:true,title:last?'¡Diamante conseguido!':'¡Reto resuelto!',text:last?'La estación te entrega su diamante.':stopText(),
+  art:last?icon('prism'):stopMeter(),action:last?'Ver mi diamante':'Siguiente reto',go:last?home:stationClass,
+  ...(last?{}:{other:'Volver al valle',alt:home})});
+}
+function previewStation(){
+ const i=[0,2,5][stationPreviews.indexOf(chapterPreview)];
+ Object.assign(S.north,{wheel:true,saw:true,sluice:true,running:true,departed:true,diamonds:i,tools:railKit(i)});
+ S.done=routes[i].end;S.grove=groves.length+northWoods.length;
+}
+// El ejercicio se queda resuelto a la vista antes de la ventana.
+async function taskStop(chosen){
+ const last=finishStop();
+ for(const b of chosen)sparks(b,['#93f5ff','#bde3fd','#fff4ba'],16,1);
+ Q('.rhythm').children[0]?.classList.add('ok');
+ hint('¡Exacto!');chord([440,554,659]);await sleep(1100);
+ course=null;stopOutcome(last);
 }
 
 // Cada tramo del cráter entrega las piezas de una carta celeste. El avance
@@ -4847,7 +4947,7 @@ function shootingPlan(){
  return late>=0&&late<latePlans.length?lateShots+late:turn;
 }
 function rangeBoard(number){
- const late=latePlans[number-lateShots];
+ const late=stationTasks[number-stationShots]?.plan||latePlans[number-lateShots];
  const id=number<shotPlans.length?number:2+(number-2)%(shotPlans.length-2);
  const spin=late?0:Math.floor(Math.max(0,number-2)/(shotPlans.length-2))%8;
  const layout=(late||shotPlans[id]).join('').split('');
@@ -4889,8 +4989,10 @@ function inviteShot(){
 }
 let shooting=null;
 function startShot(number){
- if(busy||game||shooting||number<0||S.fuse)return;
- S.range=number;writeSave();
+ // El tiro de una estación da su diamante, no la bomba, y no deja otro a medias.
+ const station=number>=stationShots;
+ if(busy||game||shooting||number<0||S.fuse&&!station)return;
+ if(!station){S.range=number;writeSave()}
  const g=rangeBoard(number);
  shooting={g,number};
  resize.disconnect();
@@ -4911,6 +5013,10 @@ function startShot(number){
    <section class="under"><div id="hint"></div>${mainButton('shotAction','Pista','secondary')}</section>
   </div>`);
  on('#back',exitShot);
+ for(const rock of root.querySelectorAll('.targetRock'))rock.onclick=()=>{
+  if(busy||shooting?.g!==g||shooting.finished)return;
+  tone(262,.14);hint('Las rocas no se encienden. Toca un cohete o una bomba.');
+ };
  for(const btn of root.querySelectorAll('.launcherBox'))btn.onclick=()=>tryShot(+btn.dataset.tile);
  on('#shotAction',showShotHint);
  fit();resize.observe(Q('.grid-space'));
@@ -4934,8 +5040,11 @@ async function tryShot(i){
  if(g.cells[i]?.k!=='p')return;
  busy=true;shooting.finished=true;
  const frames=MINA.tap(g,i);
+ const station=number>=stationShots;
+ let last=false;
  if(g.win){
-  delete S.range;S.fuse=true;writeSave();
+  if(station)last=finishStop();
+  else{delete S.range;S.fuse=true;writeSave()}
  }
  Q('#shotAction').style.visibility='hidden';
  for(const e of root.querySelectorAll('.shooting .square')){
@@ -4953,6 +5062,7 @@ async function tryShot(i){
   hint('¡De un solo golpe!');chord([392,523,659,784,1047]);
   sparks(Q('#board'),['#ffee9d','#67e3e3','#fffef2'],42,1.35);
   await sleep(970);
+  if(station){busy=false;shooting=null;stopOutcome(last);return}
   goal.innerHTML='¡Bomba de Inés!';busy=false;
   outcome({won:true,title:'¡De un solo golpe!',art:icon('seaBomb'),
    text:'Has ganado una bomba. La tendrás con tu primer grupo de gemas.',
@@ -5145,7 +5255,7 @@ function lakePrize(){
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
 const previewParam=params.get('probar');
-const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...orderPreviews,...albumPreviews,...shotPreviews].includes(previewParam)?previewParam:null;
+const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...orderPreviews,...albumPreviews,...shotPreviews,...stationPreviews].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
