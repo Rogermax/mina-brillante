@@ -26,7 +26,7 @@ const wk=!!process.env.WEBKIT;
   };
   const go=async q=>{
    await p.goto(root+'?'+q,{timeout:60000});
-   await p.waitForFunction(()=>window.MINA_WEB==='4.7.0'&&typeof window.__ev==='function');
+   await p.waitForFunction(()=>window.MINA_WEB==='4.8.0'&&typeof window.__ev==='function');
    await p.evaluate(()=>document.fonts.ready);
   };
   const start=(lvl,props='')=>ev(`if(G)backToMap();if(!$('#ov').hidden)closeSheet();

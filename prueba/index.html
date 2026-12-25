@@ -1040,6 +1040,19 @@ body[data-scene=order] #sky{background:linear-gradient(#04181eb8,#0a1c2399 45%,#
  .kit .tool,.kit .sawTool{width:clamp(40px,10dvh,64px);height:clamp(40px,10dvh,64px)}
  #orderAction{min-height:50px;padding-block:5px}
 }
+/* Junta fuerza: gemas que suman y rocas que piden un número. */
+.loaded .icon,.asks .ore{display:block;width:100%;height:100%;overflow:visible}
+.loaded b,.asks b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(19px,5.6vw,31px);line-height:1;color:#fff;
+ font-variant-numeric:tabular-nums;-webkit-text-stroke:5px #17131f;paint-order:stroke fill}
+.asks b{color:var(--gold);isolation:isolate}
+.asks b:before{content:'';position:absolute;inset:18%;border-radius:50%;background:#1b1420;box-shadow:0 0 0 2px #cfa76b;z-index:-1}
+.coming{position:absolute;left:0;right:0;bottom:100%;height:38px;padding:0 9px 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));align-items:center;justify-items:center}
+.coming .icon{width:28px;height:28px;filter:drop-shadow(0 2px 2px #000)}
+.sums .tray{margin-top:38px}
+.square.held{background:#6d5b2b;box-shadow:inset 0 0 0 3px #fff0a8}
+.square.falls .piece{animation:tremble .24s linear infinite alternate}
+@keyframes tremble{from{translate:-2px}to{translate:2px}}
+@media(min-aspect-ratio:6/5) and (min-width:500px){.loaded b,.asks b{font-size:clamp(19px,4.6dvh,34px)}}
 .verdict{display:grid;place-items:center;width:100%;background:radial-gradient(ellipse at center,#ffbd544d,transparent 71%)}
 .verdict.lost{background:radial-gradient(ellipse at center,#ff8b5c33,transparent 71%)}
 .verdict .tool,.verdict>.icon,.verdict .print{width:min(130px,17dvh);height:auto;aspect-ratio:1}
@@ -1503,6 +1516,12 @@ function rocket(G,i){
  const h=powerArea(G,i,'dynH'),v=powerArea(G,i,'dynV');
  return useful(G,v,true)>useful(G,h,true)?'dynV':'dynH';
 }
+// En las galerías de «Junta fuerza» se ve la gema que caerá por cada columna.
+function fresh(G,x){
+ if(!G.next)return gem(G);
+ const g=G.next[x];G.next[x]=gem(G);return g;
+}
+const weight=(G,grp)=>grp.reduce((n,i)=>n+(G.cells[i].v||1),0);
 function newGame(L,opts={}){
  const H=L.map.length,W=L.map[0].length;
  const G={L,W,H,rnd:mul(opts.seed??(Math.random()*2**31|0)),cells:new Array(W*H).fill(null),hole:new Array(W*H).fill(false),
@@ -1526,6 +1545,7 @@ function newGame(L,opts={}){
   const gs=G.cells.map((c,i)=>c&&c.k==='g'&&!opts.reserved?.includes(i)?i:-1).filter(i=>i>=0);if(!gs.length)break;const i=gs[Math.floor(G.rnd()*gs.length)];
   G.cells[i]={id:UID++,k:'p',p:b==='dyn'?rocket(G,i):b};G.bIds.push(G.cells[i].id)}
  powerMode(G,opts.axis,opts.choice);
+ if(L.sum)G.next=Array.from({length:W},()=>gem(G));
  G.bias=opts.bias||0;ensureMove(G);G.frames=[];return G}
 function group(G,i){const c=G.cells[i];if(!c||c.k!=='g')return[i];const seen=new Set([i]),st=[i];
  while(st.length){const j=st.pop();for(const n of nb(G,j)){const q=G.cells[n];if(!seen.has(n)&&q&&q.k==='g'&&q.c===c.c){seen.add(n);st.push(n)}}}return[...seen]}
@@ -1638,7 +1658,7 @@ function tap(G,i,strike=null){
  let made=null;
  if(G.over)return null;const p=G.cells[i];if(!p)return null;G.frames=[];G.lavaHit=false;G.chainMove=false;
  if(p.k==='g'){if(G.ice[i]>0)return null;const grp=group(G,i);if(grp.length<G.min)return null;
-  G.source='group';G.clusterSize=grp.length;G.firstGroup=!G.touchedGroup;G.touchedGroup=true;
+  G.source='group';G.clusterSize=grp.length;if(G.L.sum)G.weight=weight(G,grp);G.firstGroup=!G.touchedGroup;G.touchedGroup=true;
   G.moves--;G.used++;if(grp.length>=3)G.score+=grp.length*(grp.length-1)*5;
   const cl=[],rocks=new Set();
   const nugs=new Set();
@@ -1653,7 +1673,10 @@ function tap(G,i,strike=null){
   }
   const t=powerFor(G,grp);
   if(t){made={id:UID++,k:'p',p:t};if(t.startsWith('dyn'))made.defaultAxis=groupAxis(G,grp);G.cells[i]=made;G.score+=15*(G.talents.chispa||0)}
-  push(G,'clear',{type:'group',at:i,size:grp.length,made:made&&made.p},cl)}
+  // Sin roca que romper, el grupo se funde en la casilla tocada.
+  const fused=G.L.sum&&!t&&!cl.some(e=>e.k==='r');
+  if(fused)G.cells[i]={id:UID++,k:'g',c:p.c,v:G.weight};
+  push(G,'clear',{type:'group',at:i,size:grp.length,made:made&&made.p,fused:fused?G.weight:0},cl)}
  else if(p.k==='p'){G.moves--;G.used++;
   const adj=nb(G,i).filter(n=>G.cells[n]&&G.cells[n].k==='p');const ts=[p.p,...adj.map(n=>G.cells[n].p)];
   const cl=[{id:p.id,i,k:'p'}];for(const n of adj){cl.push({id:G.cells[n].id,i:n,k:'p'});G.cells[n]=null}G.cells[i]=null;
@@ -1710,7 +1733,7 @@ function settle(G){
    s.forEach((i,k)=>{G.cells[i]=items[k]||null});
    for(let k=items.length;k<s.length;k++){
     if(G.nSpawned<(G.L.goals.gold||0)&&nugOn<1){G.cells[s[k]]={id:UID++,k:'n'};G.nSpawned++;nugOn++}
-    else G.cells[s[k]]=gem(G)}}
+    else G.cells[s[k]]=fresh(G,x)}}
   push(G,'fall');
   const cl=[];for(let x=0;x<G.W;x++){const s=slotsOf(G,x);const b=s[0];const c=b!==undefined&&G.cells[b];if(c&&c.k==='n'){cl.push({id:c.id,i:b,k:'n'});G.cells[b]=null;G.score+=150;if(G.goal.n>0)G.goal.n--}}
   if(!cl.length)break;push(G,'clear',{type:'gold'},cl)}}
@@ -1810,12 +1833,13 @@ function resume(data){
     g.W>20||g.H>20||!g.L?.map||!g.goal?.g||!g.talents||
     !Number.isInteger(g.moves)||!Array.isArray(g.bIds)||
     ![g.cells,g.ice,g.hole].every(a=>Array.isArray(a)&&a.length===g.W*g.H))return null;
- const ids=g.cells.filter(Boolean).map(c=>c.id);
+ if(g.next&&(!Array.isArray(g.next)||g.next.length!==g.W))return null;
+ const ids=[...g.cells.filter(Boolean),...(g.next||[])].map(c=>c.id);
  if(![...ids,...g.bIds].every(Number.isSafeInteger)||new Set(ids).size!==ids.length)return null;
  UID=Math.max(UID,...ids.map(x=>x+1),...g.bIds.map(x=>x+1));
  return {...g,rnd:mul(data.random),frames:[]};
 }
-return{newGame,powerMode,canUse,snapshot,resume,giftPower,afterMove,powerFor,rushStep,finalScore,MOVEBONUS,tap,useTool,group,goalsLeft,addMoves,goldRush,candidates,scored,botPick,simulate,powerArea,hasMove}
+return{newGame,weight,powerMode,canUse,snapshot,resume,giftPower,afterMove,powerFor,rushStep,finalScore,MOVEBONUS,tap,useTool,group,goalsLeft,addMoves,goldRush,candidates,scored,botPick,simulate,powerArea,hasMove}
 })();
 
 // Una veta entera. Un golpe se propaga primero por las piedras más próximas
@@ -1836,18 +1860,31 @@ const ORE=(()=>{
   const trained=skills.forge&&!stage.first;
   const star=trained&&skills.starlight;
   const G=MINA.newGame(level,{seed:stage.seed,layout:stage.layout,
-   extraMoves:skills.carriage?1:0,powerTier:star?3:trained?2:stage.powers||0,pow:trained?[5,6,star?8:9]:undefined,
+   extraMoves:skills.carriage?1:0,powerTier:star?3:trained?2:stage.powers||0,
+   // Al juntar fuerza los grupos se funden en vez de dar cohetes o bombas.
+   pow:stage.sum?[99,99,99]:trained?[5,6,star?8:9]:undefined,
    // En las vetas de hierro las bombas quintuplican el impacto y los cohetes lo triplican.
    talents:stage.forge&&trained?{honda:50,mechas:25}:{}});
   G.tier=tier;G.strength=power(tier)+(tier===2&&skills.tip?3:0);
   for(const i of rocks(G)){
    const r=G.cells[i];r.hp=r.max=stage.hp||r.hp;
   }
+  if(stage.sum){
+   G.boost=[0,2,4,8,16][tier]+(tier===2&&skills.tip?2:0);
+   rocks(G).forEach((i,k)=>{G.cells[i].hp=G.cells[i].max=stage.sum[k]});
+  }
   if(level.sample!=null)G.goal.r=1;
   G.total=remaining(G);
   return G;
  }
+ // Lo que golpea un grupo al juntar fuerza: lo que suma y lo que añade el pico.
+ const force=(G,group)=>MINA.weight(G,group)+G.boost;
+ const breaks=(G,group)=>rocks(G).filter(i=>G.cells[i].hp<=force(G,group)&&group.some(j=>distance(G,i,j)===1));
  function strike(G,group,adjacent,hit){
+  if(G.L.sum){
+   for(const i of adjacent)if(G.cells[i].hp<=G.weight+G.boost)hit(i,G.cells[i].hp);
+   return;
+  }
   let energy=G.strength??power(G.tier);
   if(G.L.crystal){
    if(G.tier>=4){
@@ -1874,7 +1911,7 @@ const ORE=(()=>{
   // La pista marca un grupo entero. Usar la misma casilla de origen en
   // todo el grupo evita cambiar el lugar de la bomba o el orden de caída
   // por haber tocado un extremo en vez del otro.
-  if((G.L.guard||G.L.rail||G.L.haul||G.L.forge||G.L.crystal||G.L.eclipse)&&G.cells[i]?.k==='g'){
+  if(!G.L.sum&&(G.L.guard||G.L.rail||G.L.haul||G.L.forge||G.L.crystal||G.L.eclipse)&&G.cells[i]?.k==='g'){
    const part=MINA.group(G,i);
    i=!G.used&&part.includes(G.L.teach)?G.L.teach:Math.min(...part);
   }
@@ -1917,9 +1954,47 @@ const ORE=(()=>{
   const made=c.p?null:MINA.powerFor(G,c.grp);
   return points+(made==='star'?23:made==='bomb'?15:made?9:0)+Math.min(11,area.length);
  }
+ // Para juntar fuerza hay que mirar más allá de un toque. Se prueban varias
+ // continuaciones de cada uno sin usar las gemas que todavía no se ven.
+ function copy(G,random){
+  const {frames,rnd,...board}=G;
+  return MINA.resume({random,board:{...board,cells:G.cells.map(c=>c&&{...c}),next:G.next?.map(c=>({...c})),ice:G.ice.slice(),goal:{...G.goal,g:{...G.goal.g}}}});
+ }
+ let thought=null;
+ function plan(G){
+  const key=[G.used,G.moves,...G.cells.map(c=>c?.id)].join();
+  if(thought?.key===key)return thought.i;
+  let s=G.cells.reduce((n,c)=>(Math.imul(n,31)+(c?.k==='g'?c.c*50+(c.v||1):c?.hp||7))|0,G.used+1)>>>0;
+  const dice=()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296;
+  const groups=g=>MINA.candidates(g).map(c=>c.grp||[c.i]);
+  const quick=g=>{
+   let max=-1,best=null;
+   for(const part of groups(g)){
+    const shot=g.cells[part[0]].k==='p',v=(shot?500:1000*breaks(g,part).length+MINA.weight(g,part))+dice();
+    if(v>max){max=v;best=part}
+   }
+   return best[Math.floor(dice()*best.length)];
+  };
+  const taps=groups(G).flatMap(part=>G.cells[part[0]].k==='p'||breaks(G,part).length?part.slice(0,1):part);
+  let max=-Infinity,best=taps[0];
+  for(const i of taps){
+   let v=0;
+   for(let k=0;k<8;k++){
+    const g=copy(G,Math.floor(dice()*2**31));tap(g,i);
+    for(let d=0;d<7&&!g.over;d++){
+     const all=dice()<.75?null:groups(g),part=all?.[Math.floor(dice()*all.length)];
+     tap(g,part?part[Math.floor(dice()*part.length)]:quick(g));
+    }
+    v+=g.win?100+2*g.moves:-12*g.goal.r;
+   }
+   if(v>max){max=v;best=i}
+  }
+  thought={key,i:best};return best;
+ }
  function suggest(G){
   if(G.starter!=null&&!G.used)return [G.starter];
   if(G.L.teach!=null&&!G.used)return MINA.group(G,G.L.teach);
+  if(G.L.sum)return [plan(G)];
   let max=-1,best=null;
   for(const c of MINA.candidates(G)){
    const g=c.grp||[c.i];
@@ -1929,7 +2004,7 @@ const ORE=(()=>{
   }
   return best||[];
  }
- return {tools,gems,power,trial,create,remaining,tap,suggest,distance,rocks,cargo};
+ return {tools,gems,power,force,breaks,trial,create,remaining,tap,suggest,distance,rocks,cargo};
 })();
 
 const Q=s=>document.querySelector(s),root=Q('#stage'),dialog=Q('#dialog');
@@ -2088,6 +2163,12 @@ async function explode(game,frames){
    if(!el)continue;
    const d=ORE.distance(game,e.i,at)*20;
    const pic=el.firstElementChild;
+   if(f.fx.fused){
+    // El grupo se recoge en la casilla tocada.
+    const a=el.getBoundingClientRect(),b=p.getBoundingClientRect();
+    if(e.i!==at)pic?.animate([{translate:'0px 0px'},{translate:(b.x-a.x)+'px '+(b.y-a.y)+'px',scale:.55}],{duration:230,easing:'ease-in',fill:'forwards'});
+    continue;
+   }
    pic?.animate([{transform:'scale(1)'},{transform:'scale(1.19)',filter:'brightness(1.9)'},{transform:'scale(.12)',opacity:0}],
     {duration:185,delay:d,fill:'forwards'});
    setTimeout(()=>sparks(el,[shine[e.c]||'#ffcb79','#fff6db'],7,.67),d+58);
@@ -2156,16 +2237,16 @@ function stillLeft(g){
 // conservan la herramienta actual y permiten comparar el número de golpes.
 const chapters=[
  {...ORE.trial,title:'La roca del río',lab:false,first:true,sample:8,loot:[1,2]},
- {title:'La entrada',seed:90,colors:3,moves:8,loot:[2,3],tip:'Cada grupo golpea una roca.',
-  map:['.....','..1..','.121.','..1..','.....']},
- {title:'Las dos orillas',seed:231,colors:3,moves:7,bonus:true,loot:[3,3],tip:'Junto a una roca, el golpe vale el doble.',
-  map:['.....','.1.1.','.2.2.','.1.1.','.....']},
- {title:'El filón de oro',seed:1026,colors:4,moves:8,bonus:true,loot:[3,4],tip:'Busca grupos que toquen una roca.',
-  map:['......','.11...','..22..','..22..','...11.','......']},
- {title:'Las tres columnas',seed:319,colors:4,moves:9,largeGroup:true,loot:[3,5],tip:'Un grupo de 4 o más golpea el doble.',
-  map:['......','.1.1..','.2.2..','.2.2..','..2...','......']},
- {title:'Los cimientos',seed:819,colors:4,moves:9,bonus:true,loot:[4,7],tip:'Junto a una roca, el golpe vale el doble.',
-  map:['......','..22..','.2..2.','.2..2.','..22..','......']},
+ {title:'La entrada',seed:600,colors:3,moves:7,teach:0,loot:[2,3],sum:[4,5],tip:'Junta gemas del mismo color hasta llegar al número.',
+  map:['.....','.1...','.....','...1.','.....']},
+ {title:'Las dos orillas',seed:146,colors:3,moves:10,loot:[3,3],sum:[4,5,5],tip:'Junta fuerza lejos y acércala a la roca.',
+  map:['.....','.1.1.','.....','..1..','.....']},
+ {title:'El filón de oro',seed:1107,colors:4,moves:12,loot:[3,4],sum:[5,5,6],tip:'La gema se queda donde tocas. Elige bien el sitio.',
+  map:['......','.1..1.','......','......','..1...','......']},
+ {title:'Las tres columnas',seed:2137,colors:4,moves:17,loot:[3,5],sum:[5,6,6,7],tip:'Junta el mismo color varias veces.',
+  map:['......','.1.1..','......','..1.1.','......','......']},
+ {title:'Los cimientos',seed:3065,colors:4,moves:18,loot:[4,7],sum:[6,6,8,8],tip:'Mira qué gemas caerán y prepara el siguiente golpe.',
+  map:['......','.1..1.','......','......','.1..1.','......']},
  {...ORE.trial,title:'La roca del río',lab:false,moves:8,loot:[0,12],tip:'¡El pico de piedra golpea el triple!'},
  {title:'La otra orilla',seed:6083,colors:4,moves:8,powers:1,rocket:2,loot:[3,10],
   tip:'Junta 5 gemas para crear un cohete.',
@@ -2183,6 +2264,7 @@ let S=null,lastSave=null,volatile=false;
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
  if(stationPreviews.includes(chapterPreview)){previewNorth();return previewStation()}
+ if(forcePreviews.includes(chapterPreview))return previewForce();
  if(planPreviews.includes(chapterPreview))return previewPlan();
  if(shotPreviews.includes(chapterPreview))return previewShot();
  if([...photoPreviews,...orderPreviews].includes(chapterPreview))return previewHelp();
@@ -2202,6 +2284,17 @@ function previewStart(){
  }
  if(chapterPreview==='guardian'){S.bridge=true;S.grove=groves.length}
 }
+// Las tres paradas para probar «Junta fuerza»: la que enseña, la última del
+// taller y una del tren, donde el pico también suma.
+const forcePreviews=['fuerza','fuerza6','fuerza29'];
+function previewForce(){
+ if(chapterPreview==='fuerza29'){
+  previewNorth();previewRail();
+  Object.assign(S.north,{diamonds:2,tools:railKit(2)});S.done=28;return;
+ }
+ S.done=chapterPreview==='fuerza'?1:5;
+ for(const {loot:[stone,coins]} of chapters.slice(0,S.done)){S.stone+=stone;S.coins+=coins}
+}
 function boot(){
  let source;
  if(!chapterPreview)try{lastSave=localStorage.getItem(storeName);source=JSON.parse(lastSave)}catch{volatile=true}
@@ -2217,7 +2310,8 @@ function boot(){
  if(S.active){
   const g=MINA.resume(S.active);
   if(canResumeLake(g)){game=g;loadBoard();if(g.over)finishTurn();return}
-  if(g&&chapters[g.index]&&g.index<=S.done&&g.tier===S.tier){
+  // Una galería a medias de antes de «Junta fuerza» vuelve a empezar.
+  if(g&&chapters[g.index]&&g.index<=S.done&&g.tier===S.tier&&!!g.next===!!chapters[g.index].sum){
    game=g;game.L={...game.L,...chapters[g.index]};
    loadBoard();if(g.over)finishTurn();return;
   }
@@ -2256,7 +2350,7 @@ const axeName=()=>S.north?.tools.wood?'Hacha gemela':'Hacha de Inés';
 function levelIntro(){
  if(game.L.aimLesson)return '<div class="held">Derriba las cuatro rocas</div>';
  if(game.L.rune!=null)return `<div class="held rune">${icon('cielo-g'+game.L.rune)} ${ORE.gems[game.L.rune]} · Golpe triple</div>`;
- return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>${pickName()}</span></div>`;
+ return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>${pickName()}${game.L.sum&&game.boost?' · suma '+game.boost:''}</span></div>`;
 }
 function mine(i){
  if(i===endMoon&&S.tier<4)return;
@@ -2468,12 +2562,18 @@ function payClass(){
 }
 // Un único rescate por partida. Los retos comparten la dificultad
 // desbloqueada y los premios. Se guarda cada tablero por separado.
+// Juega con las pistas hasta que la siguiente gana.
+function playUntilLast(g){
+ for(let i=ORE.suggest(g)[0];ORE.breaks(g,MINA.group(g,i)).length<g.goal.r;i=ORE.suggest(g)[0])ORE.tap(g,i);
+}
 function previewHelp(){
  const photo=photoPreviews.includes(chapterPreview),d=(photo?photoPreviews:orderPreviews).indexOf(chapterPreview);
  Object.assign(S,{done:3,stone:6,coins:8,practice:2,helpLevel:d,helpMode:photo?'photo':'order',prints:0});
  const trial=ORE.create(chapters[3],0);
  trial.index=3;
- for(const i of [0,4,3,10,4,1,1,0])ORE.tap(trial,i);
+ // El siguiente toque rompería lo que queda, pero no hay jugadas.
+ playUntilLast(trial);
+ trial.moves=0;trial.over=true;
  S.active=MINA.snapshot(trial);
 }
 function helpPicture(){
@@ -3423,6 +3523,19 @@ const topography={
   ['2....2','.....2','.2222.','.2222.','2.....','2....2'],
   ['......','..22..','.2222.','22..22','2....2','.2..2.']
  ],
+ // Para juntar fuerza, pocas rocas. Sus números están en 'strength'.
+ s:[
+  ['......','.1..1.','......','......','..11..','......'],
+  ['......','..1...','.1..1.','......','...1..','......'],
+  ['......','..11..','......','......','..11..','......'],
+  ['...1..','.1....','......','....1.','.1....','......'],
+  ['......','1....1','......','......','1....1','......'],
+  ['..1...','......','.1..1.','......','...1..','......'],
+  ['......','.1..1.','......','.1..1.','......','......'],
+  ['......','1.11.1','......','......','......','......'],
+  ['......','..11..','......','.1..1.','......','......'],
+  ['......','.1..1.','......','..11..','......','......']
+ ],
  h:[
   ['o.....','....o.','..2...','..2.2.','......','......'],
   ['....o.','.o....','..2..o','...2..','......','......'],
@@ -3444,9 +3557,12 @@ const topography={
  ]
 };
 const pluralGem=['rubíes','zafiros','esmeraldas','topacios','amatistas'];
-// Con un color de golpe triple, el grupo más grande deja de ser siempre el mejor.
-const redHot=rune=>({rune,title:'Roca de '+ORE.gems[rune].toLowerCase(),tip:'Con '+pluralGem[rune]+' golpeas el triple.'});
-function expressStage(station,type,k,seed,moves,target,colors,rune){
+// Lo que pide cada roca, de arriba abajo. Incluye lo que añade el pico.
+const strength=[
+ [9,9,10,10],[10,10,11,12],[12,12,13,13],[11,12,13,14],[11,11,12,12],
+ [11,12,12,14],[12,12,14,14],[12,14,14,12],[14,14,12,12],[13,13,16,16]
+];
+function expressStage(station,type,k,seed,moves,target,colors){
  const pool=topography[type],map=pool[k%pool.length];
  const base={rail:true,station,seed,moves,colors,map,loot:[0,0]};
  if(type==='g'){
@@ -3456,21 +3572,21 @@ function expressStage(station,type,k,seed,moves,target,colors,rune){
  }
  if(type==='h')return {...base,haul:map.join('').split('o').length-1,
   title:'Baja el hierro',tip:'Toca grupos al lado o debajo del hierro.'};
- return {...base,forge:true,title:'Rompe las rocas',hp:target,
-  tip:'Junta seis gemas y usa la bomba.',...(rune!=null?redHot(rune):{})};
+ return {...base,forge:true,title:'Rompe las rocas',hp:target};
 }
+// Las rocas del tren piden un número. Las del lago siguen con la fuerza del pico.
+const sumStage=(l,k)=>({...l,hp:0,map:topography.s[k],sum:strength[k],tip:'Junta el mismo color varias veces.'});
 function railKit(n){
  return {forge:true,wood:true,tip:n>=2,carriage:n>=4};
 }
-// Semilla, jugadas, objetivo, colores y, en seis rocas, el color del golpe
-// triple, en el orden del viaje.
+// Semilla, jugadas, gemas que recoger y colores, en el orden del viaje.
 const settings=[
- [30133,10,11,3],[37390,8,0,4],[44006,9,18,3],
- [51036,8,0,4],[59874,10,14,3,2],[65009,9,21,3],[72073,9,0,4],
- [83812,10,13,4],[86028,9,22,3],[93010,10,0,4],[100102,10,22,3,0],[107199,9,15,4],
- [114010,10,0,4],[121021,9,17,4],[129029,10,13,4],[135000,11,0,4],[142026,9,16,4],
- [149183,11,21,3,1],[156003,10,17,4],[163018,12,0,4],[170002,10,16,4],[177335,11,22,3,2],[184000,13,0,4],
- [191020,10,14,5],[199712,11,21,3,0],[205004,13,0,4],[212964,11,12,3],[219055,10,13,5],[226012,14,0,4],[233798,11,17,3,2],
+ [4125,10,0,3],[37390,8,0,4],[44006,9,18,3],
+ [51036,8,0,4],[5056,12,0,3],[65009,9,21,3],[72073,9,0,4],
+ [6065,15,0,4],[86028,9,22,3],[93010,10,0,4],[7107,15,0,4],[107199,9,15,4],
+ [114010,10,0,4],[121021,9,17,4],[14405,16,0,4],[135000,11,0,4],[142026,9,16,4],
+ [11106,15,0,4],[156003,10,17,4],[163018,12,0,4],[170002,10,16,4],[12071,16,0,4],[184000,13,0,4],
+ [191020,10,14,5],[13253,18,0,4],[205004,13,0,4],[14518,17,0,4],[219055,10,13,5],[226012,14,0,4],[15372,18,0,4],
 ];
 const progressByType={r:0,h:0,g:0};
 for(const [station,route] of routes.entries()){
@@ -3478,7 +3594,8 @@ for(const [station,route] of routes.entries()){
  for(const type of route.jobs){
   const index=chapters.length-firstRail;
   const params=settings[index];
-  chapters.push(expressStage(station,type,progressByType[type]++,...params));
+  const k=progressByType[type]++,l=expressStage(station,type,k,...params);
+  chapters.push(type==='r'?sumStage(l,k):l);
  }
  route.end=chapters.length;
 }
@@ -4108,7 +4225,7 @@ function lakeStage(serial){
  if(best)return best;
  // Respaldo acotado y reproducible para móviles lentos o semillas extremas.
  const ref={h:chapters[firstRail+1],g:chapters[firstRail+2],c:chapters[endMoon-1],r:chapters[firstRail]}[type];
- return {...ref,expedition:true,serial,moves:16,...(type==='r'?{hp:82,rune:0,tip:'Con rubíes golpeas el triple.'}:{})};
+ return {...ref,expedition:true,serial,moves:16,...(type==='r'?{map:topography.r[0],sum:null,hp:82,rune:0,tip:'Con rubíes golpeas el triple.'}:{})};
 }
 
 // Cada regalo de Marina ocupa una gema y trae su propia jugada. Se ensayan
@@ -4812,7 +4929,11 @@ function previewPage(){
  if(bug)collectPhoto(0);
  const trial=ORE.create(chapters[index],0);
  trial.index=index;
- for(const i of bug?[2,3,8,2,4,4,7,1]:[4,2,2,1])ORE.tap(trial,i);
+ if(bug){
+  // Con dos rocas por romper, la última jugada enciende la luciérnaga.
+  while(trial.goal.r>2)ORE.tap(trial,ORE.suggest(trial)[0]);
+  trial.moves=1;
+ }else playUntilLast(trial);
  S.active=MINA.snapshot(trial);
 }
 // La reserva se activa como máximo una vez antes de la ayuda habitual.
@@ -5160,7 +5281,7 @@ function groupWithGift(g,i){
 // Una bomba cambia la caída de las gemas. Validar la primera pista
 // en una copia evita dirigir al jugador hacia una ruta sin salida.
 function giftHint(g,first){
- if(g.cells[first[0]]?.k!=='g')return first;
+ if(g.L.sum||g.cells[first[0]]?.k!=='g')return first;
  const state=JSON.stringify(MINA.snapshot(g));
  const groups=[first,...MINA.candidates(g).filter(c=>c.grp&&!c.grp.includes(first[0])).map(c=>c.grp)];
  for(const group of groups){
@@ -5489,7 +5610,7 @@ function previewPlan(){
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
 const previewParam=params.get('probar');
-const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...orderPreviews,...albumPreviews,...shotPreviews,...stationPreviews,...planPreviews].includes(previewParam)?previewParam:null;
+const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...orderPreviews,...albumPreviews,...shotPreviews,...stationPreviews,...planPreviews,...forcePreviews].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -5537,7 +5658,7 @@ function show(scene,html){
 }
 function fit(){
  const area=Q('.grid-space'),tray=Q('.tray');if(!area||!tray)return;
- const s=Math.floor(Math.min(area.clientWidth,area.clientHeight,592));
+ const s=Math.floor(Math.min(area.clientWidth,area.clientHeight-(area.classList.contains('sums')?Q('.coming').offsetHeight:0),592));
  if(s>6)tray.style.height=tray.style.width=(s-6)+'px';
 }
 const resize=new ResizeObserver(()=>fit());
@@ -5569,17 +5690,19 @@ function refreshMeter(){
 function badge(c){
  if(c.k==='n')return icon('ingot','piece ingot');
  if(c.k==='r'&&game.L.crystal)return icon(c.hp>=3?'icyGem':c.hp>1?'sealedGem':'lunarGem','piece moonGem');
+ if(c.k==='r'&&game.L.sum)return `<span class="piece asks"><svg class="ore" aria-hidden="true"><use href="#ore"/></svg><b>${c.hp}</b></span>`;
  if(c.k==='r')return `<svg class="ore piece" aria-hidden="true"><use href="#ore"/>${c.hp<c.max?'<use href="#crack"/>':''}</svg>`;
  if(c.k==='p')return icon(c.p==='star'?'starPower':c.p==='bomb'?'seaBomb':'beamRocket','piece '+c.p);
+ if(c.v>1)return `<span class="piece loaded">${icon('cielo-g'+c.c)}<b>${c.v}</b></span>`;
  return icon('cielo-g'+c.c,'piece gem');
 }
 function pieceName(c,i,groups){
  if(c.k==='n')return 'Lingote de hierro. Toca un grupo al lado o debajo.';
  if(c.k==='r'&&game.L.crystal&&game.tier>=4)return (c.hp>=3?'Luna de hielo, dos golpes.':'Cristal lunar, un golpe.')+' Toca un grupo a dos casillas o menos.';
  if(c.k==='r'&&game.L.crystal)return 'Cristal lunar, '+one(c.hp,'golpe')+'. Toca un grupo a su lado.';
- if(c.k==='r')return 'Roca, resistencia '+c.hp;
+ if(c.k==='r')return (game.L.sum?'Roca, pide ':'Roca, resistencia ')+c.hp;
  if(c.k==='p')return c.p==='star'?'Estrella':c.p==='bomb'?'Bomba':c.p==='dynH'?'Cohete horizontal':'Cohete vertical';
- return ORE.gems[c.c]+(groups.get(i)?', grupo de '+groups.get(i):', sin grupo');
+ return ORE.gems[c.c]+(c.v>1?' de '+c.v:'')+(groups.get(i)?', grupo de '+groups.get(i):', sin grupo');
 }
 function grid(previous,focus=-1){
  const g=game,board=Q('#board'),positions=new Map(),groups=new Map();
@@ -5591,6 +5714,8 @@ function grid(previous,focus=-1){
   if(!c)return '<div></div>';
   return `<button type="button" class="square ${(Math.floor(i/g.W)+i)%2?'light':''}" data-tile="${i}" aria-label="${pieceName(c,i,groups)}">${badge(c)}</button>`;
  }).join('');
+ const row=Q('.coming');
+ if(row)row.innerHTML=(g.next||[]).map(c=>icon('cielo-g'+c.c)).join('');
  if(focus>=0)tile(focus)?.focus({preventScroll:true});
  if(previous&&motion()){
   g.cells.forEach((v,i)=>{
@@ -5628,6 +5753,7 @@ function guide(){
  if(g.starWake&&!g.used)return 'Tu primer grupo creará una estrella.';
  if(g.L.frost&&ORE.rocks(g).some(i=>g.cells[i].hp===3))return 'Golpea dos veces las lunas con hielo.';
  if(g.L.crystal&&g.tier===4&&(g.used||g.L.teach==null))return 'El acero golpea hasta dos casillas más allá.';
+ if(g.L.sum&&g.L.teach!=null&&g.used<2)return g.used?'Ahora júntala con más rubíes al lado de la roca.':'Toca los tres rubíes. Se juntan donde tocas.';
  if(g.L.crystal&&g.L.teach!=null&&!g.used)return g.L.part===0?'Toca los rubíes que hay junto a la luna.':'Toca los ocho rubíes para crear una estrella.';
  if(g.L.forge&&g.L.teach!=null&&!g.used)return 'Toca los seis rubíes para crear una bomba.';
  const power=g.cells.some(c=>c?.k==='p')?g.cells[ORE.suggest(g)[0]]?.p:null;
@@ -5665,7 +5791,7 @@ async function hit(i,keyboard,aimed=false){
  const frames=gift?groupWithGift(g,i):ORE.tap(g,i);
  if(gift&&frames&&!g.win)delete S.fuse;
  if(!frames){
-  hint(c?.k==='n'?'Toca las gemas de debajo.':c?.k==='g'?'Está sola. Toca un grupo de iguales.':g.L.crystal?'Toca un grupo junto a la luna.':'Golpea la roca tocando un grupo de gemas.');
+  hint(c?.k==='n'?'Toca las gemas de debajo.':c?.k==='g'?'Está sola. Toca un grupo de iguales.':g.L.crystal?'Toca un grupo junto a la luna.':g.L.sum?'Esta roca pide '+c.hp+'.'+(g.boost?' Tu pico pone '+g.boost+'.':''):'Golpea la roca tocando un grupo de gemas.');
   tone(175,.1,.047);
   if(motion())tile(i)?.firstElementChild?.animate([{translate:'-3px'},{translate:'3px'},{translate:'0px'}],{duration:175});
   cue(true);return;
@@ -5686,7 +5812,7 @@ async function hit(i,keyboard,aimed=false){
    const el=tile(e.i)?.firstElementChild;if(el)el.style.visibility='hidden';
   }
   const n=prev.filter(r=>r?.k==='r').length;
-  hint(g.L.crystal?'¡La veta vuelve a brillar!':g.L.parcel!=null?'¡Ya están todas las gemas!':g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
+  hint(g.L.crystal?'¡La veta vuelve a brillar!':g.L.parcel!=null?'¡Ya están todas las gemas!':g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':g.L.sum?'¡Has abierto la veta!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
   chord();await sleep(motion()?850:650);
  }else if(rescued){
   await flyLight();
@@ -5694,6 +5820,8 @@ async function hit(i,keyboard,aimed=false){
   const loss=old-ORE.remaining(g);
   if(gift)hint(frames.some(f=>f.fx?.made==='star')?'¡Una estrella! Tócala para usarla.':'¡Bomba de Inés! Tócala para lanzarla.');
   else if(g.starWake&&g.used===1)hint('¡Una estrella! Tócala para quitar un color.');
+  else if(g.L.sum&&frames[0].fx.fused&&g.used>1)hint('Ya tienes '+frames[0].fx.fused+(g.boost?'. Con el pico, '+(frames[0].fx.fused+g.boost):'')+'.');
+  else if(g.L.sum&&loss)hint(prev.filter(r=>r?.k==='r').length-ORE.rocks(g).length>1?'¡Dos rocas de un golpe!':'¡Roca rota!');
   else if(g.L.crystal&&!loss&&!g.cells.some(c=>c?.k==='p'))hint('Acércate a una luna para romperla.');
   else if(g.L.haul&&frames.some(f=>f.fx?.type==='gold'))hint('¡Lingote recogido!');
   else if(g.L.rune!=null&&c.c===g.L.rune)hint('¡Golpe triple! Busca otro grupo igual.');
@@ -5709,6 +5837,20 @@ async function hit(i,keyboard,aimed=false){
  if(g.over)return lab?labFinish():finishTurn();
  cue((g.L.rocket!=null||g.L.teach!=null)&&g.used===1);
 }
+// Al apretar se ve cuánto suma el grupo y qué rompe. Si el dedo se va a
+// otro sitio antes de soltar, no se gasta la jugada.
+function foresee(board){
+ const clear=()=>board.querySelectorAll('.held,.falls').forEach(el=>el.classList.remove('held','falls'));
+ board.onpointerdown=e=>{
+  const i=+e.target.closest('button')?.dataset.tile,g=game;
+  clear();if(busy||g.over||g.cells[i]?.k!=='g')return;
+  const group=MINA.group(g,i);if(group.length<2)return;
+  const n=MINA.weight(g,group),broken=ORE.breaks(g,group);
+  group.forEach(j=>tile(j).classList.add('held'));broken.forEach(j=>tile(j).classList.add('falls'));
+  hint((g.boost?n+' y '+g.boost+' del pico: '+(n+g.boost):'Suman '+n)+(broken.length?'. ¡Rompe!':'.'));
+ };
+ board.onpointerup=board.onpointercancel=board.onpointerleave=clear;
+}
 function loadBoard(){
  const g=game;
  resize.disconnect();
@@ -5719,7 +5861,7 @@ function loadBoard(){
   ${lab?toolList():levelIntro()}
   ${points()}
  </section>
- <div class="grid-space"><div class="tray"><div id="board" role="group" aria-label="Tablero de gemas"></div></div></div>
+ <div class="grid-space ${g.L.sum?'sums':''}"><div class="tray">${g.L.sum?'<div class="coming" aria-hidden="true"></div>':''}<div id="board" role="group" aria-label="Tablero de gemas"></div></div></div>
  <div class="under">
   <div id="hint"></div>
   ${lab?mainButton('retry',icon('i-again')+' Repetir la veta','quiet'):''}
@@ -5739,6 +5881,7 @@ function loadBoard(){
   const btn=e.target.closest('button');
   if(btn)hit(+btn.dataset.tile,!e.detail);
  };
+ if(g.L.sum)foresee(board);
  board.onkeydown=e=>{
   const i=+e.target.dataset.tile,x=i%g.W;
   const delta={ArrowDown:g.W,ArrowUp:-g.W,ArrowRight:x<g.W-1?1:0,ArrowLeft:x?-1:0}[e.key];

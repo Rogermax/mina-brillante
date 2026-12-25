@@ -1,5 +1,9 @@
 # ¿Hasta dónde llego jugando siempre igual?
 
+## Actualización · Junta fuerza, 4.8.0
+
+La [tabla](perfiles-valle-tabla.md) mide ya las quince galerías de roca con números. Las pistas ganan las 67. Quien toca siempre el grupo más grande gana 30 de 67 y se detiene en la 6, también si gana retos. Quien toca siempre junto al objetivo gana 56 y se detiene en la 6, o en la 29 si gana retos. Con los empates al azar, el grupo más grande gana el 86 % en la 2, el 17 % en la 6 y ninguna vez en la 48.
+
 ## Actualización · Los dos arreglos, aplicados
 
 El resto del informe describe la 4.3.0. La [tabla](perfiles-valle-tabla.md) y el comando miden ya el juego con los cambios. La tabla original está en el commit `107f255`.

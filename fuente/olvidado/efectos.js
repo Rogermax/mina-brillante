@@ -154,6 +154,12 @@ async function explode(game,frames){
    if(!el)continue;
    const d=ORE.distance(game,e.i,at)*20;
    const pic=el.firstElementChild;
+   if(f.fx.fused){
+    // El grupo se recoge en la casilla tocada.
+    const a=el.getBoundingClientRect(),b=p.getBoundingClientRect();
+    if(e.i!==at)pic?.animate([{translate:'0px 0px'},{translate:(b.x-a.x)+'px '+(b.y-a.y)+'px',scale:.55}],{duration:230,easing:'ease-in',fill:'forwards'});
+    continue;
+   }
    pic?.animate([{transform:'scale(1)'},{transform:'scale(1.19)',filter:'brightness(1.9)'},{transform:'scale(.12)',opacity:0}],
     {duration:185,delay:d,fill:'forwards'});
    setTimeout(()=>sparks(el,[shine[e.c]||'#ffcb79','#fff6db'],7,.67),d+58);

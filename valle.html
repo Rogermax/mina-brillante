@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.MINA_WEB="4.7.0";if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){if(reg.active&&!reg.installing&&!(await caches.match("index.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();}).catch(function(){});}</script>
+<script>window.MINA_WEB="4.8.0";if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(async function(reg){if(reg.active&&!reg.installing&&!(await caches.match("index.html",{cacheName:"mina-"+window.MINA_WEB})))await reg.update();}).catch(function(){});}</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -1517,6 +1517,12 @@ function rocket(G,i){
  const h=powerArea(G,i,'dynH'),v=powerArea(G,i,'dynV');
  return useful(G,v,true)>useful(G,h,true)?'dynV':'dynH';
 }
+// En las galerías de «Junta fuerza» se ve la gema que caerá por cada columna.
+function fresh(G,x){
+ if(!G.next)return gem(G);
+ const g=G.next[x];G.next[x]=gem(G);return g;
+}
+const weight=(G,grp)=>grp.reduce((n,i)=>n+(G.cells[i].v||1),0);
 function newGame(L,opts={}){
  const H=L.map.length,W=L.map[0].length;
  const G={L,W,H,rnd:mul(opts.seed??(Math.random()*2**31|0)),cells:new Array(W*H).fill(null),hole:new Array(W*H).fill(false),
@@ -1540,6 +1546,7 @@ function newGame(L,opts={}){
   const gs=G.cells.map((c,i)=>c&&c.k==='g'&&!opts.reserved?.includes(i)?i:-1).filter(i=>i>=0);if(!gs.length)break;const i=gs[Math.floor(G.rnd()*gs.length)];
   G.cells[i]={id:UID++,k:'p',p:b==='dyn'?rocket(G,i):b};G.bIds.push(G.cells[i].id)}
  powerMode(G,opts.axis,opts.choice);
+ if(L.sum)G.next=Array.from({length:W},()=>gem(G));
  G.bias=opts.bias||0;ensureMove(G);G.frames=[];return G}
 function group(G,i){const c=G.cells[i];if(!c||c.k!=='g')return[i];const seen=new Set([i]),st=[i];
  while(st.length){const j=st.pop();for(const n of nb(G,j)){const q=G.cells[n];if(!seen.has(n)&&q&&q.k==='g'&&q.c===c.c){seen.add(n);st.push(n)}}}return[...seen]}
@@ -1652,7 +1659,7 @@ function tap(G,i,strike=null){
  let made=null;
  if(G.over)return null;const p=G.cells[i];if(!p)return null;G.frames=[];G.lavaHit=false;G.chainMove=false;
  if(p.k==='g'){if(G.ice[i]>0)return null;const grp=group(G,i);if(grp.length<G.min)return null;
-  G.source='group';G.clusterSize=grp.length;G.firstGroup=!G.touchedGroup;G.touchedGroup=true;
+  G.source='group';G.clusterSize=grp.length;if(G.L.sum)G.weight=weight(G,grp);G.firstGroup=!G.touchedGroup;G.touchedGroup=true;
   G.moves--;G.used++;if(grp.length>=3)G.score+=grp.length*(grp.length-1)*5;
   const cl=[],rocks=new Set();
   const nugs=new Set();
@@ -1667,7 +1674,10 @@ function tap(G,i,strike=null){
   }
   const t=powerFor(G,grp);
   if(t){made={id:UID++,k:'p',p:t};if(t.startsWith('dyn'))made.defaultAxis=groupAxis(G,grp);G.cells[i]=made;G.score+=15*(G.talents.chispa||0)}
-  push(G,'clear',{type:'group',at:i,size:grp.length,made:made&&made.p},cl)}
+  // Sin roca que romper, el grupo se funde en la casilla tocada.
+  const fused=G.L.sum&&!t&&!cl.some(e=>e.k==='r');
+  if(fused)G.cells[i]={id:UID++,k:'g',c:p.c,v:G.weight};
+  push(G,'clear',{type:'group',at:i,size:grp.length,made:made&&made.p,fused:fused?G.weight:0},cl)}
  else if(p.k==='p'){G.moves--;G.used++;
   const adj=nb(G,i).filter(n=>G.cells[n]&&G.cells[n].k==='p');const ts=[p.p,...adj.map(n=>G.cells[n].p)];
   const cl=[{id:p.id,i,k:'p'}];for(const n of adj){cl.push({id:G.cells[n].id,i:n,k:'p'});G.cells[n]=null}G.cells[i]=null;
@@ -1724,7 +1734,7 @@ function settle(G){
    s.forEach((i,k)=>{G.cells[i]=items[k]||null});
    for(let k=items.length;k<s.length;k++){
     if(G.nSpawned<(G.L.goals.gold||0)&&nugOn<1){G.cells[s[k]]={id:UID++,k:'n'};G.nSpawned++;nugOn++}
-    else G.cells[s[k]]=gem(G)}}
+    else G.cells[s[k]]=fresh(G,x)}}
   push(G,'fall');
   const cl=[];for(let x=0;x<G.W;x++){const s=slotsOf(G,x);const b=s[0];const c=b!==undefined&&G.cells[b];if(c&&c.k==='n'){cl.push({id:c.id,i:b,k:'n'});G.cells[b]=null;G.score+=150;if(G.goal.n>0)G.goal.n--}}
   if(!cl.length)break;push(G,'clear',{type:'gold'},cl)}}
@@ -1824,12 +1834,13 @@ function resume(data){
     g.W>20||g.H>20||!g.L?.map||!g.goal?.g||!g.talents||
     !Number.isInteger(g.moves)||!Array.isArray(g.bIds)||
     ![g.cells,g.ice,g.hole].every(a=>Array.isArray(a)&&a.length===g.W*g.H))return null;
- const ids=g.cells.filter(Boolean).map(c=>c.id);
+ if(g.next&&(!Array.isArray(g.next)||g.next.length!==g.W))return null;
+ const ids=[...g.cells.filter(Boolean),...(g.next||[])].map(c=>c.id);
  if(![...ids,...g.bIds].every(Number.isSafeInteger)||new Set(ids).size!==ids.length)return null;
  UID=Math.max(UID,...ids.map(x=>x+1),...g.bIds.map(x=>x+1));
  return {...g,rnd:mul(data.random),frames:[]};
 }
-return{newGame,powerMode,canUse,snapshot,resume,giftPower,afterMove,powerFor,rushStep,finalScore,MOVEBONUS,tap,useTool,group,goalsLeft,addMoves,goldRush,candidates,scored,botPick,simulate,powerArea,hasMove}
+return{newGame,weight,powerMode,canUse,snapshot,resume,giftPower,afterMove,powerFor,rushStep,finalScore,MOVEBONUS,tap,useTool,group,goalsLeft,addMoves,goldRush,candidates,scored,botPick,simulate,powerArea,hasMove}
 })();
 
 // Dos puzles reproducibles. El número de nivel determina la misma partida inicial.

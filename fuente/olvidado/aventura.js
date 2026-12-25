@@ -2,16 +2,16 @@
 // conservan la herramienta actual y permiten comparar el número de golpes.
 const chapters=[
  {...ORE.trial,title:'La roca del río',lab:false,first:true,sample:8,loot:[1,2]},
- {title:'La entrada',seed:90,colors:3,moves:8,loot:[2,3],tip:'Cada grupo golpea una roca.',
-  map:['.....','..1..','.121.','..1..','.....']},
- {title:'Las dos orillas',seed:231,colors:3,moves:7,bonus:true,loot:[3,3],tip:'Junto a una roca, el golpe vale el doble.',
-  map:['.....','.1.1.','.2.2.','.1.1.','.....']},
- {title:'El filón de oro',seed:1026,colors:4,moves:8,bonus:true,loot:[3,4],tip:'Busca grupos que toquen una roca.',
-  map:['......','.11...','..22..','..22..','...11.','......']},
- {title:'Las tres columnas',seed:319,colors:4,moves:9,largeGroup:true,loot:[3,5],tip:'Un grupo de 4 o más golpea el doble.',
-  map:['......','.1.1..','.2.2..','.2.2..','..2...','......']},
- {title:'Los cimientos',seed:819,colors:4,moves:9,bonus:true,loot:[4,7],tip:'Junto a una roca, el golpe vale el doble.',
-  map:['......','..22..','.2..2.','.2..2.','..22..','......']},
+ {title:'La entrada',seed:600,colors:3,moves:7,teach:0,loot:[2,3],sum:[4,5],tip:'Junta gemas del mismo color hasta llegar al número.',
+  map:['.....','.1...','.....','...1.','.....']},
+ {title:'Las dos orillas',seed:146,colors:3,moves:10,loot:[3,3],sum:[4,5,5],tip:'Junta fuerza lejos y acércala a la roca.',
+  map:['.....','.1.1.','.....','..1..','.....']},
+ {title:'El filón de oro',seed:1107,colors:4,moves:12,loot:[3,4],sum:[5,5,6],tip:'La gema se queda donde tocas. Elige bien el sitio.',
+  map:['......','.1..1.','......','......','..1...','......']},
+ {title:'Las tres columnas',seed:2137,colors:4,moves:17,loot:[3,5],sum:[5,6,6,7],tip:'Junta el mismo color varias veces.',
+  map:['......','.1.1..','......','..1.1.','......','......']},
+ {title:'Los cimientos',seed:3065,colors:4,moves:18,loot:[4,7],sum:[6,6,8,8],tip:'Mira qué gemas caerán y prepara el siguiente golpe.',
+  map:['......','.1..1.','......','......','.1..1.','......']},
  {...ORE.trial,title:'La roca del río',lab:false,moves:8,loot:[0,12],tip:'¡El pico de piedra golpea el triple!'},
  {title:'La otra orilla',seed:6083,colors:4,moves:8,powers:1,rocket:2,loot:[3,10],
   tip:'Junta 5 gemas para crear un cohete.',
@@ -29,6 +29,7 @@ let S=null,lastSave=null,volatile=false;
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
  if(stationPreviews.includes(chapterPreview)){previewNorth();return previewStation()}
+ if(forcePreviews.includes(chapterPreview))return previewForce();
  if(planPreviews.includes(chapterPreview))return previewPlan();
  if(shotPreviews.includes(chapterPreview))return previewShot();
  if([...photoPreviews,...orderPreviews].includes(chapterPreview))return previewHelp();
@@ -48,6 +49,17 @@ function previewStart(){
  }
  if(chapterPreview==='guardian'){S.bridge=true;S.grove=groves.length}
 }
+// Las tres paradas para probar «Junta fuerza»: la que enseña, la última del
+// taller y una del tren, donde el pico también suma.
+const forcePreviews=['fuerza','fuerza6','fuerza29'];
+function previewForce(){
+ if(chapterPreview==='fuerza29'){
+  previewNorth();previewRail();
+  Object.assign(S.north,{diamonds:2,tools:railKit(2)});S.done=28;return;
+ }
+ S.done=chapterPreview==='fuerza'?1:5;
+ for(const {loot:[stone,coins]} of chapters.slice(0,S.done)){S.stone+=stone;S.coins+=coins}
+}
 function boot(){
  let source;
  if(!chapterPreview)try{lastSave=localStorage.getItem(storeName);source=JSON.parse(lastSave)}catch{volatile=true}
@@ -63,7 +75,8 @@ function boot(){
  if(S.active){
   const g=MINA.resume(S.active);
   if(canResumeLake(g)){game=g;loadBoard();if(g.over)finishTurn();return}
-  if(g&&chapters[g.index]&&g.index<=S.done&&g.tier===S.tier){
+  // Una galería a medias de antes de «Junta fuerza» vuelve a empezar.
+  if(g&&chapters[g.index]&&g.index<=S.done&&g.tier===S.tier&&!!g.next===!!chapters[g.index].sum){
    game=g;game.L={...game.L,...chapters[g.index]};
    loadBoard();if(g.over)finishTurn();return;
   }
@@ -102,7 +115,7 @@ const axeName=()=>S.north?.tools.wood?'Hacha gemela':'Hacha de Inés';
 function levelIntro(){
  if(game.L.aimLesson)return '<div class="held">Derriba las cuatro rocas</div>';
  if(game.L.rune!=null)return `<div class="held rune">${icon('cielo-g'+game.L.rune)} ${ORE.gems[game.L.rune]} · Golpe triple</div>`;
- return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>${pickName()}</span></div>`;
+ return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>${pickName()}${game.L.sum&&game.boost?' · suma '+game.boost:''}</span></div>`;
 }
 function mine(i){
  if(i===endMoon&&S.tier<4)return;
