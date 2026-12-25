@@ -2,13 +2,15 @@
 
 [**Jugar a El valle olvidado**](https://rogermax.github.io/mina-brillante/) · [Abrir la mina clásica](https://rogermax.github.io/mina-brillante/mina.html)
 
-Puzle de gemas en español, sin anuncios y sin prisas. En la web 4.3.0 la aventura empieza con un pico de madera y una mina abandonada. Los retos de lógica y memoria dan jugadas y poderes.
+Puzle de gemas en español, sin anuncios y sin prisas. En la web 4.3.1 la aventura empieza con un pico de madera y una mina abandonada. Los retos de lógica y memoria dan jugadas y poderes.
 
 Si ya jugabas en `/prueba/`, continúa en el mismo navegador y dispositivo. Ambas direcciones comparten la partida del valle. Si jugabas a la campaña anterior, el botón **Mina clásica** de la portada recupera tus niveles. Desde **Menú → El valle olvidado** puedes volver. Las dos aventuras conservan su propio progreso.
 
 **El valle olvidado** · Repara el taller, aprende a forjar un hacha con Inés y consigue seis vigas en la arboleda. El puente abre la octava galería, con cohetes. En la novena puedes vencer al guardián con tu pico de piedra o aprender a trabajar el hierro y regresar más fuerte. El oro de la victoria permite encender el observatorio.
 
 **A un golpe.** [Apuntar a dos rocas](https://rogermax.github.io/mina-brillante/prueba/?probar=punteria) · [Medir el alcance de una bomba](https://rogermax.github.io/mina-brillante/prueba/?probar=polvora) · [Encender una cadena](https://rogermax.github.io/mina-brillante/prueba/?probar=cadena). Son ensayos sin guardar.
+
+Tras las galerías 54, 58 y 62 llegan tres planos nuevos. [Una mecha larga](https://rogermax.github.io/mina-brillante/prueba/?probar=mecha) · [La roca de enfrente](https://rogermax.github.io/mina-brillante/prueba/?probar=enfrente) · [Carrera de relevos](https://rogermax.github.io/mina-brillante/prueba/?probar=relevos).
 
 Tras la galería 14, Inés te propone elegir qué poder romperá todas las rocas en un solo tiro. La pista ilumina el recorrido del primer disparo. Un cohete alcanza su fila o columna y puede encender otro poder. Puedes repetir el mismo plano sin gastar jugadas o ir directamente a la siguiente galería.
 
@@ -121,11 +123,11 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 ## Construir y publicar la web
 
 ```bash
-python3 fuente/web/build_web.py 4.3.0    # usar una nueva versión en la siguiente publicación
+python3 fuente/web/build_web.py 4.3.1    # usar una nueva versión en la siguiente publicación
 git status --short
 # Revisa los cambios y añade las fuentes modificadas junto con la web generada.
 git add index.html valle.html mina.html sw.js manifest.webmanifest icon-192.png icon-512.png .nojekyll
-git commit -m "Mina Brillante 4.3.0" && git push origin main
+git commit -m "Mina Brillante 4.3.1" && git push origin main
 ```
 
 `build_web.py` compila la aventura en `index.html` con las fuentes de `fuente/olvidado/`. También ejecuta `fuente/build.py` para la clásica (`mina.html`) y su valle original (`valle.html`). Genera `sw.js` con los paisajes de ambas aventuras. Requiere Python 3 con Pillow (`pip install pillow`).
@@ -139,6 +141,10 @@ Para probar en local, ejecuta `python3 -m http.server 8000 --bind 127.0.0.1` en 
 **Ensayo del encargo de Tomás.** Prototipo de memoria secuencial que todavía no forma parte de la aventura. `python3 fuente/ensayos/encargo.py` crea `fuente/ensayos/encargo.html`, un archivo suelto que se abre con doble clic. `node fuente/tests/encargo.cjs` comprueba las respuestas, los tres ejemplos y la pantalla en seis tamaños. Las reglas están en `fuente/olvidado/encargo.js` y la portadilla en `fuente/ensayos/encargo.js`.
 
 `node fuente/tests/publicacion.cjs` comprueba la actualización y el guardado clásico. Con `VERSION_ANTERIOR` apuntando a una copia anterior de la web también prueba el cambio de portada. `node fuente/tests/prueba-publicacion.cjs` comprueba las dos rutas del valle, el guardado compartido y el uso sin conexión. Ambas pruebas usan Chrome y Playwright en perfiles temporales.
+
+`VERSION_ANTERIOR=/ruta/a/web-4.3.0 node fuente/tests/actualizacion-valle.cjs` juega la campaña del valle con la web anterior, publica la nueva en la misma dirección y continúa las partidas guardadas.
+
+`node fuente/tests/cierre-movil.cjs` prueba cierres, dos pestañas y cortes de red. `node fuente/tests/cierre-campana.cjs` cierra el valle en cada guardado de la campaña. Los resultados están en [cierre-movil.md](fuente/tests/cierre-movil.md). Una pestaña con una partida antigua vuelve a leer el guardado antes de escribir. Si la red no contesta en 4 segundos se abre la copia descargada.
 
 ## Niveles y calibrado
 
@@ -365,6 +371,6 @@ Con el aserradero ya en marcha, `node fuente/tests/tren-valle.cjs` juega hasta l
 
 `node fuente/tests/escondite.cjs` juega la primera galería del tren, busca animales, prueba un error y el repaso, y comprueba la reserva y las recargas en mitad de la búsqueda y al cobrar. Incluye una partida avanzada del lago, la espera entre premios y los tres enlaces de ensayo. Admite `WEBKIT=1`, `ANIMACION=1`, `CAPTURAS` y `PRUEBA_URL`.
 
-`node fuente/tests/tiro.cjs` juega hasta recibir el primer reto de Inés. Comprueba el fallo, la pista, el premio al recargar, las repeticiones, el viaje por el lago y los tres ensayos. `node fuente/tests/ritmo-tiro.cjs` comprueba todos los disparos de los ocho diseños y sus variantes, las doce galerías con premio y las pistas de dos mil encargos con la bomba activa.
+`node fuente/tests/tiro.cjs` juega hasta recibir el primer reto de Inés. Comprueba el fallo, la pista, el premio al recargar, las repeticiones, el viaje por el lago y los tres ensayos. `node fuente/tests/ritmo-tiro.cjs` comprueba todos los disparos de los once diseños y sus variantes, que ningún reto guardado cambie de tablero, las doce galerías con premio y las pistas de dos mil encargos con la bomba activa.
 
 Para revisar las primeras etapas con ese servidor, `node fuente/tests/episodio.cjs` juega desde el principio hasta la apertura de la mina de hierro y verifica que los cuatro atajos conservan la partida. Con `CAPTURAS=/ruta/a/carpeta` guarda 18 pantallas. `node fuente/tests/pantallas-valle.cjs` comprueba los tamaños de pantalla y los cambios de texto en las ayudas. `node fuente/tests/prueba-publicacion.cjs` levanta su propio servidor y prueba la vuelta a la campaña sin conexión. Puedes indicarle una carpeta anterior de la prueba con `PRUEBA_PREVIA` o probar una web publicada con `PRUEBA_URL`.

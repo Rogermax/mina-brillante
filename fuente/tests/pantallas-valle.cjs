@@ -183,7 +183,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
     hiding=null;
    }
    S.lake=null;delete S.album;
-   for(const n of [0,1,7]){
+   for(const n of [0,1,7,lateShots,lateShots+1,lateShots+2]){
     startShot(n);test('shot'+n);showShotHint();test('shotHint'+n);
     Q('#shotAction').className='primary';Q('#shotAction').textContent='Volver a probar';
     Q('#rangeGoal').textContent='¡Bomba de Inés!';test('shotWin'+n);

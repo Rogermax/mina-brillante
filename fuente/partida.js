@@ -5,9 +5,20 @@ function stateForDisk(){
  const {L,...level}=cur;
  return {...S,pending:{v:1,depth:DEP(),level,game:MINA.snapshot(G)}};
 }
+// Dos pestañas comparten la partida. Solo escribe la que conoce el último
+// guardado. La otra vuelve a leerlo y nunca borra niveles ya ganados.
+function outdated(){return Journey.storage().getItem(KEY)!==lastSave}
 function save(){
  if(sample||cur?.settling)return;
- try{Journey.storage().setItem(KEY,JSON.stringify(stateForDisk()))}catch(e){}
+ try{
+  if(outdated()){if(!document.hidden)location.reload();return}
+  const value=JSON.stringify(stateForDisk());
+  Journey.storage().setItem(KEY,value);lastSave=value;
+ }catch(e){}
+}
+function returnToTab(){
+ if(document.hidden)return save();
+ try{if(!sample&&outdated())location.reload()}catch(e){}
 }
 function recoverCampaign(){
  const pending=S.pending;
