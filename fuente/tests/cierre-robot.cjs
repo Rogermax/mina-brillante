@@ -56,6 +56,10 @@ function step(){
  if(busy)return null;
  if(dialog.open)return press('#inviteShot')||press('#found')||press('#inviteHide')||press('#practice')||press('#continue')||press('#goSmith')||press('#retry');
  if(lesson)return lesson.phase==='repeat'?press('[data-note="'+lesson.seq[lesson.index]+'"]'):null;
+ if(typeof ordering!=='undefined'&&ordering){
+  const {r,done}=ordering;
+  return done||!r.hidden?press('#orderAction'):r.won||r.miss!=null?null:press('[data-tool="'+r.seq[r.step]+'"]');
+ }
  if(mosaic){
   if(mosaic.locked)return null;
   const [i,j]=photoHint(mosaic);

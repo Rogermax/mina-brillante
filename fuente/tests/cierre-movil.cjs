@@ -78,8 +78,8 @@ test('valle · cerrar antes del primer grupo conserva la bomba pendiente',async 
  assert.equal(bombs(await p.evaluate(()=>game.cells)),1);
 });
 test('valle · las jugadas de un reto se reciben una sola vez',async t=>{
- for(const mode of ['echo','photo']){
-  await borrow(t,'postal',"S.helpMode='"+mode+"'");
+ for(const mode of ['echo','photo','order']){
+  await borrow(t,mode==='order'?'encargo':'postal',(mode==='order'?'S.north=newNorth();S.north.tools.wood=true;':'')+"S.helpMode='"+mode+"'");
   let p=await t.page(t.url);await ready(p);
   await robot(p,()=>JSON.parse(localStorage.getItem('mb-olvidado-v1')).active.board.helped);
   const s=await read(p);assert.equal(s.active.board.moves,2,mode);

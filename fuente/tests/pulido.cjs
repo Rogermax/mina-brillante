@@ -33,7 +33,7 @@ const wk=!!process.env.WEBKIT;
    await p.evaluate(()=>document.fonts.ready);
   };
   await go('?ensayo=1');
-  assert.equal(await p.evaluate(()=>window.MINA_WEB),'4.3.1');
+  assert.equal(await p.evaluate(()=>window.MINA_WEB),'4.4.0');
   // La lección no pierde estabilidad al revelar objetivos ni al cambiar el número de cifras.
   await start(1);await tap('#playCurrent');await still();
   const first=await box('#frame');

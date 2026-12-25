@@ -42,6 +42,7 @@ body[data-scene=postcard] #sky{
  border:1px solid #728997;border-radius:17px;box-shadow:inset 0 2px #ffffff10,0 4px 8px #0001}
 .challenge>.print,.echoIcon{width:3.5em;height:3.5em;position:relative;flex:none;border-radius:13px;border:1px solid #e1bc71;box-shadow:0 2px 6px #0005}
 .echoIcon{background:radial-gradient(circle,#455276,#061127)}
+.echoIcon.tomas{background:var(--img-tomas) 47% 13%/330% auto}
 .echoIcon .icon{position:absolute;width:60%;height:60%;top:5%;left:5%;filter:drop-shadow(0 3px 4px #0005)}
 .echoIcon .icon+.icon{left:36%;top:36%}
 .challenge>div{display:grid;gap:0;text-wrap:pretty;justify-items:start;padding-top:5px}

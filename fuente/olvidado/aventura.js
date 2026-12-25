@@ -29,7 +29,7 @@ let S=null,lastSave=null,volatile=false;
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
  if(shotPreviews.includes(chapterPreview))return previewShot();
- if(photoPreviews.includes(chapterPreview))return previewHelp();
+ if([...photoPreviews,...orderPreviews].includes(chapterPreview))return previewHelp();
  if(albumPreviews.includes(chapterPreview))return previewPage();
  if(['hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews].includes(chapterPreview))return previewNorth();
  const wins=chapterPreview==='taller'?workshop:chapterPreview==='guardian'?gate:workshop+1;

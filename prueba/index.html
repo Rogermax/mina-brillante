@@ -772,6 +772,7 @@ body[data-scene=postcard] #sky{
  border:1px solid #728997;border-radius:17px;box-shadow:inset 0 2px #ffffff10,0 4px 8px #0001}
 .challenge>.print,.echoIcon{width:3.5em;height:3.5em;position:relative;flex:none;border-radius:13px;border:1px solid #e1bc71;box-shadow:0 2px 6px #0005}
 .echoIcon{background:radial-gradient(circle,#455276,#061127)}
+.echoIcon.tomas{background:var(--img-tomas) 47% 13%/330% auto}
 .echoIcon .icon{position:absolute;width:60%;height:60%;top:5%;left:5%;filter:drop-shadow(0 3px 4px #0005)}
 .echoIcon .icon+.icon{left:36%;top:36%}
 .challenge>div{display:grid;gap:0;text-wrap:pretty;justify-items:start;padding-top:5px}
@@ -967,6 +968,56 @@ body[data-scene=range] #sky{
 }
 #inviteShot>span{display:grid;flex:1;gap:2px;line-height:1.13}
 @media(max-width:365px){#inviteShot>.icon:last-child{display:none}}
+body[data-scene=order] #sky{background:linear-gradient(#04181eb8,#0a1c2399 45%,#03141af2),var(--img-arboleda) center/cover}
+.errand{flex:1;min-height:0;width:100%;max-width:560px;margin:auto;display:grid;align-content:center;justify-items:center;
+ grid-template-rows:auto auto auto minmax(0,auto) auto;gap:clamp(7px,2dvh,20px);padding-block:4px}
+.client{display:grid;justify-items:center;gap:clamp(5px,1.2dvh,12px);width:100%}
+.client .portrait{width:clamp(76px,20dvh,176px);aspect-ratio:1;border-radius:50%;border:3px solid #ebc582;box-shadow:0 5px 18px #000a;
+ background:var(--img-tomas) 47% 13%/330% auto}
+.slots{display:grid;grid-template-columns:repeat(var(--n),minmax(0,112px));justify-content:center;gap:clamp(6px,2vw,12px);width:100%;
+ padding:clamp(8px,2.2vw,14px);border-radius:18px;background:linear-gradient(100deg,#7a4a2a,#a26a3c 45%,#6a3d23);box-shadow:inset 0 0 0 2px #e2ae6c,0 6px 20px #0009}
+.slot{position:relative;aspect-ratio:1;display:grid;place-items:center;border-radius:14px;background:radial-gradient(#fff3d8,#ecd2a0);
+ box-shadow:inset 0 0 0 2px #fff6dc,0 3px 6px #0007}
+.slot .tool,.slot .sawTool{width:78%;height:78%}
+.slot b,.slot i{position:absolute;top:-6px;left:-6px;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;
+ font-size:17px;line-height:1;font-style:normal;background:#081927;color:#fff4d8;border:1.5px solid #e6c382}
+.slot i{display:none;left:auto;right:-6px;background:#105a48;border-color:#b3fad5;color:#fff}
+.slot.ok i{display:grid}
+.slot.ok{box-shadow:0 0 0 3px #7ae7b5,0 3px 6px #0007}
+.slot.closed{background:linear-gradient(#2c4650,#142c38);box-shadow:inset 0 0 0 2px #7f9aa0}
+.slot.closed.now{box-shadow:0 0 0 3px #ffda8f,0 0 14px #ffce72aa}
+.slot.wrong{background:radial-gradient(#ffe3d8,#eda78f);box-shadow:0 0 0 3px #ff8b72}
+.slot .unknown{font:700 clamp(28px,9vw,44px)/1 var(--book);color:#e9d3a4}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(7px,2.4vw,14px);width:100%}
+.kit button{display:grid;justify-items:center;align-content:center;gap:3px;padding:clamp(5px,1.3dvh,13px) 3px;border-radius:18px;font-weight:700;font-size:1.08em;line-height:1.1;
+ background:radial-gradient(ellipse at 50% 35%,#4a6470,#1c3340 80%);border:2px solid #d9b479;box-shadow:inset 0 2px #ffffff30,0 5px 10px #0008}
+.kit .tool,.kit .sawTool{width:clamp(44px,11.5dvh,96px);height:clamp(44px,11.5dvh,96px)}
+.kit [aria-disabled=true]{filter:brightness(.6) saturate(.6);border-color:#7d8a8d}
+.errand #hint{min-height:2.5em}
+#orderAction{max-width:420px;min-height:58px;padding-block:8px;font-size:1.16em}
+@media(min-aspect-ratio:6/5) and (max-height:560px){
+ .errand{max-width:900px;grid-template:"client slots" auto "client hint" auto "kit kit" auto "action action" auto/minmax(0,34%) minmax(0,1fr);gap:6px 3%}
+ .client{grid-area:client}.slots{grid-area:slots;padding:8px;grid-template-columns:repeat(var(--n),minmax(0,17dvh))}
+ .errand #hint{grid-area:hint;font-size:.88em;min-height:2.45em}.kit{grid-area:kit}#orderAction{grid-area:action;min-height:44px;padding-block:5px}
+ .client h1{font-size:1.1em}.client .portrait{width:min(18dvh,90px)}
+ .kit button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding-block:3px}
+ .kit .tool,.kit .sawTool{width:min(12dvh,54px);height:min(12dvh,54px)}
+ .slot b,.slot i{width:22px;height:22px;font-size:14px}
+ .slot .unknown{font-size:26px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .slot.ok .tool,.slot.ok .sawTool{animation:handed .28s cubic-bezier(.2,.9,.4,1.3)}
+ @keyframes handed{from{transform:translateY(38%) scale(.6);opacity:.2}}
+}
+@media(max-aspect-ratio:6/5) and (max-height:610px){
+ .client{display:flex;justify-content:center;gap:12px}
+ .client .portrait{width:clamp(50px,11dvh,68px);flex:none}
+ .client h1{font-size:1.2em}
+ .errand{gap:clamp(5px,1.6dvh,12px)}
+ .kit button{padding-block:4px}
+ .kit .tool,.kit .sawTool{width:clamp(40px,10dvh,64px);height:clamp(40px,10dvh,64px)}
+ #orderAction{min-height:50px;padding-block:5px}
+}
 </style>
 </head>
 <body>
@@ -1981,7 +2032,7 @@ let S=null,lastSave=null,volatile=false;
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
  if(shotPreviews.includes(chapterPreview))return previewShot();
- if(photoPreviews.includes(chapterPreview))return previewHelp();
+ if([...photoPreviews,...orderPreviews].includes(chapterPreview))return previewHelp();
  if(albumPreviews.includes(chapterPreview))return previewPage();
  if(['hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews].includes(chapterPreview))return previewNorth();
  const wins=chapterPreview==='taller'?workshop:chapterPreview==='guardian'?gate:workshop+1;
@@ -2235,9 +2286,9 @@ function moreGrove(more){
 // Adaptación del Semillero (exgames.js). Cada golpe tiene un número,
 // una gema y una nota. No hay reloj ni coste por volver a mirar.
 const stepsForHelp=[
- {name:'Fácil',notes:2,turns:2},
- {name:'Media',notes:3,turns:4},
- {name:'Difícil',notes:5,turns:6}
+ {name:'Fácil',notes:2,tools:2,turns:2},
+ {name:'Media',notes:3,tools:3,turns:4},
+ {name:'Difícil',notes:5,tools:4,turns:6}
 ];
 let lesson=null;
 function phrase(n){
@@ -2263,8 +2314,8 @@ function payClass(){
 // Un único rescate por partida. Los retos comparten la dificultad
 // desbloqueada y los premios. Se guarda cada tablero por separado.
 function previewHelp(){
- const d=photoPreviews.indexOf(chapterPreview);
- Object.assign(S,{done:3,stone:6,coins:8,practice:2,helpLevel:d,helpMode:'photo',prints:0});
+ const photo=photoPreviews.includes(chapterPreview),d=(photo?photoPreviews:orderPreviews).indexOf(chapterPreview);
+ Object.assign(S,{done:3,stone:6,coins:8,practice:2,helpLevel:d,helpMode:photo?'photo':'order',prints:0});
  const trial=ORE.create(chapters[3],0);
  trial.index=3;
  for(const i of [0,4,3,10,4,1,1,0])ORE.tap(trial,i);
@@ -2280,6 +2331,9 @@ function helpPicture(){
  const ids=availablePhotos(),b=book();
  return ids.find(id=>!b.pages.includes(id))??(ids.length?ids[(S.prints||0)%ids.length]:0);
 }
+// Los retos se turnan. Tomás entra en la rueda después de su clase.
+const helpNames={echo:'memoria',photo:'postal',order:'Tomás'};
+const nextHelp=mode=>mode==='photo'?'echo':mode==='echo'&&knowsTomas()?'order':'photo';
 function askHelp(d=S.helpLevel??S.practice,mode=S.helpMode||'echo'){
  const rule=stepsForHelp[d],photo=mode==='photo';
  const back=()=>{clearTurn();home()};
@@ -2287,10 +2341,11 @@ function askHelp(d=S.helpLevel??S.practice,mode=S.helpMode||'echo'){
     <button id="prev" class="round" aria-label="Más fácil" ${d?'':'disabled'}>${icon('i-back')}</button>
     <b>${rule.name}</b>
     <button id="next" class="round" aria-label="Más difícil" ${d<S.practice?'':'disabled'}>${icon('i-back')}</button></div>`:'';
- const task=photo?'Ordena '+(d+2)**2+' piezas':'Recuerda '+rule.notes+' golpes';
+ const other=nextHelp(mode),order=mode==='order';
+ const task=order?'Dale '+rule.tools+' herramientas a Tomás':photo?'Ordena '+(d+2)**2+' piezas':'Recuerda '+rule.notes+' golpes';
  sheet('Gana más jugadas',`<div class="challenge">
-  ${photo?picture(helpPicture()):'<span class="echoIcon">'+icon('cielo-g0')+icon('cielo-g1')+'</span>'}
-  <div><b>${task}</b><button id="changeTask">${photo?'Cambiar a memoria':'Cambiar a postal'}</button></div>
+  ${order?'<span class="echoIcon tomas"></span>':photo?picture(helpPicture()):'<span class="echoIcon">'+icon('cielo-g0')+icon('cielo-g1')+'</span>'}
+  <div><b>${task}</b><button id="changeTask">Cambiar a ${helpNames[other]}</button></div>
  </div>
  ${level}
  ${mainButton('practice','Jugar por +'+rule.turns+' jugadas')}
@@ -2299,9 +2354,9 @@ function askHelp(d=S.helpLevel??S.practice,mode=S.helpMode||'echo'){
  const select=(next,type,focus)=>{
   askHelp(next,type);
   const el=Q(focus);(el.disabled?Q('#practice'):el).focus({preventScroll:true});
-  live((type==='photo'?'Postal. ':'Fragua. ')+stepsForHelp[next].turns+' jugadas.');
+  live(({photo:'Postal. ',order:'Tomás. '}[type]||'Fragua. ')+stepsForHelp[next].turns+' jugadas.');
  };
- on('#changeTask',()=>select(d,photo?'echo':'photo','#changeTask'));
+ on('#changeTask',()=>select(d,other,'#changeTask'));
  on('#practice',()=>beginHelp(d,mode));
  on('#prev',()=>select(d-1,mode,'#prev'));on('#next',()=>select(d+1,mode,'#next'));
  on('#retry',retryMine);on('#leave',back);
@@ -2309,11 +2364,11 @@ function askHelp(d=S.helpLevel??S.practice,mode=S.helpMode||'echo'){
 function beginHelp(level,mode){
  const g=game;
  if(!g?.over||g.win||g.helped||level<0||level>S.practice)return;
- const photo=mode==='photo',rule=stepsForHelp[level];
+ const photo=mode==='photo',order=mode==='order',rule=stepsForHelp[level];
  const draft=g.rescue??={};
  Object.assign(draft,{level,mode,playing:true});
  if(photo)draft.art??=helpPicture();
- const task=draft[mode+level]??=(photo?newPostcard(helpPicture(),level):phrase(rule.notes));
+ const task=draft[mode+level]??=(photo?newPostcard(helpPicture(),level):order?ORDER.random(rule.tools):phrase(rule.notes));
  saveTurn();
  const back=()=>{
   draft.playing=false;saveTurn();loadBoard();askHelp(level,mode);
@@ -2323,7 +2378,7 @@ function beginHelp(level,mode){
   const before=S.practice;
   S.practice=Math.max(S.practice,Math.min(stepsForHelp.length-1,level+1));
   S.helpLevel=before===level?S.practice:level;
-  S.helpMode=photo?'echo':'photo';
+  S.helpMode=nextHelp(mode);
   const fresh=photo&&collectPhoto(task.id);
   if(photo)S.prints=(S.prints||0)+1;
   saveTurn();
@@ -2332,6 +2387,7 @@ function beginHelp(level,mode){
    hint(fresh?'¡Postal en tu álbum! Ganas una luciérnaga.':S.practice>before?'¡Has desbloqueado un reto más difícil!':'¡Tienes '+rule.turns+' jugadas más!');
   }};
  };
+ if(order)return startOrder(task,back,reward);
  if(!photo)return rhythm(task,back,reward);
  mountPhoto(task,{heading:'Por '+rule.turns+' jugadas',backLabel:'Volver a los retos',back,change:won=>won?reward():saveTurn()});
 }
@@ -2410,6 +2466,136 @@ function rhythm(seq,back,reward){
   if(lesson===row){lesson=null;next()}
  });
  watch(false);
+}
+
+// El encargo de Tomás. Enseña un pedido de herramientas, el jugador lo oculta
+// cuando quiere y lo repite en orden. Sin reloj. Volver a mirar es gratis y
+// conserva los aciertos. Un error vuelve a enseñar el pedido desde el
+// principio, para que no se resuelva probando herramientas.
+const orderPreviews=['encargo','encargo3','encargo4'];
+const ORDER=(()=>{
+ const tools=[
+  {name:'Pico',the:'El pico',note:330},
+  {name:'Hacha',the:'El hacha',note:440},
+  {name:'Sierra',the:'La sierra',note:587}
+ ];
+ const create=seq=>({seq:seq.slice(),step:0,hidden:false,miss:null,won:false});
+ function hide(r){
+  if(r.hidden||r.won)return false;
+  return r.hidden=true;
+ }
+ function look(r){
+  if(!r.hidden||r.won)return false;
+  if(r.miss!=null)r.step=0;
+  r.hidden=false;r.miss=null;
+  return true;
+ }
+ // El error se queda a la vista. Solo se sigue volviendo a mirar el pedido.
+ function place(r,k){
+  if(!r.hidden||r.won||r.miss!=null||!tools[k])return null;
+  if(k!==r.seq[r.step]){r.miss=k;return 'miss'}
+  r.miss=null;r.step++;
+  if(r.step<r.seq.length)return 'ok';
+  r.won=true;return 'win';
+ }
+ // Nunca pide la misma herramienta dos veces seguidas. Así un doble toque
+ // sin querer se puede ignorar sin perder un toque válido.
+ function random(n){
+  const seq=[];
+  while(seq.length<n){
+   const k=Math.floor(Math.random()*tools.length);
+   if(k!==seq[seq.length-1])seq.push(k);
+  }
+  return seq;
+ }
+ return {tools,create,hide,look,place,random};
+})();
+const orderArt=k=>k===2?icon('tooth','sawTool'):tool(1,k===1);
+// Tomás se presenta en el aserradero. Hasta su clase no reparte encargos.
+const knowsTomas=()=>orderPreviews.includes(chapterPreview)||!!S.north?.tools.wood;
+let ordering=null;
+function startOrder(seq,back,reward){
+ const row=ordering={r:ORDER.create(seq),back,reward,done:false,last:null,shown:-Infinity};
+ resize.disconnect();
+ show('order',`${header('Encargo de Tomás','Volver a los retos')}
+ <div class="errand">
+  <section class="client"><span class="portrait" aria-hidden="true"></span><h1></h1></section>
+  <div class="slots" role="group" aria-label="Pedido" style="--n:${seq.length}">${seq.map(()=>'<span class="slot" role="img"></span>').join('')}</div>
+  <div id="hint"></div>
+  <div class="kit" role="group" aria-label="Herramientas">${ORDER.tools.map((t,k)=>`<button data-tool="${k}">${orderArt(k)}<span>${t.name}</span></button>`).join('')}</div>
+  ${mainButton('orderAction','')}
+ </div>`);
+ on('#back',exitOrder);
+ on('#orderAction',()=>{
+  if(ordering!==row)return;
+  const r=row.r;
+  if(r.won){if(row.done)exitOrder();return}
+  // Quien iba a volver a mirar justo ahora no debe ocultarlo sin querer.
+  if(performance.now()-row.shown<700)return;
+  if(r.hidden)ORDER.look(r);else ORDER.hide(r);
+  row.last=null;tone(r.hidden?392:523,.2);paintOrder();
+ });
+ for(const el of root.querySelectorAll('[data-tool]'))el.onclick=()=>giveTool(+el.dataset.tool);
+ paintOrder();
+}
+function exitOrder(){
+ if(!ordering)return;
+ // El premio ya está guardado cuando se acierta la última herramienta.
+ const {r,back,next}=ordering;ordering=null;(r.won?next:back)();
+}
+function paintOrder(){
+ const {r,done}=ordering;
+ Q('h1').textContent=done?'¡Pedido completo!':r.hidden?'¿Qué necesito ahora?':'Esto es lo que necesito';
+ root.querySelectorAll('.slot').forEach((el,i)=>{
+  const placed=i<r.step,wrong=r.hidden&&i===r.step&&r.miss!=null;
+  const k=wrong?r.miss:placed||!r.hidden?r.seq[i]:null;
+  el.className='slot'+(placed?' ok':wrong?' wrong':k==null?' closed':'')+(r.hidden&&!r.won&&i===r.step?' now':'');
+  const art=k==null?'?':String(k);
+  // Cambiar solo el hueco que toca evita que parpadeen los aciertos.
+  if(el.dataset.art!==art){
+   el.dataset.art=art;
+   el.innerHTML=`<b>${i+1}</b>`+(k==null?'<span class="unknown">?</span>':orderArt(k))+'<i>✓</i>';
+  }
+  el.setAttribute('aria-label',(i+1)+', '+(k==null?'oculta':ORDER.tools[k].name+(placed?', correcta':wrong?', no va aquí':'')));
+ });
+ for(const el of root.querySelectorAll('[data-tool]'))el.setAttribute('aria-disabled',String(!r.hidden||r.won||r.miss!=null));
+ const button=Q('#orderAction');
+ button.textContent=done?'Volver a la mina':r.hidden?'Volver a mirar':'Ocultar el pedido';
+ button.className=r.hidden&&!done?'secondary':'primary';
+ button.disabled=r.won&&!done;
+ hint(done?ordering.message:
+  r.won?ORDER.tools[r.seq[r.step-1]].the+'. ¡Eso es todo!':
+  !r.hidden?(r.step?'Llevas '+r.step+' de '+r.seq.length+'. Ocúltalo cuando quieras.':'Mira el orden y ocúltalo cuando quieras.'):
+  r.miss!=null?ORDER.tools[r.miss].the+' no iba ahora. Mira el pedido otra vez.':
+  r.step?'¡Bien! ¿Cuál va después?':'Toca las herramientas en el mismo orden.');
+}
+async function giveTool(k){
+ const row=ordering;
+ if(!row||row.r.won)return;
+ const r=row.r;
+ if(!r.hidden){hint('Primero oculta el pedido.');return}
+ const now=performance.now();
+ if(row.last?.k===k&&now-row.last.at<450)return;
+ const result=ORDER.place(r,k);
+ row.last={k,at:now};
+ paintOrder();
+ if(result==='miss'){
+  tone(206,.3,.055,0,'triangle',152);
+  await sleep(1900);
+  if(ordering===row&&r.miss!=null){ORDER.look(r);row.last=null;row.shown=performance.now();paintOrder()}
+  return;
+ }
+ const slot=root.querySelectorAll('.slot')[r.step-1];
+ tone(ORDER.tools[k].note,.45,.09,0,'triangle');
+ sparks(slot,['#ffdb85','#fff4af','#a7f3c5'],12,.7);
+ if(result!=='win')return;
+ Object.assign(row,row.reward());
+ // El último acierto se queda a la vista antes del mensaje de victoria.
+ await sleep(1300);
+ if(ordering!==row)return;
+ row.done=true;
+ paintOrder();chord();sparks(slot,['#ffdb85','#fff9ec'],24,1.2);
+ Q('#orderAction').focus({preventScroll:true});
 }
 
 // Cada pieza se retira hacia su flecha si tiene vía libre hasta la orilla.
@@ -4880,7 +5066,7 @@ function lakePrize(){
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
 const previewParam=params.get('probar');
-const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...albumPreviews,...shotPreviews].includes(previewParam)?previewParam:null;
+const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...orderPreviews,...albumPreviews,...shotPreviews].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -5152,7 +5338,7 @@ function labFinish(){
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
  // Evitar que el navegador cierre también el diálogo que se abre al volver.
  e.preventDefault();
- if(shooting)exitShot();else if(hiding)exitHide();else if(mosaic)exitPhoto();else if(Q('.collection,.framed'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+ if(shooting)exitShot();else if(hiding)exitHide();else if(mosaic)exitPhoto();else if(Q('.collection,.framed'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(ordering)exitOrder();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 document.addEventListener('visibilitychange',refreshSave);
 window.addEventListener('pageshow',e=>{if(e.persisted)refreshSave()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
