@@ -55,13 +55,14 @@ button:disabled{opacity:.4;cursor:default}
 }
 @media(min-aspect-ratio:6/5) and (min-width:500px){
  .tale{grid-template-columns:52% 1fr;grid-template-rows:minmax(0,1fr);gap:3.5%;align-items:center;padding-block:0}
- .land{height:min(68dvh,555px);border-radius:24px}
+ .vista{height:min(68dvh,555px)}
+ .land{border-radius:24px}
  .page h1{font-size:clamp(1.6em,4.2vw,2.86em)}
  .tale .page{gap:clamp(10px,2.4dvh,24px)}
 }
 @media(min-aspect-ratio:6/5) and (max-height:555px){
  .tale{grid-template-columns:44% 1fr;gap:3%}
- .land{height:90%}
+ .vista{height:90%}
  .tale .page{gap:6px}
  .page h1{font-size:1.3em}
  .page p,.goods,.workbar,.held{font-size:.91em}

@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>El valle olvidado · Mina Brillante</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315202d'/%3E%3Cpath fill='%23ffcf75' d='M32 3 39 25 61 32 39 39 32 61 25 39 3 32 25 25Z'/%3E%3C/svg%3E">
-<style>:root{--img-caverna:url('fuente/caverna.webp');--img-guardianes:url('fuente/guardianes.webp');--img-abandono:url('fuente/olvidado/arte/abandono.webp');--img-aparejo:url('fuente/olvidado/arte/aparejo.webp');--img-arboleda:url('fuente/olvidado/arte/arboleda.webp');--img-aserradero:url('fuente/olvidado/arte/aserradero.webp');--img-costas:url('fuente/olvidado/arte/costas.webp');--img-crater:url('fuente/olvidado/arte/crater.webp');--img-cumbres:url('fuente/olvidado/arte/cumbres.webp');--img-elia:url('fuente/olvidado/arte/elia.webp');--img-faro:url('fuente/olvidado/arte/faro.webp');--img-goleta:url('fuente/olvidado/arte/goleta.webp');--img-hierro:url('fuente/olvidado/arte/hierro.webp');--img-ines:url('fuente/olvidado/arte/ines.webp');--img-islas:url('fuente/olvidado/arte/islas.webp');--img-marina:url('fuente/olvidado/arte/marina.webp');--img-naufragio:url('fuente/olvidado/arte/naufragio.webp');--img-refugio:url('fuente/olvidado/arte/refugio.webp');--img-ribera:url('fuente/olvidado/arte/ribera.webp');--img-ruinas:url('fuente/olvidado/arte/ruinas.webp');--img-tomas:url('fuente/olvidado/arte/tomas.webp');--img-umbral:url('fuente/olvidado/arte/umbral.webp');--img-panorama:url('fuente/panorama.webp');--img-aurora:url('fuente/tren/arte/aurora.webp');--img-cobre:url('fuente/tren/arte/cobre.webp');--img-jardin:url('fuente/tren/arte/jardin.webp');--img-camara:url('fuente/valle/arte/camara.webp');--img-ruina:url('fuente/valle/arte/ruina.webp');--img-valle:url('fuente/valle/arte/valle.webp');}
+<style>:root{--img-caverna:url('fuente/caverna.webp');--img-guardianes:url('fuente/guardianes.webp');--img-abandono:url('fuente/olvidado/arte/abandono.webp');--img-aparejo:url('fuente/olvidado/arte/aparejo.webp');--img-arboleda:url('fuente/olvidado/arte/arboleda.webp');--img-aserradero:url('fuente/olvidado/arte/aserradero.webp');--img-costas:url('fuente/olvidado/arte/costas.webp');--img-crater:url('fuente/olvidado/arte/crater.webp');--img-cumbres:url('fuente/olvidado/arte/cumbres.webp');--img-elia:url('fuente/olvidado/arte/elia.webp');--img-faro:url('fuente/olvidado/arte/faro.webp');--img-goleta:url('fuente/olvidado/arte/goleta.webp');--img-hierro:url('fuente/olvidado/arte/hierro.webp');--img-ines:url('fuente/olvidado/arte/ines.webp');--img-islas:url('fuente/olvidado/arte/islas.webp');--img-marina:url('fuente/olvidado/arte/marina.webp');--img-naufragio:url('fuente/olvidado/arte/naufragio.webp');--img-refugio:url('fuente/olvidado/arte/refugio.webp');--img-retratos:url('fuente/olvidado/arte/retratos.webp');--img-ribera:url('fuente/olvidado/arte/ribera.webp');--img-ruinas:url('fuente/olvidado/arte/ruinas.webp');--img-tomas:url('fuente/olvidado/arte/tomas.webp');--img-umbral:url('fuente/olvidado/arte/umbral.webp');--img-panorama:url('fuente/panorama.webp');--img-aurora:url('fuente/tren/arte/aurora.webp');--img-cobre:url('fuente/tren/arte/cobre.webp');--img-jardin:url('fuente/tren/arte/jardin.webp');--img-camara:url('fuente/valle/arte/camara.webp');--img-ruina:url('fuente/valle/arte/ruina.webp');--img-valle:url('fuente/valle/arte/valle.webp');}
 @font-face {
   font-family: 'Atkinson Hyperlegible';
   font-style: normal;
@@ -229,13 +229,14 @@ button:disabled{opacity:.4;cursor:default}
 }
 @media(min-aspect-ratio:6/5) and (min-width:500px){
  .tale{grid-template-columns:52% 1fr;grid-template-rows:minmax(0,1fr);gap:3.5%;align-items:center;padding-block:0}
- .land{height:min(68dvh,555px);border-radius:24px}
+ .vista{height:min(68dvh,555px)}
+ .land{border-radius:24px}
  .page h1{font-size:clamp(1.6em,4.2vw,2.86em)}
  .tale .page{gap:clamp(10px,2.4dvh,24px)}
 }
 @media(min-aspect-ratio:6/5) and (max-height:555px){
  .tale{grid-template-columns:44% 1fr;gap:3%}
- .land{height:90%}
+ .vista{height:90%}
  .tale .page{gap:6px}
  .page h1{font-size:1.3em}
  .page p,.goods,.workbar,.held{font-size:.91em}
@@ -724,7 +725,8 @@ body[data-scene=reflect] #sky{background:linear-gradient(#041638bc,#08152998,#07
 .play:has(#board) .under{min-height:44px}
 body[data-scene=shipyard] #sky{background:radial-gradient(ellipse at 75% 30%,#66414c,#152a42 50%,#081c2c)}
 .tale:has(.shipyard){align-items:center}
-.land.shipyard{container-type:size;width:100%;height:min(100%,max(49dvh,350px),calc(90vw - 20px))}
+.land.shipyard{container-type:size}
+.vista:has(.shipyard){width:100%;height:min(100%,max(49dvh,350px),calc(90vw - 20px))}
 .land.shipyard .landscape{--center:6%;position:absolute;
  width:max(100cqw,150cqh);height:max(66.67cqw,100cqh);left:50%;top:var(--center);translate:-50% calc(-1 * var(--center));
  background:var(--img-naufragio) center/100% 100%}
@@ -745,7 +747,7 @@ body[data-scene=shipyard] #sky{background:radial-gradient(ellipse at 75% 30%,#66
 .emblem.fixed~.polaris{animation:light 1.85s ease-in-out infinite alternate}
 .polaris.made{animation:lakeFlash 1.9s ease-out!important}
 @media(min-aspect-ratio:6/5) and (min-width:500px){
- .land.shipyard{height:min(78dvh,555px,44vw)}
+ .vista:has(.shipyard){height:min(78dvh,555px,44vw)}
 }
 @media(prefers-reduced-motion:reduce){.vessel>.polaris{animation:none!important}}
 
@@ -1053,6 +1055,84 @@ dialog:has(.verdict) button:disabled{opacity:.6}
 }
 /* En un móvil tumbado no cabe la explicación. El título ya dice qué ha pasado. */
 @media(max-height:420px){.shortfall{display:none}}
+/* La tira del plan va sobre el paisaje para no quitar sitio al paso siguiente. */
+.vista{min-height:0;min-width:0;position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.planStrip{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;display:flex;align-items:center;gap:10px;text-align:left;
+ max-width:470px;margin-inline:auto;min-height:48px;padding:5px 9px 5px 6px;border-radius:16px;color:#fff4dc;line-height:1.1;
+ background:#0b1828e8;border:1px solid #e8c78b;box-shadow:0 4px 14px #020812a6}
+.planLine{flex:1;min-width:0;display:grid;gap:2px}
+.planLine small,.ask small{font-size:.8em;color:var(--gold);font-weight:700}
+.planLine b{font-size:.98em;text-wrap:balance}
+.planCount{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.onward{transform:scaleX(-1);width:1.15em;height:1.15em;flex:none}
+.tick{display:grid;place-items:center;flex:none;width:1.75em;height:1.75em;border-radius:50%;font-style:normal;font-weight:700;
+ background:#105a48;border:2px solid #b3fad5;color:#fff}
+.planStrip.fulfilled{background:#0f3b35f0;border-color:#b3fad5}
+.fulfilled small{color:#b3fad5}
+.face4{flex:none;width:44px;aspect-ratio:1;border-radius:50%;border:2px solid #e8c78b;background:var(--img-retratos) 0 0/400% 100%}
+.face4.tomas{background-position-x:33.333%}
+.face4.elia{background-position-x:66.667%}
+.face4.marina{background-position-x:100%}
+.face4.unmet{filter:brightness(.16) saturate(.4);border-color:#fff}
+body[data-scene=plan] #sky{background:linear-gradient(180deg,#0c1a2ce0,#0b1724ee),var(--img-camara) center/cover}
+.plans{flex:1;min-height:0;width:min(100%,600px);align-self:center;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(6px,1.3dvh,14px);padding:4px 0 clamp(2px,1dvh,12px)}
+.faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.faces button{display:grid;justify-items:center;gap:3px;padding:6px 0 5px;border-radius:15px;font-weight:700;font-size:.92em;line-height:1.1;border:1px solid transparent}
+.faces .face4{width:clamp(44px,8dvh,68px)}
+.faces button[aria-pressed=true]{background:#33465ce0;border-color:#ffdc91;color:#ffe7ac}
+.dream{text-align:center;display:grid;gap:4px}
+.dream h1{font-size:clamp(1.2em,3.2dvh,1.6em)}
+.dream p{line-height:1.25;text-wrap:balance}
+.trailBox{min-height:0;overflow-y:auto;overscroll-behavior:contain;border-radius:18px;border:1px solid #64809270;background:#0a1523b8;scrollbar-width:thin;scrollbar-color:#e8c78b80 transparent}
+.trail{list-style:none;margin:0;padding:12px 12px 12px 10px;display:grid}
+.ask{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding-bottom:13px;line-height:1.2}
+.ask:last-child{padding-bottom:0}
+.ask:not(:last-child)::before{content:'';position:absolute;left:13px;top:14px;bottom:-14px;width:2px;background:#6f8797}
+.ask.past::before{background:#7ae7b5!important}
+.ask>i{position:relative;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:#17283a;border:2px solid #8ba0ae}
+.ask.past>i{background:#105a48;border-color:#b3fad5;color:#fff}
+.ask.now>i{background:#ffcb6b;border-color:#fff8ce;margin-top:10px}
+.ask.now.later>i{background:#17283a;border-color:#ffcb6b}
+.ask>div{display:grid;gap:2px;align-content:start;padding-top:3px;min-width:0}
+.ask.past span{color:#b9d8cd;font-size:.92em}
+.ask.next span,.ask.more span{color:#cbd6de;font-size:.96em}
+.ask.now>div{gap:7px;padding:11px 12px 12px;border-radius:15px;background:linear-gradient(#3a4a55,#22323f);border:1px solid #ffdc91}
+.ask.now h2{text-align:left;font-size:1.28em}
+.planNote{color:#ffe0a0;font-weight:700}
+.askBar{display:flex;align-items:center;gap:9px;font-size:.94em}
+.askBar b{white-space:nowrap}
+.askBar meter{flex:1;min-width:30px;height:12px;border:0;border-radius:8px;overflow:hidden;appearance:none;background:#07101d}
+.askGain{display:flex;align-items:center;gap:9px;font-weight:700}
+.askGain>span{display:grid;gap:1px}
+.askGain .tool,.askGain>.icon{width:2.3em;height:2.3em;flex:none}
+.unknownMaster{height:100%;min-height:110px;display:grid;place-items:center}
+.unknownMaster .face4{width:min(150px,18dvh)}
+.ask.just>div{border-radius:10px;background:#1b5a4a99;padding:4px 8px 6px}
+@media(prefers-reduced-motion:no-preference){
+ .fulfilled .tick,.ask.just>i{animation:verdictIn .5s .25s cubic-bezier(.2,.9,.4,1.35) backwards}
+}
+@media(max-height:600px){.trail{padding-block:8px}.dream{gap:1px}.plans .primary{padding-block:9px}}
+@media(min-aspect-ratio:6/5) and (min-width:500px){
+ .plans{width:min(100%,980px);grid-template-columns:minmax(0,4fr) minmax(0,6fr);grid-template-rows:1fr auto auto 1fr;column-gap:4%;padding-bottom:10px}
+ .faces{grid-column:1;grid-row:1;align-self:end;gap:3px}
+ .dream{grid-column:1;grid-row:2}
+ .plans>.primary{grid-column:1;grid-row:3}
+ .trailBox{grid-column:2;grid-row:1/-1}
+}
+@media(min-aspect-ratio:6/5) and (max-height:420px){
+ .faces .face4{width:40px}
+ .faces button{font-size:.82em;padding:3px 0}
+ .dream p{font-size:.9em}
+ .planStrip{left:5px;right:5px;bottom:5px;gap:6px}
+ .planStrip .face4{width:36px}
+}
+@media(min-aspect-ratio:6/5) and (max-width:700px){.large .faces button{font-size:.74em}}
+@media(max-height:500px) and (max-aspect-ratio:6/5){
+ .planStrip small{display:none}
+ .planStrip{bottom:3px;min-height:44px;padding-block:1px;gap:7px}
+ .planStrip .face4{width:36px}
+ .planLine b{font-size:.88em}
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1065,7 +1145,7 @@ dialog:has(.verdict) button:disabled{opacity:.6}
 @media(max-width:370px){.journal+span #classic{font-size:.92em;gap:3px;padding:0 6px}}
 </style>
 <script>
-window.MINA_WEB="4.6.0";
+window.MINA_WEB="4.7.0";
 let clasica='';
 try{
  if(localStorage.getItem('mina-brillante-v1'))
@@ -2121,6 +2201,7 @@ let S=null,lastSave=null,volatile=false;
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
  if(stationPreviews.includes(chapterPreview)){previewNorth();return previewStation()}
+ if(planPreviews.includes(chapterPreview))return previewPlan();
  if(shotPreviews.includes(chapterPreview))return previewShot();
  if([...photoPreviews,...orderPreviews].includes(chapterPreview))return previewHelp();
  if(albumPreviews.includes(chapterPreview))return previewPage();
@@ -2281,10 +2362,11 @@ function view(kind){
   <div class="tower"></div><div class="mill"></div><div class="span"></div><i class="glow"></i>${kind==='sawmill'?millView():kind==='refuge'?lakeView():kind==='lighthouse'?beamsView():kind==='shipyard'?schooner():''}
  </div></div>`;
 }
-function story({kind='valley',kicker,title,words='',extra='',action,start,other='',alt}){
+function story(scene){
+ const {kind='valley',kicker,title,words='',extra='',action,start,other='',alt}=scene;
  resize.disconnect();
  show(kind,`${header('Mina Brillante')}<div class="tale">
-  ${view(kind)}<section class="page">
+  <div class="vista">${view(kind)}${planStrip()}</div><section class="page">
   <div class="eyebrow">${kicker}</div>
   <h1>${title}</h1>${words?'<p>'+words+'</p>':''}${extra}
   <div class="actions">${mainButton('start',action)}${other?mainButton('more',other,'quiet'):''}</div>
@@ -2294,7 +2376,8 @@ function story({kind='valley',kicker,title,words='',extra='',action,start,other=
  else if(S.done===workshop&&!S.restored)anticipate('ines');
  else if(kind==='smith'&&S.tier)anticipate('camara');
  else if(S.bridge&&S.done===workshop+1)anticipate('guardianes');
- on('#start',()=>{if(!busy)start()});on('#more',()=>{if(!busy)alt()});live(title);
+ on('#plan',()=>planHome(scene));
+ on('#start',()=>{if(!busy){seePlan();start()}});on('#more',()=>{if(!busy)alt()});live(title);
 }
 function gallery(){
  let wood=false,island=false,i=S.done-1;
@@ -5252,10 +5335,179 @@ function lakePrize(){
  else inviteShot();
 }
 
+// El plan de cada maestro: qué ha pedido, qué pide ahora, para qué, y qué
+// viene después. Todo se deduce del avance guardado, así que una partida
+// antigua lo encuentra al día. S.plan solo recuerda los encargos ya vistos.
+const planPreviews=['plan','plandiamante','planbarco'];
+const north=()=>S.north||newNorth();
+const moons=()=>S.moon?.count||0;
+const lakeWorks=()=>S.lake?.built||0;
+const baths=()=>S.lake?lakeRank():0;
+const jobWait=(job,text)=>north().job===job?text:'';
+// done: cumplido. wait: lo que falta antes de poder empezar. note: el paso
+// previo que toca ahora. bar: [qué se cuenta, cuánto hay, cuánto hace falta].
+const boatAsks=[
+ ['Reparar el casco','Para llevar bombas en el viaje.','Una bomba en cada viaje','seaBomb'],
+ ['Alzar los mástiles','Para que el viento os lleve más lejos.','Una jugada más en el lago','i-compass'],
+ ['Izar las velas','Para que las bombas lleguen más lejos.','Bombas más grandes','seaBomb'],
+ ['Encender la estrella de proa','Para que la Aurora vuelva a navegar.','Una estrella en cada sello','starPower']
+].map(([title,why,gain,art],k)=>({title,why,gain,art:icon(art),done:()=>baths()>firstBeacon+k,
+ bar:()=>['Encargos',baths()===firstBeacon+k?S.lake.step:0,4]}));
+const masters=[
+ {id:'ines',name:'Inés',trade:'Herrera',dream:'Quiero forjar un pico que rompa cualquier roca.',
+  met:()=>S.done>0,where:'',asks:[
+   {title:'Reparar mi taller',why:'Para encender la fragua y hacerte un pico mejor.',gain:'Pico de piedra',art:tool(1),
+    done:()=>S.tier>=1,bar:()=>['Piedra',S.restored?16:Math.min(16,S.stone),16]},
+   {title:'Forjar tu hacha',why:'Para cortar la madera del puente.',gain:'Un hacha',art:tool(1,true),
+    done:()=>S.axe,note:()=>S.done===workshop?'Primero abre el camino del río.':''},
+   {title:'Reparar el puente',why:'Para cruzar el río y llegar a otras minas.',gain:'El paso al otro lado',art:icon('beam'),
+    done:()=>S.bridge,bar:()=>['Vigas',Math.min(groves.length,S.wood),groves.length]},
+   {title:'Forjar el pico de hierro',why:()=>S.done>gate?'Para abrir el pasadizo de la roca del río.':'Para romper la coraza del guardián.',
+    gain:'Pico de hierro',art:tool(2),done:()=>S.tier>=2,note:()=>S.done<gate?'Primero explora la otra orilla.':''},
+   {title:'Reparar la rueda del molino',why:'Para que el aserradero vuelva a moverse.',gain:'La rueda gira',art:icon('ingot'),
+    done:()=>north().wheel,bar:()=>S.north&&['Hierro',S.north.iron,wheelCost],
+    note:()=>S.done<=gate?'Primero vence al guardián.':!S.stars?'Primero enciende el observatorio.':!S.north?'Primero vuelve a la roca del río.':''},
+   {title:'Fabricar la sierra',why:'Para cortar la madera que llevará el tren.',gain:'Pico de trueno, que crea bombas',art:icon('tooth'),
+    done:()=>north().saw,wait:()=>jobWait('wood','Primero termina el canal de Tomás.'),
+    bar:()=>['Dientes',Math.max(0,S.done-firstForge),ironStages.length]},
+   {title:'Forjar el pico de diamante',why:'Para romper la roca del río de un solo golpe.',gain:'Pico de diamante',art:tool(3),
+    done:()=>S.tier>=3,wait:()=>north().departed?'':'Primero hay que poner en marcha el tren.',
+    bar:()=>['Diamantes',north().diamonds||0,routes.length]},
+   {title:'Forjar el pico lunar',why:'Para abrir la puerta del cráter.',gain:'Pico de acero lunar',art:tool(4),
+    done:()=>S.tier>=4,bar:()=>['Constelaciones',moons(),atlas.length],
+    note:()=>!north().secret?'Primero rompe la roca del río.':!S.moon?'Primero viaja al cráter.':''},
+   {title:'Bañar el pico en luz lunar',why:'Para abrir los sellos del lago con menos golpes.',gain:'Más fuerza en cada viaje',art:icon('skyPoint'),
+    done:()=>baths()>=firstBeacon,wait:()=>lakeWorks()>=works.length?'':'Primero hay que arreglar el refugio del lago.',
+    bar:()=>['Baños de luz',baths(),firstBeacon]}
+  ]},
+ {id:'tomas',name:'Tomás',trade:'Leñador',dream:'Quiero que el tren vuelva a recorrer el valle.',
+  met:()=>north().wheel,where:'Lo conocerás en el aserradero.',asks:[
+   {title:'Aprender mi corte gemelo',why:'Para sacar varios troncos de un golpe.',gain:'Hacha gemela',art:tool(2,true),
+    done:()=>north().tools.wood,wait:()=>jobWait('forge','Primero termina la sierra de Inés.'),
+    bar:()=>north().job==='wood'&&['Aciertos',S.north.round||0,lessons.wood.puzzles.length]},
+   {title:'Construir el canal',why:'Para llevar el agua hasta la rueda.',gain:'El agua del molino',art:icon('beam'),
+    done:()=>north().sluice,bar:()=>['Vigas',Math.min(northWoods.length,S.wood),northWoods.length]},
+   {title:'Llevar madera a seis estaciones',why:'Cada estación da un diamante. Inés los necesita para tu pico.',gain:'Seis diamantes',art:icon('locomotive'),
+    done:()=>(north().diamonds||0)>=routes.length,wait:()=>north().saw?'':'Primero termina la sierra de Inés.',
+    note:()=>!north().running?'Primero abre el aserradero.':!north().departed?'Primero prepara el tren.':'',
+    bar:()=>['Estaciones',north().diamonds||0,routes.length]}
+  ]},
+ {id:'elia',name:'Elia',trade:'Astrónoma',dream:'Quiero volver a ver encendido todo el cielo.',
+  met:()=>!!S.moon,where:'Te espera en el cráter de la Luna.',asks:[
+   {title:'Dibujar el rayo y la copa',why:'Para enseñarte a crear estrellas.',gain:'Poder de estrella',art:icon('starPower'),
+    done:()=>moons()>=2,bar:()=>['Dibujos',moons(),2]},
+   {title:'Dibujar el cisne y el dragón',why:'Para que Inés pueda forjar tu pico lunar.',gain:'Cuatro constelaciones',art:icon('lunarGem'),
+    done:()=>moons()>=4,bar:()=>['Dibujos',Math.max(0,moons()-2),2]},
+   {title:'Arreglar el refugio del lago',why:'Para mirar el cielo desde una cúpula.',gain:'Tu casa y un telescopio',art:icon('sunDisk'),
+    done:()=>lakeWorks()>=works.length,wait:()=>S.tier>=4?'':'Primero Inés forjará tu pico lunar.',
+    note:()=>S.lake?'':S.done<=endMoon?'Primero abre la puerta del cráter.':'Primero cruza el portal.',
+    bar:()=>['Obras',lakeWorks(),works.length]}
+  ]},
+ {id:'marina',name:'Marina',trade:'Farera',dream:'Quiero volver a navegar en la Aurora.',
+  met:()=>!!S.lake&&baths()>=firstBeacon,where:'Vive en el faro del lago.',asks:[
+   {title:'Encender el faro',why:'Para que los barcos encuentren el camino.',gain:'Apuntar los cohetes',art:icon('beamRocket'),
+    done:()=>!!S.lake?.light?.count,bar:()=>['Espejos',S.lake?.light?.step||0,firstLights.length]},
+   ...boatAsks
+  ]}
+];
+const askNow=m=>m.asks.findIndex(a=>!a.done());
+const askText=v=>typeof v==='function'?v():v||'';
+const askId=(m,k)=>m.id+k;
+const doneAsks=()=>masters.flatMap(m=>m.asks.flatMap((a,k)=>a.done()?[askId(m,k)]:[]));
+// Primero quien tiene algo que hacer ya. La Luna y el tren reparten dos
+// encargos a la vez. Elia dibuja antes de que Inés pueda forjar.
+function leadMaster(){
+ const open=masters.filter(m=>m.met()&&askNow(m)>=0&&!askText(m.asks[askNow(m)].wait));
+ return open.find(m=>m.id==='elia')||open.find(m=>m.id===(north().job==='wood'?'tomas':'ines'))||open[0];
+}
+// Un encargo recién cumplido se anuncia hasta que se abre el plan o se
+// sigue jugando. En una partida anterior al plan no se anuncia nada.
+function freshAsk(){
+ const seen=S.plan??=doneAsks();
+ for(const m of masters)for(let k=m.asks.length;k--;)if(m.asks[k].done()&&!seen.includes(askId(m,k)))return {m,k};
+ return null;
+}
+function seePlan(){
+ if(!freshAsk())return;
+ S.plan=doneAsks();writeSave();
+}
+const portrait=m=>`<span class="face4 ${m.id}${m.met()?'':' unmet'}" aria-hidden="true"></span>`;
+function planStrip(){
+ if(!S.done)return '';
+ const fresh=freshAsk(),m=fresh?fresh.m:leadMaster();
+ const ask=m&&m.asks[fresh?fresh.k:askNow(m)],bar=!fresh&&ask?.bar?.();
+ const top=fresh?'¡Encargo cumplido!':m?m.name+' te pide':'Plan de los maestros';
+ const text=ask?ask.title:'¡Todo cumplido!';
+ return `<button type="button" class="planStrip ${fresh?'fulfilled':''}" id="plan" aria-label="${top}: ${text}. Ver el plan">
+  ${portrait(m||masters[0])}<span class="planLine"><small>${top}</small><b>${text}</b></span>
+  ${fresh?'<i class="tick">✓</i>':bar?`<span class="planCount">${bar[1]}/${bar[2]}</span>`:''}${icon('i-back','onward')}</button>`;
+}
+function askCard(a){
+ const wait=askText(a.wait),note=wait||askText(a.note),bar=a.bar?.();
+ return `<li class="ask now ${wait?'later':''}"><i></i><div>
+  <small>${wait?'Más adelante':'Ahora'}</small><h2>${a.title}</h2>
+  <p>${askText(a.why)}</p>
+  ${note?`<p class="planNote">${note}</p>`:bar?`<div class="askBar"><span>${bar[0]}</span><meter min="0" max="${bar[2]}" value="${bar[1]}"></meter><b>${bar[1]} de ${bar[2]}</b></div>`:''}
+  <div class="askGain">${a.art}<span><small>Conseguirás</small>${a.gain}</span></div></div></li>`;
+}
+function trail(m,fresh){
+ const now=askNow(m),past=now<0?m.asks:m.asks.slice(0,now),next=now<0?null:m.asks[now+1];
+ const more=now<0?0:m.asks.length-now-2;
+ return `<ol class="trail">
+  ${past.map((a,k)=>`<li class="ask past ${fresh?.m===m&&fresh.k===k?'just':''}"><i>✓</i><div><b>${a.title}</b><span>${a.gain}</span></div></li>`).join('')}
+  ${now<0?'':askCard(m.asks[now])}
+  ${next?`<li class="ask next"><i></i><div><small>Después</small><b>${next.title}</b><span>${askText(next.why)}</span></div></li>`:''}
+  ${more>0?`<li class="ask more"><i></i><div><span>Y ${one(more,'encargo')} más por descubrir</span></div></li>`:''}</ol>`;
+}
+// Volver repite la misma pantalla del valle. El botón principal hace lo
+// mismo que el de esa pantalla, para no tener que buscar el siguiente paso.
+function planHome(scene,chosen){
+ if(busy)return;
+ const fresh=freshAsk(),m=chosen||fresh?.m||leadMaster()||masters[0];
+ seePlan();
+ const met=m.met(),now=askNow(m),back=()=>story(scene);
+ resize.disconnect();
+ show('plan',`${header('Los maestros','Volver al valle')}
+ <section class="plans">
+  <div class="faces" role="group" aria-label="Maestros">${masters.map(o=>`<button type="button" data-master="${o.id}" aria-pressed="${o===m}"
+   aria-label="${o.met()?o.name:'Maestro por conocer'}">${portrait(o)}<span>${o.met()?o.name:'?'}</span></button>`).join('')}</div>
+  <div class="dream"><h1>${met?m.name+' · '+m.trade:'Aún no os conocéis'}</h1>
+   <p>${met?(now<0?'¡Sueño cumplido! ':'')+'«'+m.dream+'»':m.where}</p></div>
+  <div class="trailBox" tabindex="0" role="region" aria-label="Encargos">${met?trail(m,fresh):'<div class="unknownMaster">'+portrait(m)+'</div>'}</div>
+  ${mainButton('start',scene.action)}
+ </section>`);
+ on('#back',back);on('#start',()=>{back();Q('#start').click()});
+ for(const el of root.querySelectorAll('[data-master]'))el.onclick=()=>{
+  if(el.getAttribute('aria-pressed')==='true')return;
+  planHome(scene,masters.find(o=>o.id===el.dataset.master));
+  Q('[data-master="'+el.dataset.master+'"]').focus({preventScroll:true});
+ };
+ // Lo de ahora queda a la vista aunque haya muchos encargos cumplidos.
+ const box=Q('.trailBox'),just=Q('.ask.just'),mark=just||Q('.ask.now');
+ if(mark)box.scrollTop+=mark.getBoundingClientRect().top-box.getBoundingClientRect().top-(just?8:Math.max(8,Math.min(52,box.clientHeight-mark.offsetHeight)));
+ if(just){chord([440,554,659,880]);sparks(just.firstElementChild,['#b3fad5','#ffdb79','#fff8c4'],22,1.1)}
+ live(met?m.name+'. '+(now<0?'Todo cumplido.':'Ahora: '+m.asks[now].title+'. '+askText(m.asks[now].why)):m.where);
+}
+function previewPlan(){
+ if(chapterPreview==='plan'){
+  S.done=workshop-1;
+  for(const c of chapters.slice(0,S.done)){S.stone+=c.loot[0];S.coins+=c.loot[1]}
+  return;
+ }
+ previewNorth();
+ if(chapterPreview==='plandiamante'){
+  const i=routes.length-1;
+  Object.assign(S.north,{wheel:true,saw:true,sluice:true,running:true,departed:true,diamonds:i,stop:2,tools:railKit(i)});
+  S.done=routes[i].end;S.grove=groves.length+northWoods.length;return;
+ }
+ previewRail();S.north.secret=true;previewLake();
+ Object.assign(S.lake,{built:works.length+firstBeacon,step:4,pending:8,light:{count:1,gift:false}});
+}
+
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
 const previewParam=params.get('probar');
-const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...orderPreviews,...albumPreviews,...shotPreviews,...stationPreviews].includes(previewParam)?previewParam:null;
+const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...orderPreviews,...albumPreviews,...shotPreviews,...stationPreviews,...planPreviews].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -5529,7 +5781,7 @@ function labFinish(){
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
  // Evitar que el navegador cierre también el diálogo que se abre al volver.
  e.preventDefault();
- if(shooting)exitShot();else if(hiding)exitHide();else if(mosaic)exitPhoto();else if(Q('.collection,.framed'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(ordering)exitOrder();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+ if(shooting)exitShot();else if(hiding)exitHide();else if(mosaic)exitPhoto();else if(Q('.collection,.framed,.plans'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(ordering)exitOrder();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 document.addEventListener('visibilitychange',refreshSave);
 window.addEventListener('pageshow',e=>{if(e.persisted)refreshSave()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))

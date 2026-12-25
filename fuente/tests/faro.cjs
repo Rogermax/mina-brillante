@@ -48,13 +48,14 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
   }
   await again();await photo('06-faro');
   assert.deepEqual(await ev(()=>[S.lake.light.count,S.lake.light.gift]),[1,true]);
-  const before=await save();
+  // Empezar la práctica solo anota que el encargo del faro ya se ha visto.
+  const progress=async()=>{const {plan,...rest}=JSON.parse(await save());return rest},before=await progress();
   await tap('#start');await photo('07-practica');
   await tileAt(12);await photo('08-eje');await tap('#back');
-  assert(await ev(()=>game.used===0&&!sight));await tap('#back');assert.equal(await save(),before);
+  assert(await ev(()=>game.used===0&&!sight));await tap('#back');assert.deepEqual(await progress(),before);
   await tap('#start');await tileAt(12);await tap('#rowShot');await tap('.verdict~#continue');
   assert.deepEqual(await ev(()=>[game.used,game.goal.r,game.cells[12].p]),[0,4,'dynH']);
-  assert.equal(await save(),before);
+  assert.deepEqual(await progress(),before);
   await tileAt(12);await tileAt(2);await ready();await photo('09-victoria');
   assert(await ev(()=>!S.lake.light.gift&&!!Q('#continue')));
   await tap('#continue');await again();await photo('10-viaje');

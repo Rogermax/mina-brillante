@@ -1,0 +1,78 @@
+/* La tira del plan va sobre el paisaje para no quitar sitio al paso siguiente. */
+.vista{min-height:0;min-width:0;position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.planStrip{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;display:flex;align-items:center;gap:10px;text-align:left;
+ max-width:470px;margin-inline:auto;min-height:48px;padding:5px 9px 5px 6px;border-radius:16px;color:#fff4dc;line-height:1.1;
+ background:#0b1828e8;border:1px solid #e8c78b;box-shadow:0 4px 14px #020812a6}
+.planLine{flex:1;min-width:0;display:grid;gap:2px}
+.planLine small,.ask small{font-size:.8em;color:var(--gold);font-weight:700}
+.planLine b{font-size:.98em;text-wrap:balance}
+.planCount{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.onward{transform:scaleX(-1);width:1.15em;height:1.15em;flex:none}
+.tick{display:grid;place-items:center;flex:none;width:1.75em;height:1.75em;border-radius:50%;font-style:normal;font-weight:700;
+ background:#105a48;border:2px solid #b3fad5;color:#fff}
+.planStrip.fulfilled{background:#0f3b35f0;border-color:#b3fad5}
+.fulfilled small{color:#b3fad5}
+.face4{flex:none;width:44px;aspect-ratio:1;border-radius:50%;border:2px solid #e8c78b;background:url('@@olvidado/arte/retratos.webp') 0 0/400% 100%}
+.face4.tomas{background-position-x:33.333%}
+.face4.elia{background-position-x:66.667%}
+.face4.marina{background-position-x:100%}
+.face4.unmet{filter:brightness(.16) saturate(.4);border-color:#fff}
+body[data-scene=plan] #sky{background:linear-gradient(180deg,#0c1a2ce0,#0b1724ee),var(--img-camara) center/cover}
+.plans{flex:1;min-height:0;width:min(100%,600px);align-self:center;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(6px,1.3dvh,14px);padding:4px 0 clamp(2px,1dvh,12px)}
+.faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.faces button{display:grid;justify-items:center;gap:3px;padding:6px 0 5px;border-radius:15px;font-weight:700;font-size:.92em;line-height:1.1;border:1px solid transparent}
+.faces .face4{width:clamp(44px,8dvh,68px)}
+.faces button[aria-pressed=true]{background:#33465ce0;border-color:#ffdc91;color:#ffe7ac}
+.dream{text-align:center;display:grid;gap:4px}
+.dream h1{font-size:clamp(1.2em,3.2dvh,1.6em)}
+.dream p{line-height:1.25;text-wrap:balance}
+.trailBox{min-height:0;overflow-y:auto;overscroll-behavior:contain;border-radius:18px;border:1px solid #64809270;background:#0a1523b8;scrollbar-width:thin;scrollbar-color:#e8c78b80 transparent}
+.trail{list-style:none;margin:0;padding:12px 12px 12px 10px;display:grid}
+.ask{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding-bottom:13px;line-height:1.2}
+.ask:last-child{padding-bottom:0}
+.ask:not(:last-child)::before{content:'';position:absolute;left:13px;top:14px;bottom:-14px;width:2px;background:#6f8797}
+.ask.past::before{background:#7ae7b5!important}
+.ask>i{position:relative;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:#17283a;border:2px solid #8ba0ae}
+.ask.past>i{background:#105a48;border-color:#b3fad5;color:#fff}
+.ask.now>i{background:#ffcb6b;border-color:#fff8ce;margin-top:10px}
+.ask.now.later>i{background:#17283a;border-color:#ffcb6b}
+.ask>div{display:grid;gap:2px;align-content:start;padding-top:3px;min-width:0}
+.ask.past span{color:#b9d8cd;font-size:.92em}
+.ask.next span,.ask.more span{color:#cbd6de;font-size:.96em}
+.ask.now>div{gap:7px;padding:11px 12px 12px;border-radius:15px;background:linear-gradient(#3a4a55,#22323f);border:1px solid #ffdc91}
+.ask.now h2{text-align:left;font-size:1.28em}
+.planNote{color:#ffe0a0;font-weight:700}
+.askBar{display:flex;align-items:center;gap:9px;font-size:.94em}
+.askBar b{white-space:nowrap}
+.askBar meter{flex:1;min-width:30px;height:12px;border:0;border-radius:8px;overflow:hidden;appearance:none;background:#07101d}
+.askGain{display:flex;align-items:center;gap:9px;font-weight:700}
+.askGain>span{display:grid;gap:1px}
+.askGain .tool,.askGain>.icon{width:2.3em;height:2.3em;flex:none}
+.unknownMaster{height:100%;min-height:110px;display:grid;place-items:center}
+.unknownMaster .face4{width:min(150px,18dvh)}
+.ask.just>div{border-radius:10px;background:#1b5a4a99;padding:4px 8px 6px}
+@media(prefers-reduced-motion:no-preference){
+ .fulfilled .tick,.ask.just>i{animation:verdictIn .5s .25s cubic-bezier(.2,.9,.4,1.35) backwards}
+}
+@media(max-height:600px){.trail{padding-block:8px}.dream{gap:1px}.plans .primary{padding-block:9px}}
+@media(min-aspect-ratio:6/5) and (min-width:500px){
+ .plans{width:min(100%,980px);grid-template-columns:minmax(0,4fr) minmax(0,6fr);grid-template-rows:1fr auto auto 1fr;column-gap:4%;padding-bottom:10px}
+ .faces{grid-column:1;grid-row:1;align-self:end;gap:3px}
+ .dream{grid-column:1;grid-row:2}
+ .plans>.primary{grid-column:1;grid-row:3}
+ .trailBox{grid-column:2;grid-row:1/-1}
+}
+@media(min-aspect-ratio:6/5) and (max-height:420px){
+ .faces .face4{width:40px}
+ .faces button{font-size:.82em;padding:3px 0}
+ .dream p{font-size:.9em}
+ .planStrip{left:5px;right:5px;bottom:5px;gap:6px}
+ .planStrip .face4{width:36px}
+}
+@media(min-aspect-ratio:6/5) and (max-width:700px){.large .faces button{font-size:.74em}}
+@media(max-height:500px) and (max-aspect-ratio:6/5){
+ .planStrip small{display:none}
+ .planStrip{bottom:3px;min-height:44px;padding-block:1px;gap:7px}
+ .planStrip .face4{width:36px}
+ .planLine b{font-size:.88em}
+}
