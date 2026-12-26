@@ -90,7 +90,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    askHelp(2,'table');test('mesa');close();startTable(TABLE.create(2),home,()=>({}),()=>{});test('mesaGemas');Q('#tableHint').click();table=null;
    askHelp(2,'word');test('palabra');close();{const w=newWord(2);Object.assign(w,{word:'CHOCOLATE',tiles:[...'ETALOCOHC'],put:Array(9).fill(null),fixed:Array(9).fill(false)});startWord(w,home,()=>({}),()=>{})}test('palabraLetras');Q('#wordHint').click();hint('Casi. Las 4 letras verdes están en su sitio.');test('palabraFallo');spelling=null;
    const before=game;offerLesson(3);test('ensena');close();watchInes(3);hint('Aquí junto 12. Aún no rompe, pero guardo fuerza.');test('ensenaTablero');game=before;loadBoard();
-   S.chest=3;openChests(home);test('cofres');document.querySelectorAll('[data-chest]').forEach(b=>b.classList.add('open'));Q('#chestText').textContent='¡2 luciérnagas! Te salvan cuando te quedes sin jugadas.';Q('#chestDone').style.visibility='';test('cofreAbierto');S.chest=0;close();
+   S.chest=3;openChests(home);test('cofres');document.querySelectorAll('[data-chest]').forEach(b=>b.classList.add('open'));Q('#chestText').textContent='¡1 luciérnaga! Te salva cuando te quedes sin jugadas.';Q('#chestDone').style.visibility='';test('cofreAbierto');S.chest=0;close();
    askHelp(2,'order');test('tomas');close();
    startOrder([0,2,1,2],home,()=>({}));test('order');Q('#orderAction').click();test('orderHidden');ordering.r.miss=1;paintOrder();test('orderMiss');ordering=null;
    for(let d=0;d<3;d++){

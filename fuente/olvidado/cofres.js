@@ -1,12 +1,12 @@
-// Cada tres victorias, tres cofres cerrados. Se elige uno y los otros dos se
+// Cada cuatro victorias, tres cofres cerrados. Se elige uno y los otros dos se
 // abren después: siempre hay los mismos premios, solo cambia dónde están.
 // Cuentan las galerías nuevas, los encargos del lago y repetir una galería
 // ganando alguna estrella más. Repetir por repetir no llena cofres.
-night('cofres','Cofres sorpresa','Cada tres victorias eliges uno de tres cofres: luciérnagas o jugadas para la galería siguiente.',()=>{
- Object.assign(S,{done:5,stone:13,coins:17,tier:0,chest:3});
+night('cofres','Cofres sorpresa','Cada cuatro victorias eliges uno de tres cofres: una luciérnaga o jugadas para la galería siguiente.',()=>{
+ Object.assign(S,{done:5,stone:13,coins:17,tier:0,chest:4});
  return ()=>openChests(()=>mine(5));
 });
-const chestEvery=3;
+const chestEvery=4;
 const chestReady=()=>mejora('cofres')&&(S.chest||0)>=chestEvery;
 // Se apunta al ganar, antes de guardar. better: ha ganado más estrellas.
 function countWin(fresh,better){
@@ -34,9 +34,11 @@ const chestArt=k=>`<svg class="chest" viewBox="0 0 96 84" aria-hidden="true" sty
   <path d="M17 30Q19 15 33 14H52Q30 18 26 32Z" fill="#fff4"/>
   <path d="M20 38Q20 14 31 9H40Q29 16 29 38ZM76 38Q76 14 65 9H56Q67 16 67 38ZM9 31H87V38H9Z" fill="#f0bd58" stroke="#6b3f10" stroke-width="1.5"/>
   <rect x="39" y="28" width="18" height="20" rx="4" fill="#ffd97e" stroke="#6b3f10" stroke-width="2"/><path d="M48 34a3.4 3.4 0 0 1 1.7 6.3V44h-3.4v-3.7A3.4 3.4 0 0 1 48 34Z" fill="#4b2608"/></g></svg>`;
-const luckyMoves=3;
+const luckyMoves=[3,5];
 function chestPrizes(){
- const list=[{bugs:1},S.done<chapters.length?{moves:luckyMoves}:{bugs:3},{bugs:2}];
+ // Una sola luciérnaga de cada tres premios: las jugadas se ganan sobre todo
+ // con los retos de pensar.
+ const list=[{bugs:1},...luckyMoves.map(moves=>S.done<chapters.length?{moves}:{bugs:1})];
  for(let i=2;i;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
  return list;
 }

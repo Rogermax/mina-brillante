@@ -2,12 +2,12 @@
 // mismas herramientas siguiendo las pistas del juego. Igualarla da tres
 // estrellas y mejorarla, una corona. Al depender de las pistas y no de una
 // tabla, sigue siendo justa si cambian las jugadas o la regla de un tablero.
-night('estrellas','Estrellas y la marca de Inés','Cada galería da hasta tres estrellas. Si juegas mejor que Inés, una corona. Diez estrellas dan una luciérnaga.',()=>{
+night('estrellas','Estrellas y la marca de Inés','Cada galería da hasta tres estrellas. Si juegas mejor que Inés, una corona. Quince estrellas dan una luciérnaga.',()=>{
  previewNorth();
  Object.assign(S,{medals:{1:{n:3,u:3},2:{n:2,u:6},3:{n:3,u:4,best:true},4:{n:1,u:9}}});
  return ()=>{home();gallery()};
 });
-const starStep=10;
+const starStep=15;
 const medalOf=i=>S.medals?.[i]||null;
 const starTotal=()=>Object.values(S.medals||{}).reduce((n,m)=>n+m.n,0);
 const canStar=L=>mejora('estrellas')&&!!L&&!L.first&&!L.eclipse&&!L.expedition;

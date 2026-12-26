@@ -51,7 +51,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
     if(i===0&&j===0){await photo('p0b');await tap('#valley');await again();await tap('#start')}
     else{
      await tap('#continue');
-     // Cada tres victorias se elige un cofre antes de seguir.
+     // Cada cuatro victorias se elige un cofre antes de seguir.
      if(await ev(()=>!!Q('[data-chest]'))){await tap('[data-chest="1"]');await p.waitForFunction(()=>Q('#chestDone').style.visibility==='');await tap('#chestDone')}
     }
    }
