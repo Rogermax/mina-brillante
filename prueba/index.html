@@ -1234,6 +1234,14 @@ body[data-scene=plan] #sky{background:linear-gradient(180deg,#0c1a2ce0,#0b1724ee
 @media(max-height:560px){.gemPicks button{min-height:44px}.gemPicks .icon{width:34px;height:34px}.gemTable #tableHint{padding-block:2px}}
 .echoIcon.mini4{display:grid;grid-template-columns:1fr 1fr;gap:1px;padding:4px}
 .echoIcon.mini4 .icon{position:static;width:100%;height:100%}
+/* Inés juega y tú miras. */
+.teacher{display:grid;place-items:center;margin:2px 0 8px}
+.teacher .face4{width:clamp(64px,15dvh,112px)}
+#board.watching{pointer-events:none}
+#myTurn{justify-self:center;width:auto;padding-inline:24px;border:1px solid #aebfe943;background:#0d1833a8}
+@media(max-height:420px){.teacher .face4{width:52px}}
+/* En pantallas bajas manda el tablero. La flecha de arriba hace lo mismo. */
+@media(max-height:620px){#myTurn{display:none}}
 </style>
 </head>
 <body>
@@ -2607,7 +2615,7 @@ night('deshacer','Volver una jugada atrás','Un botón con flecha arriba. Una ve
  const g=ORE.create(chapters[3],0);g.index=3;S.active=MINA.snapshot(g);
 });
 let lastBoard=null;
-const mayUndo=g=>mejora('deshacer')&&!lab&&!!g&&!g.L.daily&&!g.L.aimLesson&&!g.L.first&&!g.undone;
+const mayUndo=g=>mejora('deshacer')&&!lab&&!!g&&!g.demo&&!g.L.daily&&!g.L.aimLesson&&!g.L.first&&!g.undone;
 const undoButton=()=>game&&!game.over&&mayUndo(game)?`<button type="button" class="round" id="undo" aria-label="Volver una jugada atrás" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4.5 10H14a5.5 5.5 0 0 1 0 11h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:'';
 function rememberBoard(g){
  lastBoard=mayUndo(g)?{g,state:JSON.stringify(MINA.snapshot(g)),fuse:S.fuse}:null;
@@ -2772,6 +2780,79 @@ function exitTable(){
  const {won,back,next}=table;table=null;(won?next:back)();
 }
 
+// Tras dos derrotas en la misma galería, Inés se ofrece a jugarla mientras
+// tú miras. Usa el mismo tablero, tu mismo pico y las mismas jugadas, y dice
+// antes de cada golpe por qué lo elige. Mirar no gasta ni da nada.
+night('ensena','Inés te enseña cómo se hace','Si pierdes dos veces en la misma galería, Inés juega el mismo tablero y te explica cada golpe.',()=>{
+ Object.assign(S,{done:4,stone:11,coins:14,tier:0});
+ return ()=>offerLesson(4);
+});
+const misses=new Map();
+const canTeach=i=>mejora('ensena')&&i>=0&&!!chapters[i]&&!chapters[i].first&&!chapters[i].eclipse;
+// Cuenta el intento perdido y dice si toca ofrecer la clase. Solo una vez
+// por galería: quien prefiere seguir solo no vuelve a ver la pregunta.
+function wantsLesson(i){
+ if(!canTeach(i))return false;
+ const n=(misses.get(i)||0)+1;misses.set(i,n);
+ return n===2;
+}
+function offerLesson(i){
+ const alone=()=>{close();mine(i)};
+ sheet('¿Te enseño?',`<div class="teacher"><span class="face4" aria-hidden="true"></span></div>
+  <p>Inés juega esta galería con tu mismo pico y te cuenta cada golpe.</p>
+  ${mainButton('watchInes','Ver cómo lo hace')}${mainButton('playAlone','Jugar yo','quiet')}`,alone);
+ on('#watchInes',()=>watchInes(i));on('#playAlone',alone);
+}
+async function watchInes(i){
+ close();
+ const g=game=ORE.create(chapters[i],S.tier,S.north?.tools);
+ g.index=i;g.demo=true;loadBoard();
+ const board=Q('#board');board.classList.add('watching');
+ Q('.under').insertAdjacentHTML('beforeend',mainButton('myTurn','Ahora juego yo','quiet'));
+ on('#myTurn',()=>{if(!busy)mine(i)});
+ hint('Mira cómo lo hago yo.');
+ const here=()=>game===g;
+ await sleep(1300);
+ while(here()&&!g.over){
+  const sel=ORE.suggest(g),c=g.cells[sel[0]];
+  if(!c)break;
+  hint(inesWhy(g,sel));
+  (g.L.sum&&c.k==='g'?MINA.group(g,sel[0]):sel).forEach(j=>tile(j)?.classList.add('cue'));
+  await sleep(2100);
+  if(!here())return;
+  g.turn=true;await hit(sel[0],false,true);
+ }
+}
+// Lo que consigue el golpe, mirando el tablero de después en una copia.
+function inesWhy(g,sel){
+ const c=g.cells[sel[0]],group=c.k==='g'?MINA.group(g,sel[0]):sel;
+ const copy=MINA.resume(JSON.parse(JSON.stringify(MINA.snapshot(g))));
+ ORE.tap(copy,sel[0]);
+ const broken=ORE.rocks(g).length-ORE.rocks(copy).length,moon=g.L.crystal,some=moon?['luna','lunas']:['roca','rocas'];
+ const breaks=broken>1?'rompo '+broken+' '+some[1]:'rompo una '+some[0],gain=ORE.remaining(g)-ORE.remaining(copy);
+ const had=new Set(g.cells.map(x=>x?.k==='p'&&x.id)),made=copy.cells.find(x=>x?.k==='p'&&!had.has(x.id))?.p;
+ if(g.L.sum&&c.k==='g'){
+  const n=MINA.weight(g,group);
+  if(!broken)return 'Aquí junto '+n+'. Aún no rompe, pero guardo fuerza.';
+  return (g.boost?n+' y '+g.boost+' del pico: ':'Con '+n+' ')+breaks+'.';
+ }
+ if(c.k==='p'){
+  const name=c.p==='bomb'?'la bomba':c.p==='star'?'la estrella':'el cohete';
+  return 'Uso '+name+(broken?' y '+breaks+'.':gain>0?' para abrir paso.':'.');
+ }
+ if(made)return 'Junto '+group.length+' iguales para crear '+(made==='bomb'?'una bomba':made==='star'?'una estrella':'un cohete')+'.';
+ if(broken)return 'Toco cerca y '+breaks+'.';
+ if(g.L.haul)return gain>0?'Quito las gemas de debajo y el lingote baja.':'Preparo el sitio para el siguiente golpe.';
+ if(g.L.parcel!=null)return gain>0?'Recojo '+one(gain,'gema')+' de las que pide.':'Preparo el sitio para el siguiente golpe.';
+ return gain>0?'Este grupo daña más la roca.':'Muevo las gemas para el siguiente golpe.';
+}
+function lessonOver(g){
+ const i=g.index;
+ outcome({won:true,title:'Ahora te toca a ti',art:'<div class="teacher"><span class="face4" aria-hidden="true"></span></div>',
+  text:g.win?'Inés lo ha hecho en '+one(g.used,'golpe')+'. El tablero es el mismo.':'Esta galería también le cuesta a Inés. El tablero es el mismo.',
+  action:'Jugar yo',go:()=>mine(i),other:'Verlo otra vez',alt:()=>watchInes(i)});
+}
+
 // Cada galería deja sus materiales una sola vez. Las visitas posteriores
 // conservan la herramienta actual y permiten comparar el número de golpes.
 const chapters=[
@@ -2908,6 +2989,7 @@ function mine(i){
 function leaveLevel(){
  if(busy||dialog.open||!game)return;
  if(sight)return cancelAim(true);
+ if(game.demo)return mine(game.index);
  if(!game.used){game=null;home();return}
  const resume=()=>{close();cue()};
  const out=game.L.expedition?'Salir del encargo':'Volver al valle';
@@ -2932,7 +3014,7 @@ function replay(i,previous,used){
 }
 function retryMine(){
  const {index,L}=game;clearTurn();
- if(L.expedition)goLake(L.serial);else mine(index);
+ if(L.expedition)goLake(L.serial);else if(wantsLesson(index))offerLesson(index);else mine(index);
 }
 function missed(){
  if(game.rescue&&!game.helped){
@@ -2948,6 +3030,7 @@ function missed(){
 }
 function finishTurn(){
  if(!game?.over)return;
+ if(game.demo)return lessonOver(game);
  if(game.L.aimLesson)return lessonShot();
  if(game.L.daily)return game.win?todayWon():startToday();
  if(!game.win)return missed();
@@ -5496,7 +5579,7 @@ function bugReady(g){
  return g.L.expedition?g.L.serial===lakeIndex()&&S.lake.step<4:g.index===S.done;
 }
 function spendLight(g){
- if(!g.over||g.win||g.moves!==0||!bugReady(g))return false;
+ if(g.demo||!g.over||g.win||g.moves!==0||!bugReady(g))return false;
  const b=keepBook();
  if(b.spark)delete b.spark;else b.spent++;
  g.savedByLight=true;MINA.addMoves(g,2);
@@ -5815,7 +5898,7 @@ async function tryShot(i){
  }
 }
 function armed(g){
- if(lab||!S.fuse||g.L.aimLesson||g.L.teach!=null||g.touchedGroup||g.starWake)return false;
+ if(lab||g.demo||!S.fuse||g.L.aimLesson||g.L.teach!=null||g.touchedGroup||g.starWake)return false;
  return g.L.expedition?g.L.serial===lakeIndex()&&S.lake.step<4:g.index===S.done;
 }
 // Solo el primer grupo válido de una galería pendiente usa el regalo.
@@ -6294,7 +6377,7 @@ function cue(now=false){
  clearTimeout(hintTimer);
  const g=game;
  const pulse=()=>{
-  if(game!==g||!g||busy||dialog.open||g.over)return;
+  if(game!==g||!g||busy||dialog.open||g.over||g.demo)return;
   const sel=g.L.aimLesson?[12]:g.L.first&&!g.used?[0,1]:g.L.rocket!=null&&!g.used?MINA.group(g,g.L.rocket):ORE.suggest(g);
   const suggested=armed(g)?giftHint(g,sel):sel;
   suggested.forEach(i=>tile(i)?.classList.add('cue'));
@@ -6303,6 +6386,7 @@ function cue(now=false){
 }
 function guide(){
  const g=game;
+ if(g.demo)return 'Mira cómo lo hago yo.';
  if(g.L.aimLesson)return g.L.tip;
  if(g.starter!=null&&!g.used)return g.cells[g.starter].p==='bomb'?
   '¡Bomba de regalo! Tócala para usarla.':'¡Cohete de regalo! Tócalo para apuntar.';
@@ -6338,6 +6422,8 @@ function guide(){
 async function hit(i,keyboard,aimed=false){
  if(!game||busy||game.over||dialog.open)return;
  const g=game,prev=g.cells.slice(),c=g.cells[i],old=ORE.remaining(g);
+ // Mientras Inés enseña solo juega Inés.
+ if(g.demo){if(!g.turn)return;g.turn=false}
  if(g.L.teach!=null&&!g.used&&!MINA.group(g,g.L.teach).includes(i)){hint(guide());cue(true);return}
  if(g.L.first&&!g.used&&i!==0&&i!==1){hint('Empieza por los dos rubíes de arriba.');cue(true);return}
  if(g.L.rocket!=null&&!g.used&&!MINA.group(g,g.L.rocket).includes(i)){hint(guide());cue(true);return}
@@ -6360,7 +6446,7 @@ async function hit(i,keyboard,aimed=false){
  document.querySelectorAll('.cue').forEach(el=>el.classList.remove('cue'));
  const rescued=spendLight(g);
  if(rescued)lastBoard=null;
- if(!lab&&!g.L.aimLesson)saveTurn();
+ if(!lab&&!g.L.aimLesson&&!g.demo)saveTurn();
  await explode(g,frames);
  if(g.L.haul)await landCargo(prev,frames);
  if(game!==g)return;
@@ -6374,7 +6460,7 @@ async function hit(i,keyboard,aimed=false){
   const n=prev.filter(r=>r?.k==='r').length;
   hint(g.L.crystal?'¡La veta vuelve a brillar!':g.L.parcel!=null?'¡Ya están todas las gemas!':g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':g.L.sum?'¡Has abierto la veta!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
   chord();await sleep(motion()?850:650);
-  await party(g);
+  if(!g.demo)await party(g);
  }else if(rescued){
   await flyLight();
  }else{
@@ -6444,7 +6530,7 @@ function loadBoard(){
  };
  if(g.L.sum)foresee(board);
  if(g.L.daily)thinkToday(g);
- if(g.index>=0&&!lab)parSoon(g.index,()=>{},()=>game===g&&!g.over);
+ if(g.index>=0&&!lab&&!g.demo)parSoon(g.index,()=>{},()=>game===g&&!g.over);
  board.onkeydown=e=>{
   const i=+e.target.dataset.tile,x=i%g.W;
   const delta={ArrowDown:g.W,ArrowUp:-g.W,ArrowRight:x<g.W-1?1:0,ArrowLeft:x?-1:0}[e.key];

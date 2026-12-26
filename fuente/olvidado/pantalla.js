@@ -132,7 +132,7 @@ function cue(now=false){
  clearTimeout(hintTimer);
  const g=game;
  const pulse=()=>{
-  if(game!==g||!g||busy||dialog.open||g.over)return;
+  if(game!==g||!g||busy||dialog.open||g.over||g.demo)return;
   const sel=g.L.aimLesson?[12]:g.L.first&&!g.used?[0,1]:g.L.rocket!=null&&!g.used?MINA.group(g,g.L.rocket):ORE.suggest(g);
   const suggested=armed(g)?giftHint(g,sel):sel;
   suggested.forEach(i=>tile(i)?.classList.add('cue'));
@@ -141,6 +141,7 @@ function cue(now=false){
 }
 function guide(){
  const g=game;
+ if(g.demo)return 'Mira cómo lo hago yo.';
  if(g.L.aimLesson)return g.L.tip;
  if(g.starter!=null&&!g.used)return g.cells[g.starter].p==='bomb'?
   '¡Bomba de regalo! Tócala para usarla.':'¡Cohete de regalo! Tócalo para apuntar.';
@@ -176,6 +177,8 @@ function guide(){
 async function hit(i,keyboard,aimed=false){
  if(!game||busy||game.over||dialog.open)return;
  const g=game,prev=g.cells.slice(),c=g.cells[i],old=ORE.remaining(g);
+ // Mientras Inés enseña solo juega Inés.
+ if(g.demo){if(!g.turn)return;g.turn=false}
  if(g.L.teach!=null&&!g.used&&!MINA.group(g,g.L.teach).includes(i)){hint(guide());cue(true);return}
  if(g.L.first&&!g.used&&i!==0&&i!==1){hint('Empieza por los dos rubíes de arriba.');cue(true);return}
  if(g.L.rocket!=null&&!g.used&&!MINA.group(g,g.L.rocket).includes(i)){hint(guide());cue(true);return}
@@ -198,7 +201,7 @@ async function hit(i,keyboard,aimed=false){
  document.querySelectorAll('.cue').forEach(el=>el.classList.remove('cue'));
  const rescued=spendLight(g);
  if(rescued)lastBoard=null;
- if(!lab&&!g.L.aimLesson)saveTurn();
+ if(!lab&&!g.L.aimLesson&&!g.demo)saveTurn();
  await explode(g,frames);
  if(g.L.haul)await landCargo(prev,frames);
  if(game!==g)return;
@@ -212,7 +215,7 @@ async function hit(i,keyboard,aimed=false){
   const n=prev.filter(r=>r?.k==='r').length;
   hint(g.L.crystal?'¡La veta vuelve a brillar!':g.L.parcel!=null?'¡Ya están todas las gemas!':g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':g.L.sum?'¡Has abierto la veta!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
   chord();await sleep(motion()?850:650);
-  await party(g);
+  if(!g.demo)await party(g);
  }else if(rescued){
   await flyLight();
  }else{
@@ -282,7 +285,7 @@ function loadBoard(){
  };
  if(g.L.sum)foresee(board);
  if(g.L.daily)thinkToday(g);
- if(g.index>=0&&!lab)parSoon(g.index,()=>{},()=>game===g&&!g.over);
+ if(g.index>=0&&!lab&&!g.demo)parSoon(g.index,()=>{},()=>game===g&&!g.over);
  board.onkeydown=e=>{
   const i=+e.target.dataset.tile,x=i%g.W;
   const delta={ArrowDown:g.W,ArrowUp:-g.W,ArrowRight:x<g.W-1?1:0,ArrowLeft:x?-1:0}[e.key];

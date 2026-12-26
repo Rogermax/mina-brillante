@@ -6,7 +6,7 @@ night('deshacer','Volver una jugada atrás','Un botón con flecha arriba. Una ve
  const g=ORE.create(chapters[3],0);g.index=3;S.active=MINA.snapshot(g);
 });
 let lastBoard=null;
-const mayUndo=g=>mejora('deshacer')&&!lab&&!!g&&!g.L.daily&&!g.L.aimLesson&&!g.L.first&&!g.undone;
+const mayUndo=g=>mejora('deshacer')&&!lab&&!!g&&!g.demo&&!g.L.daily&&!g.L.aimLesson&&!g.L.first&&!g.undone;
 const undoButton=()=>game&&!game.over&&mayUndo(game)?`<button type="button" class="round" id="undo" aria-label="Volver una jugada atrás" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4.5 10H14a5.5 5.5 0 0 1 0 11h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:'';
 function rememberBoard(g){
  lastBoard=mayUndo(g)?{g,state:JSON.stringify(MINA.snapshot(g)),fuse:S.fuse}:null;

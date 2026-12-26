@@ -134,6 +134,7 @@ function mine(i){
 function leaveLevel(){
  if(busy||dialog.open||!game)return;
  if(sight)return cancelAim(true);
+ if(game.demo)return mine(game.index);
  if(!game.used){game=null;home();return}
  const resume=()=>{close();cue()};
  const out=game.L.expedition?'Salir del encargo':'Volver al valle';
@@ -158,7 +159,7 @@ function replay(i,previous,used){
 }
 function retryMine(){
  const {index,L}=game;clearTurn();
- if(L.expedition)goLake(L.serial);else mine(index);
+ if(L.expedition)goLake(L.serial);else if(wantsLesson(index))offerLesson(index);else mine(index);
 }
 function missed(){
  if(game.rescue&&!game.helped){
@@ -174,6 +175,7 @@ function missed(){
 }
 function finishTurn(){
  if(!game?.over)return;
+ if(game.demo)return lessonOver(game);
  if(game.L.aimLesson)return lessonShot();
  if(game.L.daily)return game.win?todayWon():startToday();
  if(!game.win)return missed();
