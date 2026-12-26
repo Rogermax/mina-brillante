@@ -1242,6 +1242,31 @@ body[data-scene=plan] #sky{background:linear-gradient(180deg,#0c1a2ce0,#0b1724ee
 @media(max-height:420px){.teacher .face4{width:52px}}
 /* En pantallas bajas manda el tablero. La flecha de arriba hace lo mismo. */
 @media(max-height:620px){#myTurn{display:none}}
+.chests{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+.chests button{position:relative;display:grid;place-items:center;padding:clamp(20px,5dvh,44px) 0 4px;border-radius:14px;color:#fff}
+.chests .chest{width:100%;max-width:112px;height:auto;overflow:visible;transition:opacity .3s,scale .3s}
+.chest .lid{transform-origin:48px 38px;transition:transform .3s cubic-bezier(.3,1.5,.6,1)}
+.chest .inside,.chest .shineIn{opacity:0}
+.chests .open .lid{transform:translateY(-14px) scaleY(.52)}
+.chests .open .inside,.chests .open .shineIn{opacity:1}
+.inChest{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:2px;opacity:0;translate:0 26px;scale:.5;transition:all .32s .08s;text-shadow:0 2px 5px #000}
+.inChest b{font-size:1.3em;color:var(--gold)}
+.inChest .icon{width:1.7em;height:1.7em}
+.chests .open .inChest{opacity:1;translate:0 0;scale:1}
+
+.chests .mine .chest{scale:1.08}
+#chestText{min-height:2.5em;display:grid;place-items:center}
+.chestNext .chest{width:34px;height:auto;margin-block:-8px;overflow:visible}
+@media(max-height:430px){.chests .chest{max-width:72px}.chests button{padding-top:22px}#chestText{min-height:1.3em}}
+@media(prefers-reduced-motion:reduce){.chest *,.inChest,.chests .chest{transition:none!important}}
+.chestRay{position:absolute;inset:-30% -20%;z-index:-1;border-radius:50%;background:radial-gradient(circle,#ffe9a8b0,#ffc65a50 40%,#0000 68%);animation:chestRay 1.6s ease-out both}
+@keyframes chestRay{from{scale:.2;opacity:0}25%{scale:1.25;opacity:1}to{scale:1;opacity:.55}}
+.chests button{isolation:isolate}
+.chests button:disabled{opacity:1;filter:none}
+.chests .open:disabled:not(.mine){opacity:.55}
+#modalName:focus{outline:none}
+.inChest small{font-size:min(.78em,3.7vw);font-weight:700}
+@media(max-width:350px){.inChest{gap:0}.inChest b{font-size:1.1em}.inChest small{font-size:12px}}
 </style>
 </head>
 <body>
@@ -2853,6 +2878,88 @@ function lessonOver(g){
   action:'Jugar yo',go:()=>mine(i),other:'Verlo otra vez',alt:()=>watchInes(i)});
 }
 
+// Cada tres victorias, tres cofres cerrados. Se elige uno y los otros dos se
+// abren después: siempre hay los mismos premios, solo cambia dónde están.
+// Cuentan las galerías nuevas, los encargos del lago y repetir una galería
+// ganando alguna estrella más. Repetir por repetir no llena cofres.
+night('cofres','Cofres sorpresa','Cada tres victorias eliges uno de tres cofres: luciérnagas o jugadas para la galería siguiente.',()=>{
+ Object.assign(S,{done:5,stone:13,coins:17,tier:0,chest:3});
+ return ()=>openChests(()=>mine(5));
+});
+const chestEvery=3;
+const chestReady=()=>mejora('cofres')&&(S.chest||0)>=chestEvery;
+// Se apunta al ganar, antes de guardar. better: ha ganado más estrellas.
+function countWin(fresh,better){
+ if(!mejora('cofres'))return;
+ if(fresh)delete S.lucky;
+ if(fresh||better)S.chest=(S.chest||0)+1;
+}
+// El cofre espera detrás del botón de la ventana de victoria. Si se sale por
+// otro lado, sigue lleno para la próxima.
+function offerChest(){
+ const btn=Q('#continue');
+ if(!chestReady()||!dialog.open||!btn)return;
+ const next=btn.onclick;
+ btn.innerHTML=chestArt(0)+' Elegir un cofre';btn.classList.add('chestNext');
+ btn.onclick=()=>openChests(next);
+}
+const chestTone=['#c8364e','#2f74d6','#23a06b'];
+const chestArt=k=>`<svg class="chest" viewBox="0 0 96 84" aria-hidden="true" style="--c:${chestTone[k]}">
+ <ellipse cx="48" cy="78" rx="42" ry="5" fill="#0007"/>
+ <path class="inside" d="M12 40 18 26H78L84 40Z" fill="#2a1408"/><ellipse class="shineIn" cx="48" cy="38" rx="32" ry="9" fill="#ffe28a"/>
+ <path d="M9 38H87V72Q87 77 82 77H14Q9 77 9 72Z" fill="var(--c)" stroke="#2b1609" stroke-width="3"/>
+ <path d="M10 60H86V72Q86 76 82 76H14Q10 76 10 72Z" fill="#0003"/>
+ <path d="M20 38h9v39h-9zM67 38h9v39h-9zM9 38h78v7H9z" fill="#f0bd58" stroke="#6b3f10" stroke-width="1.5"/>
+ <g class="lid"><path d="M9 38Q9 9 32 9H64Q87 9 87 38Z" fill="var(--c)" stroke="#2b1609" stroke-width="3"/>
+  <path d="M17 30Q19 15 33 14H52Q30 18 26 32Z" fill="#fff4"/>
+  <path d="M20 38Q20 14 31 9H40Q29 16 29 38ZM76 38Q76 14 65 9H56Q67 16 67 38ZM9 31H87V38H9Z" fill="#f0bd58" stroke="#6b3f10" stroke-width="1.5"/>
+  <rect x="39" y="28" width="18" height="20" rx="4" fill="#ffd97e" stroke="#6b3f10" stroke-width="2"/><path d="M48 34a3.4 3.4 0 0 1 1.7 6.3V44h-3.4v-3.7A3.4 3.4 0 0 1 48 34Z" fill="#4b2608"/></g></svg>`;
+const luckyMoves=3;
+function chestPrizes(){
+ const list=[{bugs:1},S.done<chapters.length?{moves:luckyMoves}:{bugs:3},{bugs:2}];
+ for(let i=2;i;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+ return list;
+}
+const prizeName=p=>p.moves?p.moves+' jugadas':one(p.bugs,'luciérnaga');
+const prizeArt=p=>p.moves?'<b>+'+p.moves+'</b><small>jugadas</small>':'<b>+'+p.bugs+'</b>'+icon('glowBug');
+function openChests(next){
+ const list=chestPrizes();let picked=false;
+ sheet('¡Un cofre para ti!',`<div class="chests" role="group" aria-label="Cofres">${list.map((p,k)=>`<button type="button" data-chest="${k}" aria-label="Cofre ${k+1}">${chestArt(k)}<span class="inChest">${prizeArt(p)}</span></button>`).join('')}</div>
+  <p id="chestText" aria-live="polite">Elige uno.</p>${mainButton('chestDone','Seguir')}`,()=>{close();next()});
+ const done=Q('#chestDone');done.style.visibility='hidden';
+ // Ningún cofre sale marcado de antemano.
+ const name=Q('#modalName');name.tabIndex=-1;name.focus({preventScroll:true});
+ on('#chestDone',()=>{close();next()});
+ for(const el of dialog.querySelectorAll('[data-chest]'))el.onclick=async()=>{
+  if(picked)return;picked=true;
+  const p=list[+el.dataset.chest];
+  // Primero se guarda, así cerrar el juego a mitad no pierde ni repite.
+  S.chest=Math.max(0,S.chest-chestEvery);
+  if(p.moves)S.lucky=p.moves;else keepBook().spent-=p.bugs;
+  writeSave();
+  const all=[...dialog.querySelectorAll('[data-chest]')];
+  all.forEach(b=>b.disabled=true);
+  if(motion()){
+   tone(170,.16,.07,0,'triangle',120);
+   await el.animate([{rotate:'0deg'},{rotate:'-5deg'},{rotate:'5deg'},{rotate:'-4deg'},{rotate:'0deg'}],{duration:380}).finished.catch(()=>{});
+  }
+  if(!el.isConnected)return;
+  el.classList.add('open','mine');chord();
+  // Las chispas del tablero quedan por debajo de la ventana, así que el brillo va dentro.
+  if(motion())el.insertAdjacentHTML('beforeend','<i class="chestRay" aria-hidden="true"></i>');
+  Q('#chestText').textContent=p.moves?'¡'+p.moves+' jugadas más en la galería '+(S.done+1)+'!':'¡'+prizeName(p)+'! '+(p.bugs>1?'Te salvan':'Te salva')+' cuando te quedes sin jugadas.';
+  await sleep(motion()?620:150);
+  if(!el.isConnected)return;
+  all.forEach(b=>b.classList.add('open'));
+  done.style.visibility='';done.focus({preventScroll:true});
+ };
+}
+// Las jugadas del cofre esperan hasta superar la galería pendiente.
+function useLucky(i){
+ if(!mejora('cofres')||!S.lucky||i!==S.done||chapters[i].first)return;
+ MINA.addMoves(game,S.lucky);
+}
+
 // Cada galería deja sus materiales una sola vez. Las visitas posteriores
 // conservan la herramienta actual y permiten comparar el número de golpes.
 const chapters=[
@@ -2984,7 +3091,7 @@ function mine(i){
  if(i>=firstRail&&(!S.north?.departed||chapters[i]?.station>(S.north.diamonds||0)))return;
  if(i>=firstLoad&&!S.north||i>=firstForge&&!S.north?.tools.forge)return;
  if(busy||!chapters[i]||i>S.done||i===workshop&&!S.tier||i>workshop&&!S.bridge)return;
- game=ORE.create(chapters[i],S.tier,S.north?.tools);game.index=i;loadBoard();
+ game=ORE.create(chapters[i],S.tier,S.north?.tools);game.index=i;useLucky(i);loadBoard();
 }
 function leaveLevel(){
  if(busy||dialog.open||!game)return;
@@ -3034,18 +3141,19 @@ function finishTurn(){
  if(game.L.aimLesson)return lessonShot();
  if(game.L.daily)return game.win?todayWon():startToday();
  if(!game.win)return missed();
- if(game.L.expedition)return lakeWon();
- const {index:i,used,L}=game;
+ if(game.L.expedition){countWin(game.L.serial===lakeIndex());lakeWon();return offerChest()}
+ const {index:i,used,L}=game,had=medalOf(i)?.n||0;
  if(i===workshop&&S.stars&&S.tier>=2&&!S.north)return findMine(used);
  if(i===workshop&&S.tier===3&&!S.north?.secret)return findVault(used);
  const stars=earnStars(i,used);
+ countWin(i===S.done,stars?.n>had);
  if(i<S.done){
-  clearTurn();replay(i,S.records[i],used);return showStars(stars);
+  clearTurn();replay(i,S.records[i],used);showStars(stars);return offerChest();
  }
  const [stone,coins]=L.loot;
  S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
  galleryPrize(i,L,stone,coins,used);
- offerPhoto(mailStops.indexOf(S.done));inviteShot();showStars(stars);
+ offerPhoto(mailStops.indexOf(S.done));inviteShot();showStars(stars);offerChest();
 }
 function galleryPrize(i,L,stone,coins,used){
  if(L.eclipse)return eclipseWon();

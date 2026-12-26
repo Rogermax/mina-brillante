@@ -129,7 +129,7 @@ function mine(i){
  if(i>=firstRail&&(!S.north?.departed||chapters[i]?.station>(S.north.diamonds||0)))return;
  if(i>=firstLoad&&!S.north||i>=firstForge&&!S.north?.tools.forge)return;
  if(busy||!chapters[i]||i>S.done||i===workshop&&!S.tier||i>workshop&&!S.bridge)return;
- game=ORE.create(chapters[i],S.tier,S.north?.tools);game.index=i;loadBoard();
+ game=ORE.create(chapters[i],S.tier,S.north?.tools);game.index=i;useLucky(i);loadBoard();
 }
 function leaveLevel(){
  if(busy||dialog.open||!game)return;
@@ -179,18 +179,19 @@ function finishTurn(){
  if(game.L.aimLesson)return lessonShot();
  if(game.L.daily)return game.win?todayWon():startToday();
  if(!game.win)return missed();
- if(game.L.expedition)return lakeWon();
- const {index:i,used,L}=game;
+ if(game.L.expedition){countWin(game.L.serial===lakeIndex());lakeWon();return offerChest()}
+ const {index:i,used,L}=game,had=medalOf(i)?.n||0;
  if(i===workshop&&S.stars&&S.tier>=2&&!S.north)return findMine(used);
  if(i===workshop&&S.tier===3&&!S.north?.secret)return findVault(used);
  const stars=earnStars(i,used);
+ countWin(i===S.done,stars?.n>had);
  if(i<S.done){
-  clearTurn();replay(i,S.records[i],used);return showStars(stars);
+  clearTurn();replay(i,S.records[i],used);showStars(stars);return offerChest();
  }
  const [stone,coins]=L.loot;
  S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
  galleryPrize(i,L,stone,coins,used);
- offerPhoto(mailStops.indexOf(S.done));inviteShot();showStars(stars);
+ offerPhoto(mailStops.indexOf(S.done));inviteShot();showStars(stars);offerChest();
 }
 function galleryPrize(i,L,stone,coins,used){
  if(L.eclipse)return eclipseWon();
