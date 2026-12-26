@@ -49,6 +49,7 @@ const chord=(notes=[392,494,587,784],s=.085)=>notes.forEach((f,i)=>{
 });
 function forgeNote(n){tone([330,440,554,660,784][n],.53,.1,0,'triangle');tone([990,1320,1662,1980,2352][n],.32,.045)}
 function thud(tier){
+ buzz(14+tier*7);
  tone(162+tier*20,.16+tier*.08,.17,0,'triangle',43);
  tone(499+tier*159,.07,.07,0,'triangle',90);
  tone(1220+tier*310,.1+.14*tier,.025,.02);

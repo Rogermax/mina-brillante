@@ -1146,6 +1146,186 @@ body[data-scene=plan] #sky{background:linear-gradient(180deg,#0c1a2ce0,#0b1724ee
  .planStrip .face4{width:36px}
  .planLine b{font-size:.88em}
 }
+.nightList{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;width:100%;max-width:560px;margin:8px auto 0}
+.nightList>p{text-align:center;color:var(--mist);text-wrap:balance}
+.nightList ol{flex:1;min-height:0;overflow:auto;margin:0;padding:0 2px;list-style:none;display:grid;gap:8px;align-content:start}
+.nightList li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:12px;border-radius:16px;background:#101b2be6;border:1px solid #6f879c80}
+.nightList li b,.nightList li span{display:block}
+.nightList li b{color:var(--cream);font-size:1.03em}
+.nightList li span{color:var(--mist);font-size:.9em;margin-top:3px}
+.nightList .secondary{grid-column:1/-1;min-height:44px;padding:6px}
+.nightSwitch{width:58px;height:44px;display:grid;place-items:center}
+.nightSwitch i{position:relative;width:54px;height:30px;border-radius:15px;background:#3a4353;border:1px solid #8b98a8;display:block}
+.nightSwitch i:after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#d9dfe6;transition:left .15s}
+.nightSwitch[aria-checked=true] i{background:#d99d3f;border-color:#ffe2a3}
+.nightSwitch[aria-checked=true] i:after{left:27px;background:#fff8e6}
+.nightOpen{color:#ffe2a3;font-size:21px}
+.starText small{font-size:.94em}
+.starRow{display:flex;justify-content:center;gap:6px}
+.starRow svg{width:clamp(34px,6dvh,48px);height:auto;fill:#232f44;stroke:#7e8ba0;stroke-width:2;stroke-linejoin:round}
+.starRow .won{fill:#ffcf58;stroke:#fff1b8;filter:drop-shadow(0 0 7px #ffb63b80)}
+.starRow .crown{fill:#7fe6ff;stroke:#effcff;margin-left:4px;filter:drop-shadow(0 0 7px #54d3ff90)}
+.starText .icon{width:1.5em;height:1.5em}
+@media(max-height:600px){
+ .starRow svg{width:28px}
+ .starText small{display:none}
+}
+@media(max-height:430px){
+ .starRow{gap:3px;margin-block:-4px}
+ .starRow svg{width:22px}
+ .starRow+.starText{font-size:.86em;line-height:1.1}
+ dialog[open]:has(.starRow){gap:5px;padding-block:9px}
+ dialog:has(.starRow) .repeatText{display:none}
+ dialog:has(.found) .starRow{margin-block:-9px}
+ dialog[open]:has(.starRow):has(.found){gap:4px;padding-block:5px}
+}
+@media(max-height:500px){
+ dialog:has(.found) .starText{display:none}
+ .starRow svg{width:21px}
+}
+.found{flex:none}
+.todayChip{position:absolute;top:8px;right:8px;z-index:3;display:flex;align-items:center;gap:7px;padding:6px 14px 6px 8px;border-radius:22px;
+ font-weight:700;color:#3a2413;background:linear-gradient(#ffefbd,#f4c065);border:1px solid #fff3ce;box-shadow:0 3px 10px #0008}
+.todayChip i{width:26px;height:26px;border-radius:50%;background:radial-gradient(#fff7d2 25%,#ff9d2e 62%,#e2701c);box-shadow:0 0 9px #ff9a2f}
+.todayChip.done{color:#fff2d6;background:#132338e8;border-color:#e6bf78}
+.todayStars{display:flex;gap:6px;font-size:2.7em;line-height:1;color:#3b475c}
+.todayStars i{font-style:normal}.todayStars .won{color:#ffcf58;text-shadow:0 0 12px #ffb63b90}
+.week{display:flex;justify-content:center;gap:clamp(5px,2vw,11px);font-size:.85em;font-weight:700;color:var(--mist)}
+.week span{display:grid;justify-items:center;gap:3px}
+.week i{width:25px;height:25px;border-radius:50%;border:2px solid #56647a}
+.week .now i{border-color:#ffe2a3}
+.week .done i{background:radial-gradient(#fff7d2 25%,#ff9d2e 62%,#e2701c);border-color:#ffd88a}
+.waButton{text-decoration:none;background:linear-gradient(#b8f7cc,#4fd07d 75%,#36b566);border-color:#d8ffe4;color:#0b2a17;box-shadow:inset 0 -3px #1d7a4066,0 4px 12px #08071866}
+@media(max-height:430px){
+ .todayChip{top:4px;right:4px;min-height:44px;padding-block:2px;font-size:.88em}
+ .todayStars{font-size:1.5em}
+ .week i{width:17px;height:17px}
+ dialog[open]:has(.week){gap:5px;padding-block:9px}
+}
+/* Con poco paisaje el botón queda al lado del plan, solo con el sol. */
+.vista{container-type:size}
+@container (max-height:132px){
+ .todayChip{top:auto;bottom:5px;right:5px;width:44px;padding:0;justify-content:center;font-size:0}
+ .todayChip~.planStrip{right:54px}
+}
+@media(max-height:430px){
+ dialog:has(.week) .week i{width:12px;height:12px}
+ .week{font-size:.7em}
+ dialog[open]:has(.week) .primary{min-height:44px;padding-block:7px}
+}
+@container (max-height:185px){
+ .large .todayChip{top:auto;bottom:5px;right:5px;width:44px;padding:0;justify-content:center;font-size:0}
+ .large .todayChip~.planStrip{right:54px}
+}
+#undo svg{width:23px;height:23px}
+.tableGrid{height:100%;display:grid;grid-template:repeat(4,minmax(0,1fr))/repeat(4,minmax(0,1fr));gap:3px;padding:1.5%;background:#090f21;border-radius:5%}
+.seat{min-height:0;border-radius:16%;background:linear-gradient(#222842,#172338);display:grid;place-items:center;box-shadow:inset 0 1px #98b3ff30;position:relative}
+/* Los cuatro cuadros se distinguen por el fondo y por una calle más ancha. */
+.seat:nth-child(4n+2){margin-right:5px}.seat:nth-child(4n+3){margin-left:5px}
+.seat:nth-child(n+5):nth-child(-n+8){margin-bottom:5px}.seat:nth-child(n+9):nth-child(-n+12){margin-top:5px}
+.seat .icon{width:82%;height:82%}
+.seat.given{background:linear-gradient(#574a3c,#35302f)}
+.seat.near{box-shadow:inset 0 0 0 2px #ffe2a366}
+.seat.chosen{box-shadow:inset 0 0 0 3px #fff3a7,0 0 14px #fff4949c;z-index:1}
+.seat.bad{background:linear-gradient(#8d2f35,#5a1f2b)}
+.gemPicks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:400px;margin:auto}
+.gemPicks button{min-height:clamp(46px,8dvh,68px);display:grid;place-items:center;border-radius:16px;background:linear-gradient(#28394e,#101928);border:1px solid #cfa76b}
+.gemPicks .icon{width:clamp(36px,6.4dvh,54px);height:clamp(36px,6.4dvh,54px)}
+@media(max-height:560px){.gemPicks button{min-height:44px}.gemPicks .icon{width:34px;height:34px}.gemTable #tableHint{padding-block:2px}}
+.echoIcon.mini4{display:grid;grid-template-columns:1fr 1fr;gap:1px;padding:4px}
+.echoIcon.mini4 .icon{position:static;width:100%;height:100%}
+/* Inés juega y tú miras. */
+.teacher{display:grid;place-items:center;margin:2px 0 8px}
+.teacher .face4{width:clamp(64px,15dvh,112px)}
+#board.watching{pointer-events:none}
+#myTurn{justify-self:center;width:auto;padding-inline:24px;border:1px solid #aebfe943;background:#0d1833a8}
+@media(max-height:420px){.teacher .face4{width:52px}}
+/* En pantallas bajas manda el tablero. La flecha de arriba hace lo mismo. */
+@media(max-height:620px){#myTurn{display:none}}
+.chests{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+.chests button{position:relative;display:grid;place-items:center;padding:clamp(20px,5dvh,44px) 0 4px;border-radius:14px;color:#fff}
+.chests .chest{width:100%;max-width:112px;height:auto;overflow:visible;transition:opacity .3s,scale .3s}
+.chest .lid{transform-origin:48px 38px;transition:transform .3s cubic-bezier(.3,1.5,.6,1)}
+.chest .inside,.chest .shineIn{opacity:0}
+.chests .open .lid{transform:translateY(-14px) scaleY(.52)}
+.chests .open .inside,.chests .open .shineIn{opacity:1}
+.inChest{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:2px;opacity:0;translate:0 26px;scale:.5;transition:all .32s .08s;text-shadow:0 2px 5px #000}
+.inChest b{font-size:1.3em;color:var(--gold)}
+.inChest .icon{width:1.7em;height:1.7em}
+.chests .open .inChest{opacity:1;translate:0 0;scale:1}
+
+.chests .mine .chest{scale:1.08}
+#chestText{min-height:2.5em;display:grid;place-items:center}
+.chestNext .chest{width:34px;height:auto;margin-block:-8px;overflow:visible}
+@media(max-height:430px){.chests .chest{max-width:72px}.chests button{padding-top:22px}#chestText{min-height:1.3em}}
+@media(prefers-reduced-motion:reduce){.chest *,.inChest,.chests .chest{transition:none!important}}
+.chestRay{position:absolute;inset:-30% -20%;z-index:-1;border-radius:50%;background:radial-gradient(circle,#ffe9a8b0,#ffc65a50 40%,#0000 68%);animation:chestRay 1.6s ease-out both}
+@keyframes chestRay{from{scale:.2;opacity:0}25%{scale:1.25;opacity:1}to{scale:1;opacity:.55}}
+.chests button{isolation:isolate}
+.chests button:disabled{opacity:1;filter:none}
+.chests .open:disabled:not(.mine){opacity:.55}
+#modalName:focus{outline:none}
+.inChest small{font-size:min(.78em,3.7vw);font-weight:700}
+@media(max-width:350px){.inChest{gap:0}.inChest b{font-size:1.1em}.inChest small{font-size:12px}}
+.air{position:absolute;inset:0;overflow:hidden;pointer-events:none;container-type:size}
+.air i{position:absolute;left:var(--x);display:block;border-radius:50%;scale:var(--s);will-change:transform}
+.flake{top:-3%;width:11px;height:11px;background:radial-gradient(#fff 36%,#dcecff00 72%);animation:snowfall var(--t) linear var(--d) infinite}
+@keyframes snowfall{from{transform:translate(0,0)}50%{transform:translate(var(--w),53cqh)}to{transform:translate(0,107cqh)}}
+.bug{top:var(--y);width:44px;height:44px;background:radial-gradient(#fffcd0 9%,#e7f26ba8 17%,#cfe84a38 38%,#0000 70%);animation:bugDrift calc(var(--t)*1.5) ease-in-out var(--d) infinite alternate,bugGlow calc(var(--t)*.36) ease-in-out var(--d) infinite alternate}
+@keyframes bugDrift{from{transform:translate(0,0)}30%{transform:translate(calc(var(--w)*1.6),-22px)}65%{transform:translate(calc(var(--w)*-.8),14px)}to{transform:translate(calc(var(--w)*2.3),-34px)}}
+@keyframes bugGlow{from,20%{opacity:.25}to{opacity:1}}
+.ember{bottom:4%;width:7px;height:7px;background:#ffc067;box-shadow:0 0 10px 3px #ff7a2ab0;animation:rise calc(var(--t)*.62) ease-out var(--d) infinite}
+@keyframes rise{from{transform:translate(0,0);opacity:0}12%{opacity:1}to{transform:translate(calc(var(--w)*2),-58cqh);opacity:0}}
+.mote{top:var(--y);width:8px;height:8px;background:radial-gradient(#fff3cc 30%,#ffe9a800);opacity:0;animation:floatMote calc(var(--t)*1.3) linear var(--d) infinite}
+@keyframes floatMote{from{transform:translate(0,0);opacity:0}30%{opacity:.75}70%{opacity:.6}to{transform:translate(calc(var(--w)*2.5),-60px);opacity:0}}
+.land:has(.air) .landscape{animation:breathe 26s ease-in-out infinite alternate}
+@keyframes breathe{from{scale:1}to{scale:1.055}}
+@media(prefers-reduced-motion:reduce){.air{display:none}.land .landscape{animation:none!important}}
+.spellMid{min-height:0;width:100%;max-width:560px;margin:auto;display:grid;gap:clamp(10px,3.4dvh,34px);align-content:center}
+.clue{font-size:1.22em;font-weight:700;text-align:center;text-wrap:balance;padding:clamp(8px,2dvh,18px) 12px;border-radius:16px;background:#0d1833b8;border:1px solid #cfa76b80;line-height:1.2}
+.slotsRow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,56px));gap:4px;justify-content:center}
+.slotsRow button{aspect-ratio:5/6;border-radius:10px;background:linear-gradient(#222842,#172338);box-shadow:inset 0 0 0 1px #98b3ff50;color:#fff;font-weight:700;font-size:clamp(18px,6.4vw,30px);padding:0}
+.slotsRow .chosen{box-shadow:inset 0 0 0 3px #fff3a7}
+.slotsRow .sure{background:linear-gradient(#2c7d60,#175040)}
+.letters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:350px;margin:auto}
+.letters button{width:clamp(46px,14.5vw,60px);height:clamp(46px,7.6dvh,60px);border-radius:14px;font-weight:700;font-size:26px;color:#3a200b;background:linear-gradient(#ffe9ae,#eeb45c);border:1px solid #fff1c4;box-shadow:0 3px 0 #8d5a22}
+.letters button:disabled{opacity:.16;filter:none;box-shadow:none}
+.echoIcon.abc{display:grid;place-items:center;font-weight:700;font-size:20px;color:#ffe2a3;letter-spacing:-.5px}
+@media(max-height:560px){.letters button{height:44px;width:46px}.clue{font-size:1.05em;padding:6px 10px}.slotsRow button{aspect-ratio:1}.spell #wordHint{padding-block:2px}}
+@media(max-height:430px){.slotsRow{grid-template-columns:repeat(var(--n),minmax(0,38px))}.slotsRow button{font-size:20px}.letters{max-width:none;gap:5px}}
+.spellMid{place-items:initial;grid-template-columns:minmax(0,1fr)}
+.slotsRow{width:100%}
+.slotsRow button{min-width:0;min-height:0;width:100%;overflow:hidden}
+@media(max-height:560px){.slotsRow button{aspect-ratio:auto;height:44px}}
+.mindButton{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 8px 0 0;font-weight:700;color:#ffe9c9;text-shadow:0 2px 5px #000}
+.mindButton svg{width:36px;height:36px;filter:drop-shadow(0 3px 4px #0008)}
+.mind{min-height:0;display:grid;align-content:center;justify-items:center;gap:clamp(8px,2.2dvh,20px);width:100%;max-width:520px;margin:auto;padding:4px 2px}
+.mindTop{display:flex;align-items:center;justify-content:center;gap:18px;width:100%}
+.mindTop p{text-align:center;line-height:1.15}.mindTop b{display:block;font-size:1.35em;color:var(--gold)}
+.mindWeek{display:flex;gap:7px;height:clamp(54px,10dvh,92px)}
+.mindWeek span{display:grid;grid-template-rows:1fr auto;justify-items:center;font-size:.78em;font-weight:700;color:var(--mist)}
+.mindWeek i{width:17px;height:100%;border-radius:6px;background:linear-gradient(#0000 calc(100% - var(--h)),#ffc65a 0),#22304a}
+.mindWeek .now{color:#ffe2a3}.mindWeek .now i{outline:2px solid #ffe2a3}
+.mindRows{display:grid;gap:clamp(6px,1.3dvh,12px);width:100%}
+.mindRow{display:flex;align-items:center;gap:10px;padding:clamp(5px,1.2dvh,12px) 10px;border-radius:18px;background:#101d33cc;border:1px solid #aebfe935}
+.mindRow.low{border-color:#e6bf78}
+.mindRow>.icon{width:clamp(34px,6dvh,50px);height:clamp(34px,6dvh,50px);flex:none}
+.mindRow>div{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:baseline}
+.mindRow span{font-size:.86em;color:var(--mist)}
+.mindDots{grid-column:1/-1;display:flex;gap:5px;margin-top:4px}
+.mindDots i{width:13px;height:13px;border-radius:50%;background:#26344d;border:1px solid #64748f}
+.mindDots .on{background:#ffcf58;border-color:#fff0b8;box-shadow:0 0 6px #ffb63b90}
+.mindRow button{width:auto;min-height:46px;padding:6px 14px;font-size:.95em;flex:none}
+@media(max-width:379px){.mindButton span{display:none}.mindButton{padding:0}}
+.large .mindButton span{display:none}
+@media(max-height:560px){.mind h1{display:none}.mindRow{padding-block:3px}.mindRow button{min-height:44px;padding-block:2px}.mindWeek{height:48px}}
+@media(min-aspect-ratio:6/5) and (min-width:500px){.mind{max-width:820px}.mindRows{grid-template-columns:1fr 1fr}}
+@media(min-aspect-ratio:6/5) and (max-width:700px){.mindRow>.icon{display:none}}
+.cheer{position:fixed;z-index:14;width:max-content;padding:.24em .7em .3em;border-radius:99px;border:2px solid #e9b65a;background:linear-gradient(#3b2140f2,#1a1330f5);box-shadow:0 6px 18px #000a,0 0 22px #ffab3d70;pointer-events:none;text-align:center;line-height:1.05;transform:translate(-50%,-50%);
+ font:700 clamp(22px,6.6vmin,34px)/1.05 Georgia,'Times New Roman',serif;color:#fff3c4;
+ text-shadow:0 2px 3px #000a}
+.cheer2{font-size:clamp(24px,7.2vmin,38px);color:#ffe48a}
+.cheer3{font-size:clamp(25px,7.6vmin,44px);color:#ffd257}
 </style>
 </head>
 <body>
@@ -2058,6 +2238,7 @@ const chord=(notes=[392,494,587,784],s=.085)=>notes.forEach((f,i)=>{
 });
 function forgeNote(n){tone([330,440,554,660,784][n],.53,.1,0,'triangle');tone([990,1320,1662,1980,2352][n],.32,.045)}
 function thud(tier){
+ buzz(14+tier*7);
  tone(162+tier*20,.16+tier*.08,.17,0,'triangle',43);
  tone(499+tier*159,.07,.07,0,'triangle',90);
  tone(1220+tier*310,.1+.14*tier,.025,.02);
@@ -2211,7 +2392,8 @@ async function explode(game,frames){
 // dentro el único paso siguiente. El tablero de debajo queda inactivo.
 // Los botones tardan un instante en activarse para que un toque rápido en
 // el tablero no cierre la ventana antes de leerla.
-function outcome({won,title,text='',art='',action,go,other='',alt}){
+function outcome({won,title,text='',art='',action,go,other='',alt,mind}){
+ if(won){const more=noteMind(mind);if(more)text+=(text?'<br>':'')+more}
  const mark=`<span class="verdictMark">${won?'✓':icon('i-again')}</span>`;
  sheet(title,`<div class="verdict ${won?'won':'lost'}">${art||mark}</div>
   ${text?'<p>'+text+'</p>':''}
@@ -2231,6 +2413,949 @@ function stillLeft(g){
  const n=leftToWin(g),L=g.L;
  const [w,m]=L.haul?['lingote']:L.parcel!=null?['gema']:L.crystal?['cristal','cristales']:['roca'];
  return (n===1?'Falta ':'Faltan ')+one(n,w,m)+'.';
+}
+
+// Mejoras en prueba. Cada una vive en su archivo y se consulta con
+// mejora(id), así que se puede apagar o borrar sin arrastrar a las demás.
+// La lista de interruptores solo aparece en el ensayo (?probar=noche o la
+// copia de ensayo). En el juego publicado todas las que queden van encendidas.
+const nightKey='mb-noche-v1';
+const nightTrial=!!window.ENSAYO_NOCHE||new URLSearchParams(location.search).get('probar')==='noche';
+const nightList=[];
+let nightOff=[];
+if(nightTrial)try{nightOff=JSON.parse(localStorage.getItem(nightKey))||[]}catch{}
+// start prepara S en un momento donde se ve la mejora (?probar=<id>). Si
+// devuelve una función, se abre esa pantalla en vez del valle.
+let nightAfter=null;
+function night(id,name,text,start){nightList.push({id,name,text,start})}
+const mejora=id=>!nightOff.includes(id);
+function switchNight(id){
+ nightOff=mejora(id)?[...nightOff,id]:nightOff.filter(k=>k!==id);
+ try{localStorage.setItem(nightKey,JSON.stringify(nightOff))}catch{}
+}
+const nightButton=()=>nightTrial?'<button type="button" class="round nightOpen" id="nightOpen" aria-label="Lista de mejoras">☾</button>':'';
+let nightScroll=0;
+function nightHome(){
+ if(busy)return;
+ game=null;resize.disconnect();
+ show('plan',`<section class="nightList">
+  <h1>Mejoras de la noche</h1>
+  <p>Apaga las que no te gusten. «Ver» te lleva a un momento donde se nota.</p>
+  <ol>${nightList.map((m,k)=>`<li><div><b>${k+1}. ${m.name}</b><span>${m.text}</span></div>
+   <button type="button" class="nightSwitch" role="switch" data-switch="${m.id}" aria-checked="${mejora(m.id)}" aria-label="${m.name}"><i></i></button>
+   ${m.start?`<button type="button" class="secondary" data-see="${m.id}" aria-label="Ver ${m.name}">Ver</button>`:''}</li>`).join('')}</ol>
+  ${mainButton('nightPlay','Jugar desde el principio')}</section>`);
+ const list=Q('.nightList ol');list.scrollTop=nightScroll;
+ for(const el of root.querySelectorAll('[data-switch]'))el.onclick=()=>{
+  switchNight(el.dataset.switch);el.setAttribute('aria-checked',String(mejora(el.dataset.switch)));tone(mejora(el.dataset.switch)?587:330,.14);
+ };
+ for(const el of root.querySelectorAll('[data-see]'))el.onclick=()=>{
+  nightScroll=list.scrollTop;chapterPreview=el.dataset.see;boot();
+ };
+ on('#nightPlay',()=>{chapterPreview='principio';boot()});
+}
+
+// Cada jugada que sobra sale del marcador como un cohete y revienta gemas.
+// Es solo dibujo: la galería ya está ganada y guardada. Un toque la salta.
+night('fiesta','Fin de fiesta','Al ganar, cada jugada que te sobra sale disparada como un cohete.',()=>previewParty());
+function previewParty(){
+ const g=ORE.create(chapters[3],1);
+ Object.assign(S,{done:3,stone:6,coins:8,tier:1});g.index=3;
+ S.active=MINA.snapshot(g);
+}
+async function party(g){
+ const from=Q('#turns');
+ if(!mejora('fiesta')||!from||g.moves<1||g.L.lab||g.L.daily)return;
+ const spare=g.moves,shots=Math.min(8,spare);
+ hint(spare===1?'¡Te ha sobrado una jugada!':'¡Te han sobrado '+spare+' jugadas!');
+ if(!motion()){await sleep(900);return}
+ let skip=false;
+ const stop=()=>{skip=true};
+ document.addEventListener('pointerdown',stop,{once:true});
+ const alive=()=>[...document.querySelectorAll('#board .gem,#board .loaded')].filter(el=>el.style.visibility!=='hidden'&&!el.dataset.gone);
+ const landings=[];
+ for(let k=0;k<shots&&!skip;k++){
+  const targets=alive(),target=targets[Math.floor(Math.random()*targets.length)];
+  if(!target)break;
+  target.dataset.gone=1;
+  from.textContent=Math.max(0,spare-Math.ceil((k+1)*spare/shots));
+  tone(420+k*70,.24,.075,0,'triangle',900+k*110);
+  landings.push(flyRocket(from,target.parentElement).then(()=>burstGem(target,k)));
+  await sleep(shots>5?120:170);
+ }
+ await Promise.all(landings);
+ document.removeEventListener('pointerdown',stop);
+ if(!skip)await sleep(320);
+}
+async function flyRocket(from,to){
+ const a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),size=b.width*.8;
+ const x=a.left+a.width/2-size/2,y=a.top+a.height/2-size/2,dx=b.left+b.width*.1-x,dy=b.top+b.height*.1-y;
+ const el=document.createElement('span');el.className='flight';el.innerHTML=icon('beamRocket');
+ Object.assign(el.style,{left:x+'px',top:y+'px',width:size+'px',height:size+'px',rotate:(Math.atan2(dy,dx)*180/Math.PI+90)+'deg'});
+ Object.assign(el.firstElementChild.style,{width:'100%',height:'100%'});
+ document.body.append(el);
+ await el.animate([{translate:'0px 0px',scale:.5},{translate:dx+'px '+dy+'px',scale:1}],{duration:330,easing:'cubic-bezier(.5,0,.9,.6)'}).finished.catch(()=>{});
+ el.remove();
+}
+function burstGem(gem,k){
+ const cell=gem.parentElement,color=shine[k%shine.length];
+ flare(cell,color,1.7);sparks(cell,[color,'#fff6db','#ffd479'],20,1.35);
+ tone(660+k*82,.3,.07);tone(150,.16,.07,0,'triangle',60);
+ gem.animate([{transform:'scale(1)',filter:'brightness(2)'},{transform:'scale(1.3)',filter:'brightness(2.4)',offset:.3},{transform:'scale(.1)',opacity:0}],{duration:230,fill:'forwards'});
+}
+
+// Estrellas por galería. La marca es de Inés: juega el mismo tablero con las
+// mismas herramientas siguiendo las pistas del juego. Igualarla da tres
+// estrellas y mejorarla, una corona. Al depender de las pistas y no de una
+// tabla, sigue siendo justa si cambian las jugadas o la regla de un tablero.
+night('estrellas','Estrellas y la marca de Inés','Cada galería da hasta tres estrellas. Si juegas mejor que Inés, una corona. Quince estrellas dan una luciérnaga.',()=>{
+ previewNorth();
+ Object.assign(S,{medals:{1:{n:3,u:3},2:{n:2,u:6},3:{n:3,u:4,best:true},4:{n:1,u:9}}});
+ return ()=>{home();gallery()};
+});
+const starStep=15;
+const medalOf=i=>S.medals?.[i]||null;
+const starTotal=()=>Object.values(S.medals||{}).reduce((n,m)=>n+m.n,0);
+const canStar=L=>mejora('estrellas')&&!!L&&!L.first&&!L.eclipse&&!L.expedition;
+// Pensar como Inés cuesta en los tableros de juntar fuerza. Se calcula un
+// golpe cada vez mientras se juega, para no parar el móvil al ganar.
+const parGames=new Map();
+function parGame(i){
+ const key=[i,S.tier,JSON.stringify(S.north?.tools||{})].join();
+ if(!parGames.has(key))parGames.set(key,ORE.create(chapters[i],S.tier,S.north?.tools));
+ return parGames.get(key);
+}
+const parStep=g=>{if(!g.over&&!ORE.tap(g,ORE.suggest(g)[0]))g.over=true};
+function parOf(i){
+ const g=parGame(i);
+ while(!g.over)parStep(g);
+ return g.win?g.used:chapters[i].moves;
+}
+function parSoon(i,ready,wanted){
+ if(!canStar(chapters[i]))return;
+ const g=parGame(i);
+ const step=()=>{
+  if(!wanted())return;
+  if(g.over)return ready();
+  if(!busy)parStep(g);
+  setTimeout(step,120);
+ };
+ setTimeout(step,g.over?0:120);
+}
+const starRow=(n,best=false)=>`<div class="starRow ${best?'crowned':''}" role="img" aria-label="${one(n,'estrella')} de 3${best?' y corona':''}">
+ ${[0,1,2].map(k=>`<svg viewBox="0 0 48 48" class="${k<n?'won':''}" aria-hidden="true"><path d="m24 3 6.4 13.4 14.7 2-10.7 10.2 2.7 14.6L24 36.1l-13.1 7.1 2.7-14.6L2.9 18.4l14.7-2Z"/></svg>`).join('')}
+ ${best?'<svg viewBox="0 0 48 48" class="crown" aria-hidden="true"><path d="M5 13l10 9 9-15 9 15 10-9-4 24H9Z"/><path d="M9 40h30v4H9Z"/></svg>':''}</div>`;
+// Apunta el resultado al ganar. Solo guarda si mejora lo que ya había.
+function earnStars(i,used){
+ if(!canStar(chapters[i]))return null;
+ const par=parOf(i),n=used<=par?3:used<=par+2?2:1,best=used<par,old=medalOf(i),before=starTotal();
+ const m=old||{n:0,u:used};
+ S.medals??={};
+ S.medals[i]={n:Math.max(m.n,n),u:Math.min(m.u,used),...(best||m.best?{best:true}:{})};
+ const total=starTotal(),gift=Math.floor(total/starStep)>Math.floor(before/starStep);
+ if(gift)keepBook().spent-=1;
+ return {par,n,best,used,gift,total};
+}
+// Las filas entran en la ventana de victoria que ya abre cada capítulo.
+function showStars(r){
+ if(!r||!dialog.open)return;
+ const text=r.best?'¡Has ganado a Inés! Ella necesita '+one(r.par,'golpe')+'.':
+  r.n===3?'¡Tan bien como Inés! '+one(r.used,'golpe')+'.':
+  'Tú, '+one(r.used,'golpe')+'. Inés lo hace en '+r.par+'.';
+ Q('#modalName').insertAdjacentHTML('afterend',starRow(r.n,r.best)+`<p class="starText">${text}${r.gift?`<br>${icon('glowBug')} ${r.total} estrellas: ganas una luciérnaga.`:''}</p>`);
+ if(!motion())return;
+ [...dialog.querySelectorAll('.starRow .won,.starRow .crown')].forEach((el,k)=>{
+  el.animate([{scale:0,rotate:'-70deg',opacity:0},{scale:1.35,rotate:'8deg',opacity:1,offset:.7},{scale:1,rotate:'0deg'}],{duration:340,delay:180+k*210,fill:'backwards',easing:'ease-out'});
+  tone(523*2**(k*4/12),.4,.08,.3+k*.21);
+ });
+}
+// En «Volver a jugar»: estrellas de la galería, marca y salto a la que falta.
+function starShelf(i){
+ if(!canStar(chapters[i]))return '';
+ const m=medalOf(i),left=starStep-starTotal()%starStep;
+ return `${starRow(m?.n||0,m?.best)}<p class="starText">${m?'Tu mejor marca: '+m.u+'. ':''}Inés: <span id="parText" data-i="${i}">…</span><small><br>${starTotal()} estrellas. ${left===1?'Falta 1':'Faltan '+left} para otra luciérnaga.</small></p>`;
+}
+function fillShelf(i){
+ parSoon(i,()=>{const el=Q('#parText');if(el)el.textContent=one(parOf(i),'golpe')+'.'},()=>dialog.open&&Q('#parText')?.dataset.i===String(i));
+}
+const starMissing=i=>{
+ for(let k=1;k<=S.done;k++){const j=(i+k)%S.done;if(j!==i&&canStar(chapters[j])&&(medalOf(j)?.n||0)<3)return j}
+ return -1;
+};
+
+// El reto de hoy. Un tablero distinto cada día, igual para toda la familia y
+// con las mismas herramientas para todos, da igual por dónde vaya cada uno.
+// No se puede perder: se cuentan los golpes. El mensaje para compartir solo
+// lleva el resultado y el enlace al juego.
+const gameLink='https://rogermax.github.io/mina-brillante/';
+night('hoy','El reto de hoy','Un tablero nuevo cada día, igual para toda la familia. Mandas tus golpes por WhatsApp y a ver quién lo hace en menos.',()=>{
+ previewPlanStage();
+});
+function previewPlanStage(){
+ S.done=workshop-1;
+ for(const c of chapters.slice(0,S.done)){S.stone+=c.loot[0];S.coins+=c.loot[1]}
+}
+const dayId=(d=new Date())=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+const dayDate=id=>new Date(Math.floor(id/10000),Math.floor(id/100)%100-1,id%100,12);
+const dayName=id=>dayDate(id).toLocaleDateString('es-ES',{day:'numeric',month:'long'});
+const canToday=()=>mejora('hoy')&&!lab&&S.done>=3;
+const todayRun=()=>S.today?.day===dayId()?S.today:null;
+// Tableros comprobados con fuente/tests/hoy.cjs: Inés los abre en 5 a 12
+// golpes. Cada lista tiene un largo primo con siete para que un día de la
+// semana los recorra todos antes de repetir.
+/*TABLA*/const todaySeeds={s:[2,3,5,7,10,12,13,14,18,19,20,22,28,30,31,38,41,43,48,49,51,54,56,57,60,63,65,70,74,75,79,80,87,88,89,90,91,95,96,99,102,103,105,109,112,113,114,115,116,117,118,119,122,124,126,128,131,132,133,136,138,140,141,142,144,148,149,150,151,155,156,159,160,161,162,163,165,166,168,170,171,172,174,175,177,179,180,182,183],d:[2,4,5,6,10,13,14,15,17,18,19,20,24],h:[1,2,3,4,5,7,8,9,10,13,14,16,17],g:[1,3,4,15,17,19,20,25,27,29,32,34,36]};/*FIN*/
+const dayKind=id=>({0:'d',2:'h',4:'g'})[dayDate(id).getDay()]||'s';
+function todayStage(id){
+ const kind=dayKind(id),list=todaySeeds[kind];
+ return {...todayBoard(kind,list[Math.round(Date.UTC(Math.floor(id/10000),Math.floor(id/100)%100-1,id%100)/864e5)%list.length]),daily:id};
+}
+function todayBoard(kind,salt){
+ let s=salt*7919+17>>>0;
+ const dice=()=>{s=(Math.imul(s^s>>>15,0x2c1b3c6d)+0x9e3779b9)>>>0;return (s^s>>>13)>>>0;};
+ const roll=n=>dice()%n;
+ for(let k=0;k<5;k++)dice();
+ const base={title:'El reto de hoy',seed:dice()&0x7fffffff,colors:4,moves:40,tip:''};
+ if(kind==='h'){
+  const map=topography.h[roll(topography.h.length)];
+  return {...base,map,haul:map.join('').split('o').length-1,tip:'Baja todo el hierro en pocos golpes.'};
+ }
+ if(kind==='g'){
+  const parcel=roll(4);
+  return {...base,map:topography.g[roll(topography.g.length)],parcel,gems:{[parcel]:16},tip:'Recoge '+pluralGem[parcel]+' en pocos golpes.'};
+ }
+ // Las rocas no se tocan entre sí y dejan libres el techo y el suelo.
+ const count=kind==='d'?5:4,spots=[];
+ for(let k=0;spots.length<count&&k<200;k++){
+  const i=6*(1+roll(4))+roll(6);
+  if(spots.every(j=>Math.abs(i%6-j%6)+Math.abs(Math.floor(i/6)-Math.floor(j/6))>1))spots.push(i);
+ }
+ const cells=Array(36).fill('.');spots.forEach(i=>cells[i]='1');
+ return {...base,map:cells.join('').match(/.{6}/g),sum:spots.map(()=>5+roll(4)).sort((a,b)=>a-b),tip:'Junta fuerza y rompe las rocas en pocos golpes.'};
+}
+let todayPar=null;
+function startToday(){
+ if(busy||!canToday())return;
+ const id=dayId(),stage=todayStage(id);
+ game=ORE.create(stage,0);game.index=-2;loadBoard();
+}
+const canResumeToday=g=>!!g?.L?.daily&&canToday()&&g.L.daily===dayId();
+// Inés piensa su partida mientras juegas, igual que en las galerías.
+function thinkToday(g){
+ if(!g.L.daily)return;
+ if(todayPar?.day!==g.L.daily){
+  todayPar={day:g.L.daily,g:ORE.create(todayStage(g.L.daily),0)};
+ }
+ const p=todayPar;
+ const step=()=>{if(game!==g||p.g.over)return;if(!busy)stepInes(p.g);setTimeout(step,120)};
+ setTimeout(step,200);
+}
+const stepInes=g=>{if(!g.over&&!ORE.tap(g,ORE.suggest(g)[0]))g.over=true};
+function todayTarget(){
+ while(!todayPar.g.over)stepInes(todayPar.g);
+ return todayPar.g.used;
+}
+const todayStars=(used,par)=>used<=par?3:used<=par+2?2:1;
+function todayText(r){
+ const n=todayStars(r.used,r.par);
+ return 'Mina Brillante · Reto del '+dayName(r.day)+'\n'+'⭐'.repeat(n)+(r.used<r.par?'👑':'')+' '+one(r.used,'golpe')+'\nInés necesita '+r.par+'. ¿Y tú?\n'+gameLink;
+}
+function todayWon(){
+ const used=game.used,L=game.L,old=S.today?.day===L.daily?S.today:null,first=!old;
+ thinkToday(game);
+ const par=todayTarget(),better=!first&&used<old.used;
+ S.today={day:L.daily,used:first?used:Math.min(used,old.used),par,days:[...new Set([...(S.today?.days||[]),L.daily])].slice(-14)};
+ // El primer intento de cada día deja una luciérnaga.
+ if(first)keepBook().spent-=1;
+ clearTurn();showToday(first?'¡Reto de hoy superado!':better?'¡Mejor marca!':'¡Superado otra vez!',used,first);
+}
+function weekSuns(){
+ const now=dayDate(dayId()),monday=new Date(now);monday.setDate(now.getDate()-(now.getDay()+6)%7);
+ const done=S.today?.days||[],n=done.filter(d=>d>=dayId(monday)).length;
+ return `<div class="week" role="img" aria-label="${one(n,'día')} de esta semana">${[...'LMXJVSD'].map((l,k)=>{
+  const d=new Date(monday);d.setDate(monday.getDate()+k);const id=dayId(d);
+  return `<span class="${done.includes(id)?'done':''} ${id===dayId()?'now':''}"><i></i>${l}</span>`}).join('')}</div>`;
+}
+function showToday(title='El reto de hoy',used=null,gift=false){
+ // Si pasa la medianoche jugando, el resultado es del día en que empezó.
+ const r=used?S.today:todayRun();
+ if(!r)return startToday();
+ const n=todayStars(r.used,r.par);
+ sheet(title,`<div class="todayStars" role="img" aria-label="${one(n,'estrella')} de 3">${[0,1,2].map(k=>`<i class="${k<n?'won':''}">★</i>`).join('')}</div>
+  <p>${used&&used>r.used?'Esta vez, '+one(used,'golpe')+'. ':''}Tu marca de hoy: <strong>${one(r.used,'golpe')}</strong>. Inés: ${r.par}.${gift?'<br>'+icon('glowBug')+' Ganas una luciérnaga.':''}</p>
+  ${weekSuns()}
+  <a class="primary waButton" id="sendToday" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(todayText(r))}">Enviar por WhatsApp</a>
+  <div class="pair">${mainButton('againToday','Mejorar mi marca','quiet')}${mainButton('continue','Volver','quiet')}</div>`,home);
+ on('#againToday',startToday);on('#continue',home);
+}
+function todayChip(){
+ if(!canToday())return '';
+ const r=todayRun();
+ return `<button type="button" class="todayChip ${r?'done':''}" id="today" aria-label="El reto de hoy${r?', '+one(r.used,'golpe'):''}"><i aria-hidden="true"></i>${r?'Hoy: '+one(r.used,'golpe'):'Reto de hoy'}</button>`;
+}
+
+// Una vez por intento se puede volver a la jugada anterior. El azar también
+// vuelve atrás, así que repetir el mismo toque da lo mismo: sirve para pensar
+// otra jugada, no para probar suerte.
+night('deshacer','Volver una jugada atrás','Un botón con flecha arriba. Una vez por galería deshaces tu última jugada y pruebas otra.',()=>{
+ S.done=3;S.stone=8;S.coins=8;
+ const g=ORE.create(chapters[3],0);g.index=3;S.active=MINA.snapshot(g);
+});
+let lastBoard=null;
+const mayUndo=g=>mejora('deshacer')&&!lab&&!!g&&!g.demo&&!g.L.daily&&!g.L.aimLesson&&!g.L.first&&!g.undone;
+const undoButton=()=>game&&!game.over&&mayUndo(game)?`<button type="button" class="round" id="undo" aria-label="Volver una jugada atrás" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4.5 10H14a5.5 5.5 0 0 1 0 11h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:'';
+function rememberBoard(g){
+ lastBoard=mayUndo(g)?{g,state:JSON.stringify(MINA.snapshot(g)),fuse:S.fuse}:null;
+}
+// Una luciérnaga ya gastada no se devuelve, así que esa jugada se queda.
+function readyUndo(g){
+ const b=Q('#undo');if(b)b.disabled=!(lastBoard?.g===g&&mayUndo(g)&&!g.over);
+}
+function undoMove(){
+ if(busy||sight||dialog.open||!game||game.over||lastBoard?.g!==game||!mayUndo(game))return;
+ const back=MINA.resume(JSON.parse(lastBoard.state));
+ if(!back)return;
+ back.index=game.index;back.undone=true;
+ if(lastBoard.fuse)S.fuse=lastBoard.fuse;
+ lastBoard=null;game=back;saveTurn();loadBoard();
+ hint('Vuelves a la jugada anterior. Prueba otra cosa.');
+ tone(620,.3,.07,0,'triangle',310);
+ if(motion())Q('.tray').animate([{rotate:'-1.6deg',opacity:.5},{rotate:'0deg',opacity:1}],{duration:260,easing:'ease-out'});
+}
+
+// La mesa de gemas: un sudoku de cuatro por cuatro con gemas. Es el cuarto
+// reto para ganar jugadas. Sin reloj, con pistas gratis y sin castigo: una
+// gema repetida se marca y se puede cambiar.
+night('mesa','La mesa de gemas','Un reto de lógica nuevo para ganar jugadas: un sudoku pequeño con gemas en tres dificultades.',()=>{
+ Object.assign(S,{done:5,stone:12,coins:16,practice:2,helpLevel:0,helpMode:'table'});
+ const g=ORE.create(chapters[5],0);g.index=5;
+ for(let k=0;k<4;k++)ORE.tap(g,ORE.suggest(g)[0]);
+ g.moves=0;g.over=true;S.active=MINA.snapshot(g);
+});
+const TABLE=(()=>{
+ const empties=[7,9,11];
+ const mates=Array.from({length:16},(_,i)=>{
+  const x=i%4,y=i>>2;
+  return Array.from({length:16},(_,j)=>j).filter(j=>j!==i&&(j%4===x||j>>2===y||(j%4>>1)===(x>>1)&&(j>>3)===(y>>1)));
+ });
+ const clash=(cells,i)=>cells[i]==null?[]:mates[i].filter(j=>cells[j]===cells[i]);
+ const shuffle=list=>{const a=list.slice();for(let i=a.length;i--;){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ function solve(cells,limit,order=[0,1,2,3]){
+  // Primero la casilla con menos opciones.
+  let at=-1,options=null;
+  for(let i=0;i<16;i++)if(cells[i]==null){
+   const o=order.filter(c=>mates[i].every(j=>cells[j]!==c));
+   if(!options||o.length<options.length){at=i;options=o}
+  }
+  if(at<0)return [cells.slice()];
+  const found=[];
+  for(const c of options){
+   cells[at]=c;found.push(...solve(cells,limit-found.length,order));cells[at]=null;
+   if(found.length>=limit)break;
+  }
+  return found;
+ }
+ // Solo se quita una gema si el dibujo sigue teniendo una única solución.
+ function create(level){
+  for(;;){
+   const solution=solve(Array(16).fill(null),1,shuffle([0,1,2,3]))[0];
+   const mixed=shuffle([0,1,2,3]),full=turn(solution).map(c=>mixed[c]),cells=full.slice();
+   let left=empties[level];
+   for(const i of shuffle([...cells.keys()])){
+    if(!left)break;
+    const c=cells[i];cells[i]=null;
+    if(solve(cells.slice(),2).length===1)left--;else cells[i]=c;
+   }
+   if(!left)return {full,given:cells.map(c=>c!=null),cells};
+  }
+ }
+ // Cambiar filas o columnas hermanas conserva las reglas y da más dibujos.
+ function turn(full){
+  const lines=()=>shuffle([0,1]).flatMap(b=>shuffle([0,1]).map(k=>b*2+k)),r=lines(),c=lines();
+  return full.map((_,i)=>full[r[i>>2]*4+c[i%4]]);
+ }
+ const won=t=>t.cells.every((c,i)=>c!=null&&!clash(t.cells,i).length);
+ return {create,clash,won,solve,mates};
+})();
+const knowsTable=()=>mejora('mesa')&&S.done>=5;
+let table=null;
+function startTable(task,back,reward,change,heading='Jugadas extra'){
+ const row=table={task,back,reward,change,at:task.cells.indexOf(null),won:false};
+ resize.disconnect();
+ show('forge',`${header(heading,'Volver a los retos')}
+ <div class="play lesson gemTable">
+  <section class="info"><h1>La mesa de gemas</h1></section>
+  <div class="grid-space"><div class="tray"><div class="tableGrid" role="group" aria-label="Mesa de cuatro por cuatro">
+   ${task.cells.map((_,i)=>`<button type="button" class="seat ${task.given[i]?'given':''}" data-seat="${i}"></button>`).join('')}
+  </div></div></div>
+  <section class="under"><div id="hint"></div>
+   <div class="gemPicks" role="group" aria-label="Gemas">${[0,1,2,3].map(c=>`<button type="button" data-put="${c}" aria-label="${ORE.gems[c]}">${icon('cielo-g'+c)}</button>`).join('')}</div>
+   ${mainButton('tableHint','Pista','quiet')}
+  </section>
+ </div>`);
+ on('#back',exitTable);on('#tableHint',tableHint);
+ for(const el of root.querySelectorAll('[data-seat]'))el.onclick=()=>{
+  if(row!==table||row.won)return;
+  const i=+el.dataset.seat;
+  if(task.given[i]){tone(262,.12);hint('Esa gema es fija. Toca un hueco.');return}
+  row.at=i;tone(440,.1,.05);paintTable();
+ };
+ for(const el of root.querySelectorAll('[data-put]'))el.onclick=()=>putGem(+el.dataset.put);
+ fit();resize.observe(Q('.grid-space'));paintTable();
+ hint('No repitas gema en fila, columna ni cuadro.');
+}
+function paintTable(){
+ const {task,at}=table;
+ root.querySelectorAll('[data-seat]').forEach((el,i)=>{
+  const c=task.cells[i],bad=TABLE.clash(task.cells,i).length>0;
+  el.classList.toggle('chosen',i===at);
+  el.classList.toggle('near',at>=0&&i!==at&&TABLE.mates[at].includes(i));
+  el.classList.toggle('bad',bad);
+  if(el.dataset.art!==String(c)){el.dataset.art=String(c);el.innerHTML=c==null?'':icon('cielo-g'+c)}
+  el.setAttribute('aria-label','Fila '+(1+(i>>2))+', columna '+(1+i%4)+': '+(c==null?'vacía':ORE.gems[c]+(bad?', repetida':'')));
+ });
+}
+function putGem(c,sure=false){
+ const row=table;
+ if(!row||row.won)return;
+ const {task,at}=row;
+ if(at<0||task.given[at])return hint('Toca primero un hueco.');
+ task.cells[at]=c;
+ const seat=Q('[data-seat="'+at+'"]'),bad=TABLE.clash(task.cells,at);
+ if(bad.length){
+  paintTable();tone(206,.26,.05,0,'triangle',152);
+  hint('Se repite '+(bad.some(j=>j>>2===at>>2)?'en su fila':bad.some(j=>j%4===at%4)?'en su columna':'en su cuadro')+'. Prueba otra gema.');
+  row.change();return;
+ }
+ forgeNote(c);sparks(seat,[shine[c],'#fff4af'],10,.6);
+ if(!TABLE.won(task)){
+  // El siguiente hueco es el que menos opciones tiene cerca del último.
+  const next=task.cells.findIndex((v,i)=>v==null&&TABLE.mates[at].includes(i));
+  const seatAt=next>=0?next:task.cells.indexOf(null);
+  if(seatAt>=0)row.at=seatAt;
+  paintTable();
+  const left=task.cells.filter(v=>v==null).length;
+  hint(sure?'Aquí solo cabía '+['el rubí','el zafiro','la esmeralda','el topacio'][c]+'.':left?(left===1?'¡Falta una!':'¡Bien! Faltan '+left+'.'):'Hay gemas repetidas. Toca una y cámbiala.');
+  row.change();return;
+ }
+ row.won=true;row.at=-1;paintTable();
+ const {message,action,next}=row.reward();
+ row.next=next;hint('¡Mesa completa!');
+ (async()=>{
+  await sleep(320);chord();sparks(Q('.tableGrid'),['#ffdb85','#fff9ec','#8ff3d0'],36,1.6);
+  await sleep(800);
+  if(table===row)outcome({won:true,title:'¡Mesa completa!',text:message,action,go:()=>{table=null;next()}});
+ })();
+}
+// La pista corrige antes un hueco equivocado. Si no hay, rellena uno que se
+// pueda deducir ya: donde solo cabe una gema.
+function tableHint(){
+ const row=table;if(!row||row.won)return;
+ const {cells,full,given}=row.task;
+ const wrong=cells.findIndex((c,i)=>c!=null&&!given[i]&&c!==full[i]);
+ let at=wrong;
+ if(at<0){
+  const free=i=>[0,1,2,3].filter(c=>TABLE.mates[i].every(j=>cells[j]!==c)).length;
+  const empty=cells.flatMap((c,i)=>c==null?[i]:[]).sort((a,b)=>free(a)-free(b)||(b===row.at)-(a===row.at));
+  at=empty[0];
+ }
+ row.at=at;putGem(full[at],wrong<0);
+ if(wrong>=0&&!row.won)hint('Esa no era. Ya está en su sitio.');
+}
+function exitTable(){
+ if(!table)return;
+ const {won,back,next}=table;table=null;(won?next:back)();
+}
+
+// Tras dos derrotas en la misma galería, Inés se ofrece a jugarla mientras
+// tú miras. Usa el mismo tablero, tu mismo pico y las mismas jugadas, y dice
+// antes de cada golpe por qué lo elige. Mirar no gasta ni da nada.
+night('ensena','Inés te enseña cómo se hace','Si pierdes dos veces en la misma galería, Inés juega el mismo tablero y te explica cada golpe.',()=>{
+ Object.assign(S,{done:4,stone:11,coins:14,tier:0});
+ return ()=>offerLesson(4);
+});
+const misses=new Map();
+const canTeach=i=>mejora('ensena')&&i>=0&&!!chapters[i]&&!chapters[i].first&&!chapters[i].eclipse;
+// Cuenta el intento perdido y dice si toca ofrecer la clase. Solo una vez
+// por galería: quien prefiere seguir solo no vuelve a ver la pregunta.
+function wantsLesson(i){
+ if(!canTeach(i))return false;
+ const n=(misses.get(i)||0)+1;misses.set(i,n);
+ return n===2;
+}
+function offerLesson(i){
+ const alone=()=>{close();mine(i)};
+ sheet('¿Te enseño?',`<div class="teacher"><span class="face4" aria-hidden="true"></span></div>
+  <p>Inés juega esta galería con tu mismo pico y te cuenta cada golpe.</p>
+  ${mainButton('watchInes','Ver cómo lo hace')}${mainButton('playAlone','Jugar yo','quiet')}`,alone);
+ on('#watchInes',()=>watchInes(i));on('#playAlone',alone);
+}
+async function watchInes(i){
+ close();
+ const g=game=ORE.create(chapters[i],S.tier,S.north?.tools);
+ g.index=i;g.demo=true;loadBoard();
+ const board=Q('#board');board.classList.add('watching');
+ Q('.under').insertAdjacentHTML('beforeend',mainButton('myTurn','Ahora juego yo','quiet'));
+ on('#myTurn',()=>{if(!busy)mine(i)});
+ hint('Mira cómo lo hago yo.');
+ const here=()=>game===g;
+ await sleep(1300);
+ while(here()&&!g.over){
+  const sel=ORE.suggest(g),c=g.cells[sel[0]];
+  if(!c)break;
+  hint(inesWhy(g,sel));
+  (g.L.sum&&c.k==='g'?MINA.group(g,sel[0]):sel).forEach(j=>tile(j)?.classList.add('cue'));
+  await sleep(2100);
+  if(!here())return;
+  g.turn=true;await hit(sel[0],false,true);
+ }
+}
+// Lo que consigue el golpe, mirando el tablero de después en una copia.
+function inesWhy(g,sel){
+ const c=g.cells[sel[0]],group=c.k==='g'?MINA.group(g,sel[0]):sel;
+ const copy=MINA.resume(JSON.parse(JSON.stringify(MINA.snapshot(g))));
+ ORE.tap(copy,sel[0]);
+ const broken=ORE.rocks(g).length-ORE.rocks(copy).length,moon=g.L.crystal,some=moon?['luna','lunas']:['roca','rocas'];
+ const breaks=broken>1?'rompo '+broken+' '+some[1]:'rompo una '+some[0],gain=ORE.remaining(g)-ORE.remaining(copy);
+ const had=new Set(g.cells.map(x=>x?.k==='p'&&x.id)),made=copy.cells.find(x=>x?.k==='p'&&!had.has(x.id))?.p;
+ if(g.L.sum&&c.k==='g'){
+  const n=MINA.weight(g,group);
+  if(!broken)return 'Aquí junto '+n+'. Aún no rompe, pero guardo fuerza.';
+  return (g.boost?n+' y '+g.boost+' del pico: ':'Con '+n+' ')+breaks+'.';
+ }
+ if(c.k==='p'){
+  const name=c.p==='bomb'?'la bomba':c.p==='star'?'la estrella':'el cohete';
+  return 'Uso '+name+(broken?' y '+breaks+'.':gain>0?' para abrir paso.':'.');
+ }
+ if(made)return 'Junto '+group.length+' iguales para crear '+(made==='bomb'?'una bomba':made==='star'?'una estrella':'un cohete')+'.';
+ if(broken)return 'Toco cerca y '+breaks+'.';
+ if(g.L.haul)return gain>0?'Quito las gemas de debajo y el lingote baja.':'Preparo el sitio para el siguiente golpe.';
+ if(g.L.parcel!=null)return gain>0?'Recojo '+one(gain,'gema')+' de las que pide.':'Preparo el sitio para el siguiente golpe.';
+ return gain>0?'Este grupo daña más la roca.':'Muevo las gemas para el siguiente golpe.';
+}
+function lessonOver(g){
+ const i=g.index;
+ outcome({won:true,title:'Ahora te toca a ti',art:'<div class="teacher"><span class="face4" aria-hidden="true"></span></div>',
+  text:g.win?'Inés lo ha hecho en '+one(g.used,'golpe')+'. El tablero es el mismo.':'Esta galería también le cuesta a Inés. El tablero es el mismo.',
+  action:'Jugar yo',go:()=>mine(i),other:'Verlo otra vez',alt:()=>watchInes(i)});
+}
+
+// Cada cuatro victorias, tres cofres cerrados. Se elige uno y los otros dos se
+// abren después: siempre hay los mismos premios, solo cambia dónde están.
+// Cuentan las galerías nuevas, los encargos del lago y repetir una galería
+// ganando alguna estrella más. Repetir por repetir no llena cofres.
+night('cofres','Cofres sorpresa','Cada cuatro victorias eliges uno de tres cofres: jugadas para la galería siguiente o, si te quedan pocas, una luciérnaga.',()=>{
+ Object.assign(S,{done:5,stone:13,coins:17,tier:0,chest:4});
+ return ()=>openChests(()=>mine(5));
+});
+const chestEvery=4;
+const chestReady=()=>mejora('cofres')&&(S.chest||0)>=chestEvery;
+// Se apunta al ganar, antes de guardar. better: ha ganado más estrellas.
+function countWin(fresh,better){
+ if(!mejora('cofres'))return;
+ if(fresh)delete S.lucky;
+ if(fresh||better)S.chest=(S.chest||0)+1;
+}
+// El cofre espera detrás del botón de la ventana de victoria. Si se sale por
+// otro lado, sigue lleno para la próxima.
+function offerChest(){
+ const btn=Q('#continue');
+ if(!chestReady()||!dialog.open||!btn)return;
+ const next=btn.onclick;
+ btn.innerHTML=chestArt(0)+' Elegir un cofre';btn.classList.add('chestNext');
+ btn.onclick=()=>openChests(next);
+}
+const chestTone=['#c8364e','#2f74d6','#23a06b'];
+const chestArt=k=>`<svg class="chest" viewBox="0 0 96 84" aria-hidden="true" style="--c:${chestTone[k]}">
+ <ellipse cx="48" cy="78" rx="42" ry="5" fill="#0007"/>
+ <path class="inside" d="M12 40 18 26H78L84 40Z" fill="#2a1408"/><ellipse class="shineIn" cx="48" cy="38" rx="32" ry="9" fill="#ffe28a"/>
+ <path d="M9 38H87V72Q87 77 82 77H14Q9 77 9 72Z" fill="var(--c)" stroke="#2b1609" stroke-width="3"/>
+ <path d="M10 60H86V72Q86 76 82 76H14Q10 76 10 72Z" fill="#0003"/>
+ <path d="M20 38h9v39h-9zM67 38h9v39h-9zM9 38h78v7H9z" fill="#f0bd58" stroke="#6b3f10" stroke-width="1.5"/>
+ <g class="lid"><path d="M9 38Q9 9 32 9H64Q87 9 87 38Z" fill="var(--c)" stroke="#2b1609" stroke-width="3"/>
+  <path d="M17 30Q19 15 33 14H52Q30 18 26 32Z" fill="#fff4"/>
+  <path d="M20 38Q20 14 31 9H40Q29 16 29 38ZM76 38Q76 14 65 9H56Q67 16 67 38ZM9 31H87V38H9Z" fill="#f0bd58" stroke="#6b3f10" stroke-width="1.5"/>
+  <rect x="39" y="28" width="18" height="20" rx="4" fill="#ffd97e" stroke="#6b3f10" stroke-width="2"/><path d="M48 34a3.4 3.4 0 0 1 1.7 6.3V44h-3.4v-3.7A3.4 3.4 0 0 1 48 34Z" fill="#4b2608"/></g></svg>`;
+const luckyMoves=[3,5];
+function chestPrizes(){
+ // Una sola luciérnaga de cada tres premios: las jugadas se ganan sobre todo
+ // con los retos de pensar. Con tres guardadas ya no hacen falta más.
+ const list=[lightsLeft()<3||S.done>=chapters.length?{bugs:1}:{moves:4},...luckyMoves.map(moves=>S.done<chapters.length?{moves}:{bugs:1})];
+ for(let i=2;i;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+ return list;
+}
+const prizeName=p=>p.moves?p.moves+' jugadas':one(p.bugs,'luciérnaga');
+const prizeArt=p=>p.moves?'<b>+'+p.moves+'</b><small>jugadas</small>':'<b>+'+p.bugs+'</b>'+icon('glowBug');
+function openChests(next){
+ const list=chestPrizes();let picked=false;
+ sheet('¡Un cofre para ti!',`<div class="chests" role="group" aria-label="Cofres">${list.map((p,k)=>`<button type="button" data-chest="${k}" aria-label="Cofre ${k+1}">${chestArt(k)}<span class="inChest">${prizeArt(p)}</span></button>`).join('')}</div>
+  <p id="chestText" aria-live="polite">Elige uno.</p>${mainButton('chestDone','Seguir')}`,()=>{close();next()});
+ const done=Q('#chestDone');done.style.visibility='hidden';
+ // Ningún cofre sale marcado de antemano.
+ const name=Q('#modalName');name.tabIndex=-1;name.focus({preventScroll:true});
+ on('#chestDone',()=>{close();next()});
+ for(const el of dialog.querySelectorAll('[data-chest]'))el.onclick=async()=>{
+  if(picked)return;picked=true;
+  const p=list[+el.dataset.chest];
+  // Primero se guarda, así cerrar el juego a mitad no pierde ni repite.
+  S.chest=Math.max(0,S.chest-chestEvery);
+  if(p.moves)S.lucky=p.moves;else keepBook().spent-=p.bugs;
+  writeSave();
+  const all=[...dialog.querySelectorAll('[data-chest]')];
+  all.forEach(b=>b.disabled=true);
+  if(motion()){
+   tone(170,.16,.07,0,'triangle',120);
+   await el.animate([{rotate:'0deg'},{rotate:'-5deg'},{rotate:'5deg'},{rotate:'-4deg'},{rotate:'0deg'}],{duration:380}).finished.catch(()=>{});
+  }
+  if(!el.isConnected)return;
+  el.classList.add('open','mine');chord();
+  // Las chispas del tablero quedan por debajo de la ventana, así que el brillo va dentro.
+  if(motion())el.insertAdjacentHTML('beforeend','<i class="chestRay" aria-hidden="true"></i>');
+  Q('#chestText').textContent=p.moves?'¡'+p.moves+' jugadas más en la galería '+(S.done+1)+'!':'¡'+prizeName(p)+'! '+(p.bugs>1?'Te salvan':'Te salva')+' cuando te quedes sin jugadas.';
+  await sleep(motion()?620:150);
+  if(!el.isConnected)return;
+  all.forEach(b=>b.classList.add('open'));
+  done.style.visibility='';done.focus({preventScroll:true});
+ };
+}
+// Las jugadas del cofre esperan hasta superar la galería pendiente.
+function useLucky(i){
+ if(!mejora('cofres')||!S.lucky||i!==S.done||chapters[i].first)return;
+ MINA.addMoves(game,S.lucky);
+}
+
+// El paisaje del valle respira: la imagen se acerca muy despacio y algo se
+// mueve delante según el lugar. Todo son transformaciones de CSS, sin bucle
+// propio, y se queda quieto si el móvil pide menos movimiento.
+night('vivo','Un valle vivo','El paisaje se mueve: luciérnagas en el valle, chispas en la fragua y nieve en Navidad. Cada luciérnaga que guardas vuela en él.',()=>{
+ Object.assign(S,{done:3,stone:8,coins:11});keepBook().spent=-6;
+ return ()=>home();
+});
+const indoors={smith:'embers',oreCart:'motes',vault:'motes'};
+const snowing=(d=new Date())=>d.getMonth()===11&&d.getDate()>=20||d.getMonth()===0&&d.getDate()<=6;
+function livingAir(kind){
+ if(!mejora('vivo')||!motion())return '';
+ const place=indoors[kind.split(' ')[0]]||(snowing()?'snow':'bugs');
+ // Los sitios salen de una secuencia fija, repartida sin amontonarse.
+ const spot=k=>(k*61.8+17)%100;
+ const bits=(name,n)=>Array.from({length:n},(_,k)=>{
+  const x=spot(k),far=(k*7)%5/4;
+  return `<i class="${name}" style="--x:${x.toFixed(1)}%;--y:${(14+spot(k+9)*.56).toFixed(1)}%;--s:${(1-far*.55).toFixed(2)};--t:${(7+far*6+k%3).toFixed(1)}s;--d:-${(k*1.73%13).toFixed(1)}s;--w:${k%2?'':'-'}${12+k*5%17}px"></i>`;
+ }).join('');
+ const mine=Math.min(10,Math.max(0,lightsLeft())),swarm=place==='embers'||place==='motes'?0:mine||2;
+ return `<div class="air ${place}" aria-hidden="true">${place==='snow'?bits('flake',38):place==='embers'?bits('ember',20):place==='motes'?bits('mote',18):''}${bits('bug',swarm)}</div>`;
+}
+
+// Música de fondo compuesta sobre la marcha: un acorde largo y unas notas de
+// arpa que nunca se repiten igual. No descarga nada. El botón de sonido pasa
+// por música y golpes, solo golpes, y silencio.
+night('musica','Música suave y vibración','Música tranquila que cambia según el lugar y un toque de vibración al romper rocas. El botón del altavoz la quita.',()=>{
+ Object.assign(S,{done:4,stone:11,coins:14});
+ return ()=>mine(4);
+});
+const musicOn=()=>mejora('musica')&&enabled&&S?.music!==false;
+// Cada lugar tiene cuatro acordes, en semitonos desde el la de 110 Hz.
+const moods={
+ valley:[[5,12,17,21,24],[2,9,14,17,24],[10,17,21,26,29],[0,12,19,22,26]],
+ mine:[[0,12,15,19,22],[8,15,20,24,27],[3,15,19,22,26],[10,17,22,26,29]],
+ moon:[[7,14,19,23,26],[9,16,21,25,30],[4,11,19,23,28],[2,14,18,21,26]]
+};
+const musicMood=()=>{
+ const k=document.body.dataset.scene||'';
+ return /moon|crater|portal|astronomer|vault|chart/.test(k)?'moon':/mine|haul|forge|oreCart/.test(k)?'mine':'valley';
+};
+const barTime=7.2;
+const musicLevel=.62;
+let band=null;
+function makeBand(ctx,out=ctx.destination){
+ const master=ctx.createGain(),soft=ctx.createBiquadFilter(),echo=ctx.createDelay(1),back=ctx.createGain();
+ master.gain.value=0;soft.type='lowpass';soft.frequency.value=2100;echo.delayTime.value=.45;back.gain.value=.36;
+ soft.connect(master);soft.connect(echo);echo.connect(back);back.connect(echo);echo.connect(master);master.connect(out);
+ return {ctx,master,soft,at:0,bar:0,note:2};
+}
+function musicVoice(b,n,at,length,vol,rise,wave='sine'){
+ const o=b.ctx.createOscillator(),v=b.ctx.createGain();
+ o.type=wave;o.frequency.value=110*2**(n/12);
+ v.gain.setValueAtTime(.0001,at);v.gain.linearRampToValueAtTime(vol,at+rise);
+ // El acorde se sostiene hasta el siguiente. El arpa se apaga sola.
+ if(rise>1)v.gain.linearRampToValueAtTime(vol*.7,at+barTime);
+ v.gain.exponentialRampToValueAtTime(.0001,at+length);
+ o.connect(v);v.connect(b.soft);o.start(at);o.stop(at+length+.05);
+}
+function playBar(b,mood){
+ const chordNow=moods[mood][b.bar%4],t=b.at;
+ chordNow.slice(0,4).forEach((n,k)=>musicVoice(b,n,t+k*.09,barTime+2.6,k?.017:.03,2.2,k?'sine':'triangle'));
+ // El arpa camina por las notas del acorde y a veces calla.
+ for(let k=0;k<8;k++){
+  if(Math.random()<(k%2?.55:.22))continue;
+  b.note=Math.max(0,Math.min(4,b.note+Math.floor(Math.random()*3)-1));
+  musicVoice(b,chordNow[b.note]+12,t+k*barTime/8+Math.random()*.03,1.9,.022+Math.random()*.012,.012,'triangle');
+ }
+ b.at+=barTime;b.bar++;
+}
+// Con el reto de memoria de golpes hace falta oír solo los golpes.
+const hush=()=>!!lesson||document.hidden;
+function musicTick(){
+ if(!ac)return;
+ const play=musicOn()&&!hush();
+ if(!band){if(!play||ac.state!=='running')return;band=makeBand(ac)}
+ const now=ac.currentTime;
+ if(play!==band.play){
+  band.play=play;band.master.gain.cancelScheduledValues(now);
+  band.master.gain.setTargetAtTime(play?musicLevel:0,now,play?1.2:.12);
+ }
+ if(play&&band.at<now+.8){band.at=Math.max(band.at,now+.08);playBar(band,musicMood())}
+}
+setInterval(musicTick,350);
+document.addEventListener('visibilitychange',musicTick);
+// Devuelve true si el toque solo ha quitado la música.
+function musicStep(){
+ if(!mejora('musica'))return false;
+ if(!enabled){S.music=true;return false}
+ if(S.music===false)return false;
+ S.music=false;return true;
+}
+const soundState=()=>!enabled?'Sonido: silencio':mejora('musica')?musicOn()?'Sonido: música y golpes':'Sonido: solo golpes':'Sonido';
+const noteIcon='<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M9 18V6l11-2.4V15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><ellipse cx="6.4" cy="18" rx="3.1" ry="2.5" fill="currentColor"/><ellipse cx="17.4" cy="15.4" rx="3.1" ry="2.5" fill="currentColor"/></svg>';
+function buzz(pattern){
+ if(mejora('musica')&&enabled&&navigator.vibrate)try{navigator.vibrate(pattern)}catch{}
+}
+
+// La palabra del minero: una pista y unas letras revueltas. Es el quinto reto
+// para ganar jugadas. Sin reloj. Al fallar se quedan las letras bien puestas.
+night('palabra','La palabra del minero','Un reto de palabras para ganar jugadas: lee la pista y ordena las letras. Tres dificultades y más de cien palabras.',()=>{
+ Object.assign(S,{done:5,stone:12,coins:16,practice:2,helpLevel:0,helpMode:'word'});
+ const g=ORE.create(chapters[5],0);g.index=5;
+ for(let k=0;k<4;k++)ORE.tap(g,ORE.suggest(g)[0]);
+ g.moves=0;g.over=true;S.active=MINA.snapshot(g);
+});
+// Cinco letras, seis o siete, y ocho o nueve. Las fichas van sin tilde y la
+// palabra completa la recupera cuando la lleva.
+const wordList=[
+ `LLAVE|Abre la puerta;RELOJ|Da la hora;QUESO|Se hace con leche;PLAYA|Tiene arena y olas;LIBRO|Se lee por páginas;NIEVE|Cubre la montaña en invierno;
+ FUEGO|Quema y da calor;PLATA|Metal de color gris brillante;CARTA|La trae el cartero;BARCO|Navega por el mar;ABEJA|Hace la miel;TIGRE|Felino grande con rayas;
+ HUEVO|Lo pone la gallina;SILLA|Sirve para sentarse;CAMPO|Allí crece el trigo;NOCHE|Cuando salen las estrellas;VERDE|Color de la hierba;PIANO|Tiene teclas blancas y negras;
+ DULCE|Como el azúcar;JUEGO|Diversión con reglas;LECHE|La da la vaca;PERLA|Joya que nace en una ostra;PLUMA|La pierde el pájaro;TARTA|Lleva velas en el cumpleaños;
+ VIAJE|Se hace con maleta;ZORRO|Animal astuto de cola larga;MUSEO|Guarda cuadros famosos;NARIZ|Sirve para oler;HIELO|Agua muy fría y dura;FLACO|Lo contrario de gordo;
+ ABRIL|Mes de las aguas mil;BOTON|Cierra la camisa|botón;LIMON|Fruta amarilla y ácida|limón;CABRA|Trepa por el monte y da leche;BRUJA|Vuela en escoba;TECHO|Está encima de tu cabeza en casa;MANTA|Abriga en la cama;RUEDA|Redonda, la lleva el carro;ARAÑA|Teje su tela;PASTA|Espaguetis y macarrones`,
+ `MINERO|Trabaja bajo tierra;TESORO|Lo esconden los piratas;PUENTE|Cruza el río;ESPEJO|Te ves en él;CABALLO|Se monta con silla;VENTANA|Por ella entra la luz;
+ NARANJA|Fruta que da nombre a un color;PALOMA|Ave que llevaba mensajes;ESCOBA|Sirve para barrer;PLANETA|La Tierra es uno;ZAPATO|Protege el pie;
+ ABUELO|El padre de tu padre;JARDIN|Está lleno de flores|jardín;VERANO|Estación del calor;CAMELLO|Tiene dos jorobas;CUCHARA|Con ella se come la sopa;
+ TOMATE|Rojo, va en el gazpacho;MEDICO|Cura a los enfermos|médico;MUSICA|Se oye y se baila|música;TORTUGA|Lleva la casa a cuestas;PELOTA|Bota y rueda;CEREZA|Fruta roja que va en parejas;
+ BOSQUE|Lugar con muchos árboles;CORONA|La lleva el rey;HORMIGA|Pequeña y trabajadora;LAMPARA|Da luz en la mesa|lámpara;GALLINA|Pone huevos;MALETA|Se llena antes de viajar;COCINA|Allí se guisa;
+ PATATA|Va en la tortilla española;SEMILLA|De ella nace la planta;CAMPANA|Suena en la torre;ESPADA|Arma del caballero;ANILLO|Joya para el dedo;VOLCAN|Montaña que echa lava|volcán;
+ DOMINGO|Día de descanso;CUADRO|Cuelga en la pared del museo;SANDIA|Fruta verde por fuera y roja por dentro|sandía;TAMBOR|Se toca con palillos;ESTUFA|Calienta la casa;VECINO|Vive al lado`,
+ `DIAMANTE|La piedra más dura;ESMERALDA|Gema verde;CASTILLO|Tiene torres y foso;GUITARRA|Tiene seis cuerdas;PARAGUAS|Se abre cuando llueve;INVIERNO|Estación del frío;
+ MARTILLO|Clava clavos;ELEFANTE|Tiene trompa y buena memoria;MARIPOSA|Antes fue oruga;ESCALERA|Se sube peldaño a peldaño;PANADERO|Madruga para hacer el pan;CHOCOLATE|Sale del cacao;
+ BICICLETA|Tiene dos ruedas y pedales;CARRETERA|Por ella van los coches;PRIMAVERA|Estación de las flores;COCODRILO|Reptil con muchos dientes;TELEFONO|Suena y se contesta|teléfono;PESCADOR|Espera con la caña;
+ MONTAÑAS|Los Pirineos lo son;CAMPESINO|Trabaja la tierra;AMARILLO|Color del limón;SOMBRERO|Se pone en la cabeza;ESTRELLA|Brilla de noche en el cielo;ZANAHORIA|La hortaliza del conejo;
+ SERPIENTE|Se arrastra y muda la piel;HERRADURA|La lleva el caballo en el casco;FAROLERO|Encendía las luces de la calle;
+ LINTERNA|Da luz y va a pilas;TORTILLA|Se hace con huevos;CAMARERO|Sirve las mesas;COLUMPIO|Va y viene en el parque;AVENTURA|Viaje lleno de sorpresas;
+ LAVADORA|Deja la ropa limpia;MERIENDA|Comida de media tarde;PELUQUERO|Corta el pelo;TORMENTA|Trae rayos y truenos;ORQUESTA|Muchos músicos y un director;CARAMELO|Dulce que se chupa`
+].map(text=>text.split(';').map(w=>w.trim().split('|')).map(([word,clue,real])=>({word,clue,real:real||word.toLowerCase()})));
+const knowsWord=()=>mejora('palabra')&&(S.done>=7||S.helpMode==='word');
+function newWord(level){
+ const seen=S.words||[],free=wordList[level].filter(w=>!seen.includes(w.word)),pool=free.length?free:wordList[level];
+ const {word}=pool[Math.floor(Math.random()*pool.length)],n=word.length;
+ let order=[...word].map((_,i)=>i);
+ do for(let i=n;i--;){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ while(order.map(i=>word[i]).join('')===word);
+ // tiles: letras revueltas. put: qué ficha hay en cada hueco. fixed: aciertos.
+ return {level,word,tiles:order.map(i=>word[i]),put:Array(n).fill(null),fixed:Array(n).fill(false)};
+}
+let spelling=null;
+function startWord(task,back,reward,change,heading='Jugadas extra'){
+ const row=spelling={task,back,reward,change,won:false},{clue}=wordList[task.level].find(w=>w.word===task.word);
+ resize.disconnect();
+ show('forge',`${header(heading,'Volver a los retos')}
+ <div class="play lesson spell">
+  <section class="info"><h1>La palabra del minero</h1></section>
+  <div class="grid-space spellMid"><p class="clue">${clue}</p>
+   <div class="slotsRow" style="--n:${task.word.length}" role="group" aria-label="Tu palabra">${task.put.map((_,i)=>`<button type="button" data-slot="${i}"></button>`).join('')}</div>
+   <div class="letters" role="group" aria-label="Letras">${task.tiles.map((c,k)=>`<button type="button" data-letter="${k}">${c}</button>`).join('')}</div></div>
+  <section class="under"><div id="hint"></div>${mainButton('wordHint','Pista','quiet')}</section>
+ </div>`);
+ on('#back',exitWord);on('#wordHint',wordHint);
+ for(const el of root.querySelectorAll('[data-letter]'))el.onclick=()=>putLetter(+el.dataset.letter);
+ for(const el of root.querySelectorAll('[data-slot]'))el.onclick=()=>{
+  const i=+el.dataset.slot;
+  if(row!==spelling||row.won||task.put[i]==null||task.fixed[i])return;
+  task.put[i]=null;tone(330,.1,.05);paintWord();row.change();
+ };
+ paintWord();hint('Toca las letras en orden.');
+}
+function paintWord(){
+ const {task}=spelling,next=task.put.indexOf(null);
+ root.querySelectorAll('[data-slot]').forEach((el,i)=>{
+  const c=task.put[i]==null?'':task.tiles[task.put[i]];
+  el.textContent=c;el.classList.toggle('sure',task.fixed[i]);el.classList.toggle('chosen',i===next);
+  el.setAttribute('aria-label','Letra '+(i+1)+': '+(c||'vacía'));
+ });
+ root.querySelectorAll('[data-letter]').forEach((el,k)=>{el.disabled=task.put.includes(k)});
+}
+function putLetter(k){
+ const row=spelling;if(!row||row.won)return;
+ const {task}=row,at=task.put.indexOf(null);
+ if(at<0||task.put.includes(k))return;
+ task.put[at]=k;tone(392*2**(at/12*2),.16,.06,0,'triangle');paintWord();
+ if(!task.put.includes(null))return checkWord();
+ hint('Toca una letra puesta para quitarla.');row.change();
+}
+function checkWord(){
+ const row=spelling,{task}=row,right=task.put.map((k,i)=>task.tiles[k]===task.word[i]);
+ if(!right.every(Boolean)){
+  // Lo que ya está en su sitio se queda y ayuda al siguiente intento.
+  task.fixed=right;task.put=task.put.map((k,i)=>right[i]?k:null);
+  const n=right.filter(Boolean).length;
+  tone(206,.26,.05,0,'triangle',152);paintWord();
+  hint(n?'Casi. '+(n===1?'La letra verde está':'Las '+n+' letras verdes están')+' en su sitio.':'Esa no es. Prueba otro orden.');
+  row.change();return;
+ }
+ row.won=true;task.fixed=right;paintWord();
+ S.words=[...(S.words||[]),task.word].slice(-60);
+ const {message,action,next}=row.reward();
+ row.next=next;hint('¡Eso es!');
+ const {real}=wordList[task.level].find(w=>w.word===task.word);
+ (async()=>{
+  await sleep(250);chord();
+  if(motion())root.querySelectorAll('[data-slot]').forEach((el,i)=>el.animate([{translate:'0 0'},{translate:'0 -14px'},{translate:'0 0'}],{duration:340,delay:i*55,easing:'ease-out'}));
+  sparks(Q('.slotsRow'),['#ffdb85','#fff9ec','#8ff3d0'],30,1.6);
+  await sleep(950);
+  if(spelling===row)outcome({won:true,title:'¡'+real[0].toUpperCase()+real.slice(1)+'!',text:message,action,go:()=>{spelling=null;next()}});
+ })();
+}
+// La pista coloca la primera letra que falta o que está mal.
+function wordHint(){
+ const row=spelling;if(!row||row.won)return;
+ const {task}=row,at=[...task.word].findIndex((c,i)=>!task.fixed[i]);
+ if(at<0)return;
+ let k=task.put[at];
+ if(k==null||task.tiles[k]!==task.word[at]){
+  k=task.tiles.findIndex((c,j)=>c===task.word[at]&&!task.put.some((v,i)=>v===j&&task.fixed[i]));
+  const old=task.put.indexOf(k);if(old>=0)task.put[old]=null;
+  task.put[at]=k;
+ }
+ task.fixed[at]=true;tone(587,.2,.06);paintWord();
+ if(!task.put.includes(null))return checkWord();
+ hint('Esa letra va ahí.');row.change();
+}
+function exitWord(){
+ if(!spelling)return;
+ const {won,back,next}=spelling;spelling=null;(won?next:back)();
+}
+
+// Mi mente: cuaderno de los retos de pensar. Cuenta los de toda la aventura en
+// cuatro capacidades, y deja entrenar la que se quiera sin gastar nada. Cada
+// cinco retos sube un nivel y, si quedan menos de tres, da una luciérnaga. No mide a la persona: solo
+// dice cuánto ha practicado.
+night('mente','Mi mente','Un cuaderno con tus retos de memoria, lógica, palabras y atención. Entrenas el que quieras y al subir de nivel, si te quedan pocas luciérnagas, ganas una.',()=>{
+ previewNorth();
+ S.mind={count:{memoria:13,logica:21,palabras:4,atencion:8},days:{}};
+ [1,2,4].forEach((n,k)=>{const d=new Date();d.setDate(d.getDate()-k);S.mind.days[dayId(d)]=n});
+ return mindHome;
+});
+const mindSkills={
+ memoria:{name:'Memoria',art:()=>icon('cielo-g0')},
+ logica:{name:'Lógica',art:()=>icon('cielo-g1')},
+ palabras:{name:'Palabras',art:()=>icon('cielo-g2')},
+ atencion:{name:'Atención',art:()=>icon('cielo-g3')}
+};
+const mindStep=5;
+const knowsMind=()=>mejora('mente')&&S.done>=2;
+const mindCount=k=>S.mind?.count?.[k]||0;
+const mindLevel=k=>1+Math.floor(mindCount(k)/mindStep);
+// Qué capacidad usa el reto que está abierto ahora mismo.
+function mindNow(){
+ return lesson||ordering||pairs?'memoria':table||optics||shooting||forest||course?'logica':spelling?'palabras':hiding||mosaic||chartGame?'atencion':null;
+}
+// Se llama desde la ventana de victoria de cualquier reto. Devuelve la frase
+// que se añade cuando sube de nivel.
+function noteMind(kind=mindNow()){
+ if(!mejora('mente')||!kind)return '';
+ const m=S.mind??={count:{},days:{}},today=dayId();
+ m.count[kind]=(m.count[kind]||0)+1;m.days[today]=(m.days[today]||0)+1;
+ for(const d of Object.keys(m.days).sort().slice(0,-14))delete m.days[d];
+ const up=m.count[kind]%mindStep===0;
+ const gift=up&&lightsLeft()<3;
+ if(gift)keepBook().spent-=1;
+ writeSave();
+ return up?icon('glowBug')+' '+mindSkills[kind].name+' sube al nivel '+mindLevel(kind)+(gift?': ganas una luciérnaga.':'.'):'';
+}
+const mindButton=()=>knowsMind()?`<button type="button" class="mindButton" id="mind" aria-label="Mi mente"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7c-3-4-10-3-11 2-5 0-8 6-5 10-5 3-4 10 1 12-1 6 5 10 10 8 2 3 5 2 5-1Z" fill="#f2a5c0" stroke="#5b2440" stroke-width="2.4"/><path d="M24 7c3-4 10-3 11 2 5 0 8 6 5 10 5 3 4 10-1 12 1 6-5 10-10 8-2 3-5 2-5-1Z" fill="#ffc4d6" stroke="#5b2440" stroke-width="2.4"/><path d="M15 15c3 0 5 2 5 5m-9 5c3-1 6 1 6 4m16-14c-3 0-5 2-5 5m9 5c-3-1-6 1-6 4" fill="none" stroke="#5b2440" stroke-width="2.2" stroke-linecap="round"/></svg><span>Mente</span></button>`:'';
+function mindWeek(){
+ const now=new Date(),first=new Date(now);first.setDate(now.getDate()-(now.getDay()+6)%7);
+ const list=[...'LMXJVSD'].map((l,k)=>{const d=new Date(first);d.setDate(first.getDate()+k);return {l,n:S.mind?.days?.[dayId(d)]||0,now:dayId(d)===dayId(now)}});
+ const top=Math.max(4,...list.map(d=>d.n)),total=list.reduce((n,d)=>n+d.n,0);
+ return {total,html:`<div class="mindWeek" role="img" aria-label="${one(total,'reto')} esta semana">${list.map(d=>`<span class="${d.now?'now':''}"><i style="--h:${Math.round(100*d.n/top)}%"></i>${d.l}</span>`).join('')}</div>`};
+}
+function mindHome(){
+ if(busy||game)return;
+ const keys=Object.keys(mindSkills),week=mindWeek(),low=keys.reduce((a,b)=>mindCount(b)<mindCount(a)?b:a);
+ resize.disconnect();
+ show('album',`${header('Mi mente','Volver al valle')}
+ <section class="mind"><h1>Mi mente</h1>
+  <div class="mindTop">${week.html}<p><b>${one(week.total,'reto')}</b> esta semana</p></div>
+  <div class="mindRows">${keys.map(k=>{const n=mindCount(k)%mindStep;return `<div class="mindRow ${k===low?'low':''}">${mindSkills[k].art()}
+   <div><b>${mindSkills[k].name}</b><span>Nivel ${mindLevel(k)}</span><div class="mindDots" role="img" aria-label="${n} de ${mindStep} para el nivel siguiente">${Array.from({length:mindStep},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div></div>
+   <button type="button" class="${k===low?'primary':'secondary'}" data-train="${k}" aria-label="Entrenar ${mindSkills[k].name.toLowerCase()}">Entrenar</button></div>`}).join('')}</div>
+ </section>`);
+ on('#back',home);
+ for(const el of root.querySelectorAll('[data-train]'))el.onclick=()=>train(el.dataset.train);
+ live('Mi mente. '+one(week.total,'reto')+' esta semana.');
+}
+// La dificultad sube con lo practicado. Los tableros son nuevos cada vez.
+function train(kind){
+ const d=Math.min(2,Math.floor(mindCount(kind)/10)),name='Mi mente',exit='Volver a Mi mente';
+ const reward=()=>{
+  const n=mindStep-1-mindCount(kind)%mindStep;
+  return {message:n?(n===1?'Falta 1 reto':'Faltan '+n+' retos')+' para el nivel siguiente.':'¡Muy bien!',action:'Seguir',next:mindHome};
+ };
+ const none=()=>{};
+ if(kind==='palabras')return startWord(newWord(d),mindHome,reward,none,name);
+ if(kind==='logica')return startTable(TABLE.create(d),mindHome,reward,none,name);
+ if(kind==='memoria')return mindCount(kind)%2&&knowsTomas()?startOrder(ORDER.random(stepsForHelp[d].tools),mindHome,reward,exit):rhythm(phrase(stepsForHelp[d].notes),mindHome,reward,name);
+ mountPhoto(newPostcard(helpPicture(),d),{heading:name,backLabel:exit,back:mindHome,change:won=>won?reward():undefined});
+}
+
+// Golpes con emoción: una jugada grande se celebra encima del tablero, y las
+// que rompen algo seguidas suben de nota como una escala. Es solo dibujo y
+// sonido: no cambia reglas, puntos ni tiempos.
+night('golpes','Golpes con más emoción','Las jugadas grandes se celebran con letras, luz y temblor. Si rompes roca varias veces seguidas, la racha suena cada vez más alta.',()=>previewParty());
+const runNotes=[523,587,659,784,880,1047,1175,1319];
+// Qué merece celebrarse: fuerza de 0 (nada) a 3 y la palabra que se enseña.
+function applause(prev,now,frames,loss,run){
+ const rocks=list=>list.filter(c=>c?.k==='r').length,broken=rocks(prev)-rocks(now);
+ const fused=Math.max(0,...frames.map(f=>f.fx?.fused||0));
+ const gems=frames.reduce((n,f)=>n+(f.kind==='clear'&&f.fx?.type!=='gold'?f.cl.filter(e=>!e.dmg).length:0),0);
+ if(broken>2)return [3,'¡'+broken+' rocas a la vez!'];
+ if(broken===2)return [2,'¡Dos de un golpe!'];
+ // La racha se oye siempre, pero solo se escribe de vez en cuando.
+ if(loss>0&&(run===3||run>3&&run%4===2))return [run>3?3:1,'¡Racha de '+run+'!'];
+ if(fused>14)return [3,'¡'+fused+'! ¡Enorme!'];
+ if(fused>9)return [2,'¡'+fused+'! ¡Qué fuerza!'];
+ if(gems>8)return [2,'¡Golpazo!'];
+ if(gems>6)return [1,'¡Buen golpe!'];
+ return [0,''];
+}
+function applaud(g,prev,frames,loss){
+ if(!mejora('golpes')||g.demo||lab)return;
+ g.run=loss>0?(g.run||0)+1:0;
+ if(g.run>1){const f=runNotes[Math.min(g.run-2,7)];tone(f,.34,.07,.05,'triangle');tone(f*2,.2,.02,.07)}
+ const [k,text]=applause(prev,g.cells,frames,loss,g.run);
+ const tray=Q('.tray');
+ if(!k||!tray)return;
+ const b=tray.getBoundingClientRect(),el=document.createElement('b');
+ el.className='cheer cheer'+k;el.setAttribute('aria-hidden','true');el.textContent=text;
+ Object.assign(el.style,{left:b.left+b.width/2+'px',top:b.top+'px',maxWidth:b.width+'px'});
+ document.querySelectorAll('.cheer').forEach(old=>old.remove());
+ document.body.append(el);
+ const end=()=>el.remove();
+ if(!motion()){setTimeout(end,900);return}
+ el.animate([{transform:'translate(-50%,-30%) scale(.4)',opacity:0},{transform:'translate(-50%,-50%) scale(1.14)',opacity:1,offset:.16},
+  {transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.28},{transform:'translate(-50%,-62%) scale(1)',opacity:1,offset:.76},
+  {transform:'translate(-50%,-110%) scale(.94)',opacity:0}],{duration:850+k*110,easing:'ease-out'}).finished.then(end,end);
+ quake(k*.7);buzz(k>1?[20,40,26]:18);
+ sparks(el,['#ffe58c','#fff8dc',shine[k]],10+k*8,1.5+k*.45);
+ [0,4,7].slice(0,k).forEach((n,i)=>tone(440*2**(n/12),.3,.05,.06+i*.06,'triangle'));
 }
 
 // Cada galería deja sus materiales una sola vez. Las visitas posteriores
@@ -2263,6 +3388,9 @@ let S=null,lastSave=null,volatile=false;
 // Enlaces para revisar un momento concreto sin leer ni modificar el
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
+ if(chapterPreview==='principio')return;
+ const trial=nightList.find(m=>m.id===chapterPreview);
+ if(trial){nightAfter=trial.start();return}
  if(stationPreviews.includes(chapterPreview)){previewNorth();return previewStation()}
  if(forcePreviews.includes(chapterPreview))return previewForce();
  if(planPreviews.includes(chapterPreview))return previewPlan();
@@ -2296,6 +3424,7 @@ function previewForce(){
  for(const {loot:[stone,coins]} of chapters.slice(0,S.done)){S.stone+=stone;S.coins+=coins}
 }
 function boot(){
+ if(chapterPreview==='noche')return nightHome();
  let source;
  if(!chapterPreview)try{lastSave=localStorage.getItem(storeName);source=JSON.parse(lastSave)}catch{volatile=true}
  S={version:1,north:null,done:0,coins:0,stone:0,wood:0,bridge:false,restored:false,tier:0,records:{},active:null,
@@ -2309,7 +3438,7 @@ function boot(){
  document.body.classList.toggle('large',large);
  if(S.active){
   const g=MINA.resume(S.active);
-  if(canResumeLake(g)){game=g;loadBoard();if(g.over)finishTurn();return}
+  if(canResumeLake(g)||canResumeToday(g)){game=g;loadBoard();if(g.over)finishTurn();return}
   // Una galería a medias de antes de «Junta fuerza» vuelve a empezar.
   if(g&&chapters[g.index]&&g.index<=S.done&&g.tier===S.tier&&!!g.next===!!chapters[g.index].sum){
    game=g;game.L={...game.L,...chapters[g.index]};
@@ -2321,6 +3450,7 @@ function boot(){
  if(chapterPreview==='album')return albumHome();
  if(hidePreviews.includes(chapterPreview)||S.album?.hide?.open&&canHide())return startHide();
  if(S.album?.open!=null&&discovered(S.album.open))return startPage(S.album.open);
+ if(nightAfter){const go=nightAfter;nightAfter=null;return go()}
  home();
 }
 function incompatible(){
@@ -2348,6 +3478,7 @@ function clearTurn(){game=null;S.active=null;writeSave()}
 const pickName=()=>S.tier===4?'Pico de acero lunar':S.tier===3?'Pico de diamante':S.north?.tools.forge?'Pico de trueno':'Pico de '+ORE.tools[S.tier].toLowerCase();
 const axeName=()=>S.north?.tools.wood?'Hacha gemela':'Hacha de Inés';
 function levelIntro(){
+ if(game.L.daily)return `<div class="held">En los menos golpes posibles</div>`;
  if(game.L.aimLesson)return '<div class="held">Derriba las cuatro rocas</div>';
  if(game.L.rune!=null)return `<div class="held rune">${icon('cielo-g'+game.L.rune)} ${ORE.gems[game.L.rune]} · Golpe triple</div>`;
  return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>${pickName()}${game.L.sum&&game.boost?' · suma '+game.boost:''}</span></div>`;
@@ -2358,11 +3489,12 @@ function mine(i){
  if(i>=firstRail&&(!S.north?.departed||chapters[i]?.station>(S.north.diamonds||0)))return;
  if(i>=firstLoad&&!S.north||i>=firstForge&&!S.north?.tools.forge)return;
  if(busy||!chapters[i]||i>S.done||i===workshop&&!S.tier||i>workshop&&!S.bridge)return;
- game=ORE.create(chapters[i],S.tier,S.north?.tools);game.index=i;loadBoard();
+ game=ORE.create(chapters[i],S.tier,S.north?.tools);game.index=i;useLucky(i);loadBoard();
 }
 function leaveLevel(){
  if(busy||dialog.open||!game)return;
  if(sight)return cancelAim(true);
+ if(game.demo)return mine(game.index);
  if(!game.used){game=null;home();return}
  const resume=()=>{close();cue()};
  const out=game.L.expedition?'Salir del encargo':'Volver al valle';
@@ -2387,7 +3519,7 @@ function replay(i,previous,used){
 }
 function retryMine(){
  const {index,L}=game;clearTurn();
- if(L.expedition)goLake(L.serial);else mine(index);
+ if(L.expedition)goLake(L.serial);else if(wantsLesson(index))offerLesson(index);else mine(index);
 }
 function missed(){
  if(game.rescue&&!game.helped){
@@ -2403,19 +3535,23 @@ function missed(){
 }
 function finishTurn(){
  if(!game?.over)return;
+ if(game.demo)return lessonOver(game);
  if(game.L.aimLesson)return lessonShot();
+ if(game.L.daily)return game.win?todayWon():startToday();
  if(!game.win)return missed();
- if(game.L.expedition)return lakeWon();
- const {index:i,used,L}=game;
+ if(game.L.expedition){countWin(game.L.serial===lakeIndex());lakeWon();return offerChest()}
+ const {index:i,used,L}=game,had=medalOf(i)?.n||0;
  if(i===workshop&&S.stars&&S.tier>=2&&!S.north)return findMine(used);
  if(i===workshop&&S.tier===3&&!S.north?.secret)return findVault(used);
+ const stars=earnStars(i,used);
+ countWin(i===S.done,stars?.n>had);
  if(i<S.done){
-  clearTurn();return replay(i,S.records[i],used);
+  clearTurn();replay(i,S.records[i],used);showStars(stars);return offerChest();
  }
  const [stone,coins]=L.loot;
  S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
  galleryPrize(i,L,stone,coins,used);
- offerPhoto(mailStops.indexOf(S.done));inviteShot();
+ offerPhoto(mailStops.indexOf(S.done));inviteShot();showStars(stars);offerChest();
 }
 function galleryPrize(i,L,stone,coins,used){
  if(L.eclipse)return eclipseWon();
@@ -2436,13 +3572,13 @@ function galleryPrize(i,L,stone,coins,used){
 function view(kind){
  return `<div class="land ${kind} ${!S.done?'arrival':S.done<=workshop?'workshop':''}" aria-hidden="true"><div class="landscape ${S.stars?'stars':''} ${S.restored?'lit':''} ${S.bridge?'crossed':''}">
   <div class="tower"></div><div class="mill"></div><div class="span"></div><i class="glow"></i>${kind==='sawmill'?millView():kind==='refuge'?lakeView():kind==='lighthouse'?beamsView():kind==='shipyard'?schooner():''}
- </div></div>`;
+ </div>${livingAir(kind)}</div>`;
 }
 function story(scene){
  const {kind='valley',kicker,title,words='',extra='',action,start,other='',alt}=scene;
  resize.disconnect();
  show(kind,`${header('Mina Brillante')}<div class="tale">
-  <div class="vista">${view(kind)}${planStrip()}</div><section class="page">
+  <div class="vista">${view(kind)}${todayChip()}${planStrip()}</div><section class="page">
   <div class="eyebrow">${kicker}</div>
   <h1>${title}</h1>${words?'<p>'+words+'</p>':''}${extra}
   <div class="actions">${mainButton('start',action)}${other?mainButton('more',other,'quiet'):''}</div>
@@ -2453,6 +3589,7 @@ function story(scene){
  else if(kind==='smith'&&S.tier)anticipate('camara');
  else if(S.bridge&&S.done===workshop+1)anticipate('guardianes');
  on('#plan',()=>planHome(scene));
+ on('#today',()=>{if(!busy)showToday()});
  on('#start',()=>{if(!busy){seePlan();start()}});on('#more',()=>{if(!busy)alt()});live(title);
 }
 function gallery(){
@@ -2463,12 +3600,15 @@ function gallery(){
   sheet('Volver a jugar',`${S.grove?`<div class="selection">
    ${mainButton('toMine','Mina',!wood&&!island?'primary':'secondary')}${mainButton('toGrove','Arboleda',wood?'primary':'secondary')}
    ${seals?mainButton('lakeGallery','Lago',island?'primary':'secondary'):''}</div>`:''}
-  <p class="repeatText">${island?'Acero lunar de grado '+seals:(wood?axeName():pickName())+' · Premio recogido'}</p>
+  <p class="repeatText">${!island&&!wood&&mejora('estrellas')?pickName():island?'Acero lunar de grado '+seals:(wood?axeName():pickName())+' · Premio recogido'}</p>
+  ${island||wood?'':starShelf(i)}
   <div class="pager">
    <button id="prev" class="round" aria-label="Anterior" ${i===0?'disabled':''}>${icon('i-back')}</button>
    <b>${i+1} · ${island?lakes[i%lakes.length]:wood?groveAt(i).name:chapters[i].title}</b>
    <button id="next" class="round" aria-label="Siguiente" ${i===last?'disabled':''}>${icon('i-back')}</button>
-  </div>${mainButton('again','Jugar de nuevo')}${mainButton('cancel','Volver','quiet')}`,close);
+  </div>${mainButton('again','Jugar de nuevo')}${!island&&!wood&&mejora('estrellas')&&starMissing(i)>=0?`<div class="pair">${mainButton('lacking','Sin completar','quiet')}${mainButton('cancel','Volver','quiet')}</div>`:mainButton('cancel','Volver','quiet')}`,close);
+  if(!island&&!wood)fillShelf(i);
+  on('#lacking',()=>{i=starMissing(i);choose()});
   on('#lakeGallery',()=>{wood=false;island=true;i=seals-1;choose()});
   on('#again',()=>island?goLake(sealIndex(i+1)):wood?enterWood(i):mine(i));on('#cancel',close);
   on('#toMine',()=>{island=false;wood=false;i=S.done-1;choose()});on('#toGrove',()=>{island=false;wood=true;i=S.grove-1;choose()});
@@ -2587,9 +3727,11 @@ function helpPicture(){
  return ids.find(id=>!b.pages.includes(id))??(ids.length?ids[(S.prints||0)%ids.length]:0);
 }
 // Los retos se turnan. Tomás entra en la rueda después de su clase.
-const helpNames={echo:'memoria',photo:'postal',order:'Tomás'};
-const nextHelp=mode=>mode==='photo'?'echo':mode==='echo'&&knowsTomas()?'order':'photo';
+const helpNames={echo:'memoria',photo:'postal',order:'Tomás',table:'gemas',word:'palabra'};
+const helpRound=()=>['photo','echo',...(knowsTomas()?['order']:[]),...(knowsTable()?['table']:[]),...(knowsWord()?['word']:[])];
+const nextHelp=mode=>{const list=helpRound();return list[(list.indexOf(mode)+1)%list.length]};
 function askHelp(d=S.helpLevel??S.practice,mode=S.helpMode||'echo'){
+ if(!helpRound().includes(mode))mode='photo';
  const rule=stepsForHelp[d],photo=mode==='photo';
  const back=()=>{clearTurn();home()};
  const level=S.practice?`<div class="pager">
@@ -2597,10 +3739,10 @@ function askHelp(d=S.helpLevel??S.practice,mode=S.helpMode||'echo'){
     <b>${rule.name}</b>
     <button id="next" class="round" aria-label="Más difícil" ${d<S.practice?'':'disabled'}>${icon('i-back')}</button></div>`:'';
  const other=nextHelp(mode),order=mode==='order';
- const task=order?'Dale '+rule.tools+' herramientas a Tomás':photo?'Ordena '+(d+2)**2+' piezas':'Recuerda '+rule.notes+' golpes';
+ const task=mode==='word'?'Ordena '+['5','6 o 7','8 o 9'][d]+' letras':mode==='table'?'Coloca '+[7,9,11][d]+' gemas en la mesa':order?'Dale '+rule.tools+' herramientas a Tomás':photo?'Ordena '+(d+2)**2+' piezas':'Recuerda '+rule.notes+' golpes';
  sheet('¡Sin jugadas!',`<p class="shortfall">${stillLeft(game)} Gana más y sigue donde estabas.</p>
  <div class="challenge">
-  ${order?'<span class="echoIcon tomas"></span>':photo?picture(helpPicture()):'<span class="echoIcon">'+icon('cielo-g0')+icon('cielo-g1')+'</span>'}
+  ${order?'<span class="echoIcon tomas"></span>':mode==='word'?'<span class="echoIcon abc">Abc</span>':mode==='table'?'<span class="echoIcon mini4">'+[0,1,2,3].map(c=>icon('cielo-g'+c)).join('')+'</span>':photo?picture(helpPicture()):'<span class="echoIcon">'+icon('cielo-g0')+icon('cielo-g1')+'</span>'}
   <div><b>${task}</b><button id="changeTask">Cambiar a ${helpNames[other]}</button></div>
  </div>
  ${level}
@@ -2610,7 +3752,7 @@ function askHelp(d=S.helpLevel??S.practice,mode=S.helpMode||'echo'){
  const select=(next,type,focus)=>{
   askHelp(next,type);
   const el=Q(focus);(el.disabled?Q('#practice'):el).focus({preventScroll:true});
-  live(({photo:'Postal. ',order:'Tomás. '}[type]||'Fragua. ')+stepsForHelp[next].turns+' jugadas.');
+  live(({photo:'Postal. ',order:'Tomás. ',table:'Mesa de gemas. ',word:'Palabra. '}[type]||'Fragua. ')+stepsForHelp[next].turns+' jugadas.');
  };
  on('#changeTask',()=>select(d,other,'#changeTask'));
  on('#practice',()=>beginHelp(d,mode));
@@ -2624,7 +3766,7 @@ function beginHelp(level,mode){
  const draft=g.rescue??={};
  Object.assign(draft,{level,mode,playing:true});
  if(photo)draft.art??=helpPicture();
- const task=draft[mode+level]??=(photo?newPostcard(helpPicture(),level):order?ORDER.random(rule.tools):phrase(rule.notes));
+ const task=draft[mode+level]??=(photo?newPostcard(helpPicture(),level):mode==='table'?TABLE.create(level):mode==='word'?newWord(level):order?ORDER.random(rule.tools):phrase(rule.notes));
  saveTurn();
  const back=()=>{
   draft.playing=false;saveTurn();loadBoard();askHelp(level,mode);
@@ -2643,6 +3785,8 @@ function beginHelp(level,mode){
    hint(fresh?'¡Postal en tu álbum! Ganas una luciérnaga.':S.practice>before?'¡Has desbloqueado un reto más difícil!':'¡Tienes '+rule.turns+' jugadas más!');
   }};
  };
+ if(mode==='table')return startTable(task,back,reward,saveTurn);
+ if(mode==='word')return startWord(task,back,reward,saveTurn);
  if(order)return startOrder(task,back,reward);
  if(!photo)return rhythm(task,back,reward);
  mountPhoto(task,{heading:'Por '+rule.turns+' jugadas',backLabel:'Volver a los retos',back,change:won=>won?reward():saveTurn()});
@@ -2651,10 +3795,10 @@ function stopRhythm(){
  if(!lesson||lesson.won)return;
  const go=lesson.back;lesson=null;go();
 }
-function rhythm(seq,back,reward){
+function rhythm(seq,back,reward,heading=game?'Jugadas extra':'La clase de Inés'){
  const row=lesson={seq,back,phase:'show',index:0,run:0,won:false};
  resize.disconnect();
- show('forge',`${header(game?'Jugadas extra':'La clase de Inés',true)}
+ show('forge',`${header(heading,true)}
  <div class="play lesson">
   <section class="info"><h1>La fragua</h1>
    <div class="rhythm" aria-hidden="true">${seq.map(()=>'<i></i>').join('')}</div>
@@ -3436,11 +4580,11 @@ async function checkAnswer(row,el){
  if(done)n.tools[n.job]=true;
  writeSave();
  for(const button of selected)sparks(button,['#ffdb79','#fff8c4','#9cd8ae'],15,.9);
- hint(done?'¡'+l.title+' conseguido!':forge?'¡Encaja en la serie!':'¡Exacto! Suman '+sum+'.');
+ hint(done?'¡'+l.title+(forge?' conseguido!':' conseguida!'):forge?'¡Encaja en la serie!':'¡Exacto! Suman '+sum+'.');
  chord(done?[349,440,523,659,880]:[440,554,659]);
  await sleep(done?900:1100);
  if(!done){course=null;return nextExercise()}
- outcome({won:true,title:'¡'+l.title+' conseguido!',art:forge?tool(2):tool(2,true),
+ outcome({won:true,title:'¡'+l.title+(forge?' conseguido!':' conseguida!'),art:forge?tool(2):tool(2,true),
   text:forge?'Con seis gemas o más crearás una bomba.':'Con un solo golpe sacarás varios troncos.',
   action:'Volver al aserradero',go:()=>{course=null;home()}});
 }
@@ -3740,7 +4884,7 @@ function finishStop(){
  return last;
 }
 function stopOutcome(last){
- outcome({won:true,title:last?'¡Diamante conseguido!':'¡Reto resuelto!',text:last?'La estación te entrega su diamante.':stopText(),
+ outcome({won:true,mind:'logica',title:last?'¡Diamante conseguido!':'¡Reto resuelto!',text:last?'La estación te entrega su diamante.':stopText(),
   art:last?icon('prism'):stopMeter(),action:last?'Ver mi diamante':'Siguiente reto',go:last?home:stationClass,
   ...(last?{}:{other:'Volver al valle',alt:home})});
 }
@@ -4943,7 +6087,7 @@ function bugReady(g){
  return g.L.expedition?g.L.serial===lakeIndex()&&S.lake.step<4:g.index===S.done;
 }
 function spendLight(g){
- if(!g.over||g.win||g.moves!==0||!bugReady(g))return false;
+ if(g.demo||!g.over||g.win||g.moves!==0||!bugReady(g))return false;
  const b=keepBook();
  if(b.spark)delete b.spark;else b.spent++;
  g.savedByLight=true;MINA.addMoves(g,2);
@@ -5262,7 +6406,7 @@ async function tryShot(i){
  }
 }
 function armed(g){
- if(lab||!S.fuse||g.L.aimLesson||g.L.teach!=null||g.touchedGroup||g.starWake)return false;
+ if(lab||g.demo||!S.fuse||g.L.aimLesson||g.L.teach!=null||g.touchedGroup||g.starWake)return false;
  return g.L.expedition?g.L.serial===lakeIndex()&&S.lake.step<4:g.index===S.done;
 }
 // Solo el primer grupo válido de una galería pendiente usa el regalo.
@@ -5609,8 +6753,10 @@ function previewPlan(){
 
 const params=new URLSearchParams(location.search);
 const lab=params.has('picos');
+// 'principio' es la aventura desde cero sin guardar.
+const nightPreviews=['principio',...nightList.map(m=>m.id)];
 const previewParam=params.get('probar');
-const chapterPreview=!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...orderPreviews,...albumPreviews,...shotPreviews,...stationPreviews,...planPreviews,...forcePreviews].includes(previewParam)?previewParam:null;
+let chapterPreview=nightTrial?'noche':!lab&&['taller','clase','arboleda','guardian','hierro','oficios','tren','diamante',...moonPreviews,...lakePreviews,...photoPreviews,...orderPreviews,...albumPreviews,...shotPreviews,...stationPreviews,...planPreviews,...forcePreviews,...nightPreviews].includes(previewParam)?previewParam:null;
 let game=null,busy=false,hintTimer=0,large=false;
 const live=text=>Q('#announce').textContent=text;
 const on=(sel,fn)=>{const el=Q(sel);if(el)el.onclick=fn};
@@ -5622,13 +6768,13 @@ function sheet(title,content,back){
  if(!dialog.open)dialog.showModal();
 }
 const mainButton=(id,label,cls='primary')=>`<button class="${cls}" id="${id}">${label}</button>`;
-const soundIcon=()=>icon(enabled?'i-sound':'i-mute');
+const soundIcon=()=>musicOn()?noteIcon:icon(enabled?'i-sound':'i-mute');
 function header(title,goBack=false){
  const showBook=!goBack&&!lab&&discovered(0);
- return `<header class="bar">${goBack?`<button aria-label="${typeof goBack==='string'?goBack:'Salir del nivel'}" class="round" id="back">${icon('i-back')}</button>`:showBook?bookButton():icon('i-compass','brand')}
+ return `<header class="bar">${goBack?`<button aria-label="${typeof goBack==='string'?goBack:'Salir del nivel'}" class="round" id="back">${icon('i-back')}</button>`:showBook?bookButton()+(S?mindButton():''):icon('i-compass','brand')}
  <span>${chapterPreview?(goBack?'Ensayo · '+title:'Ensayo sin guardar'):showBook?'':title}</span>
- <button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
- <button class="round" aria-label="Sonido" aria-pressed="${enabled}" id="sound">${soundIcon()}</button></header>`;
+ ${goBack?undoButton():nightButton()}<button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
+ <button class="round" aria-label="${soundState()}" aria-pressed="${enabled}" id="sound">${soundIcon()}</button></header>`;
 }
 // Precargar únicamente el paisaje del paso siguiente mientras se juega.
 // Las direcciones, incluidos los datos del archivo portátil, están en CSS.
@@ -5646,9 +6792,13 @@ function show(scene,html){
  clearTimeout(hintTimer);close();document.body.dataset.scene=scene;
  Q('#sky').className='';
  root.innerHTML=html;
- on('#journal',()=>{if(!busy)albumHome()});
+ on('#undo',undoMove);
+ on('#nightOpen',nightHome);
+ on('#journal',()=>{if(!busy)albumHome()});on('#mind',mindHome);
  on('#sound',()=>{
-  enabled=!enabled;unlock();Q('#sound').innerHTML=soundIcon();Q('#sound').setAttribute('aria-pressed',String(enabled));
+  if(!musicStep())enabled=!enabled;
+  unlock();musicTick();Q('#sound').innerHTML=soundIcon();Q('#sound').setAttribute('aria-pressed',String(enabled));
+  Q('#sound').setAttribute('aria-label',soundState());live(soundState());
   if(enabled)chord([440,660]);if(!lab)preferences();
  });
  on('#fontSize',()=>{
@@ -5677,12 +6827,12 @@ function points(){
  const art=g.L.crystal?'lunarGem':g.L.parcel!=null?'cielo-g'+g.L.parcel:g.L.haul?'cart':'ore';
  return `<div class="status">
  <div class="metric">${icon(art)}<span>${g.L.haul?'Hierro':g.L.lab?'Rocas':'Faltan'}</span><b id="remain">${leftToWin(g)}</b></div>
- <div class="metric moves">${bugReady(g)?icon('glowBug','waitingBug')+'<span class="sr" id="reserve">Dos jugadas de reserva.</span>':''}<span>${g.L.lab?'Toques':'Jugadas'}</span><b id="turns">${g.L.lab?g.used:g.moves}</b></div>
+ <div class="metric moves">${bugReady(g)?icon('glowBug','waitingBug')+'<span class="sr" id="reserve">Dos jugadas de reserva.</span>':''}<span>${g.L.lab?'Toques':g.L.daily?'Golpes':'Jugadas'}</span><b id="turns">${g.L.lab||g.L.daily?g.used:g.moves}</b></div>
  </div>${meter()}`;
 }
 function refreshMeter(){
  if(game.L.first||game.L.aimLesson)return;
- Q('#turns').textContent=game.L.lab?game.used:game.moves;
+ Q('#turns').textContent=game.L.lab||game.L.daily?game.used:game.moves;
  Q('#remain').textContent=leftToWin(game);
  Q('.gauge i').style.width=(100*ORE.remaining(game)/Math.max(1,game.total))+'%';
  Q('.moves').classList.toggle('low',!game.L.lab&&game.moves<=3&&!game.win);
@@ -5737,7 +6887,7 @@ function cue(now=false){
  clearTimeout(hintTimer);
  const g=game;
  const pulse=()=>{
-  if(game!==g||!g||busy||dialog.open||g.over)return;
+  if(game!==g||!g||busy||dialog.open||g.over||g.demo)return;
   const sel=g.L.aimLesson?[12]:g.L.first&&!g.used?[0,1]:g.L.rocket!=null&&!g.used?MINA.group(g,g.L.rocket):ORE.suggest(g);
   const suggested=armed(g)?giftHint(g,sel):sel;
   suggested.forEach(i=>tile(i)?.classList.add('cue'));
@@ -5746,6 +6896,7 @@ function cue(now=false){
 }
 function guide(){
  const g=game;
+ if(g.demo)return 'Mira cómo lo hago yo.';
  if(g.L.aimLesson)return g.L.tip;
  if(g.starter!=null&&!g.used)return g.cells[g.starter].p==='bomb'?
   '¡Bomba de regalo! Tócala para usarla.':'¡Cohete de regalo! Tócalo para apuntar.';
@@ -5781,6 +6932,8 @@ function guide(){
 async function hit(i,keyboard,aimed=false){
  if(!game||busy||game.over||dialog.open)return;
  const g=game,prev=g.cells.slice(),c=g.cells[i],old=ORE.remaining(g);
+ // Mientras Inés enseña solo juega Inés.
+ if(g.demo){if(!g.turn)return;g.turn=false}
  if(g.L.teach!=null&&!g.used&&!MINA.group(g,g.L.teach).includes(i)){hint(guide());cue(true);return}
  if(g.L.first&&!g.used&&i!==0&&i!==1){hint('Empieza por los dos rubíes de arriba.');cue(true);return}
  if(g.L.rocket!=null&&!g.used&&!MINA.group(g,g.L.rocket).includes(i)){hint(guide());cue(true);return}
@@ -5788,9 +6941,11 @@ async function hit(i,keyboard,aimed=false){
  if(g.L.aimLesson&&i!==12){hint('Toca el cohete del centro.');cue(true);return}
  if(!aimed&&canAim(g,i))return selectRocket(i,keyboard);
  const gift=c?.k==='g'&&armed(g);
+ const kept=lastBoard;rememberBoard(g);
  const frames=gift?groupWithGift(g,i):ORE.tap(g,i);
  if(gift&&frames&&!g.win)delete S.fuse;
  if(!frames){
+  lastBoard=kept;
   hint(c?.k==='n'?'Toca las gemas de debajo.':c?.k==='g'?'Está sola. Toca un grupo de iguales.':g.L.crystal?'Toca un grupo junto a la luna.':g.L.sum?'Esta roca pide '+c.hp+'.'+(g.boost?' Tu pico pone '+g.boost+'.':''):'Golpea la roca tocando un grupo de gemas.');
   tone(175,.1,.047);
   if(motion())tile(i)?.firstElementChild?.animate([{translate:'-3px'},{translate:'3px'},{translate:'0px'}],{duration:175});
@@ -5800,7 +6955,8 @@ async function hit(i,keyboard,aimed=false){
  Q('#board').classList.remove('guided');
  document.querySelectorAll('.cue').forEach(el=>el.classList.remove('cue'));
  const rescued=spendLight(g);
- if(!lab&&!g.L.aimLesson)saveTurn();
+ if(rescued)lastBoard=null;
+ if(!lab&&!g.L.aimLesson&&!g.demo)saveTurn();
  await explode(g,frames);
  if(g.L.haul)await landCargo(prev,frames);
  if(game!==g)return;
@@ -5813,11 +6969,13 @@ async function hit(i,keyboard,aimed=false){
   }
   const n=prev.filter(r=>r?.k==='r').length;
   hint(g.L.crystal?'¡La veta vuelve a brillar!':g.L.parcel!=null?'¡Ya están todas las gemas!':g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':g.L.sum?'¡Has abierto la veta!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
-  chord();await sleep(motion()?850:650);
+  chord();buzz([18,60,18,60,40]);await sleep(motion()?850:650);
+  if(!g.demo)await party(g);
  }else if(rescued){
   await flyLight();
  }else{
   const loss=old-ORE.remaining(g);
+  applaud(g,prev,frames,loss);
   if(gift)hint(frames.some(f=>f.fx?.made==='star')?'¡Una estrella! Tócala para usarla.':'¡Bomba de Inés! Tócala para lanzarla.');
   else if(g.starWake&&g.used===1)hint('¡Una estrella! Tócala para quitar un color.');
   else if(g.L.sum&&frames[0].fx.fused&&g.used>1)hint('Ya tienes '+frames[0].fx.fused+(g.boost?'. Con el pico, '+(frames[0].fx.fused+g.boost):'')+'.');
@@ -5833,7 +6991,7 @@ async function hit(i,keyboard,aimed=false){
   // El último golpe se ve antes de la ventana y un toque rápido no la cierra.
   if(g.over&&!lab&&!g.L.aimLesson){hint('¡Te has quedado sin jugadas!');tone(206,.3,.055,0,'triangle',152);await sleep(750)}
  }
- busy=false;
+ busy=false;readyUndo(g);
  if(g.over)return lab?labFinish():finishTurn();
  cue((g.L.rocket!=null||g.L.teach!=null)&&g.used===1);
 }
@@ -5854,7 +7012,7 @@ function foresee(board){
 function loadBoard(){
  const g=game;
  resize.disconnect();
- show(g.L.crystal||g.L.eclipse?'moonMine':g.L.haul?'haul':'mine',`${header(lab?'Prueba de picos':g.L.aimLesson?'Práctica':g.L.expedition?'Encargo '+(g.L.serial+1):'Galería '+(g.index+1),!lab)}
+ show(g.L.crystal||g.L.eclipse?'moonMine':g.L.haul?'haul':'mine',`${header(lab?'Prueba de picos':g.L.aimLesson?'Práctica':g.L.daily?'Reto del '+dayName(g.L.daily):g.L.expedition?'Encargo '+(g.L.serial+1):'Galería '+(g.index+1),!lab)}
  <div class="play ${g.L.forge?'deep ':''}${lab?'lab':'level'}">
  <section class="info">
   <h1>${g.L.title}</h1>
@@ -5882,6 +7040,8 @@ function loadBoard(){
   if(btn)hit(+btn.dataset.tile,!e.detail);
  };
  if(g.L.sum)foresee(board);
+ if(g.L.daily)thinkToday(g);
+ if(g.index>=0&&!lab&&!g.demo)parSoon(g.index,()=>{},()=>game===g&&!g.over);
  board.onkeydown=e=>{
   const i=+e.target.dataset.tile,x=i%g.W;
   const delta={ArrowDown:g.W,ArrowUp:-g.W,ArrowRight:x<g.W-1?1:0,ArrowLeft:x?-1:0}[e.key];
@@ -5906,7 +7066,7 @@ function labFinish(){
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
  // Evitar que el navegador cierre también el diálogo que se abre al volver.
  e.preventDefault();
- if(shooting)exitShot();else if(hiding)exitHide();else if(mosaic)exitPhoto();else if(Q('.collection,.framed,.plans'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(ordering)exitOrder();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+ if(shooting)exitShot();else if(hiding)exitHide();else if(mosaic)exitPhoto();else if(Q('.collection,.framed,.plans,.mind'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(ordering)exitOrder();else if(table)exitTable();else if(spelling)exitWord();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 document.addEventListener('visibilitychange',refreshSave);
 window.addEventListener('pageshow',e=>{if(e.persisted)refreshSave()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))

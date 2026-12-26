@@ -10,15 +10,20 @@ const modules=read('generar.py').match(/for path in \(([^)]+)\)/)[1].match(/[a-z
 const code=read('../engine.js').split('// ENGINE END')[0]+'\n'+modules.map(read).join('\n')+`
 ;globalThis.valle={
  MINA,ORE,chapters,groves,routes,atlas,lessons,stepsForHelp,shotDays,firstLoad,firstForge,firstRail,firstMoon,endMoon,workshop,gate,
+ get today(){return typeof todayBoard==='function'?{board:todayBoard,seeds:todaySeeds,stage:todayStage}:null},
  get S(){return S},get game(){return game},get busy(){return busy},
  get forest(){return forest},get course(){return course},get pairs(){return pairs},get chartGame(){return chartGame},
  home,mine,hit,chop,nextCut,flip,checkAnswer,addStar,skyTip,jobOffer,groupWithGift,giftHint,
  // Las lecciones de ritmo y las postales se dan por resueltas. Se mide la
  // mina, no la memoria de quien juega. El premio lo entrega el propio juego.
  skipLessons(){
+  // Las luciérnagas de las estrellas salvarían derrotas que aquí se quieren contar.
+  if(typeof nightOff!=='undefined')nightOff.push('estrellas','ensena','cofres');
   rhythm=(seq,back,reward)=>reward().next();
   mountPhoto=(photo,handlers)=>handlers.change(true).next();
   startOrder=(seq,back,reward)=>reward().next();
+  if(typeof startTable==='function')startTable=(task,back,reward)=>reward().next();
+  if(typeof startWord==='function')startWord=(task,back,reward)=>reward().next();
   const aim=startShot;
   startShot=n=>{if(n<stationShots)return aim(n);finishStop();home()};
  }
@@ -89,7 +94,7 @@ function open(){
   getComputedStyle:()=>({getPropertyValue:()=>''}),Image:class{},
   // Las animaciones terminan al momento. Los avisos por inactividad
   // empiezan a los seis segundos y aquí nunca llegan a sonar.
-  setTimeout(fn,ms){if(ms<5000)queueMicrotask(fn);return 0},clearTimeout(){},
+  setTimeout(fn,ms){if(ms<5000)queueMicrotask(fn);return 0},clearTimeout(){},setInterval(){},
   addEventListener(){}
  };
  world.window=world;

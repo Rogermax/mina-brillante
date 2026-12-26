@@ -160,7 +160,7 @@ async function tryShot(i){
  }
 }
 function armed(g){
- if(lab||!S.fuse||g.L.aimLesson||g.L.teach!=null||g.touchedGroup||g.starWake)return false;
+ if(lab||g.demo||!S.fuse||g.L.aimLesson||g.L.teach!=null||g.touchedGroup||g.starWake)return false;
  return g.L.expedition?g.L.serial===lakeIndex()&&S.lake.step<4:g.index===S.done;
 }
 // Solo el primer grupo válido de una galería pendiente usa el regalo.

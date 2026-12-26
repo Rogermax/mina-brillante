@@ -144,7 +144,7 @@ function bugReady(g){
  return g.L.expedition?g.L.serial===lakeIndex()&&S.lake.step<4:g.index===S.done;
 }
 function spendLight(g){
- if(!g.over||g.win||g.moves!==0||!bugReady(g))return false;
+ if(g.demo||!g.over||g.win||g.moves!==0||!bugReady(g))return false;
  const b=keepBook();
  if(b.spark)delete b.spark;else b.spent++;
  g.savedByLight=true;MINA.addMoves(g,2);

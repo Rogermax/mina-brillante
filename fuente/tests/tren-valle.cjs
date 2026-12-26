@@ -39,7 +39,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    assert.equal(await ev(()=>S.north.diamonds||0),i);
    await tap('#start');
    for(let j=0;j<total;j++){
-    assert.deepEqual(await ev(()=>[game.index,game.L.station,game.strength,game.moves-game.L.moves]),[next,i,i>=2?12:9,i>=4?1:0]);
+    assert.deepEqual(await ev(()=>[game.index,game.L.station,game.strength,game.moves-game.L.moves-(S.lucky||0)]),[next,i,i>=2?12:9,i>=4?1:0]);
     if(i===0&&j===0){
      await tap('#back');await tap('#start');await turn();
      const g=await save();await again();assert.equal(await ev(()=>game.used),1);assert.equal(await save(),g);
@@ -49,7 +49,11 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
     assert.equal(await ev(()=>S.done),++next,'Falló la galería '+next);
     assert(await ev(()=>Q('#continue')&&Q('.carriage')));
     if(i===0&&j===0){await photo('p0b');await tap('#valley');await again();await tap('#start')}
-    else await tap('#continue');
+    else{
+     await tap('#continue');
+     // Cada cuatro victorias se elige un cofre antes de seguir.
+     if(await ev(()=>!!Q('[data-chest]'))){await tap('[data-chest="1"]');await p.waitForFunction(()=>Q('#chestDone').style.visibility==='');await tap('#chestDone')}
+    }
    }
    assert.equal(await ev(()=>Q('h1').textContent),name);await photo('p'+i+'d');
    if(i===1)await again();

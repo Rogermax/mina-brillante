@@ -57,7 +57,7 @@ function finishStop(){
  return last;
 }
 function stopOutcome(last){
- outcome({won:true,title:last?'¡Diamante conseguido!':'¡Reto resuelto!',text:last?'La estación te entrega su diamante.':stopText(),
+ outcome({won:true,mind:'logica',title:last?'¡Diamante conseguido!':'¡Reto resuelto!',text:last?'La estación te entrega su diamante.':stopText(),
   art:last?icon('prism'):stopMeter(),action:last?'Ver mi diamante':'Siguiente reto',go:last?home:stationClass,
   ...(last?{}:{other:'Volver al valle',alt:home})});
 }

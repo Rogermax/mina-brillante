@@ -124,11 +124,11 @@ async function checkAnswer(row,el){
  if(done)n.tools[n.job]=true;
  writeSave();
  for(const button of selected)sparks(button,['#ffdb79','#fff8c4','#9cd8ae'],15,.9);
- hint(done?'¡'+l.title+' conseguido!':forge?'¡Encaja en la serie!':'¡Exacto! Suman '+sum+'.');
+ hint(done?'¡'+l.title+(forge?' conseguido!':' conseguida!'):forge?'¡Encaja en la serie!':'¡Exacto! Suman '+sum+'.');
  chord(done?[349,440,523,659,880]:[440,554,659]);
  await sleep(done?900:1100);
  if(!done){course=null;return nextExercise()}
- outcome({won:true,title:'¡'+l.title+' conseguido!',art:forge?tool(2):tool(2,true),
+ outcome({won:true,title:'¡'+l.title+(forge?' conseguido!':' conseguida!'),art:forge?tool(2):tool(2,true),
   text:forge?'Con seis gemas o más crearás una bomba.':'Con un solo golpe sacarás varios troncos.',
   action:'Volver al aserradero',go:()=>{course=null;home()}});
 }

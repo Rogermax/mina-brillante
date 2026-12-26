@@ -28,6 +28,9 @@ let S=null,lastSave=null,volatile=false;
 // Enlaces para revisar un momento concreto sin leer ni modificar el
 // guardado del jugador. Nunca aparecen en el recorrido de la campaña.
 function previewStart(){
+ if(chapterPreview==='principio')return;
+ const trial=nightList.find(m=>m.id===chapterPreview);
+ if(trial){nightAfter=trial.start();return}
  if(stationPreviews.includes(chapterPreview)){previewNorth();return previewStation()}
  if(forcePreviews.includes(chapterPreview))return previewForce();
  if(planPreviews.includes(chapterPreview))return previewPlan();
@@ -61,6 +64,7 @@ function previewForce(){
  for(const {loot:[stone,coins]} of chapters.slice(0,S.done)){S.stone+=stone;S.coins+=coins}
 }
 function boot(){
+ if(chapterPreview==='noche')return nightHome();
  let source;
  if(!chapterPreview)try{lastSave=localStorage.getItem(storeName);source=JSON.parse(lastSave)}catch{volatile=true}
  S={version:1,north:null,done:0,coins:0,stone:0,wood:0,bridge:false,restored:false,tier:0,records:{},active:null,
@@ -74,7 +78,7 @@ function boot(){
  document.body.classList.toggle('large',large);
  if(S.active){
   const g=MINA.resume(S.active);
-  if(canResumeLake(g)){game=g;loadBoard();if(g.over)finishTurn();return}
+  if(canResumeLake(g)||canResumeToday(g)){game=g;loadBoard();if(g.over)finishTurn();return}
   // Una galería a medias de antes de «Junta fuerza» vuelve a empezar.
   if(g&&chapters[g.index]&&g.index<=S.done&&g.tier===S.tier&&!!g.next===!!chapters[g.index].sum){
    game=g;game.L={...game.L,...chapters[g.index]};
@@ -86,6 +90,7 @@ function boot(){
  if(chapterPreview==='album')return albumHome();
  if(hidePreviews.includes(chapterPreview)||S.album?.hide?.open&&canHide())return startHide();
  if(S.album?.open!=null&&discovered(S.album.open))return startPage(S.album.open);
+ if(nightAfter){const go=nightAfter;nightAfter=null;return go()}
  home();
 }
 function incompatible(){
@@ -113,6 +118,7 @@ function clearTurn(){game=null;S.active=null;writeSave()}
 const pickName=()=>S.tier===4?'Pico de acero lunar':S.tier===3?'Pico de diamante':S.north?.tools.forge?'Pico de trueno':'Pico de '+ORE.tools[S.tier].toLowerCase();
 const axeName=()=>S.north?.tools.wood?'Hacha gemela':'Hacha de Inés';
 function levelIntro(){
+ if(game.L.daily)return `<div class="held">En los menos golpes posibles</div>`;
  if(game.L.aimLesson)return '<div class="held">Derriba las cuatro rocas</div>';
  if(game.L.rune!=null)return `<div class="held rune">${icon('cielo-g'+game.L.rune)} ${ORE.gems[game.L.rune]} · Golpe triple</div>`;
  return `<div class="held ${game.L.guard?'mask':''}">${tool(game.tier)}<span>${pickName()}${game.L.sum&&game.boost?' · suma '+game.boost:''}</span></div>`;
@@ -123,11 +129,12 @@ function mine(i){
  if(i>=firstRail&&(!S.north?.departed||chapters[i]?.station>(S.north.diamonds||0)))return;
  if(i>=firstLoad&&!S.north||i>=firstForge&&!S.north?.tools.forge)return;
  if(busy||!chapters[i]||i>S.done||i===workshop&&!S.tier||i>workshop&&!S.bridge)return;
- game=ORE.create(chapters[i],S.tier,S.north?.tools);game.index=i;loadBoard();
+ game=ORE.create(chapters[i],S.tier,S.north?.tools);game.index=i;useLucky(i);loadBoard();
 }
 function leaveLevel(){
  if(busy||dialog.open||!game)return;
  if(sight)return cancelAim(true);
+ if(game.demo)return mine(game.index);
  if(!game.used){game=null;home();return}
  const resume=()=>{close();cue()};
  const out=game.L.expedition?'Salir del encargo':'Volver al valle';
@@ -152,7 +159,7 @@ function replay(i,previous,used){
 }
 function retryMine(){
  const {index,L}=game;clearTurn();
- if(L.expedition)goLake(L.serial);else mine(index);
+ if(L.expedition)goLake(L.serial);else if(wantsLesson(index))offerLesson(index);else mine(index);
 }
 function missed(){
  if(game.rescue&&!game.helped){
@@ -168,19 +175,23 @@ function missed(){
 }
 function finishTurn(){
  if(!game?.over)return;
+ if(game.demo)return lessonOver(game);
  if(game.L.aimLesson)return lessonShot();
+ if(game.L.daily)return game.win?todayWon():startToday();
  if(!game.win)return missed();
- if(game.L.expedition)return lakeWon();
- const {index:i,used,L}=game;
+ if(game.L.expedition){countWin(game.L.serial===lakeIndex());lakeWon();return offerChest()}
+ const {index:i,used,L}=game,had=medalOf(i)?.n||0;
  if(i===workshop&&S.stars&&S.tier>=2&&!S.north)return findMine(used);
  if(i===workshop&&S.tier===3&&!S.north?.secret)return findVault(used);
+ const stars=earnStars(i,used);
+ countWin(i===S.done,stars?.n>had);
  if(i<S.done){
-  clearTurn();return replay(i,S.records[i],used);
+  clearTurn();replay(i,S.records[i],used);showStars(stars);return offerChest();
  }
  const [stone,coins]=L.loot;
  S.stone+=stone;S.coins+=coins;S.done++;S.records[i]=used;
  galleryPrize(i,L,stone,coins,used);
- offerPhoto(mailStops.indexOf(S.done));inviteShot();
+ offerPhoto(mailStops.indexOf(S.done));inviteShot();showStars(stars);offerChest();
 }
 function galleryPrize(i,L,stone,coins,used){
  if(L.eclipse)return eclipseWon();
@@ -201,13 +212,13 @@ function galleryPrize(i,L,stone,coins,used){
 function view(kind){
  return `<div class="land ${kind} ${!S.done?'arrival':S.done<=workshop?'workshop':''}" aria-hidden="true"><div class="landscape ${S.stars?'stars':''} ${S.restored?'lit':''} ${S.bridge?'crossed':''}">
   <div class="tower"></div><div class="mill"></div><div class="span"></div><i class="glow"></i>${kind==='sawmill'?millView():kind==='refuge'?lakeView():kind==='lighthouse'?beamsView():kind==='shipyard'?schooner():''}
- </div></div>`;
+ </div>${livingAir(kind)}</div>`;
 }
 function story(scene){
  const {kind='valley',kicker,title,words='',extra='',action,start,other='',alt}=scene;
  resize.disconnect();
  show(kind,`${header('Mina Brillante')}<div class="tale">
-  <div class="vista">${view(kind)}${planStrip()}</div><section class="page">
+  <div class="vista">${view(kind)}${todayChip()}${planStrip()}</div><section class="page">
   <div class="eyebrow">${kicker}</div>
   <h1>${title}</h1>${words?'<p>'+words+'</p>':''}${extra}
   <div class="actions">${mainButton('start',action)}${other?mainButton('more',other,'quiet'):''}</div>
@@ -218,6 +229,7 @@ function story(scene){
  else if(kind==='smith'&&S.tier)anticipate('camara');
  else if(S.bridge&&S.done===workshop+1)anticipate('guardianes');
  on('#plan',()=>planHome(scene));
+ on('#today',()=>{if(!busy)showToday()});
  on('#start',()=>{if(!busy){seePlan();start()}});on('#more',()=>{if(!busy)alt()});live(title);
 }
 function gallery(){
@@ -228,12 +240,15 @@ function gallery(){
   sheet('Volver a jugar',`${S.grove?`<div class="selection">
    ${mainButton('toMine','Mina',!wood&&!island?'primary':'secondary')}${mainButton('toGrove','Arboleda',wood?'primary':'secondary')}
    ${seals?mainButton('lakeGallery','Lago',island?'primary':'secondary'):''}</div>`:''}
-  <p class="repeatText">${island?'Acero lunar de grado '+seals:(wood?axeName():pickName())+' · Premio recogido'}</p>
+  <p class="repeatText">${!island&&!wood&&mejora('estrellas')?pickName():island?'Acero lunar de grado '+seals:(wood?axeName():pickName())+' · Premio recogido'}</p>
+  ${island||wood?'':starShelf(i)}
   <div class="pager">
    <button id="prev" class="round" aria-label="Anterior" ${i===0?'disabled':''}>${icon('i-back')}</button>
    <b>${i+1} · ${island?lakes[i%lakes.length]:wood?groveAt(i).name:chapters[i].title}</b>
    <button id="next" class="round" aria-label="Siguiente" ${i===last?'disabled':''}>${icon('i-back')}</button>
-  </div>${mainButton('again','Jugar de nuevo')}${mainButton('cancel','Volver','quiet')}`,close);
+  </div>${mainButton('again','Jugar de nuevo')}${!island&&!wood&&mejora('estrellas')&&starMissing(i)>=0?`<div class="pair">${mainButton('lacking','Sin completar','quiet')}${mainButton('cancel','Volver','quiet')}</div>`:mainButton('cancel','Volver','quiet')}`,close);
+  if(!island&&!wood)fillShelf(i);
+  on('#lacking',()=>{i=starMissing(i);choose()});
   on('#lakeGallery',()=>{wood=false;island=true;i=seals-1;choose()});
   on('#again',()=>island?goLake(sealIndex(i+1)):wood?enterWood(i):mine(i));on('#cancel',close);
   on('#toMine',()=>{island=false;wood=false;i=S.done-1;choose()});on('#toGrove',()=>{island=false;wood=true;i=S.grove-1;choose()});
