@@ -27,7 +27,9 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    const test=(label)=>{
     fit();const rect=s=>Q(s)?.getBoundingClientRect();
     const errs=[];
-    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.lamps','.optic','.collection','.pages','.found','.summary','#hideGame','#wanted','#cover','#rangeGoal','#shotAction','.client','.slots','.kit','#orderAction','.planStrip','.todayChip','.week','.plans','.faces','.dream','#inviteShot','#inviteHide','#journal','#classic','.mosaic','.challenge','#photoCount','.gemPicks','.tableGrid','#tableHint','#myTurn','.chests','#chestText','#direction','#colShot','#rowShot','.chart .pair','#chartCount']){
+    // Si algo se sale, el móvil ensancha la página y las demás medidas no lo ven.
+    if(innerWidth>screen.width+1)errs.push(['ancho',innerWidth,screen.width]);
+    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.lamps','.optic','.collection','.pages','.found','.summary','#hideGame','#wanted','#cover','#rangeGoal','#shotAction','.client','.slots','.kit','#orderAction','.planStrip','.todayChip','.week','.plans','.faces','.dream','#inviteShot','#inviteHide','#journal','#classic','.mosaic','.challenge','#photoCount','.gemPicks','.tableGrid','#tableHint','.clue','.slotsRow','.letters','#wordHint','#myTurn','.chests','#chestText','#direction','#colShot','#rowShot','.chart .pair','#chartCount']){
      const el=Q(s);if(!el)continue;
      const r=rect(s);if(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1||el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2)errs.push([s,Math.round(r.top),Math.round(r.bottom),el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]);
     }
@@ -40,7 +42,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
      hintField.textContent=initial;
     }
     const a=rect('.info'),t=rect('.tray'),u=rect('.under'),b=rect('.bar');
-    if(a&&(b.bottom>a.top+1||a.bottom>u.top+1||a.right>t.left+1&&a.bottom>t.top+1||t.width<211))errs.push(['board',Math.round(a.top),t.width,Math.round(t.top-a.bottom)]);
+    if(a&&t&&(b.bottom>a.top+1||a.bottom>u.top+1||a.right>t.left+1&&a.bottom>t.top+1||t.width<211))errs.push(['board',Math.round(a.top),t.width,Math.round(t.top-a.bottom)]);
     if(rect('.waitingBug')&&rect('.metric').right>=rect('.waitingBug').left-2)errs.push(['lights']);
     if(rect('.collection')){
      for(const btn of root.querySelectorAll('.pageStamp')){
@@ -86,6 +88,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    askHelp(1,'echo');test('help');close();
    askHelp(2,'photo');test('rescue');close();
    askHelp(2,'table');test('mesa');close();startTable(TABLE.create(2),home,()=>({}),()=>{});test('mesaGemas');Q('#tableHint').click();table=null;
+   askHelp(2,'word');test('palabra');close();{const w=newWord(2);Object.assign(w,{word:'CHOCOLATE',tiles:[...'ETALOCOHC'],put:Array(9).fill(null),fixed:Array(9).fill(false)});startWord(w,home,()=>({}),()=>{})}test('palabraLetras');Q('#wordHint').click();hint('Casi. Las 4 letras verdes están en su sitio.');test('palabraFallo');spelling=null;
    const before=game;offerLesson(3);test('ensena');close();watchInes(3);hint('Aquí junto 12. Aún no rompe, pero guardo fuerza.');test('ensenaTablero');game=before;loadBoard();
    S.chest=3;openChests(home);test('cofres');document.querySelectorAll('[data-chest]').forEach(b=>b.classList.add('open'));Q('#chestText').textContent='¡2 luciérnagas! Te salvan cuando te quedes sin jugadas.';Q('#chestDone').style.visibility='';test('cofreAbierto');S.chest=0;close();
    askHelp(2,'order');test('tomas');close();

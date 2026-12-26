@@ -23,6 +23,7 @@ const code=read('../engine.js').split('// ENGINE END')[0]+'\n'+modules.map(read)
   mountPhoto=(photo,handlers)=>handlers.change(true).next();
   startOrder=(seq,back,reward)=>reward().next();
   if(typeof startTable==='function')startTable=(task,back,reward)=>reward().next();
+  if(typeof startWord==='function')startWord=(task,back,reward)=>reward().next();
   const aim=startShot;
   startShot=n=>{if(n<stationShots)return aim(n);finishStop();home()};
  }
