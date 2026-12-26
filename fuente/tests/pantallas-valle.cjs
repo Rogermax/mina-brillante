@@ -27,7 +27,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    const test=(label)=>{
     fit();const rect=s=>Q(s)?.getBoundingClientRect();
     const errs=[];
-    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.lamps','.optic','.collection','.pages','.found','.summary','#hideGame','#wanted','#cover','#rangeGoal','#shotAction','.client','.slots','.kit','#orderAction','.planStrip','.todayChip','.week','.plans','.faces','.dream','#inviteShot','#inviteHide','#journal','#classic','.mosaic','.challenge','#photoCount','#direction','#colShot','#rowShot','.chart .pair','#chartCount']){
+    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.lamps','.optic','.collection','.pages','.found','.summary','#hideGame','#wanted','#cover','#rangeGoal','#shotAction','.client','.slots','.kit','#orderAction','.planStrip','.todayChip','.week','.plans','.faces','.dream','#inviteShot','#inviteHide','#journal','#classic','.mosaic','.challenge','#photoCount','.gemPicks','.tableGrid','#tableHint','#direction','#colShot','#rowShot','.chart .pair','#chartCount']){
      const el=Q(s);if(!el)continue;
      const r=rect(s);if(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1||el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2)errs.push([s,Math.round(r.top),Math.round(r.bottom),el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]);
     }
@@ -85,6 +85,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    S.practice=2;
    askHelp(1,'echo');test('help');close();
    askHelp(2,'photo');test('rescue');close();
+   askHelp(2,'table');test('mesa');close();startTable(TABLE.create(2),home,()=>({}),()=>{});test('mesaGemas');Q('#tableHint').click();table=null;
    askHelp(2,'order');test('tomas');close();
    startOrder([0,2,1,2],home,()=>({}));test('order');Q('#orderAction').click();test('orderHidden');ordering.r.miss=1;paintOrder();test('orderMiss');ordering=null;
    for(let d=0;d<3;d++){

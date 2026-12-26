@@ -53,9 +53,10 @@ function helpPicture(){
  return ids.find(id=>!b.pages.includes(id))??(ids.length?ids[(S.prints||0)%ids.length]:0);
 }
 // Los retos se turnan. Tomás entra en la rueda después de su clase.
-const helpNames={echo:'memoria',photo:'postal',order:'Tomás'};
-const nextHelp=mode=>mode==='photo'?'echo':mode==='echo'&&knowsTomas()?'order':'photo';
+const helpNames={echo:'memoria',photo:'postal',order:'Tomás',table:'gemas'};
+const nextHelp=mode=>mode==='photo'?'echo':mode==='echo'&&knowsTomas()?'order':mode!=='table'&&knowsTable()?'table':'photo';
 function askHelp(d=S.helpLevel??S.practice,mode=S.helpMode||'echo'){
+ if(mode==='table'&&!knowsTable())mode='photo';
  const rule=stepsForHelp[d],photo=mode==='photo';
  const back=()=>{clearTurn();home()};
  const level=S.practice?`<div class="pager">
@@ -63,10 +64,10 @@ function askHelp(d=S.helpLevel??S.practice,mode=S.helpMode||'echo'){
     <b>${rule.name}</b>
     <button id="next" class="round" aria-label="Más difícil" ${d<S.practice?'':'disabled'}>${icon('i-back')}</button></div>`:'';
  const other=nextHelp(mode),order=mode==='order';
- const task=order?'Dale '+rule.tools+' herramientas a Tomás':photo?'Ordena '+(d+2)**2+' piezas':'Recuerda '+rule.notes+' golpes';
+ const task=mode==='table'?'Coloca '+[7,9,11][d]+' gemas en la mesa':order?'Dale '+rule.tools+' herramientas a Tomás':photo?'Ordena '+(d+2)**2+' piezas':'Recuerda '+rule.notes+' golpes';
  sheet('¡Sin jugadas!',`<p class="shortfall">${stillLeft(game)} Gana más y sigue donde estabas.</p>
  <div class="challenge">
-  ${order?'<span class="echoIcon tomas"></span>':photo?picture(helpPicture()):'<span class="echoIcon">'+icon('cielo-g0')+icon('cielo-g1')+'</span>'}
+  ${order?'<span class="echoIcon tomas"></span>':mode==='table'?'<span class="echoIcon mini4">'+[0,1,2,3].map(c=>icon('cielo-g'+c)).join('')+'</span>':photo?picture(helpPicture()):'<span class="echoIcon">'+icon('cielo-g0')+icon('cielo-g1')+'</span>'}
   <div><b>${task}</b><button id="changeTask">Cambiar a ${helpNames[other]}</button></div>
  </div>
  ${level}
@@ -76,7 +77,7 @@ function askHelp(d=S.helpLevel??S.practice,mode=S.helpMode||'echo'){
  const select=(next,type,focus)=>{
   askHelp(next,type);
   const el=Q(focus);(el.disabled?Q('#practice'):el).focus({preventScroll:true});
-  live(({photo:'Postal. ',order:'Tomás. '}[type]||'Fragua. ')+stepsForHelp[next].turns+' jugadas.');
+  live(({photo:'Postal. ',order:'Tomás. ',table:'Mesa de gemas. '}[type]||'Fragua. ')+stepsForHelp[next].turns+' jugadas.');
  };
  on('#changeTask',()=>select(d,other,'#changeTask'));
  on('#practice',()=>beginHelp(d,mode));
@@ -90,7 +91,7 @@ function beginHelp(level,mode){
  const draft=g.rescue??={};
  Object.assign(draft,{level,mode,playing:true});
  if(photo)draft.art??=helpPicture();
- const task=draft[mode+level]??=(photo?newPostcard(helpPicture(),level):order?ORDER.random(rule.tools):phrase(rule.notes));
+ const task=draft[mode+level]??=(photo?newPostcard(helpPicture(),level):mode==='table'?TABLE.create(level):order?ORDER.random(rule.tools):phrase(rule.notes));
  saveTurn();
  const back=()=>{
   draft.playing=false;saveTurn();loadBoard();askHelp(level,mode);
@@ -109,6 +110,7 @@ function beginHelp(level,mode){
    hint(fresh?'¡Postal en tu álbum! Ganas una luciérnaga.':S.practice>before?'¡Has desbloqueado un reto más difícil!':'¡Tienes '+rule.turns+' jugadas más!');
   }};
  };
+ if(mode==='table')return startTable(task,back,reward,saveTurn);
  if(order)return startOrder(task,back,reward);
  if(!photo)return rhythm(task,back,reward);
  mountPhoto(task,{heading:'Por '+rule.turns+' jugadas',backLabel:'Volver a los retos',back,change:won=>won?reward():saveTurn()});

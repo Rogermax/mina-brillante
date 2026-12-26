@@ -44,9 +44,10 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
   await tap('[data-log="0"]');await p.waitForSelector('#continue');
   await again();assert.deepEqual(await before(),[0,true,true,1,1,[]]);
   await p.setViewportSize({width:568,height:320});
+  // La mesa de gemas entra en el turno y tiene su propia prueba en pantallas-valle.
   for(const [d,turns] of [2,4,6].entries()){
    // El motor deja un turno agotado. Las respuestas y los controles son reales.
-   await ev(()=>{mine(5);game.moves=0;game.over=true;saveTurn();finishTurn()});
+   await ev(()=>{if(typeof nightOff!=='undefined')nightOff.push('mesa');mine(5);game.moves=0;game.over=true;saveTurn();finishTurn()});
    if(d){
     await tap('#prev');assert.equal(await ev(()=>Q('#practice').textContent),'Jugar por +'+(turns-2)+' jugadas');
     await tap('#next');

@@ -1,0 +1,16 @@
+.tableGrid{height:100%;display:grid;grid-template:repeat(4,minmax(0,1fr))/repeat(4,minmax(0,1fr));gap:3px;padding:1.5%;background:#090f21;border-radius:5%}
+.seat{min-height:0;border-radius:16%;background:linear-gradient(#222842,#172338);display:grid;place-items:center;box-shadow:inset 0 1px #98b3ff30;position:relative}
+/* Los cuatro cuadros se distinguen por el fondo y por una calle más ancha. */
+.seat:nth-child(4n+2){margin-right:5px}.seat:nth-child(4n+3){margin-left:5px}
+.seat:nth-child(n+5):nth-child(-n+8){margin-bottom:5px}.seat:nth-child(n+9):nth-child(-n+12){margin-top:5px}
+.seat .icon{width:82%;height:82%}
+.seat.given{background:linear-gradient(#574a3c,#35302f)}
+.seat.near{box-shadow:inset 0 0 0 2px #ffe2a366}
+.seat.chosen{box-shadow:inset 0 0 0 3px #fff3a7,0 0 14px #fff4949c;z-index:1}
+.seat.bad{background:linear-gradient(#8d2f35,#5a1f2b)}
+.gemPicks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:400px;margin:auto}
+.gemPicks button{min-height:clamp(46px,8dvh,68px);display:grid;place-items:center;border-radius:16px;background:linear-gradient(#28394e,#101928);border:1px solid #cfa76b}
+.gemPicks .icon{width:clamp(36px,6.4dvh,54px);height:clamp(36px,6.4dvh,54px)}
+@media(max-height:560px){.gemPicks button{min-height:44px}.gemPicks .icon{width:34px;height:34px}.gemTable #tableHint{padding-block:2px}}
+.echoIcon.mini4{display:grid;grid-template-columns:1fr 1fr;gap:1px;padding:4px}
+.echoIcon.mini4 .icon{position:static;width:100%;height:100%}
