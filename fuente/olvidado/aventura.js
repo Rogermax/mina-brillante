@@ -212,7 +212,7 @@ function galleryPrize(i,L,stone,coins,used){
 function view(kind){
  return `<div class="land ${kind} ${!S.done?'arrival':S.done<=workshop?'workshop':''}" aria-hidden="true"><div class="landscape ${S.stars?'stars':''} ${S.restored?'lit':''} ${S.bridge?'crossed':''}">
   <div class="tower"></div><div class="mill"></div><div class="span"></div><i class="glow"></i>${kind==='sawmill'?millView():kind==='refuge'?lakeView():kind==='lighthouse'?beamsView():kind==='shipyard'?schooner():''}
- </div></div>`;
+ </div>${livingAir(kind)}</div>`;
 }
 function story(scene){
  const {kind='valley',kicker,title,words='',extra='',action,start,other='',alt}=scene;

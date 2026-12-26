@@ -1267,6 +1267,20 @@ body[data-scene=plan] #sky{background:linear-gradient(180deg,#0c1a2ce0,#0b1724ee
 #modalName:focus{outline:none}
 .inChest small{font-size:min(.78em,3.7vw);font-weight:700}
 @media(max-width:350px){.inChest{gap:0}.inChest b{font-size:1.1em}.inChest small{font-size:12px}}
+.air{position:absolute;inset:0;overflow:hidden;pointer-events:none;container-type:size}
+.air i{position:absolute;left:var(--x);display:block;border-radius:50%;scale:var(--s);will-change:transform}
+.flake{top:-3%;width:11px;height:11px;background:radial-gradient(#fff 36%,#dcecff00 72%);animation:snowfall var(--t) linear var(--d) infinite}
+@keyframes snowfall{from{transform:translate(0,0)}50%{transform:translate(var(--w),53cqh)}to{transform:translate(0,107cqh)}}
+.bug{top:var(--y);width:44px;height:44px;background:radial-gradient(#fffcd0 9%,#e7f26ba8 17%,#cfe84a38 38%,#0000 70%);animation:bugDrift calc(var(--t)*1.5) ease-in-out var(--d) infinite alternate,bugGlow calc(var(--t)*.36) ease-in-out var(--d) infinite alternate}
+@keyframes bugDrift{from{transform:translate(0,0)}30%{transform:translate(calc(var(--w)*1.6),-22px)}65%{transform:translate(calc(var(--w)*-.8),14px)}to{transform:translate(calc(var(--w)*2.3),-34px)}}
+@keyframes bugGlow{from,20%{opacity:.25}to{opacity:1}}
+.ember{bottom:4%;width:7px;height:7px;background:#ffc067;box-shadow:0 0 10px 3px #ff7a2ab0;animation:rise calc(var(--t)*.62) ease-out var(--d) infinite}
+@keyframes rise{from{transform:translate(0,0);opacity:0}12%{opacity:1}to{transform:translate(calc(var(--w)*2),-58cqh);opacity:0}}
+.mote{top:var(--y);width:8px;height:8px;background:radial-gradient(#fff3cc 30%,#ffe9a800);opacity:0;animation:floatMote calc(var(--t)*1.3) linear var(--d) infinite}
+@keyframes floatMote{from{transform:translate(0,0);opacity:0}30%{opacity:.75}70%{opacity:.6}to{transform:translate(calc(var(--w)*2.5),-60px);opacity:0}}
+.land:has(.air) .landscape{animation:breathe 26s ease-in-out infinite alternate}
+@keyframes breathe{from{scale:1}to{scale:1.055}}
+@media(prefers-reduced-motion:reduce){.air{display:none}.land .landscape{animation:none!important}}
 </style>
 </head>
 <body>
@@ -2960,6 +2974,28 @@ function useLucky(i){
  MINA.addMoves(game,S.lucky);
 }
 
+// El paisaje del valle respira: la imagen se acerca muy despacio y algo se
+// mueve delante según el lugar. Todo son transformaciones de CSS, sin bucle
+// propio, y se queda quieto si el móvil pide menos movimiento.
+night('vivo','Un valle vivo','El paisaje se mueve: luciérnagas en el valle, chispas en la fragua y nieve en Navidad. Cada luciérnaga que guardas vuela en él.',()=>{
+ Object.assign(S,{done:3,stone:8,coins:11});keepBook().spent=-6;
+ return ()=>home();
+});
+const indoors={smith:'embers',oreCart:'motes',vault:'motes'};
+const snowing=(d=new Date())=>d.getMonth()===11&&d.getDate()>=20||d.getMonth()===0&&d.getDate()<=6;
+function livingAir(kind){
+ if(!mejora('vivo')||!motion())return '';
+ const place=indoors[kind.split(' ')[0]]||(snowing()?'snow':'bugs');
+ // Los sitios salen de una secuencia fija, repartida sin amontonarse.
+ const spot=k=>(k*61.8+17)%100;
+ const bits=(name,n)=>Array.from({length:n},(_,k)=>{
+  const x=spot(k),far=(k*7)%5/4;
+  return `<i class="${name}" style="--x:${x.toFixed(1)}%;--y:${(14+spot(k+9)*.56).toFixed(1)}%;--s:${(1-far*.55).toFixed(2)};--t:${(7+far*6+k%3).toFixed(1)}s;--d:-${(k*1.73%13).toFixed(1)}s;--w:${k%2?'':'-'}${12+k*5%17}px"></i>`;
+ }).join('');
+ const mine=Math.min(10,Math.max(0,lightsLeft())),swarm=place==='embers'||place==='motes'?0:mine||2;
+ return `<div class="air ${place}" aria-hidden="true">${place==='snow'?bits('flake',38):place==='embers'?bits('ember',20):place==='motes'?bits('mote',18):''}${bits('bug',swarm)}</div>`;
+}
+
 // Cada galería deja sus materiales una sola vez. Las visitas posteriores
 // conservan la herramienta actual y permiten comparar el número de golpes.
 const chapters=[
@@ -3174,7 +3210,7 @@ function galleryPrize(i,L,stone,coins,used){
 function view(kind){
  return `<div class="land ${kind} ${!S.done?'arrival':S.done<=workshop?'workshop':''}" aria-hidden="true"><div class="landscape ${S.stars?'stars':''} ${S.restored?'lit':''} ${S.bridge?'crossed':''}">
   <div class="tower"></div><div class="mill"></div><div class="span"></div><i class="glow"></i>${kind==='sawmill'?millView():kind==='refuge'?lakeView():kind==='lighthouse'?beamsView():kind==='shipyard'?schooner():''}
- </div></div>`;
+ </div>${livingAir(kind)}</div>`;
 }
 function story(scene){
  const {kind='valley',kicker,title,words='',extra='',action,start,other='',alt}=scene;
