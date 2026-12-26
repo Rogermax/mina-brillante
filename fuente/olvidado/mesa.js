@@ -54,10 +54,10 @@ const TABLE=(()=>{
 })();
 const knowsTable=()=>mejora('mesa')&&S.done>=5;
 let table=null;
-function startTable(task,back,reward,change){
+function startTable(task,back,reward,change,heading='Jugadas extra'){
  const row=table={task,back,reward,change,at:task.cells.indexOf(null),won:false};
  resize.disconnect();
- show('forge',`${header('Jugadas extra','Volver a los retos')}
+ show('forge',`${header(heading,'Volver a los retos')}
  <div class="play lesson gemTable">
   <section class="info"><h1>La mesa de gemas</h1></section>
   <div class="grid-space"><div class="tray"><div class="tableGrid" role="group" aria-label="Mesa de cuatro por cuatro">

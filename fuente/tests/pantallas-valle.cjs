@@ -88,6 +88,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    askHelp(1,'echo');test('help');close();
    askHelp(2,'photo');test('rescue');close();
    askHelp(2,'table');test('mesa');close();startTable(TABLE.create(2),home,()=>({}),()=>{});test('mesaGemas');Q('#tableHint').click();table=null;
+   S.mind={count:{memoria:49,logica:52,palabras:4,atencion:8},days:{[dayId()]:12}};mindHome();test('mi mente');noteMind('palabras');outcome({won:true,mind:'atencion',title:'¡Lo has conseguido!',text:'Falta 1 reto para el nivel siguiente.',action:'Seguir',go:home});test('mente resultado');close();
    askHelp(2,'word');test('palabra');close();{const w=newWord(2);Object.assign(w,{word:'CHOCOLATE',tiles:[...'ETALOCOHC'],put:Array(9).fill(null),fixed:Array(9).fill(false)});startWord(w,home,()=>({}),()=>{})}test('palabraLetras');Q('#wordHint').click();hint('Casi. Las 4 letras verdes están en su sitio.');test('palabraFallo');spelling=null;
    const before=game;offerLesson(3);test('ensena');close();watchInes(3);hint('Aquí junto 12. Aún no rompe, pero guardo fuerza.');test('ensenaTablero');game=before;loadBoard();
    S.chest=3;openChests(home);test('cofres');document.querySelectorAll('[data-chest]').forEach(b=>b.classList.add('open'));Q('#chestText').textContent='¡1 luciérnaga! Te salva cuando te quedes sin jugadas.';Q('#chestDone').style.visibility='';test('cofreAbierto');S.chest=0;close();

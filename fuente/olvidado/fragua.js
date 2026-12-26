@@ -121,10 +121,10 @@ function stopRhythm(){
  if(!lesson||lesson.won)return;
  const go=lesson.back;lesson=null;go();
 }
-function rhythm(seq,back,reward){
+function rhythm(seq,back,reward,heading=game?'Jugadas extra':'La clase de Inés'){
  const row=lesson={seq,back,phase:'show',index:0,run:0,won:false};
  resize.disconnect();
- show('forge',`${header(game?'Jugadas extra':'La clase de Inés',true)}
+ show('forge',`${header(heading,true)}
  <div class="play lesson">
   <section class="info"><h1>La fragua</h1>
    <div class="rhythm" aria-hidden="true">${seq.map(()=>'<i></i>').join('')}</div>

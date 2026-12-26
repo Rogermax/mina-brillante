@@ -1297,6 +1297,30 @@ body[data-scene=plan] #sky{background:linear-gradient(180deg,#0c1a2ce0,#0b1724ee
 .slotsRow{width:100%}
 .slotsRow button{min-width:0;min-height:0;width:100%;overflow:hidden}
 @media(max-height:560px){.slotsRow button{aspect-ratio:auto;height:44px}}
+.mindButton{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 8px 0 0;font-weight:700;color:#ffe9c9;text-shadow:0 2px 5px #000}
+.mindButton svg{width:36px;height:36px;filter:drop-shadow(0 3px 4px #0008)}
+.mind{min-height:0;display:grid;align-content:center;justify-items:center;gap:clamp(8px,2.2dvh,20px);width:100%;max-width:520px;margin:auto;padding:4px 2px}
+.mindTop{display:flex;align-items:center;justify-content:center;gap:18px;width:100%}
+.mindTop p{text-align:center;line-height:1.15}.mindTop b{display:block;font-size:1.35em;color:var(--gold)}
+.mindWeek{display:flex;gap:7px;height:clamp(54px,10dvh,92px)}
+.mindWeek span{display:grid;grid-template-rows:1fr auto;justify-items:center;font-size:.78em;font-weight:700;color:var(--mist)}
+.mindWeek i{width:17px;height:100%;border-radius:6px;background:linear-gradient(#0000 calc(100% - var(--h)),#ffc65a 0),#22304a}
+.mindWeek .now{color:#ffe2a3}.mindWeek .now i{outline:2px solid #ffe2a3}
+.mindRows{display:grid;gap:clamp(6px,1.3dvh,12px);width:100%}
+.mindRow{display:flex;align-items:center;gap:10px;padding:clamp(5px,1.2dvh,12px) 10px;border-radius:18px;background:#101d33cc;border:1px solid #aebfe935}
+.mindRow.low{border-color:#e6bf78}
+.mindRow>.icon{width:clamp(34px,6dvh,50px);height:clamp(34px,6dvh,50px);flex:none}
+.mindRow>div{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:baseline}
+.mindRow span{font-size:.86em;color:var(--mist)}
+.mindDots{grid-column:1/-1;display:flex;gap:5px;margin-top:4px}
+.mindDots i{width:13px;height:13px;border-radius:50%;background:#26344d;border:1px solid #64748f}
+.mindDots .on{background:#ffcf58;border-color:#fff0b8;box-shadow:0 0 6px #ffb63b90}
+.mindRow button{width:auto;min-height:46px;padding:6px 14px;font-size:.95em;flex:none}
+@media(max-width:379px){.mindButton span{display:none}.mindButton{padding:0}}
+.large .mindButton span{display:none}
+@media(max-height:560px){.mind h1{display:none}.mindRow{padding-block:3px}.mindRow button{min-height:44px;padding-block:2px}.mindWeek{height:48px}}
+@media(min-aspect-ratio:6/5) and (min-width:500px){.mind{max-width:820px}.mindRows{grid-template-columns:1fr 1fr}}
+@media(min-aspect-ratio:6/5) and (max-width:700px){.mindRow>.icon{display:none}}
 </style>
 </head>
 <body>
@@ -2363,7 +2387,8 @@ async function explode(game,frames){
 // dentro el único paso siguiente. El tablero de debajo queda inactivo.
 // Los botones tardan un instante en activarse para que un toque rápido en
 // el tablero no cierre la ventana antes de leerla.
-function outcome({won,title,text='',art='',action,go,other='',alt}){
+function outcome({won,title,text='',art='',action,go,other='',alt,mind}){
+ if(won){const more=noteMind(mind);if(more)text+=(text?'<br>':'')+more}
  const mark=`<span class="verdictMark">${won?'✓':icon('i-again')}</span>`;
  sheet(title,`<div class="verdict ${won?'won':'lost'}">${art||mark}</div>
   ${text?'<p>'+text+'</p>':''}
@@ -2748,10 +2773,10 @@ const TABLE=(()=>{
 })();
 const knowsTable=()=>mejora('mesa')&&S.done>=5;
 let table=null;
-function startTable(task,back,reward,change){
+function startTable(task,back,reward,change,heading='Jugadas extra'){
  const row=table={task,back,reward,change,at:task.cells.indexOf(null),won:false};
  resize.disconnect();
- show('forge',`${header('Jugadas extra','Volver a los retos')}
+ show('forge',`${header(heading,'Volver a los retos')}
  <div class="play lesson gemTable">
   <section class="info"><h1>La mesa de gemas</h1></section>
   <div class="grid-space"><div class="tray"><div class="tableGrid" role="group" aria-label="Mesa de cuatro por cuatro">
@@ -3133,10 +3158,10 @@ function newWord(level){
  return {level,word,tiles:order.map(i=>word[i]),put:Array(n).fill(null),fixed:Array(n).fill(false)};
 }
 let spelling=null;
-function startWord(task,back,reward,change){
+function startWord(task,back,reward,change,heading='Jugadas extra'){
  const row=spelling={task,back,reward,change,won:false},{clue}=wordList[task.level].find(w=>w.word===task.word);
  resize.disconnect();
- show('forge',`${header('Jugadas extra','Volver a los retos')}
+ show('forge',`${header(heading,'Volver a los retos')}
  <div class="play lesson spell">
   <section class="info"><h1>La palabra del minero</h1></section>
   <div class="grid-space spellMid"><p class="clue">${clue}</p>
@@ -3211,6 +3236,79 @@ function wordHint(){
 function exitWord(){
  if(!spelling)return;
  const {won,back,next}=spelling;spelling=null;(won?next:back)();
+}
+
+// Mi mente: cuaderno de los retos de pensar. Cuenta los de toda la aventura en
+// cuatro capacidades, y deja entrenar la que se quiera sin gastar nada. Cada
+// cinco retos sube un nivel y, si quedan menos de tres, da una luciérnaga. No mide a la persona: solo
+// dice cuánto ha practicado.
+night('mente','Mi mente','Un cuaderno con tus retos de memoria, lógica, palabras y atención. Entrenas el que quieras y al subir de nivel, si te quedan pocas luciérnagas, ganas una.',()=>{
+ previewNorth();
+ S.mind={count:{memoria:13,logica:21,palabras:4,atencion:8},days:{}};
+ [1,2,4].forEach((n,k)=>{const d=new Date();d.setDate(d.getDate()-k);S.mind.days[dayId(d)]=n});
+ return mindHome;
+});
+const mindSkills={
+ memoria:{name:'Memoria',art:()=>icon('cielo-g0')},
+ logica:{name:'Lógica',art:()=>icon('cielo-g1')},
+ palabras:{name:'Palabras',art:()=>icon('cielo-g2')},
+ atencion:{name:'Atención',art:()=>icon('cielo-g3')}
+};
+const mindStep=5;
+const knowsMind=()=>mejora('mente')&&S.done>=2;
+const mindCount=k=>S.mind?.count?.[k]||0;
+const mindLevel=k=>1+Math.floor(mindCount(k)/mindStep);
+// Qué capacidad usa el reto que está abierto ahora mismo.
+function mindNow(){
+ return lesson||ordering||pairs?'memoria':table||optics||shooting||forest||course?'logica':spelling?'palabras':hiding||mosaic||chartGame?'atencion':null;
+}
+// Se llama desde la ventana de victoria de cualquier reto. Devuelve la frase
+// que se añade cuando sube de nivel.
+function noteMind(kind=mindNow()){
+ if(!mejora('mente')||!kind)return '';
+ const m=S.mind??={count:{},days:{}},today=dayId();
+ m.count[kind]=(m.count[kind]||0)+1;m.days[today]=(m.days[today]||0)+1;
+ for(const d of Object.keys(m.days).sort().slice(0,-14))delete m.days[d];
+ const up=m.count[kind]%mindStep===0;
+ const gift=up&&lightsLeft()<3;
+ if(gift)keepBook().spent-=1;
+ writeSave();
+ return up?icon('glowBug')+' '+mindSkills[kind].name+' sube al nivel '+mindLevel(kind)+(gift?': ganas una luciérnaga.':'.'):'';
+}
+const mindButton=()=>knowsMind()?`<button type="button" class="mindButton" id="mind" aria-label="Mi mente"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7c-3-4-10-3-11 2-5 0-8 6-5 10-5 3-4 10 1 12-1 6 5 10 10 8 2 3 5 2 5-1Z" fill="#f2a5c0" stroke="#5b2440" stroke-width="2.4"/><path d="M24 7c3-4 10-3 11 2 5 0 8 6 5 10 5 3 4 10-1 12 1 6-5 10-10 8-2 3-5 2-5-1Z" fill="#ffc4d6" stroke="#5b2440" stroke-width="2.4"/><path d="M15 15c3 0 5 2 5 5m-9 5c3-1 6 1 6 4m16-14c-3 0-5 2-5 5m9 5c-3-1-6 1-6 4" fill="none" stroke="#5b2440" stroke-width="2.2" stroke-linecap="round"/></svg><span>Mente</span></button>`:'';
+function mindWeek(){
+ const now=new Date(),first=new Date(now);first.setDate(now.getDate()-(now.getDay()+6)%7);
+ const list=[...'LMXJVSD'].map((l,k)=>{const d=new Date(first);d.setDate(first.getDate()+k);return {l,n:S.mind?.days?.[dayId(d)]||0,now:dayId(d)===dayId(now)}});
+ const top=Math.max(4,...list.map(d=>d.n)),total=list.reduce((n,d)=>n+d.n,0);
+ return {total,html:`<div class="mindWeek" role="img" aria-label="${one(total,'reto')} esta semana">${list.map(d=>`<span class="${d.now?'now':''}"><i style="--h:${Math.round(100*d.n/top)}%"></i>${d.l}</span>`).join('')}</div>`};
+}
+function mindHome(){
+ if(busy||game)return;
+ const keys=Object.keys(mindSkills),week=mindWeek(),low=keys.reduce((a,b)=>mindCount(b)<mindCount(a)?b:a);
+ resize.disconnect();
+ show('album',`${header('Mi mente','Volver al valle')}
+ <section class="mind"><h1>Mi mente</h1>
+  <div class="mindTop">${week.html}<p><b>${one(week.total,'reto')}</b> esta semana</p></div>
+  <div class="mindRows">${keys.map(k=>{const n=mindCount(k)%mindStep;return `<div class="mindRow ${k===low?'low':''}">${mindSkills[k].art()}
+   <div><b>${mindSkills[k].name}</b><span>Nivel ${mindLevel(k)}</span><div class="mindDots" role="img" aria-label="${n} de ${mindStep} para el nivel siguiente">${Array.from({length:mindStep},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div></div>
+   <button type="button" class="${k===low?'primary':'secondary'}" data-train="${k}" aria-label="Entrenar ${mindSkills[k].name.toLowerCase()}">Entrenar</button></div>`}).join('')}</div>
+ </section>`);
+ on('#back',home);
+ for(const el of root.querySelectorAll('[data-train]'))el.onclick=()=>train(el.dataset.train);
+ live('Mi mente. '+one(week.total,'reto')+' esta semana.');
+}
+// La dificultad sube con lo practicado. Los tableros son nuevos cada vez.
+function train(kind){
+ const d=Math.min(2,Math.floor(mindCount(kind)/10)),name='Mi mente',exit='Volver a Mi mente';
+ const reward=()=>{
+  const n=mindStep-1-mindCount(kind)%mindStep;
+  return {message:n?(n===1?'Falta 1 reto':'Faltan '+n+' retos')+' para el nivel siguiente.':'¡Muy bien!',action:'Seguir',next:mindHome};
+ };
+ const none=()=>{};
+ if(kind==='palabras')return startWord(newWord(d),mindHome,reward,none,name);
+ if(kind==='logica')return startTable(TABLE.create(d),mindHome,reward,none,name);
+ if(kind==='memoria')return mindCount(kind)%2&&knowsTomas()?startOrder(ORDER.random(stepsForHelp[d].tools),mindHome,reward,exit):rhythm(phrase(stepsForHelp[d].notes),mindHome,reward,name);
+ mountPhoto(newPostcard(helpPicture(),d),{heading:name,backLabel:exit,back:mindHome,change:won=>won?reward():undefined});
 }
 
 // Cada galería deja sus materiales una sola vez. Las visitas posteriores
@@ -3650,10 +3748,10 @@ function stopRhythm(){
  if(!lesson||lesson.won)return;
  const go=lesson.back;lesson=null;go();
 }
-function rhythm(seq,back,reward){
+function rhythm(seq,back,reward,heading=game?'Jugadas extra':'La clase de Inés'){
  const row=lesson={seq,back,phase:'show',index:0,run:0,won:false};
  resize.disconnect();
- show('forge',`${header(game?'Jugadas extra':'La clase de Inés',true)}
+ show('forge',`${header(heading,true)}
  <div class="play lesson">
   <section class="info"><h1>La fragua</h1>
    <div class="rhythm" aria-hidden="true">${seq.map(()=>'<i></i>').join('')}</div>
@@ -4739,7 +4837,7 @@ function finishStop(){
  return last;
 }
 function stopOutcome(last){
- outcome({won:true,title:last?'¡Diamante conseguido!':'¡Reto resuelto!',text:last?'La estación te entrega su diamante.':stopText(),
+ outcome({won:true,mind:'logica',title:last?'¡Diamante conseguido!':'¡Reto resuelto!',text:last?'La estación te entrega su diamante.':stopText(),
   art:last?icon('prism'):stopMeter(),action:last?'Ver mi diamante':'Siguiente reto',go:last?home:stationClass,
   ...(last?{}:{other:'Volver al valle',alt:home})});
 }
@@ -6626,7 +6724,7 @@ const mainButton=(id,label,cls='primary')=>`<button class="${cls}" id="${id}">${
 const soundIcon=()=>musicOn()?noteIcon:icon(enabled?'i-sound':'i-mute');
 function header(title,goBack=false){
  const showBook=!goBack&&!lab&&discovered(0);
- return `<header class="bar">${goBack?`<button aria-label="${typeof goBack==='string'?goBack:'Salir del nivel'}" class="round" id="back">${icon('i-back')}</button>`:showBook?bookButton():icon('i-compass','brand')}
+ return `<header class="bar">${goBack?`<button aria-label="${typeof goBack==='string'?goBack:'Salir del nivel'}" class="round" id="back">${icon('i-back')}</button>`:showBook?bookButton()+(S?mindButton():''):icon('i-compass','brand')}
  <span>${chapterPreview?(goBack?'Ensayo · '+title:'Ensayo sin guardar'):showBook?'':title}</span>
  ${goBack?undoButton():nightButton()}<button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
  <button class="round" aria-label="${soundState()}" aria-pressed="${enabled}" id="sound">${soundIcon()}</button></header>`;
@@ -6649,7 +6747,7 @@ function show(scene,html){
  root.innerHTML=html;
  on('#undo',undoMove);
  on('#nightOpen',nightHome);
- on('#journal',()=>{if(!busy)albumHome()});
+ on('#journal',()=>{if(!busy)albumHome()});on('#mind',mindHome);
  on('#sound',()=>{
   if(!musicStep())enabled=!enabled;
   unlock();musicTick();Q('#sound').innerHTML=soundIcon();Q('#sound').setAttribute('aria-pressed',String(enabled));
@@ -6920,7 +7018,7 @@ function labFinish(){
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
  // Evitar que el navegador cierre también el diálogo que se abre al volver.
  e.preventDefault();
- if(shooting)exitShot();else if(hiding)exitHide();else if(mosaic)exitPhoto();else if(Q('.collection,.framed,.plans'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(ordering)exitOrder();else if(table)exitTable();else if(spelling)exitWord();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+ if(shooting)exitShot();else if(hiding)exitHide();else if(mosaic)exitPhoto();else if(Q('.collection,.framed,.plans,.mind'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(ordering)exitOrder();else if(table)exitTable();else if(spelling)exitWord();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 document.addEventListener('visibilitychange',refreshSave);
 window.addEventListener('pageshow',e=>{if(e.persisted)refreshSave()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))

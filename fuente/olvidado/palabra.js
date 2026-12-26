@@ -41,10 +41,10 @@ function newWord(level){
  return {level,word,tiles:order.map(i=>word[i]),put:Array(n).fill(null),fixed:Array(n).fill(false)};
 }
 let spelling=null;
-function startWord(task,back,reward,change){
+function startWord(task,back,reward,change,heading='Jugadas extra'){
  const row=spelling={task,back,reward,change,won:false},{clue}=wordList[task.level].find(w=>w.word===task.word);
  resize.disconnect();
- show('forge',`${header('Jugadas extra','Volver a los retos')}
+ show('forge',`${header(heading,'Volver a los retos')}
  <div class="play lesson spell">
   <section class="info"><h1>La palabra del minero</h1></section>
   <div class="grid-space spellMid"><p class="clue">${clue}</p>

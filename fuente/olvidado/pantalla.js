@@ -18,7 +18,7 @@ const mainButton=(id,label,cls='primary')=>`<button class="${cls}" id="${id}">${
 const soundIcon=()=>musicOn()?noteIcon:icon(enabled?'i-sound':'i-mute');
 function header(title,goBack=false){
  const showBook=!goBack&&!lab&&discovered(0);
- return `<header class="bar">${goBack?`<button aria-label="${typeof goBack==='string'?goBack:'Salir del nivel'}" class="round" id="back">${icon('i-back')}</button>`:showBook?bookButton():icon('i-compass','brand')}
+ return `<header class="bar">${goBack?`<button aria-label="${typeof goBack==='string'?goBack:'Salir del nivel'}" class="round" id="back">${icon('i-back')}</button>`:showBook?bookButton()+(S?mindButton():''):icon('i-compass','brand')}
  <span>${chapterPreview?(goBack?'Ensayo · '+title:'Ensayo sin guardar'):/*ACCESO_CLASICO*/showBook?'':title}</span>
  ${goBack?undoButton():nightButton()}<button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
  <button class="round" aria-label="${soundState()}" aria-pressed="${enabled}" id="sound">${soundIcon()}</button></header>`;
@@ -41,7 +41,7 @@ function show(scene,html){
  root.innerHTML=html;
  on('#undo',undoMove);
  on('#nightOpen',nightHome);
- on('#journal',()=>{if(!busy)albumHome()});
+ on('#journal',()=>{if(!busy)albumHome()});on('#mind',mindHome);
  on('#sound',()=>{
   if(!musicStep())enabled=!enabled;
   unlock();musicTick();Q('#sound').innerHTML=soundIcon();Q('#sound').setAttribute('aria-pressed',String(enabled));
@@ -312,7 +312,7 @@ function labFinish(){
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dialog.open||lab)return;
  // Evitar que el navegador cierre también el diálogo que se abre al volver.
  e.preventDefault();
- if(shooting)exitShot();else if(hiding)exitHide();else if(mosaic)exitPhoto();else if(Q('.collection,.framed,.plans'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(ordering)exitOrder();else if(table)exitTable();else if(spelling)exitWord();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
+ if(shooting)exitShot();else if(hiding)exitHide();else if(mosaic)exitPhoto();else if(Q('.collection,.framed,.plans,.mind'))Q('#back').click();else if(optics)closeGlass();else if(chartGame)exitChart();else if(course)exitCourse();else if(lesson)stopRhythm();else if(ordering)exitOrder();else if(table)exitTable();else if(spelling)exitWord();else if(pairs)exitIron();else if(forest)exitWood();else if(game)leaveLevel()});
 document.addEventListener('visibilitychange',refreshSave);
 window.addEventListener('pageshow',e=>{if(e.persisted)refreshSave()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))
