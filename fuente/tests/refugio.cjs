@@ -10,6 +10,8 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
  const b=wk?await webkit.launch():await chromium.launch({channel:'chrome'});
  try{
   const p=await b.newPage({viewport:{width:390,height:844},serviceWorkers:'block',isMobile:true,hasTouch:true,locale:'es-ES',reducedMotion:process.env.ANIMACION?'no-preference':'reduce'});
+ // Los cofres añaden una ventana tras cada cuarta victoria; tren-valle.cjs los recorre.
+ await p.addInitScript(()=>setInterval(()=>{try{if(!nightOff.includes('cofres'))nightOff.push('cofres')}catch{}},1));
   const err=[];p.on('pageerror',e=>err.push(e.message));p.setDefaultTimeout(10500);
   const tap=s=>p.locator(s).first().tap(),ev=fn=>p.evaluate(fn);
   const again=async()=>{await p.reload({timeout:30000});await ev(()=>document.fonts.ready)};

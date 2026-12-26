@@ -2943,7 +2943,7 @@ function lessonOver(g){
 // abren después: siempre hay los mismos premios, solo cambia dónde están.
 // Cuentan las galerías nuevas, los encargos del lago y repetir una galería
 // ganando alguna estrella más. Repetir por repetir no llena cofres.
-night('cofres','Cofres sorpresa','Cada cuatro victorias eliges uno de tres cofres: una luciérnaga o jugadas para la galería siguiente.',()=>{
+night('cofres','Cofres sorpresa','Cada cuatro victorias eliges uno de tres cofres: jugadas para la galería siguiente o, si te quedan pocas, una luciérnaga.',()=>{
  Object.assign(S,{done:5,stone:13,coins:17,tier:0,chest:4});
  return ()=>openChests(()=>mine(5));
 });
@@ -2978,8 +2978,8 @@ const chestArt=k=>`<svg class="chest" viewBox="0 0 96 84" aria-hidden="true" sty
 const luckyMoves=[3,5];
 function chestPrizes(){
  // Una sola luciérnaga de cada tres premios: las jugadas se ganan sobre todo
- // con los retos de pensar.
- const list=[{bugs:1},...luckyMoves.map(moves=>S.done<chapters.length?{moves}:{bugs:1})];
+ // con los retos de pensar. Con tres guardadas ya no hacen falta más.
+ const list=[lightsLeft()<3||S.done>=chapters.length?{bugs:1}:{moves:4},...luckyMoves.map(moves=>S.done<chapters.length?{moves}:{bugs:1})];
  for(let i=2;i;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
  return list;
 }
