@@ -222,6 +222,7 @@ async function hit(i,keyboard,aimed=false){
   await flyLight();
  }else{
   const loss=old-ORE.remaining(g);
+  applaud(g,prev,frames,loss);
   if(gift)hint(frames.some(f=>f.fx?.made==='star')?'¡Una estrella! Tócala para usarla.':'¡Bomba de Inés! Tócala para lanzarla.');
   else if(g.starWake&&g.used===1)hint('¡Una estrella! Tócala para quitar un color.');
   else if(g.L.sum&&frames[0].fx.fused&&g.used>1)hint('Ya tienes '+frames[0].fx.fused+(g.boost?'. Con el pico, '+(frames[0].fx.fused+g.boost):'')+'.');
