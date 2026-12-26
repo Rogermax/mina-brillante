@@ -93,7 +93,7 @@ function open(){
   getComputedStyle:()=>({getPropertyValue:()=>''}),Image:class{},
   // Las animaciones terminan al momento. Los avisos por inactividad
   // empiezan a los seis segundos y aquí nunca llegan a sonar.
-  setTimeout(fn,ms){if(ms<5000)queueMicrotask(fn);return 0},clearTimeout(){},
+  setTimeout(fn,ms){if(ms<5000)queueMicrotask(fn);return 0},clearTimeout(){},setInterval(){},
   addEventListener(){}
  };
  world.window=world;

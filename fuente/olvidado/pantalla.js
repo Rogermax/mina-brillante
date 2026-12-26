@@ -15,13 +15,13 @@ function sheet(title,content,back){
  if(!dialog.open)dialog.showModal();
 }
 const mainButton=(id,label,cls='primary')=>`<button class="${cls}" id="${id}">${label}</button>`;
-const soundIcon=()=>icon(enabled?'i-sound':'i-mute');
+const soundIcon=()=>musicOn()?noteIcon:icon(enabled?'i-sound':'i-mute');
 function header(title,goBack=false){
  const showBook=!goBack&&!lab&&discovered(0);
  return `<header class="bar">${goBack?`<button aria-label="${typeof goBack==='string'?goBack:'Salir del nivel'}" class="round" id="back">${icon('i-back')}</button>`:showBook?bookButton():icon('i-compass','brand')}
  <span>${chapterPreview?(goBack?'Ensayo · '+title:'Ensayo sin guardar'):/*ACCESO_CLASICO*/showBook?'':title}</span>
  ${goBack?undoButton():nightButton()}<button class="round" aria-label="Tamaño de letra grande" aria-pressed="${large}" id="fontSize">Aa</button>
- <button class="round" aria-label="Sonido" aria-pressed="${enabled}" id="sound">${soundIcon()}</button></header>`;
+ <button class="round" aria-label="${soundState()}" aria-pressed="${enabled}" id="sound">${soundIcon()}</button></header>`;
 }
 // Precargar únicamente el paisaje del paso siguiente mientras se juega.
 // Las direcciones, incluidos los datos del archivo portátil, están en CSS.
@@ -43,7 +43,9 @@ function show(scene,html){
  on('#nightOpen',nightHome);
  on('#journal',()=>{if(!busy)albumHome()});
  on('#sound',()=>{
-  enabled=!enabled;unlock();Q('#sound').innerHTML=soundIcon();Q('#sound').setAttribute('aria-pressed',String(enabled));
+  if(!musicStep())enabled=!enabled;
+  unlock();musicTick();Q('#sound').innerHTML=soundIcon();Q('#sound').setAttribute('aria-pressed',String(enabled));
+  Q('#sound').setAttribute('aria-label',soundState());live(soundState());
   if(enabled)chord([440,660]);if(!lab)preferences();
  });
  on('#fontSize',()=>{
@@ -214,7 +216,7 @@ async function hit(i,keyboard,aimed=false){
   }
   const n=prev.filter(r=>r?.k==='r').length;
   hint(g.L.crystal?'¡La veta vuelve a brillar!':g.L.parcel!=null?'¡Ya están todas las gemas!':g.L.haul?'¡El hierro está a salvo!':g.L.guard?'¡Has roto la coraza!':g.L.first?'¡Has sacado una piedra!':g.L.sum?'¡Has abierto la veta!':n>=3?'¡Derrumbe! '+n+' rocas de un golpe.':'¡Has abierto la veta!');
-  chord();await sleep(motion()?850:650);
+  chord();buzz([18,60,18,60,40]);await sleep(motion()?850:650);
   if(!g.demo)await party(g);
  }else if(rescued){
   await flyLight();
