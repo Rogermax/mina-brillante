@@ -948,8 +948,8 @@ const evPool=t=>{const o=[];if(typeof DEPTH!=='undefined')for(const d of [1,2,3]
 function evLevel(k){if(k==='s'){const a=DSET(3),i=Math.min(a.length-1,40+((S.sec||0)%10));return a[i]}const p=evPool(k),n=k==='d'?dayN():weekN()*7+3;return p[(Math.imul(n,2654435761)>>>0)%p.length]}
 const LV=k=>{if(k==='e')return Seasons.level(Seasons.visit(S));if(k==='t')return S.custom;if(EVK.includes(k))return evLevel(k);const d=DEP(),a=DSET(d),n=a.length;
  const span=a===LEVELS?Math.min(100,n-30):Math.min(30,n);
- const raw=a[k<=n?k-1:n-span+((k-n-1)%span)];
- return raw?Descent.board(raw,k,d,CURVE):raw;
+ const j=Descent.source(k,d),raw=a[j<=n?j-1:n-span+((j-n-1)%span)];
+ return raw?Descent.dress(Descent.board(raw,j,d,CURVE),d):raw;
 };
 const lvTitle=k=>k==='e'?'Etapa del evento':k==='d'?'Reto del día':k==='w'?'Reto semanal':k==='s'?`Mina secreta ${Math.min(10,(S.sec||0)+1)}`:k==='t'?'Nivel de prueba':`Nivel ${k}`;
 const MNAMES=['Gruta de Amatista','Mina del Zafiro','Abismo de Rubí','Galería Esmeralda','Veta de Topacio','Cripta de Diamante','Corazón del Volcán','Lago Subterráneo','Templo Olvidado','Mina del Eco'];
