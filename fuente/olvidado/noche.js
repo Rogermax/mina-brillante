@@ -1,4 +1,4 @@
-// Mejoras en prueba. Cada una vive en su archivo y se consulta con
+// Mejoras de la 4.9.0. Cada una vive en su archivo y se consulta con
 // mejora(id), así que se puede apagar o borrar sin arrastrar a las demás.
 // La lista de interruptores solo aparece en el ensayo (?probar=noche o la
 // copia de ensayo). En el juego publicado todas las que queden van encendidas.

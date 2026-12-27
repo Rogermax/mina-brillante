@@ -2,7 +2,7 @@
 
 [**Jugar a El valle olvidado**](https://rogermax.github.io/mina-brillante/) · [Abrir la mina clásica](https://rogermax.github.io/mina-brillante/mina.html)
 
-Puzle de gemas en español, sin anuncios y sin prisas. En la web 4.8.0 la aventura empieza con un pico de madera y una mina abandonada. Los retos de lógica y memoria dan jugadas y poderes.
+Puzle de gemas en español, sin anuncios y sin prisas. En la web 4.9.0 la aventura empieza con un pico de madera y una mina abandonada. Los retos de lógica y memoria dan jugadas y poderes.
 
 Si ya jugabas en `/prueba/`, continúa en el mismo navegador y dispositivo. Ambas direcciones comparten la partida del valle. Si jugabas a la campaña anterior, el botón **Mina clásica** de la portada recupera tus niveles. Desde **Menú → El valle olvidado** puedes volver. Las dos aventuras conservan su propio progreso.
 
@@ -15,6 +15,18 @@ Tras las galerías 54, 58 y 62 llegan tres planos nuevos. [Una mecha larga](http
 Tras la galería 14, Inés te propone elegir qué poder romperá todas las rocas en un solo tiro. La pista ilumina el recorrido del primer disparo. Un cohete alcanza su fila o columna y puede encender otro poder. Puedes repetir el mismo plano sin gastar jugadas o ir directamente a la siguiente galería.
 
 El primer grupo válido de la siguiente galería nueva crea una bomba y recuperas el movimiento para lanzarla. Si el grupo ya daba una estrella, la conservas. Salir antes de mover y repetir una galería superada conservan el regalo. Hay doce ocasiones durante la campaña y otras en el lago, tras el primer encargo de una obra o expedición de cada dos.
+
+**Lo nuevo de la 4.9.0.** Cada enlace es un ensayo sin guardar.
+
+- [El reto de hoy](https://rogermax.github.io/mina-brillante/prueba/?probar=hoy): un tablero distinto cada día, igual para toda la familia, desde la tercera galería. Se pueden mandar los golpes por WhatsApp.
+- [Estrellas](https://rogermax.github.io/mina-brillante/prueba/?probar=estrellas): hasta tres por galería, comparadas con los golpes de Inés. Cada quince estrellas dan una luciérnaga.
+- [Cofres](https://rogermax.github.io/mina-brillante/prueba/?probar=cofres): cada cuatro victorias eliges uno de tres. Dan jugadas para la galería siguiente o, si quedan menos de tres luciérnagas, una más.
+- [Volver una jugada atrás](https://rogermax.github.io/mina-brillante/prueba/?probar=deshacer): una vez por intento.
+- [Inés te enseña](https://rogermax.github.io/mina-brillante/prueba/?probar=ensena): tras dos derrotas en la misma galería, la juega y explica cada golpe.
+- [La mesa de gemas](https://rogermax.github.io/mina-brillante/prueba/?probar=mesa) y [la palabra del minero](https://rogermax.github.io/mina-brillante/prueba/?probar=palabra): un sudoku pequeño y unas letras desordenadas para ganar jugadas.
+- [Mi mente](https://rogermax.github.io/mina-brillante/prueba/?probar=mente): cuenta los retos de memoria, lógica, palabras y atención, y deja entrenar el que quieras.
+- [Fin de fiesta](https://rogermax.github.io/mina-brillante/prueba/?probar=fiesta), [golpes con más emoción](https://rogermax.github.io/mina-brillante/prueba/?probar=golpes), [un valle vivo](https://rogermax.github.io/mina-brillante/prueba/?probar=vivo) y [música suave](https://rogermax.github.io/mina-brillante/prueba/?probar=musica). El botón del sonido pasa de música y golpes a solo golpes y a silencio.
+- En la mina clásica, los tableros normales cambian de sitio, de lado y de color desde la profundidad 4, con las mismas jugadas.
 
 **El escondite.** Puedes ensayar con [cuatro animales](https://rogermax.github.io/mina-brillante/prueba/?probar=escondite), [seis](https://rogermax.github.io/mina-brillante/prueba/?probar=escondite6) u [ocho](https://rogermax.github.io/mina-brillante/prueba/?probar=escondite8) sin cambiar tu partida. Mira las cartas y tápalas cuando quieras. Encuentra los animales que te pide el juego, de uno en uno. «Volver a mirar» mantiene el animal que buscas y todos los aciertos.
 
@@ -135,11 +147,11 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 ## Construir y publicar la web
 
 ```bash
-python3 fuente/web/build_web.py 4.8.0    # usar una nueva versión en la siguiente publicación
+python3 fuente/web/build_web.py 4.9.0    # usar una nueva versión en la siguiente publicación
 git status --short
 # Revisa los cambios y añade las fuentes modificadas junto con la web generada.
 git add index.html valle.html mina.html sw.js manifest.webmanifest icon-192.png icon-512.png .nojekyll
-git commit -m "Mina Brillante 4.8.0" && git push origin main
+git commit -m "Mina Brillante 4.9.0" && git push origin main
 ```
 
 `build_web.py` compila la aventura en `index.html` con las fuentes de `fuente/olvidado/`. También ejecuta `fuente/build.py` para la clásica (`mina.html`) y su valle original (`valle.html`). Genera `sw.js` con los paisajes de ambas aventuras. Requiere Python 3 con Pillow (`pip install pillow`).
@@ -386,6 +398,10 @@ Con el aserradero ya en marcha, `node fuente/tests/tren-valle.cjs` juega hasta l
 `node fuente/tests/tiro.cjs` juega hasta recibir el primer reto de Inés. Comprueba el fallo, la pista, el premio al recargar, las repeticiones, el viaje por el lago y los tres ensayos. `node fuente/tests/ritmo-tiro.cjs` comprueba todos los disparos de los once diseños y sus variantes, que ningún reto guardado cambie de tablero, las doce galerías con premio y las pistas de dos mil encargos con la bomba activa.
 
 Para revisar las primeras etapas con ese servidor, `node fuente/tests/episodio.cjs` juega desde el principio hasta la apertura de la mina de hierro y verifica que los cuatro atajos conservan la partida. Con `CAPTURAS=/ruta/a/carpeta` guarda 18 pantallas. `node fuente/tests/pantallas-valle.cjs` comprueba los tamaños de pantalla y los cambios de texto en las ayudas. `node fuente/tests/prueba-publicacion.cjs` levanta su propio servidor y prueba la vuelta a la campaña sin conexión. Puedes indicarle una carpeta anterior de la prueba con `PRUEBA_PREVIA` o probar una web publicada con `PRUEBA_URL`.
+
+### Mejoras de la 4.9.0
+
+Cada una vive en su archivo de `fuente/olvidado/` (`fiesta`, `estrellas`, `hoy`, `deshacer`, `mesa`, `ensena`, `cofres`, `vivo`, `musica`, `palabra`, `mente` y `golpes`), se registra con `night(id, nombre, texto, ensayo)` y se consulta con `mejora(id)`. En la web van todas encendidas. `?probar=noche` abre una lista con interruptores para comparar. Ver `noche.js`. `node fuente/tests/hoy.cjs` y `node fuente/tests/frescura.cjs` comprueban los tableros diarios y los de la clásica.
 
 ### Junta fuerza · 4.8.0
 
