@@ -16,6 +16,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
   const save=()=>ev(()=>localStorage.getItem('mb-olvidado-v1'));
   const ready=()=>p.waitForFunction(()=>!busy);
   const option=k=>tap('[data-answer="'+k+'"]');
+  const verdict=async()=>{await p.waitForSelector('.verdict~#continue');await p.waitForTimeout(450);await tap('.verdict~#continue');await p.waitForFunction(()=>!Q('.verdict'))};
   const photo=async name=>{
    if(!process.env.CAPTURAS)return;
    await p.waitForTimeout(475);
@@ -38,7 +39,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    assert.equal(await ev(()=>S.north.diamonds||0),i);
    await tap('#start');
    for(let j=0;j<total;j++){
-    assert.deepEqual(await ev(()=>[game.index,game.L.station,game.strength,game.moves-game.L.moves]),[next,i,i>=2?12:9,i>=4?1:0]);
+    assert.deepEqual(await ev(()=>[game.index,game.L.station,game.strength,game.moves-game.L.moves-(S.lucky||0)]),[next,i,i>=2?12:9,i>=4?1:0]);
     if(i===0&&j===0){
      await tap('#back');await tap('#start');await turn();
      const g=await save();await again();assert.equal(await ev(()=>game.used),1);assert.equal(await save(),g);
@@ -48,21 +49,44 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
     assert.equal(await ev(()=>S.done),++next,'Falló la galería '+next);
     assert(await ev(()=>Q('#continue')&&Q('.carriage')));
     if(i===0&&j===0){await photo('p0b');await tap('#valley');await again();await tap('#start')}
-    else await tap('#continue');
+    else{
+     await tap('#continue');
+     // Cada cuatro victorias se elige un cofre antes de seguir.
+     if(await ev(()=>!!Q('[data-chest]'))){await tap('[data-chest="1"]');await p.waitForFunction(()=>Q('#chestDone').style.visibility==='');await tap('#chestDone')}
+    }
    }
    assert.equal(await ev(()=>Q('h1').textContent),name);await photo('p'+i+'d');
    if(i===1)await again();
    await tap('#start');
-   if(i===0||i===1){
-    const pre=await save();
-    await option(0);if(i===0)await option(1);
-    await tap('.verdict~#continue');assert.equal(await save(),pre);
-    await tap('#back');await again();await tap('#start');
-   }
-   const solution=[[1,2],[1],[0,3],[0],[0,2],[2]][i];
+   // Un error no cambia el guardado ni quita los retos ya resueltos.
+   const wrong=[[0,1],[0],[0,1,3],[0],[0,1,2],[0]][i],pre=await save();
+   for(const k of wrong)await option(k);
+   await verdict();assert.equal(await save(),pre);
+   const solution=[[1,2],[1],[0,1,2],[2],[0,3,4],[2]][i];
    for(const k of solution)await option(k);
-   await tap('.verdict~#continue');
-   assert.equal(await ev(()=>S.north.diamonds),i+1);
+   await verdict();assert.equal(await ev(()=>S.north.stop),1);
+   // Salir y volver a abrir sigue en el segundo reto, el pedido de Tomás.
+   await p.waitForFunction(()=>!!ordering);await tap('#back');await again();
+   assert.equal(await ev(()=>S.north.stop),1);await tap('#start');await photo('p'+i+'t');
+   const tools=await ev(()=>ordering.r.seq);assert.equal(tools.length,[3,3,4,4,5,5][i]);
+   await p.locator('[data-tool="'+tools[0]+'"]').tap({force:true});assert.equal(await ev(()=>ordering.r.step),0);
+   await tap('#orderAction');
+   for(const k of tools)await tap('[data-tool="'+k+'"]');
+   await verdict();assert.equal(await ev(()=>S.north.stop),2);
+   // El último es un tiro de Inés. Fallarlo tampoco cuesta nada.
+   await p.waitForFunction(()=>!!shooting);await photo('p'+i+'s');
+   const before=await save();
+   if(i<2){
+    await p.locator('.targetRock').first().tap();
+    assert.match(await ev(()=>Q('#hint').textContent),/no se encienden/);
+    const miss=await ev(()=>shooting.g.cells.findIndex((c,k)=>c?.k==='p'&&k!==shooting.g.aim));
+    await tap('[data-tile="'+miss+'"]');await verdict();assert.equal(await save(),before);
+    await p.waitForFunction(()=>!!shooting&&!shooting.finished);
+   }
+   await tap('[data-tile="'+await ev(()=>shooting.g.aim)+'"]');
+   await p.waitForSelector('.verdict');await photo('p'+i+'v');
+   assert.deepEqual(await ev(()=>[S.north.diamonds,S.north.stop??0,!!S.fuse,S.range??null]),[i+1,0,false,null]);
+   await verdict();
    await again();await photo('p'+i+'e');
    console.log('OK ·',name,next,'galerías');
    await tap('#start');await ready();
@@ -81,6 +105,6 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
   }
   assert.equal(await ev(()=>localStorage.getItem('mina-brillante-v1')),'partida normal');
   assert.deepEqual(err,[]);
-  console.log('OK ·',wk?'WebKit':'Chrome','· tren completo, recargas, 30 galerías, 6 retos, mejoras, diamante y paso oculto.');
+  console.log('OK ·',wk?'WebKit':'Chrome','· tren completo, recargas, 30 galerías, 18 retos de estación, mejoras, diamante y paso oculto.');
  }finally{await b.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

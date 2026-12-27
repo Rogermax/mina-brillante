@@ -29,7 +29,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
   const art=i=>tap('[data-panel="'+i+'"]');
   const loss=async()=>{
    await again();await tap('#start');
-   for(const i of [0,4,3,10,4,1,1,0]){await tile(i);await ready()}
+   for(const i of [15,6,0,10,28,27,14,34,1,5,28,29]){await tile(i);await ready()}
    await p.waitForSelector('#practice');
    assert.deepEqual(await ev(()=>[game.over,game.moves,game.goal.r]),[true,0,1]);
   };

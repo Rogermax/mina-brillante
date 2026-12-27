@@ -31,7 +31,7 @@ function shootingPlan(){
  return late>=0&&late<latePlans.length?lateShots+late:turn;
 }
 function rangeBoard(number){
- const late=latePlans[number-lateShots];
+ const late=stationTasks[number-stationShots]?.plan||latePlans[number-lateShots];
  const id=number<shotPlans.length?number:2+(number-2)%(shotPlans.length-2);
  const spin=late?0:Math.floor(Math.max(0,number-2)/(shotPlans.length-2))%8;
  const layout=(late||shotPlans[id]).join('').split('');
@@ -73,8 +73,10 @@ function inviteShot(){
 }
 let shooting=null;
 function startShot(number){
- if(busy||game||shooting||number<0||S.fuse)return;
- S.range=number;writeSave();
+ // El tiro de una estación da su diamante, no la bomba, y no deja otro a medias.
+ const station=number>=stationShots;
+ if(busy||game||shooting||number<0||S.fuse&&!station)return;
+ if(!station){S.range=number;writeSave()}
  const g=rangeBoard(number);
  shooting={g,number};
  resize.disconnect();
@@ -95,6 +97,10 @@ function startShot(number){
    <section class="under"><div id="hint"></div>${mainButton('shotAction','Pista','secondary')}</section>
   </div>`);
  on('#back',exitShot);
+ for(const rock of root.querySelectorAll('.targetRock'))rock.onclick=()=>{
+  if(busy||shooting?.g!==g||shooting.finished)return;
+  tone(262,.14);hint('Las rocas no se encienden. Toca un cohete o una bomba.');
+ };
  for(const btn of root.querySelectorAll('.launcherBox'))btn.onclick=()=>tryShot(+btn.dataset.tile);
  on('#shotAction',showShotHint);
  fit();resize.observe(Q('.grid-space'));
@@ -118,8 +124,11 @@ async function tryShot(i){
  if(g.cells[i]?.k!=='p')return;
  busy=true;shooting.finished=true;
  const frames=MINA.tap(g,i);
+ const station=number>=stationShots;
+ let last=false;
  if(g.win){
-  delete S.range;S.fuse=true;writeSave();
+  if(station)last=finishStop();
+  else{delete S.range;S.fuse=true;writeSave()}
  }
  Q('#shotAction').style.visibility='hidden';
  for(const e of root.querySelectorAll('.shooting .square')){
@@ -137,6 +146,7 @@ async function tryShot(i){
   hint('¡De un solo golpe!');chord([392,523,659,784,1047]);
   sparks(Q('#board'),['#ffee9d','#67e3e3','#fffef2'],42,1.35);
   await sleep(970);
+  if(station){busy=false;shooting=null;stopOutcome(last);return}
   goal.innerHTML='¡Bomba de Inés!';busy=false;
   outcome({won:true,title:'¡De un solo golpe!',art:icon('seaBomb'),
    text:'Has ganado una bomba. La tendrás con tu primer grupo de gemas.',
@@ -150,7 +160,7 @@ async function tryShot(i){
  }
 }
 function armed(g){
- if(lab||!S.fuse||g.L.aimLesson||g.L.teach!=null||g.touchedGroup||g.starWake)return false;
+ if(lab||g.demo||!S.fuse||g.L.aimLesson||g.L.teach!=null||g.touchedGroup||g.starWake)return false;
  return g.L.expedition?g.L.serial===lakeIndex()&&S.lake.step<4:g.index===S.done;
 }
 // Solo el primer grupo válido de una galería pendiente usa el regalo.
@@ -169,7 +179,7 @@ function groupWithGift(g,i){
 // Una bomba cambia la caída de las gemas. Validar la primera pista
 // en una copia evita dirigir al jugador hacia una ruta sin salida.
 function giftHint(g,first){
- if(g.cells[first[0]]?.k!=='g')return first;
+ if(g.L.sum||g.cells[first[0]]?.k!=='g')return first;
  const state=JSON.stringify(MINA.snapshot(g));
  const groups=[first,...MINA.candidates(g).filter(c=>c.grp&&!c.grp.includes(first[0])).map(c=>c.grp)];
  for(const group of groups){

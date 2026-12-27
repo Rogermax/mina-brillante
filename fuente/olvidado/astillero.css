@@ -1,6 +1,7 @@
 body[data-scene=shipyard] #sky{background:radial-gradient(ellipse at 75% 30%,#66414c,#152a42 50%,#081c2c)}
 .tale:has(.shipyard){align-items:center}
-.land.shipyard{container-type:size;width:100%;height:min(100%,max(49dvh,350px),calc(90vw - 20px))}
+.land.shipyard{container-type:size}
+.vista:has(.shipyard){width:100%;height:min(100%,max(49dvh,350px),calc(90vw - 20px))}
 .land.shipyard .landscape{--center:6%;position:absolute;
  width:max(100cqw,150cqh);height:max(66.67cqw,100cqh);left:50%;top:var(--center);translate:-50% calc(-1 * var(--center));
  background:url('@@olvidado/arte/naufragio.webp') center/100% 100%}
@@ -21,7 +22,7 @@ body[data-scene=shipyard] #sky{background:radial-gradient(ellipse at 75% 30%,#66
 .emblem.fixed~.polaris{animation:light 1.85s ease-in-out infinite alternate}
 .polaris.made{animation:lakeFlash 1.9s ease-out!important}
 @media(min-aspect-ratio:6/5) and (min-width:500px){
- .land.shipyard{height:min(78dvh,555px,44vw)}
+ .vista:has(.shipyard){height:min(78dvh,555px,44vw)}
 }
 @media(prefers-reduced-motion:reduce){.vessel>.polaris{animation:none!important}}
 

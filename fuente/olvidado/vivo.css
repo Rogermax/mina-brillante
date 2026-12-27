@@ -1,0 +1,14 @@
+.air{position:absolute;inset:0;overflow:hidden;pointer-events:none;container-type:size}
+.air i{position:absolute;left:var(--x);display:block;border-radius:50%;scale:var(--s);will-change:transform}
+.flake{top:-3%;width:11px;height:11px;background:radial-gradient(#fff 36%,#dcecff00 72%);animation:snowfall var(--t) linear var(--d) infinite}
+@keyframes snowfall{from{transform:translate(0,0)}50%{transform:translate(var(--w),53cqh)}to{transform:translate(0,107cqh)}}
+.bug{top:var(--y);width:44px;height:44px;background:radial-gradient(#fffcd0 9%,#e7f26ba8 17%,#cfe84a38 38%,#0000 70%);animation:bugDrift calc(var(--t)*1.5) ease-in-out var(--d) infinite alternate,bugGlow calc(var(--t)*.36) ease-in-out var(--d) infinite alternate}
+@keyframes bugDrift{from{transform:translate(0,0)}30%{transform:translate(calc(var(--w)*1.6),-22px)}65%{transform:translate(calc(var(--w)*-.8),14px)}to{transform:translate(calc(var(--w)*2.3),-34px)}}
+@keyframes bugGlow{from,20%{opacity:.25}to{opacity:1}}
+.ember{bottom:4%;width:7px;height:7px;background:#ffc067;box-shadow:0 0 10px 3px #ff7a2ab0;animation:rise calc(var(--t)*.62) ease-out var(--d) infinite}
+@keyframes rise{from{transform:translate(0,0);opacity:0}12%{opacity:1}to{transform:translate(calc(var(--w)*2),-58cqh);opacity:0}}
+.mote{top:var(--y);width:8px;height:8px;background:radial-gradient(#fff3cc 30%,#ffe9a800);opacity:0;animation:floatMote calc(var(--t)*1.3) linear var(--d) infinite}
+@keyframes floatMote{from{transform:translate(0,0);opacity:0}30%{opacity:.75}70%{opacity:.6}to{transform:translate(calc(var(--w)*2.5),-60px);opacity:0}}
+.land:has(.air) .landscape{animation:breathe 26s ease-in-out infinite alternate}
+@keyframes breathe{from{scale:1}to{scale:1.055}}
+@media(prefers-reduced-motion:reduce){.air{display:none}.land .landscape{animation:none!important}}

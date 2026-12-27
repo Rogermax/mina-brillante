@@ -8,6 +8,8 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
 (async()=>{
  const b=wk?await webkit.launch():await chromium.launch({channel:'chrome'});
  const errors=[];
+ // PARTE=1/4 mira solo una cuarta parte de los tamaños, para repartir la prueba.
+ const [part,parts]=(process.env.PARTE||'1/1').split('/').map(Number);
  try{
  const p=await b.newPage({viewport:{width:390,height:844},serviceWorkers:'block',isMobile:true,hasTouch:true,locale:'es-ES',reducedMotion:'reduce'});
  const ev=fn=>p.evaluate(fn);
@@ -17,14 +19,17 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
  await p.goto(url);await ev(()=>document.fonts.ready);
  for(const largeType of [false,true]){
  if(largeType)await p.locator('#fontSize').tap();
- for(const [w,h] of [[320,568],[360,640],[390,844],[768,1024],[568,320],[667,375],[844,390],[900,561],[1100,740],[1440,900],[360,740],[412,915],[393,675],[375,552],[344,600],[360,532],[320,490],[720,480],[600,450],[980,800]]){
+ for(const [k,[w,h]] of [[320,568],[360,640],[390,844],[768,1024],[568,320],[667,375],[844,390],[900,561],[1100,740],[1440,900],[360,740],[412,915],[393,675],[375,552],[344,600],[360,532],[320,490],[720,480],[600,450],[980,800]].entries()){
+  if(k%parts!==part-1)continue;
   await p.setViewportSize({width:w,height:h});
   const all=await ev(()=>{
    const errors=[];
    const test=(label)=>{
     fit();const rect=s=>Q(s)?.getBoundingClientRect();
     const errs=[];
-    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.lamps','.optic','.collection','.pages','.found','.summary','#hideGame','#wanted','#cover','#rangeGoal','#shotAction','.client','.slots','.kit','#orderAction','#inviteShot','#inviteHide','#journal','#classic','.mosaic','.challenge','#photoCount','#direction','#colShot','#rowShot','.chart .pair','#chartCount']){
+    // Si algo se sale, el móvil ensancha la página y las demás medidas no lo ven.
+    if(innerWidth>screen.width+1)errs.push(['ancho',innerWidth,screen.width]);
+    for(const s of ['.bar','h1','.page','.actions','.tray','.under','.info','.goods','.status','#hint','#dialog[open]','dialog .primary','.pager','.pads','.wood','.cards','.order','.steps','.teachers','.choice','.mentor','.trade','.study','.bench','.answers','.measure','.pattern','.answer','.railMeter','.roadText','.stones','.seals','.tokenSky','.starField','.lamps','.optic','.collection','.pages','.found','.summary','#hideGame','#wanted','#cover','#rangeGoal','#shotAction','.client','.slots','.kit','#orderAction','.planStrip','.todayChip','.week','.plans','.faces','.dream','#inviteShot','#inviteHide','#journal','#classic','.mosaic','.challenge','#photoCount','.gemPicks','.tableGrid','#tableHint','.clue','.slotsRow','.letters','#wordHint','#myTurn','.chests','#chestText','#direction','#colShot','#rowShot','.chart .pair','#chartCount']){
      const el=Q(s);if(!el)continue;
      const r=rect(s);if(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1||el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2)errs.push([s,Math.round(r.top),Math.round(r.bottom),el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]);
     }
@@ -37,7 +42,7 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
      hintField.textContent=initial;
     }
     const a=rect('.info'),t=rect('.tray'),u=rect('.under'),b=rect('.bar');
-    if(a&&(b.bottom>a.top+1||a.bottom>u.top+1||a.right>t.left+1&&a.bottom>t.top+1||t.width<211))errs.push(['board',Math.round(a.top),t.width,Math.round(t.top-a.bottom)]);
+    if(a&&t&&(b.bottom>a.top+1||a.bottom>u.top+1||a.right>t.left+1&&a.bottom>t.top+1||t.width<211))errs.push(['board',Math.round(a.top),t.width,Math.round(t.top-a.bottom)]);
     if(rect('.waitingBug')&&rect('.metric').right>=rect('.waitingBug').left-2)errs.push(['lights']);
     if(rect('.collection')){
      for(const btn of root.querySelectorAll('.pageStamp')){
@@ -46,7 +51,17 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
      }
     }
     if(rect('.page')&&rect('.page').top<b.bottom-1)errs.push(['page']);
+    // El plan se abre siempre desde el paisaje y deja sitio para leer un encargo.
+    if(rect('.planStrip')&&(rect('.planStrip').top<b.bottom-1||rect('.planStrip').bottom>rect('.page').top+1&&rect('.planStrip').right>rect('.page').left+1))errs.push(['strip']);
+    if(rect('.todayChip')&&(rect('.todayChip').top<b.bottom-1||rect('.todayChip').bottom>rect('.planStrip').top+1&&rect('.todayChip').left<rect('.planStrip').right))errs.push(['today']);
+    if(rect('.trailBox')&&rect('.trailBox').height<130)errs.push(['trail',rect('.trailBox').height]);
     if(errs.length)errors.push([label,errs]);
+    // Una pantalla de cada capítulo enseña también el plan de los cuatro maestros.
+    if(['goal','smith','grove','beyond','north','orderwood','station3','diamond','moon2','portal','house2-3','marina','boat3'].includes(label)){
+     Q('#plan').click();test('plan '+label);
+     for(const m of ['ines','tomas','elia','marina']){Q('[data-master='+m+']').click();test('plan '+label+m)}
+     Q('#back').click();
+    }
    };
    Object.assign(S,{north:null,restored:false,done:0,grove:0,bridge:false,axe:false,paid:false,stars:false,tier:0});
    const end={done:7,restored:true,tier:1,coins:12,stone:0};
@@ -54,6 +69,8 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
     Object.assign(S,state);home();test(name);
    }
    gallery();test('gallery');close();
+   S.today={day:dayId(),used:12,par:9,days:[dayId()]};showToday('¡Reto de hoy superado!',14,true);test('today');close();home();test('todayDone');delete S.today;
+   S.done=5;startToday();test('todayBoard');S.done=7;
    S.done=0;S.restored=false;S.tier=0;S.grove=0;
    for(let i=0;i<7;i++){
     S.done=i;S.tier=i===6?1:0;mine(i);test('g'+i);
@@ -70,6 +87,11 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
    S.practice=2;
    askHelp(1,'echo');test('help');close();
    askHelp(2,'photo');test('rescue');close();
+   askHelp(2,'table');test('mesa');close();startTable(TABLE.create(2),home,()=>({}),()=>{});test('mesaGemas');Q('#tableHint').click();table=null;
+   S.mind={count:{memoria:49,logica:52,palabras:4,atencion:8},days:{[dayId()]:12}};mindHome();test('mi mente');noteMind('palabras');outcome({won:true,mind:'atencion',title:'¡Lo has conseguido!',text:'Falta 1 reto para el nivel siguiente.',action:'Seguir',go:home});test('mente resultado');close();
+   askHelp(2,'word');test('palabra');close();{const w=newWord(2);Object.assign(w,{word:'CHOCOLATE',tiles:[...'ETALOCOHC'],put:Array(9).fill(null),fixed:Array(9).fill(false)});startWord(w,home,()=>({}),()=>{})}test('palabraLetras');Q('#wordHint').click();hint('Casi. Las 4 letras verdes están en su sitio.');test('palabraFallo');spelling=null;
+   const before=game;offerLesson(3);test('ensena');close();watchInes(3);hint('Aquí junto 12. Aún no rompe, pero guardo fuerza.');test('ensenaTablero');game=before;loadBoard();
+   S.chest=3;openChests(home);test('cofres');document.querySelectorAll('[data-chest]').forEach(b=>b.classList.add('open'));Q('#chestText').textContent='¡1 luciérnaga! Te salva cuando te quedes sin jugadas.';Q('#chestDone').style.visibility='';test('cofreAbierto');S.chest=0;close();
    askHelp(2,'order');test('tomas');close();
    startOrder([0,2,1,2],home,()=>({}));test('order');Q('#orderAction').click();test('orderHidden');ordering.r.miss=1;paintOrder();test('orderMiss');ordering=null;
    for(let d=0;d<3;d++){
@@ -116,7 +138,10 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
     for(const j of [route.first,route.end-1]){
      S.done=j;mine(j);test('trip'+j);game.over=game.win=true;finishTurn();test('ride'+j);close();
     }
-    home();test('arrived'+i);stationClass();test('class'+i);course=null;
+    for(let n=0;n<3;n++){
+     S.north.stop=n;home();test('arrived'+i+n);stationClass();test('class'+i+n);course=ordering=shooting=null;
+    }
+    delete S.north.stop;
     S.north.diamonds++;S.north.receipt=true;home();test('ticket'+i);
    }
    S.tier=3;home();test('diamond');mine(workshop);test('last');
@@ -197,6 +222,6 @@ const url=process.env.PRUEBA_URL||'http://127.0.0.1:8842/prueba/';
  }
  }
  assert.deepEqual(errors,[]);
- console.log('OK ·',wk?'WebKit':'Chrome','· pantallas, botones y pistas estables en 20 tamaños y dos tamaños de letra.');
+ console.log('OK ·',wk?'WebKit':'Chrome','· pantallas, botones y pistas estables en '+(parts>1?'la parte '+part+' de ':'')+'20 tamaños y dos tamaños de letra.');
  }finally{await b.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

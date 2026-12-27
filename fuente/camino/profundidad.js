@@ -136,6 +136,22 @@ const Descent=(()=>{
   const moves=Math.max(7,(row[n-1]||a.moves)-extra);
   return {...a,moves};
  }
+ // Solo hay planos para tres profundidades. Desde la cuarta se repetían en el
+ // mismo orden. Ahora las salas normales cambian de sitio dentro de su
+ // galería, y cada vuelta se ve en espejo o con otros colores. Cada sala
+ // conserva sus jugadas, así que la dificultad de la galería es la misma.
+ const swaps=[1,2,3,5,6,7,8],lap=d=>d>3?Math.floor((d-1)/3):0;
+ function source(k,d){
+  const i=swaps.indexOf((k-1)%10);
+  return i<0?k:k-swaps[i]+swaps[(i+3*lap(d))%swaps.length];
+ }
+ function dress(L,d){
+  const n=lap(d);
+  if(!n)return L;
+  const goals={...L.goals};
+  if(goals.gems)goals.gems=Object.fromEntries(Object.entries(goals.gems).map(([c,q])=>[(+c+n)%L.colors,q]));
+  return {...L,goals,map:n%2?L.map.map(row=>[...row].reverse().join('')):L.map};
+ }
  function base(s,a,activeRanks=active(s)){
   const r=id=>activeRanks[id]||0,p=r('r_pow');
   return {pow:[p>=1?4:5,p>=2?6:7,p>=3?8:9],rockMinus:r('r_roca'),
@@ -162,6 +178,6 @@ const Descent=(()=>{
   return {list,total:completed.length,quit:list.length-completed.length,wins:wins.length,
    rescued:rescued.length,games:rescued.filter(row=>!row.bought).length,hardest};
  }
- return {log,report,need,marks,canReset,souls,reset,depth,relics,slots,active,prioritize,count,total,migrate,value,refund,offer,buy,requirement,shape,board,base,allowance};
+ return {source,dress,log,report,need,marks,canReset,souls,reset,depth,relics,slots,active,prioritize,count,total,migrate,value,refund,offer,buy,requirement,shape,board,base,allowance};
 })();
 if(typeof module!=='undefined')module.exports=Descent;

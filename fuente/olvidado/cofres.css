@@ -1,0 +1,25 @@
+.chests{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+.chests button{position:relative;display:grid;place-items:center;padding:clamp(20px,5dvh,44px) 0 4px;border-radius:14px;color:#fff}
+.chests .chest{width:100%;max-width:112px;height:auto;overflow:visible;transition:opacity .3s,scale .3s}
+.chest .lid{transform-origin:48px 38px;transition:transform .3s cubic-bezier(.3,1.5,.6,1)}
+.chest .inside,.chest .shineIn{opacity:0}
+.chests .open .lid{transform:translateY(-14px) scaleY(.52)}
+.chests .open .inside,.chests .open .shineIn{opacity:1}
+.inChest{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:2px;opacity:0;translate:0 26px;scale:.5;transition:all .32s .08s;text-shadow:0 2px 5px #000}
+.inChest b{font-size:1.3em;color:var(--gold)}
+.inChest .icon{width:1.7em;height:1.7em}
+.chests .open .inChest{opacity:1;translate:0 0;scale:1}
+
+.chests .mine .chest{scale:1.08}
+#chestText{min-height:2.5em;display:grid;place-items:center}
+.chestNext .chest{width:34px;height:auto;margin-block:-8px;overflow:visible}
+@media(max-height:430px){.chests .chest{max-width:72px}.chests button{padding-top:22px}#chestText{min-height:1.3em}}
+@media(prefers-reduced-motion:reduce){.chest *,.inChest,.chests .chest{transition:none!important}}
+.chestRay{position:absolute;inset:-30% -20%;z-index:-1;border-radius:50%;background:radial-gradient(circle,#ffe9a8b0,#ffc65a50 40%,#0000 68%);animation:chestRay 1.6s ease-out both}
+@keyframes chestRay{from{scale:.2;opacity:0}25%{scale:1.25;opacity:1}to{scale:1;opacity:.55}}
+.chests button{isolation:isolate}
+.chests button:disabled{opacity:1;filter:none}
+.chests .open:disabled:not(.mine){opacity:.55}
+#modalName:focus{outline:none}
+.inChest small{font-size:min(.78em,3.7vw);font-weight:700}
+@media(max-width:350px){.inChest{gap:0}.inChest b{font-size:1.1em}.inChest small{font-size:12px}}

@@ -83,9 +83,13 @@ function step(){
   const {task,forge,selected}=course;
   let k=forge?task.choices.indexOf(task.answer):-1;
   if(!forge){
-   const all=task.choices;
-   const first=all.findIndex((v,i)=>all.some((w,j)=>j!==i&&v+w===task.target));
-   k=selected.length?all.findIndex((w,j)=>j!==first&&all[first]+w===task.target):first;
+   // Dos o tres tablas que suman el objetivo, siempre las mismas.
+   const all=task.choices,find=(from,left,sum)=>{
+    if(!left)return sum?null:[];
+    for(let i=from;i<all.length;i++){const rest=find(i+1,left-1,sum-all[i]);if(rest)return [i,...rest]}
+    return null;
+   };
+   k=find(0,task.pick||2,task.target)[selected.length];
   }
   return press('[data-answer="'+k+'"]');
  }

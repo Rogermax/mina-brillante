@@ -1,0 +1,24 @@
+.mindButton{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 8px 0 0;font-weight:700;color:#ffe9c9;text-shadow:0 2px 5px #000}
+.mindButton svg{width:36px;height:36px;filter:drop-shadow(0 3px 4px #0008)}
+.mind{min-height:0;display:grid;align-content:center;justify-items:center;gap:clamp(8px,2.2dvh,20px);width:100%;max-width:520px;margin:auto;padding:4px 2px}
+.mindTop{display:flex;align-items:center;justify-content:center;gap:18px;width:100%}
+.mindTop p{text-align:center;line-height:1.15}.mindTop b{display:block;font-size:1.35em;color:var(--gold)}
+.mindWeek{display:flex;gap:7px;height:clamp(54px,10dvh,92px)}
+.mindWeek span{display:grid;grid-template-rows:1fr auto;justify-items:center;font-size:.78em;font-weight:700;color:var(--mist)}
+.mindWeek i{width:17px;height:100%;border-radius:6px;background:linear-gradient(#0000 calc(100% - var(--h)),#ffc65a 0),#22304a}
+.mindWeek .now{color:#ffe2a3}.mindWeek .now i{outline:2px solid #ffe2a3}
+.mindRows{display:grid;gap:clamp(6px,1.3dvh,12px);width:100%}
+.mindRow{display:flex;align-items:center;gap:10px;padding:clamp(5px,1.2dvh,12px) 10px;border-radius:18px;background:#101d33cc;border:1px solid #aebfe935}
+.mindRow.low{border-color:#e6bf78}
+.mindRow>.icon{width:clamp(34px,6dvh,50px);height:clamp(34px,6dvh,50px);flex:none}
+.mindRow>div{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:baseline}
+.mindRow span{font-size:.86em;color:var(--mist)}
+.mindDots{grid-column:1/-1;display:flex;gap:5px;margin-top:4px}
+.mindDots i{width:13px;height:13px;border-radius:50%;background:#26344d;border:1px solid #64748f}
+.mindDots .on{background:#ffcf58;border-color:#fff0b8;box-shadow:0 0 6px #ffb63b90}
+.mindRow button{width:auto;min-height:46px;padding:6px 14px;font-size:.95em;flex:none}
+@media(max-width:379px){.mindButton span{display:none}.mindButton{padding:0}}
+.large .mindButton span{display:none}
+@media(max-height:560px){.mind h1{display:none}.mindRow{padding-block:3px}.mindRow button{min-height:44px;padding-block:2px}.mindWeek{height:48px}}
+@media(min-aspect-ratio:6/5) and (min-width:500px){.mind{max-width:820px}.mindRows{grid-template-columns:1fr 1fr}}
+@media(min-aspect-ratio:6/5) and (max-width:700px){.mindRow>.icon{display:none}}

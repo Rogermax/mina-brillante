@@ -1,0 +1,8 @@
+/* Inés juega y tú miras. */
+.teacher{display:grid;place-items:center;margin:2px 0 8px}
+.teacher .face4{width:clamp(64px,15dvh,112px)}
+#board.watching{pointer-events:none}
+#myTurn{justify-self:center;width:auto;padding-inline:24px;border:1px solid #aebfe943;background:#0d1833a8}
+@media(max-height:420px){.teacher .face4{width:52px}}
+/* En pantallas bajas manda el tablero. La flecha de arriba hace lo mismo. */
+@media(max-height:620px){#myTurn{display:none}}

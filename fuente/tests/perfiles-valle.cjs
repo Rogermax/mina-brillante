@@ -31,6 +31,8 @@ function sample(key,start,profile,tap){
 // La pista ilumina el grupo entero. Una persona puede tocar cualquiera de
 // sus casillas, no solo la primera.
 function anyLit(key,start,tap=ORE.tap){
+ // Al juntar fuerza solo se ilumina la casilla donde conviene dejar la gema.
+ if(JSON.parse(start).board.L.sum)return play(v,start,'pista',{tap}).win?100:0;
  let wins=0;
  for(let k=0;k<runs;k++){
   const rand=dice(seed,key,'casilla',k);
@@ -152,9 +154,10 @@ async function analyse(){
   journeys.push({profile,route,extra,...slim(log)});
  }
  // Ventaja de volver con un pico tres grados superior.
- const back=boards.filter(b=>!b.repeat&&b.tier+3<=4).map(b=>({key:b.key,
+ const back=boards.filter(b=>!b.repeat&&b.tier+3<=4).map(b=>({key:b.key,i:b.i,
   now:play(v,b.start,'pista').used,later:play(v,freeze(ORE.create(chapters[b.i],b.tier+3,b.tools)),'pista').used}));
- for(const b of back)assert(b.later<b.now,'Volver con tres grados más debe costar menos golpes');
+ // Con «Junta fuerza», dos golpes ya son el mínimo de una galería sencilla.
+ for(const b of back)assert(b.later<b.now||b.now===2&&b.later===2&&chapters[b.i].sum,b.key+': volver con tres grados más debe costar menos golpes, '+b.later+' y '+b.now);
  // Los dos primeros toques de la partida, con cualquiera de los dos rubíes.
  for(const first of [0,1]){
   const G=MINA.resume(JSON.parse(boards[0].start));

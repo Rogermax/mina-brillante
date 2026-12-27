@@ -22,7 +22,8 @@ function run(index,mode){
    mode==='top'?legal[0].i:legal[rand(legal.length)].i;
   if(mode==='guide'){
    const group=MINA.group(g,i);
-   if(group.length>1){
+   // Al juntar fuerza la pista señala la casilla exacta, porque ahí queda la gema.
+   if(group.length>1&&!l.sum){
     const same=MINA.resume(JSON.parse(JSON.stringify(MINA.snapshot(g))));
     assert(ORE.tap(same,group.at(-1)));
     assert(ORE.tap(g,i));

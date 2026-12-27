@@ -2,7 +2,7 @@
 
 [**Jugar a El valle olvidado**](https://rogermax.github.io/mina-brillante/) · [Abrir la mina clásica](https://rogermax.github.io/mina-brillante/mina.html)
 
-Puzle de gemas en español, sin anuncios y sin prisas. En la web 4.5.0 la aventura empieza con un pico de madera y una mina abandonada. Los retos de lógica y memoria dan jugadas y poderes.
+Puzle de gemas en español, sin anuncios y sin prisas. En la web 4.9.0 la aventura empieza con un pico de madera y una mina abandonada. Los retos de lógica y memoria dan jugadas y poderes.
 
 Si ya jugabas en `/prueba/`, continúa en el mismo navegador y dispositivo. Ambas direcciones comparten la partida del valle. Si jugabas a la campaña anterior, el botón **Mina clásica** de la portada recupera tus niveles. Desde **Menú → El valle olvidado** puedes volver. Las dos aventuras conservan su propio progreso.
 
@@ -16,17 +16,35 @@ Tras la galería 14, Inés te propone elegir qué poder romperá todas las rocas
 
 El primer grupo válido de la siguiente galería nueva crea una bomba y recuperas el movimiento para lanzarla. Si el grupo ya daba una estrella, la conservas. Salir antes de mover y repetir una galería superada conservan el regalo. Hay doce ocasiones durante la campaña y otras en el lago, tras el primer encargo de una obra o expedición de cada dos.
 
+**Lo nuevo de la 4.9.0.** Cada enlace es un ensayo sin guardar.
+
+- [El reto de hoy](https://rogermax.github.io/mina-brillante/prueba/?probar=hoy): un tablero distinto cada día, igual para toda la familia, desde la tercera galería. Se pueden mandar los golpes por WhatsApp.
+- [Estrellas](https://rogermax.github.io/mina-brillante/prueba/?probar=estrellas): hasta tres por galería, comparadas con los golpes de Inés. Cada quince estrellas dan una luciérnaga.
+- [Cofres](https://rogermax.github.io/mina-brillante/prueba/?probar=cofres): cada cuatro victorias eliges uno de tres. Dan jugadas para la galería siguiente o, si quedan menos de tres luciérnagas, una más.
+- [Volver una jugada atrás](https://rogermax.github.io/mina-brillante/prueba/?probar=deshacer): una vez por intento.
+- [Inés te enseña](https://rogermax.github.io/mina-brillante/prueba/?probar=ensena): tras dos derrotas en la misma galería, la juega y explica cada golpe.
+- [La mesa de gemas](https://rogermax.github.io/mina-brillante/prueba/?probar=mesa) y [la palabra del minero](https://rogermax.github.io/mina-brillante/prueba/?probar=palabra): un sudoku pequeño y unas letras desordenadas para ganar jugadas.
+- [Mi mente](https://rogermax.github.io/mina-brillante/prueba/?probar=mente): cuenta los retos de memoria, lógica, palabras y atención, y deja entrenar el que quieras.
+- [Fin de fiesta](https://rogermax.github.io/mina-brillante/prueba/?probar=fiesta), [golpes con más emoción](https://rogermax.github.io/mina-brillante/prueba/?probar=golpes), [un valle vivo](https://rogermax.github.io/mina-brillante/prueba/?probar=vivo) y [música suave](https://rogermax.github.io/mina-brillante/prueba/?probar=musica). El botón del sonido pasa de música y golpes a solo golpes y a silencio.
+- En la mina clásica, los tableros normales cambian de sitio, de lado y de color desde la profundidad 4, con las mismas jugadas.
+
 **El escondite.** Puedes ensayar con [cuatro animales](https://rogermax.github.io/mina-brillante/prueba/?probar=escondite), [seis](https://rogermax.github.io/mina-brillante/prueba/?probar=escondite6) u [ocho](https://rogermax.github.io/mina-brillante/prueba/?probar=escondite8) sin cambiar tu partida. Mira las cartas y tápalas cuando quieras. Encuentra los animales que te pide el juego, de uno en uno. «Volver a mirar» mantiene el animal que buscas y todos los aciertos.
 
 En la aventura aparece en el álbum tras la galería 18. La primera invitación durante el viaje llega al ganar la 19. Puedes seguir directamente a la siguiente galería. Al descubrir cuatro, seis u ocho animales tendrás que encontrar uno, dos o tres, respectivamente. Cuentan las postales descubiertas aunque sigan sin montar.
 
 Ganas una luciérnaga adicional de dos jugadas. Se usa antes que las del álbum. Para ganar otra en el escondite hay que haber usado la anterior y sumar cuatro victorias nuevas desde el último premio. Cuentan las galerías y los encargos del lago. Repetir una pantalla conserva la reserva y el contador.
 
+**El plan de los maestros.** Sobre el paisaje del valle se ve quién te pide algo y cuánto falta. Al tocarlo se abre el plan de Inés, Tomás, Elia y Marina: lo que ya has hecho por cada uno, lo que te pide ahora y para qué, lo que conseguirás y el encargo siguiente. Los maestros que aún no conoces salen en sombra. Al cumplir un encargo, la tira lo anuncia hasta que abres el plan o sigues jugando. Todo se deduce del avance guardado, y `S.plan` solo recuerda los encargos ya vistos. Un encargo nuevo se añade en `masters`, en `fuente/olvidado/plan.js`. `node fuente/tests/plan.cjs` lo comprueba en toda la aventura.
+
+[Al principio](https://rogermax.github.io/mina-brillante/prueba/?probar=plan) · [A un reto del pico de diamante](https://rogermax.github.io/mina-brillante/prueba/?probar=plandiamante) · [En el astillero](https://rogermax.github.io/mina-brillante/prueba/?probar=planbarco). Ensayos sin guardar.
+
 **Postales del valle.** [Encontrar la primera postal](https://rogermax.github.io/mina-brillante/prueba/?probar=hallazgo) · [Ver la luciérnaga en la mina](https://rogermax.github.io/mina-brillante/prueba/?probar=luz) · [Abrir un álbum avanzado](https://rogermax.github.io/mina-brillante/prueba/?probar=album). Estos enlaces de ensayo dejan tu partida intacta.
 
 Al ganar la tercera galería aparece el álbum. Puedes montar la postal al ganar o seguir directamente a la cuarta. Hay ocho animales por descubrir en las galerías 3, 8, 11, 18, 25 y 52, el muelle y la Aurora. También cuentan los lugares ya visitados y las postales que resolviste antes de tener álbum.
 
 La primera vez que montas cada postal, en el álbum o al ganar jugadas, recibes una luciérnaga. Si agotas los turnos en una galería o encargo pendiente, una luciérnaga te da dos jugadas automáticamente. Se usa una como máximo por intento. Después aún puedes ganar jugadas con un reto. Repetir niveles superados conserva la reserva. Cada postal guarda las piezas que has colocado y puedes montarla otra vez por diversión.
+
+**Junta fuerza.** En las galerías de roca 2 a 6 y en las diez rocas del tren, cada roca lleva un número. Toca un grupo lejos de las rocas y se funde en una sola gema, donde has tocado, que vale lo que sumaba el grupo. Junto a una roca, el grupo la rompe si su suma llega al número, y las gemas se gastan. Encima del tablero se ven las gemas que van a caer. Al apretar un grupo se lee cuánto suma y se marca qué romperá. El pico añade su parte a cada golpe. [Aprender la regla](https://rogermax.github.io/mina-brillante/prueba/?probar=fuerza) · [Los cimientos](https://rogermax.github.io/mina-brillante/prueba/?probar=fuerza6) · [Una roca del tren](https://rogermax.github.io/mina-brillante/prueba/?probar=fuerza29). Ensayos sin guardar.
 
 **Capítulo III.** Vuelve a la roca del río con un pico de hierro. Aparecerá el paso al aserradero. En las galerías 10 a 13 puedes bajar ocho lingotes para reparar la rueda. [Probar directamente la mina de hierro](https://rogermax.github.io/mina-brillante/prueba/?probar=hierro).
 
@@ -65,6 +83,10 @@ En el séptimo viaje vuelve el faro. Cada tres viajes habrá una señal distinta
 Estos seis enlaces permiten ensayar con una roca pendiente en la cuarta galería, sin guardar.
 
 **El encargo de Tomás.** Tomás enseña las herramientas que necesita. Ocúltalas cuando quieras y dáselas en el mismo orden. «Volver a mirar» es gratis y conserva los aciertos. Si te equivocas, una ventana lo dice y su botón vuelve a enseñar el pedido. Empiezas por la primera. Al cerrar se conserva el mismo pedido. `node fuente/tests/encargo.cjs` comprueba el reto completo.
+
+**Los retos de las estaciones.** Cada una de las seis estaciones del tren entrega su diamante tras tres retos: unas tablas o una serie, un pedido de Tomás y un tiro de Inés. Crecen por el camino, de dos tablas a tres, de seis gemas a diez y de tres herramientas a cinco. Fallar no cuesta nada y los retos resueltos se conservan al salir. En seis de las diez galerías de roca del viaje un color golpea el triple, así que el grupo más grande deja de ser siempre el mejor. El código está en `fuente/olvidado/estaciones.js` y `node fuente/tests/tren-valle.cjs` juega el viaje completo.
+
+[Primera estación](https://rogermax.github.io/mina-brillante/prueba/?probar=estacion) · [Tercera](https://rogermax.github.io/mina-brillante/prueba/?probar=estacion3) · [Sexta](https://rogermax.github.io/mina-brillante/prueba/?probar=estacion6). Ensayos sin guardar.
 
 El avance del valle se guarda en este navegador, separado de la mina clásica. Se puede cerrar en mitad de una galería y volver por el mismo enlace.
 
@@ -125,11 +147,11 @@ Este repositorio es la fuente de verdad del juego. Cualquier cambio (persona o I
 ## Construir y publicar la web
 
 ```bash
-python3 fuente/web/build_web.py 4.5.0    # usar una nueva versión en la siguiente publicación
+python3 fuente/web/build_web.py 4.9.0    # usar una nueva versión en la siguiente publicación
 git status --short
 # Revisa los cambios y añade las fuentes modificadas junto con la web generada.
 git add index.html valle.html mina.html sw.js manifest.webmanifest icon-192.png icon-512.png .nojekyll
-git commit -m "Mina Brillante 4.5.0" && git push origin main
+git commit -m "Mina Brillante 4.9.0" && git push origin main
 ```
 
 `build_web.py` compila la aventura en `index.html` con las fuentes de `fuente/olvidado/`. También ejecuta `fuente/build.py` para la clásica (`mina.html`) y su valle original (`valle.html`). Genera `sw.js` con los paisajes de ambas aventuras. Requiere Python 3 con Pillow (`pip install pillow`).
@@ -376,3 +398,13 @@ Con el aserradero ya en marcha, `node fuente/tests/tren-valle.cjs` juega hasta l
 `node fuente/tests/tiro.cjs` juega hasta recibir el primer reto de Inés. Comprueba el fallo, la pista, el premio al recargar, las repeticiones, el viaje por el lago y los tres ensayos. `node fuente/tests/ritmo-tiro.cjs` comprueba todos los disparos de los once diseños y sus variantes, que ningún reto guardado cambie de tablero, las doce galerías con premio y las pistas de dos mil encargos con la bomba activa.
 
 Para revisar las primeras etapas con ese servidor, `node fuente/tests/episodio.cjs` juega desde el principio hasta la apertura de la mina de hierro y verifica que los cuatro atajos conservan la partida. Con `CAPTURAS=/ruta/a/carpeta` guarda 18 pantallas. `node fuente/tests/pantallas-valle.cjs` comprueba los tamaños de pantalla y los cambios de texto en las ayudas. `node fuente/tests/prueba-publicacion.cjs` levanta su propio servidor y prueba la vuelta a la campaña sin conexión. Puedes indicarle una carpeta anterior de la prueba con `PRUEBA_PREVIA` o probar una web publicada con `PRUEBA_URL`.
+
+### Mejoras de la 4.9.0
+
+Cada una vive en su archivo de `fuente/olvidado/` (`fiesta`, `estrellas`, `hoy`, `deshacer`, `mesa`, `ensena`, `cofres`, `vivo`, `musica`, `palabra`, `mente` y `golpes`), se registra con `night(id, nombre, texto, ensayo)` y se consulta con `mejora(id)`. En la web van todas encendidas. `?probar=noche` abre una lista con interruptores para comparar. Ver `noche.js`. `node fuente/tests/hoy.cjs` y `node fuente/tests/frescura.cjs` comprueban los tableros diarios y los de la clásica.
+
+### Junta fuerza · 4.8.0
+
+Un tablero usa la regla si su nivel trae `sum`, con el número de cada roca de arriba abajo. Las gemas guardan su valor en `v` y las próximas de cada columna están en `G.next`. La pista (`plan`, en `reglas.js`) juega por adelantado varias continuaciones y devuelve una sola casilla, porque importa dónde se toca. Una galería a medias guardada con la regla anterior vuelve a empezar y conserva el resto de la partida. No cambian el guardián, el hierro, las bombas de Inés, las gemas por recoger, el cráter ni el lago.
+
+`node fuente/tests/fuerza.cjs` la juega con toques en tres tamaños de móvil, con el servidor en el puerto 8842. La dificultad por galería está en `fuente/tests/perfiles-valle-tabla.md`.

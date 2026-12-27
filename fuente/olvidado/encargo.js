@@ -5,7 +5,7 @@
 const orderPreviews=['encargo','encargo3','encargo4'];
 const ORDER=(()=>{
  const tools=[
-  {name:'Pico',the:'El pico',note:330},
+  {name:'Farol',the:'El farol',note:330},
   {name:'Hacha',the:'El hacha',note:440},
   {name:'Sierra',the:'La sierra',note:587}
  ];
@@ -40,14 +40,15 @@ const ORDER=(()=>{
  }
  return {tools,create,hide,look,place,random};
 })();
-const orderArt=k=>k===2?icon('tooth','sawTool'):tool(1,k===1);
+// Tres siluetas y colores distintos. El pico y el hacha juntos se confundían.
+const orderArt=k=>k===1?tool(1,true):icon(k?'tooth':'lantern','sawTool');
 // Tomás se presenta en el aserradero. Hasta su clase no reparte encargos.
 const knowsTomas=()=>orderPreviews.includes(chapterPreview)||!!S.north?.tools.wood;
 let ordering=null;
-function startOrder(seq,back,reward){
- const row=ordering={r:ORDER.create(seq),back,reward,last:null,shown:-Infinity,errors:0};
+function startOrder(seq,back,reward,exit='Volver a los retos'){
+ const row=ordering={r:ORDER.create(seq),back,reward,exit,last:null,shown:-Infinity,errors:0};
  resize.disconnect();
- show('order',`${header('Encargo de Tomás','Volver a los retos')}
+ show('order',`${header('Encargo de Tomás',exit)}
  <div class="errand">
   <section class="client"><span class="portrait" aria-hidden="true"></span><h1></h1></section>
   <div class="slots" role="group" aria-label="Pedido" style="--n:${seq.length}">${seq.map(()=>'<span class="slot" role="img"></span>').join('')}</div>
@@ -102,7 +103,11 @@ async function giveTool(k){
  const row=ordering;
  if(!row||row.r.won)return;
  const r=row.r;
- if(!r.hidden){hint('Primero oculta el pedido.');return}
+ if(!r.hidden){
+  tone(262,.14);hint('Primero oculta el pedido.');
+  Q('#orderAction').animate?.([{scale:1},{scale:1.06},{scale:1}],{duration:motion()?360:1});
+  return;
+ }
  const now=performance.now();
  if(row.last?.k===k&&now-row.last.at<450)return;
  const result=ORDER.place(r,k);
@@ -116,7 +121,7 @@ async function giveTool(k){
   await sleep(1000);
   if(ordering===row&&r.miss!=null&&row.errors===error)outcome({title:'Esa no era',
    text:ORDER.tools[k].the+' no iba ahora. Mira el pedido y empieza otra vez.',action:'Mirar el pedido',
-   go:()=>{ORDER.look(r);row.last=null;row.shown=performance.now();paintOrder()},other:'Volver a los retos',alt:exitOrder});
+   go:()=>{ORDER.look(r);row.last=null;row.shown=performance.now();paintOrder()},other:row.exit,alt:exitOrder});
   return;
  }
  const slot=root.querySelectorAll('.slot')[r.step-1];
@@ -128,5 +133,5 @@ async function giveTool(k){
  await sleep(1000);
  if(ordering!==row)return;
  chord();sparks(slot,['#ffdb85','#fff9ec'],24,1.2);
- outcome({won:true,title:'¡Pedido completo!',text:row.message,action:'Volver a la mina',go:exitOrder});
+ outcome({won:true,title:'¡Pedido completo!',text:row.message,art:row.art,action:row.action||'Volver a la mina',go:exitOrder});
 }

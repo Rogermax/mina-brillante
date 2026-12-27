@@ -61,7 +61,7 @@ const cells=board=>board.cells.map(c=>c&&[c.id,c.k,c.c,c.p,c.hp]);
   // La misma partida, por la dirección anterior.
   await p.goto(root+'prueba/');await ready(p);
   assert.deepEqual(ledger(await p.evaluate(()=>S)),ledger(JSON.parse(recent)));
-  let opened=0,boards=0,shots=0;
+  let opened=0,boards=0,shots=0,restarted=0;
   const picked=saves.filter((v,n)=>{
    const s=JSON.parse(v),i=s.active?.board.index;
    return n%every===0||i===8||i===11||s.range!=null;
@@ -73,7 +73,14 @@ const cells=board=>board.cells.map(c=>c&&[c.id,c.k,c.c,c.p,c.hp]);
    await p.evaluate(([k,v])=>localStorage.setItem(k,v),[valley,v]);
    await p.goto(root);await ready(p);
    const now=await p.evaluate(()=>({S:JSON.parse(JSON.stringify(S)),board:game&&JSON.parse(JSON.stringify(MINA.snapshot(game).board)),shot:shooting?.g.cells.map(c=>c&&[c.k,c.p])}));
-   if(s.active&&!s.active.board.over){
+   // Al llegar «Junta fuerza», una galería a medias de la regla anterior vuelve
+   // a empezar: se conserva todo lo ganado y solo se pierde ese tablero.
+   const changed=s.active&&!s.active.board.over&&!s.active.board.next&&await p.evaluate(i=>!!chapters[i]?.sum,s.active.board.index);
+   if(changed){
+    restarted++;
+    assert.deepEqual(ledger(now.S),ledger(s));
+    assert(!now.board,'La galería '+(s.active.board.index+1)+' debe empezar de nuevo');
+   }else if(s.active&&!s.active.board.over){
     boards++;
     assert.deepEqual(ledger(now.S),ledger(s));
     assert.deepEqual(cells(now.board),cells(s.active.board));
@@ -87,6 +94,6 @@ const cells=board=>board.cells.map(c=>c&&[c.id,c.k,c.c,c.p,c.hp]);
    opened++;
   }
   assert.deepEqual(errors,[]);
-  console.log('OK · De la',from,'a la',to,'·',saves.length,'guardados de la campaña,',opened,'abiertos y continuados,',boards,'con el tablero a medias y',shots,'con un reto de Inés.');
+  console.log('OK · De la',from,'a la',to,'·',saves.length,'guardados de la campaña,',opened,'abiertos y continuados,',boards,'con el tablero a medias,',restarted,'que vuelven a empezar por la regla nueva y',shots,'con un reto de Inés.');
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{server.closeAllConnections();server.close()});
